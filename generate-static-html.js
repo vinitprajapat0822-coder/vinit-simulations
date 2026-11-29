@@ -13,6 +13,8 @@ const CNAME_FILE = path.join(ROOT, "CNAME");
 const START_MARKER = "<!-- SEO_LIVE_LABS_START -->";
 const END_MARKER = "<!-- SEO_LIVE_LABS_END -->";
 
+let SITE_URL_FOR_METADATA = "https://vinit-simulation.is-a.dev";
+
 function fail(message) {
   throw new Error(message);
 }
@@ -160,10 +162,18 @@ function collectLiveLabs(source, siteUrl) {
 
     const absoluteUrl = absolute.href;
     if (!uniqueByUrl.has(absoluteUrl)) {
+      const description = readStringProperty(objectSource, "desc");
+      const icon = readStringProperty(objectSource, "icon");
+      if (!description) fail("Live catalog item is missing desc: " + rawUrl);
+      if (!icon) fail("Live catalog item is missing icon: " + rawUrl);
+
       uniqueByUrl.set(absoluteUrl, {
         title: title || relativeFile,
+        description: description.replace(/\\s+/g, " ").trim().slice(0, 200),
+        icon,
         path: absolute.pathname,
-        absoluteUrl
+        absoluteUrl,
+        relativeFile
       });
     }
   }
@@ -217,6 +227,81 @@ function updateIndex(indexSource, generatedLinks) {
     indexSource.slice(first + anchor.length);
 }
 
+
+function getMetaAttribute(tag, attributeName) {
+  const pattern = new RegExp(
+    "\\b" + attributeName + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+    "i"
+  );
+  const match = tag.match(pattern);
+  return match ? (match[1] || match[2] || match[3] || "") : "";
+}
+
+/*
+ * Replace page-level SEO metadata only inside <head>. This is idempotent:
+ * all existing target tags are removed before one canonical set is inserted.
+ * The 200-character description limit matches the existing lab-theme.js logic.
+ */
+function injectLabMetadata(html, lab) {
+  const headMatch = html.match(/<head\\b[^>]*>[\\s\\S]*?<\\/head>/i);
+  if (!headMatch) fail("Lab page has no valid <head>: " + lab.relativeFile);
+
+  let head = headMatch[0];
+  head = head.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/gi, "");
+  head = head.replace(/<meta\\b[^>]*>/gi, function (tag) {
+    const name = getMetaAttribute(tag, "name").toLowerCase();
+    const property = getMetaAttribute(tag, "property").toLowerCase();
+    const isTarget =
+      name === "description" ||
+      name === "twitter:card" ||
+      property === "og:title" ||
+      property === "og:description" ||
+      property === "og:image" ||
+      property === "og:image:alt";
+    return isTarget ? "" : tag;
+  });
+
+  const pageTitle = lab.title + " | Vinit Simulation Hub";
+  const imageAlt = lab.icon + " " + pageTitle;
+  const tags = [
+    "<title>" + escapeHtml(pageTitle) + "</title>",
+    '<meta name="description" content="' + escapeHtml(lab.description) + '">',
+    '<meta property="og:title" content="' + escapeHtml(pageTitle) + '">',
+    '<meta property="og:description" content="' + escapeHtml(lab.description) + '">',
+    '<meta property="og:image" content="' + escapeHtml(SITE_URL_FOR_METADATA + "/og-image.png") + '">',
+    '<meta property="og:image:alt" content="' + escapeHtml(imageAlt) + '">',
+    '<meta name="twitter:card" content="summary_large_image">'
+  ].join("\\n");
+
+  const openingHead = head.match(/^<head\\b[^>]*>/i)[0];
+  const cleanHead = openingHead + "\\n" + tags + head.slice(openingHead.length);
+  return html.replace(headMatch[0], cleanHead);
+}
+
+function updateLabPages(labs, checkOnly) {
+  let updated = 0;
+  let stale = 0;
+
+  for (const lab of labs) {
+    const filePath = path.join(ROOT, lab.relativeFile);
+    const original = fs.readFileSync(filePath, "utf8");
+    const next = injectLabMetadata(original, lab);
+
+    if (next !== original) {
+      stale++;
+      if (!checkOnly) {
+        fs.writeFileSync(filePath, next, "utf8");
+        updated++;
+      }
+    }
+  }
+
+  if (checkOnly && stale) {
+    fail("Static lab SEO tags are stale in " + stale + " files. Run node generate-static-html.js.");
+  }
+  return { updated, checked: labs.length, stale };
+}
+
 function renderSitemap(siteUrl, labs) {
   const urls = [siteUrl + "/"].concat(labs.map(function (lab) {
     return lab.absoluteUrl;
@@ -250,26 +335,31 @@ function main() {
   const updatedIndex = updateIndex(indexSource, generatedLinks);
   const sitemap = renderSitemap(siteUrl, result.labs);
   const checkOnly = process.argv.includes("--check");
+  SITE_URL_FOR_METADATA = siteUrl;
 
   if (checkOnly) {
     const indexIsCurrent = fs.readFileSync(INDEX_FILE, "utf8") === updatedIndex;
     const sitemapIsCurrent = fs.existsSync(SITEMAP_FILE) &&
       fs.readFileSync(SITEMAP_FILE, "utf8") === sitemap;
+    const labResult = updateLabPages(result.labs, true);
 
     if (!indexIsCurrent || !sitemapIsCurrent) {
-      fail("SEO output is stale. Run node generate-static-html.js to regenerate it.");
+      fail("Homepage SEO output is stale. Run node generate-static-html.js to regenerate it.");
     }
     console.log("SEO output is current: " + result.labs.length + " unique live lab URLs.");
+    console.log("Lab pages checked: " + labResult.checked + "; stale: " + labResult.stale);
     return;
   }
 
   const indexChanged = writeIfChanged(INDEX_FILE, updatedIndex);
   const sitemapChanged = writeIfChanged(SITEMAP_FILE, sitemap);
+  const labResult = updateLabPages(result.labs, false);
 
   console.log(
     "Generated SEO output from " + result.liveRecordCount + " live catalog records (" +
     result.labs.length + " unique lab URLs)."
   );
+  console.log("Lab HTML files updated: " + labResult.updated + " / " + labResult.checked);
   console.log("index.html: " + (indexChanged ? "updated" : "unchanged"));
   console.log("sitemap.xml: " + (sitemapChanged ? "updated" : "unchanged"));
 }
