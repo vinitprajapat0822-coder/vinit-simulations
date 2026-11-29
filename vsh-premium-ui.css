@@ -336,6 +336,12 @@ body[data-theme] .brand-wordmark {
   }
 }
 
+@property --vsh-boot-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 /* VSH glass emblem: same SVG mark in the header and the loading screen. */
 body[data-theme] .brand-icon.vinit-glass-logo {
   display: block !important;
