@@ -578,3 +578,105 @@ body[data-subject="chemistry"][data-appearance="daylight"] {
   --line: rgba(35, 166, 143, 0.16);
 }
 
+
+
+/* VSH Phase 1 — upgrade the existing top navigation in-place. */
+body[data-theme] > .nav-wrap {
+  position: sticky !important;
+  top: 10px;
+  z-index: 1000 !important;
+  width: min(1200px, calc(100% - 28px));
+  margin: 10px auto 0;
+  overflow: visible;
+  border: 1px solid rgba(205, 224, 255, .16) !important;
+  border-radius: 999px;
+  background: rgba(11, 16, 30, .27) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: 0 14px 38px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12);
+  transform: translate3d(0,0,0);
+  opacity: 1;
+  transition: transform .34s cubic-bezier(.22,1,.36,1), opacity .24s ease,
+    background-color .24s ease, border-color .24s ease, box-shadow .24s ease;
+  will-change: transform;
+}
+body[data-theme] > .nav-wrap .nav {
+  min-height: 68px;
+  padding-inline: clamp(14px,2.2vw,26px);
+}
+body[data-theme] > .nav-wrap .nav-links {
+  border-color: rgba(220,235,255,.13);
+  background: rgba(255,255,255,.035);
+}
+body[data-theme] > .nav-wrap .nav-links a {
+  min-height: 40px;
+  padding-inline: 15px;
+  transition: color .2s ease, background-color .2s ease, transform .28s cubic-bezier(.22,1,.36,1);
+}
+body[data-theme] > .nav-wrap .nav-links a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+body[data-theme="holographic"] > .nav-wrap {
+  background: rgba(20,13,38,.27) !important;
+  border-color: rgba(192,132,252,.22) !important;
+}
+body[data-theme="constellation"] > .nav-wrap {
+  background: rgba(8,17,34,.27) !important;
+  border-color: rgba(125,211,252,.2) !important;
+}
+body[data-theme="control-room"] > .nav-wrap {
+  background: rgba(8,18,29,.27) !important;
+  border-color: rgba(120,204,233,.22) !important;
+}
+body[data-theme="terminal"] > .nav-wrap {
+  background: rgba(4,16,8,.27) !important;
+  border-color: rgba(115,245,157,.22) !important;
+}
+body[data-theme] > .nav-wrap.is-scroll-hidden {
+  transform: translate3d(0,-125%,0);
+  opacity: 0;
+  pointer-events: none;
+}
+body[data-theme] > .nav-wrap:focus-within {
+  transform: translate3d(0,0,0);
+  opacity: 1;
+  pointer-events: auto;
+}
+body[data-theme] > .nav-wrap.is-menu-open { border-radius: 22px; }
+body[data-theme] { --vsh-ambient-strength: 22; }
+
+@media (max-width:760px) {
+  body[data-theme] > .nav-wrap {
+    top: 8px;
+    width: calc(100% - 18px);
+    margin-top: 8px;
+    border-radius: 23px;
+  }
+  body[data-theme] > .nav-wrap .nav {
+    min-height: 62px;
+    padding-inline: 12px;
+    gap: 9px;
+  }
+  body[data-theme] > .nav-wrap .brand { gap: 9px; }
+  body[data-theme] > .nav-wrap .nav-tools.is-open { padding-bottom: 10px; }
+  body[data-theme] > .nav-wrap .nav-links { border-radius: 16px; padding: 5px; }
+  body[data-theme] > .nav-wrap .nav-links a {
+    min-height: 42px;
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-theme] > .nav-wrap,
+  body[data-theme] > .nav-wrap .nav-links a {
+    transition: none !important;
+    will-change: auto;
+  }
+  body[data-theme] > .nav-wrap.is-scroll-hidden {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+body[data-theme][data-ambient="off"] #homepage-fluid-canvas { opacity: 0 !important; }
