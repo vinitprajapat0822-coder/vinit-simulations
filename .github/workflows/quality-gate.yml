@@ -48,3 +48,6 @@ jobs:
 
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
+
+      - name: Audit all live simulation pages and runtime dependencies
+        run: node tests/simulation-audit.test.js
