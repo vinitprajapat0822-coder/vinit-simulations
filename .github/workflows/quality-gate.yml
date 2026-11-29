@@ -1,0 +1,49 @@
+name: Simulation Hub Quality Gate
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.js"
+      - "**/*.html"
+      - "**/*.css"
+      - "catalog.js"
+      - ".github/workflows/quality-gate.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "**/*.js"
+      - "**/*.html"
+      - "**/*.css"
+      - "catalog.js"
+      - ".github/workflows/quality-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulation-hub-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Regression and integrity checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run projectile physics unit tests
+        run: node tests/projectile-physics.test.js
+
+      - name: Run hub regression and catalog integrity checks
+        run: node tests/quality-gate.test.js
