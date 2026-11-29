@@ -46,14 +46,14 @@
     var catalogReady = typeof CATALOG !== "undefined" && Array.isArray(CATALOG);
     var ready = loaded && catalogReady;
     var value = ready
-      ? 92 + Math.min(8, Math.max(0, (elapsed - minDuration) / 360 * 8))
+      ? 12 + Math.min(88, (elapsed / minDuration) * 88)
       : Math.min(92, 12 + (elapsed / maxDuration) * 80);
 
     var labels = elapsed < 420 ? "Initializing interface…" :
       elapsed < 1050 ? "Loading visual modules…" :
       elapsed < 1850 ? "Preparing simulation catalog…" :
       "Finalizing workspace…";
-    setProgress(value, ready ? "Workspace ready…" : labels);
+    setProgress(value, ready ? (elapsed < minDuration * 0.72 ? "Syncing your workspace…" : "Workspace ready…") : labels);
 
     if ((ready && elapsed >= minDuration) || elapsed >= maxDuration) {
       finish();
