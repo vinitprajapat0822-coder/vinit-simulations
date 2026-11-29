@@ -1,0 +1,238 @@
+/* VSH Phase 3 — configurable ambient lighting engine */
+:root {
+  --vsh-ambient-strength: 22;
+  --vsh-ambient-smoothing: 280ms;
+  --vsh-ambient-blur: 28px;
+  --vsh-ambient-dim-duration: 500ms;
+  --vsh-ambient-css-opacity: .82;
+}
+
+body[data-theme]::before {
+  inset: -36px;
+  filter: blur(var(--vsh-ambient-blur, 28px));
+  transition:
+    opacity var(--vsh-ambient-smoothing, 280ms) ease,
+    filter var(--vsh-ambient-smoothing, 280ms) ease;
+}
+
+@keyframes ambientDrift {
+  from {
+    filter: blur(var(--vsh-ambient-blur, 28px)) hue-rotate(0deg) brightness(1);
+    transform: scale(1);
+  }
+  to {
+    filter: blur(var(--vsh-ambient-blur, 28px)) hue-rotate(16deg) brightness(1.07);
+    transform: scale(1.035);
+  }
+}
+
+body[data-theme][data-ambient="on"]::before {
+  opacity: var(--vsh-ambient-css-opacity, .82);
+}
+
+body[data-theme][data-ambient="off"]::before {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+#homepage-fluid-canvas {
+  transition: opacity var(--vsh-ambient-smoothing, 280ms) ease;
+  filter: blur(var(--vsh-ambient-blur, 28px));
+}
+
+body[data-ambient-scrolling="on"]::before {
+  opacity: calc(var(--vsh-ambient-css-opacity, .82) * .24) !important;
+  transition-duration: var(--vsh-ambient-dim-duration, 500ms);
+}
+
+body[data-ambient-scrolling="on"] #homepage-fluid-canvas {
+  opacity: .18 !important;
+  transition-duration: var(--vsh-ambient-dim-duration, 500ms);
+}
+
+body[data-ambient-readable="on"] .hero-title,
+body[data-ambient-readable="on"] .hero > p,
+body[data-ambient-readable="on"] .section-head p {
+  text-shadow: 0 1px 12px rgba(3, 7, 18, .22);
+}
+
+body[data-performance="low"]::before {
+  animation: none !important;
+}
+
+body[data-performance="low"] #homepage-fluid-canvas {
+  filter: blur(min(var(--vsh-ambient-blur, 28px), 16px));
+}
+
+/* Advanced settings stay attached to the existing Appearance toolbar. */
+.appearance-bar {
+  position: relative;
+  z-index: 24;
+}
+
+.ambient-settings {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+}
+
+.ambient-settings > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background: var(--lg-panel-strong);
+  color: var(--lg-muted);
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background var(--vsh-ambient-smoothing, 280ms) ease, color .2s ease;
+}
+
+.ambient-settings > summary::-webkit-details-marker { display: none; }
+.ambient-settings > summary::after {
+  content: "+";
+  margin-left: 8px;
+  color: var(--lg-accent);
+  font-size: 15px;
+  line-height: 1;
+}
+.ambient-settings[open] > summary::after { content: "−"; }
+.ambient-settings > summary:hover,
+.ambient-settings[open] > summary {
+  color: var(--lg-text);
+  border-color: color-mix(in srgb, var(--lg-accent) 42%, var(--lg-border));
+}
+
+.ambient-settings-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 14px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(72vh, 680px);
+  overflow: auto;
+  padding: 17px;
+  border: 1px solid var(--lg-border);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--lg-bg) 82%, #101629 18%);
+  color: var(--lg-text);
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+}
+
+.ambient-settings-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 2px;
+}
+.ambient-settings-heading strong { font-size: 13px; letter-spacing: .01em; }
+.ambient-settings-heading span,
+.ambient-control output,
+.ambient-setting-toggle small,
+.ambient-select-control small,
+.ambient-settings-note {
+  color: var(--lg-muted);
+  font-size: 10px;
+}
+
+.ambient-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px 12px;
+  color: var(--lg-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ambient-control output {
+  color: var(--lg-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+.ambient-control input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 2px 0 0;
+  accent-color: var(--lg-accent);
+  cursor: pointer;
+}
+
+.ambient-settings-divider {
+  height: 1px;
+  background: var(--lg-border-dim);
+}
+
+.ambient-setting-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.ambient-setting-toggle input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--lg-accent);
+}
+.ambient-setting-toggle span,
+.ambient-select-control span {
+  display: grid;
+  gap: 3px;
+}
+.ambient-setting-toggle strong,
+.ambient-select-control strong { font-size: 11px; }
+.ambient-setting-toggle small,
+.ambient-select-control small { line-height: 1.45; }
+
+.ambient-select-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ambient-select-control select {
+  max-width: 138px;
+  padding: 7px 9px;
+  border: 1px solid var(--lg-border);
+  border-radius: 10px;
+  background: var(--lg-panel-strong);
+  color: var(--lg-text);
+  font: inherit;
+}
+.ambient-select-control option {
+  background: #101629;
+  color: #f4f7ff;
+}
+
+.ambient-settings-note {
+  margin: -3px 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .ambient-settings-panel {
+    right: -4px;
+    max-height: min(68vh, 620px);
+    padding: 15px;
+  }
+  .ambient-settings > summary { padding-inline: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme]::before,
+  #homepage-fluid-canvas,
+  .ambient-settings > summary {
+    transition: none !important;
+  }
+}
