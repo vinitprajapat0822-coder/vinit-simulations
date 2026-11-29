@@ -174,18 +174,20 @@ function collectLiveLabs(source, siteUrl) {
 
 function renderLinkIndex(labs) {
   const rows = labs.map(function (lab) {
-    return '    <li><a href="' + escapeHtml(lab.path) + '">' +
+    return '      <li><a href="' + escapeHtml(lab.path) + '">' +
       escapeHtml(lab.title) + "</a></li>";
   });
 
   return [
     START_MARKER,
-    '<nav id="seo-live-labs" hidden aria-label="All live simulation labs">',
-    "  <h2>All live simulations</h2>",
-    "  <ul>",
+    "<noscript>",
+    '  <section aria-labelledby="seo-live-labs-title">',
+    '    <h2 id="seo-live-labs-title">Available interactive simulations</h2>',
+    "    <ul>",
     ...rows,
-    "  </ul>",
-    "</nav>",
+    "    </ul>",
+    "  </section>",
+    "</noscript>",
     END_MARKER
   ].join("\n");
 }
