@@ -296,13 +296,14 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="hub-home-themes.css?v=23">
+  <link rel="stylesheet" href="hub-home-themes.css?v=24">
   <link rel="stylesheet" href="hub-features.css?v=2">
   <link rel="stylesheet" href="hub-experiences.css?v=22">
   <link rel="stylesheet" href="sim-ui.css?v=3">
   <link rel="stylesheet" href="vsh-boot-experience.css?v=1">
   <link rel="stylesheet" href="vsh-premium-ui.css?v=3">
   <link rel="stylesheet" href="vsh-icon-system.css?v=1">
+  <link rel="stylesheet" href="vsh-ambient-engine.css?v=1">
 
 <style id="cat-section-styles">
 .cat-section{margin-bottom:22px;width:100%;grid-column:1/-1}
@@ -1521,6 +1522,50 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       <span class="vsh-icon-slot" data-vsh-icon="sparkle" aria-hidden="true"></span>
       <span>Ambient light</span>
     </label>
+    <details class="ambient-settings">
+      <summary>Advanced settings</summary>
+      <div class="ambient-settings-panel" aria-label="Ambient lighting advanced settings">
+        <div class="ambient-settings-heading">
+          <strong>Ambient engine</strong>
+          <span>Saved on this device</span>
+        </div>
+        <label class="ambient-control" for="ambient-strength">
+          <span>Light strength</span><output id="ambient-strength-value" for="ambient-strength">22%</output>
+          <input id="ambient-strength" type="range" min="0" max="50" step="1" value="22">
+        </label>
+        <label class="ambient-control" for="ambient-smoothing">
+          <span>Light smoothing</span><output id="ambient-smoothing-value" for="ambient-smoothing">280 ms</output>
+          <input id="ambient-smoothing" type="range" min="100" max="800" step="20" value="280">
+        </label>
+        <label class="ambient-control" for="ambient-blur">
+          <span>Light blur</span><output id="ambient-blur-value" for="ambient-blur">28 px</output>
+          <input id="ambient-blur" type="range" min="0" max="60" step="2" value="28">
+        </label>
+        <div class="ambient-settings-divider"></div>
+        <label class="ambient-setting-toggle">
+          <input id="ambient-keep-readable" type="checkbox" checked>
+          <span><strong>Keep text readable</strong><small>Adds a subtle contrast layer to key text.</small></span>
+        </label>
+        <label class="ambient-setting-toggle">
+          <input id="ambient-dim-scroll" type="checkbox" checked>
+          <span><strong>Dim while scrolling</strong><small>Temporarily reduces ambient effects during movement.</small></span>
+        </label>
+        <label class="ambient-control" for="ambient-dim-duration">
+          <span>Dim transition</span><output id="ambient-dim-duration-value" for="ambient-dim-duration">500 ms</output>
+          <input id="ambient-dim-duration" type="range" min="100" max="1200" step="50" value="500">
+        </label>
+        <div class="ambient-settings-divider"></div>
+        <label class="ambient-select-control" for="ambient-performance">
+          <span><strong>Performance mode</strong><small>Auto adjusts visual effects for the device.</small></span>
+          <select id="ambient-performance">
+            <option value="auto" selected>Automatic</option>
+            <option value="full">Full effects</option>
+            <option value="low">Low-power</option>
+          </select>
+        </label>
+        <p class="ambient-settings-note" id="ambient-motion-status">System motion preference is respected. Animations pause when this tab is hidden.</p>
+      </div>
+    </details>
   </div>
 
 
@@ -2624,6 +2669,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       var frameId = 0;
       var hidden = document.hidden;
       var ambientEnabled = document.body.getAttribute("data-ambient") !== "off";
+      var performanceMode = "full";
       var mobile = window.matchMedia ? window.matchMedia("(max-width: 700px)") : { matches: false };
       var palette = { cyan: "98,231,255", secondary: "167,139,250", softCyan: "", softSecondary: "" };
       var colors = [
@@ -2654,7 +2700,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       function resizeCanvas() {
         width = Math.max(1, window.innerWidth);
         height = Math.max(1, window.innerHeight);
-        pixelRatio = Math.min(window.devicePixelRatio || 1, mobile.matches ? 1.15 : 1.5);
+        pixelRatio = Math.min(window.devicePixelRatio || 1, performanceMode === "low" ? 1 : (mobile.matches ? 1.15 : 1.5));
         canvas.width = Math.round(width * pixelRatio);
         canvas.height = Math.round(height * pixelRatio);
         canvas.style.width = width + "px";
@@ -2668,7 +2714,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         context.clearRect(0, 0, width, height);
         pointer.x += (pointer.targetX - pointer.x) * .035;
         pointer.y += (pointer.targetY - pointer.y) * .035;
-        var count = mobile.matches ? 2 : 4;
+        var count = performanceMode === "low" ? (mobile.matches ? 1 : 2) : (mobile.matches ? 2 : 4);
         var base = Math.max(width, height);
         for (var i = 0; i < count; i++) {
           var blob = colors[i];
@@ -2693,11 +2739,13 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       }
 
       window.addEventListener("pointermove", function (event) {
+        if (performanceMode === "low") return;
         pointer.targetX = event.clientX;
         pointer.targetY = event.clientY;
         pointer.active = true;
       }, { passive: true });
       window.addEventListener("pointerdown", function (event) {
+        if (performanceMode === "low") return;
         pointer.targetX = event.clientX;
         pointer.targetY = event.clientY;
         pointer.active = true;
@@ -2732,6 +2780,28 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
       document.addEventListener("vsh-theme-change", updateCanvasPalette);
       document.addEventListener("vsh-subject-change", updateCanvasPalette);
+      document.addEventListener("vsh-ambient-settings-change", updateCanvasPalette);
+      document.addEventListener("vsh-performance-change", function (event) {
+        performanceMode = event.detail && event.detail.mode === "low" ? "low" : "full";
+        pointer.active = false;
+        resizeCanvas();
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        if (!hidden && ambientEnabled) {
+          if (reduceMotion) draw(performance.now());
+          else frameId = window.requestAnimationFrame(draw);
+        }
+      });
+      document.addEventListener("vsh-reduced-motion-change", function (event) {
+        reduceMotion = !!(event.detail && event.detail.enabled);
+        if (reduceMotion) {
+          if (frameId) window.cancelAnimationFrame(frameId);
+          frameId = 0;
+          if (!hidden && ambientEnabled) draw(performance.now());
+        } else if (!hidden && ambientEnabled && !frameId) {
+          frameId = window.requestAnimationFrame(draw);
+        }
+      });
       resizeCanvas();
       if (!reduceMotion && !hidden) frameId = window.requestAnimationFrame(draw);
     }
@@ -3224,5 +3294,6 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="vsh-boot-experience.js?v=4"></script>
   <script src="vsh-navigation-controller.js?v=1"></script>
   <script src="vsh-icon-system.js?v=1"></script>
+  <script src="vsh-ambient-engine.js?v=1"></script>
 </body>
 </html>
