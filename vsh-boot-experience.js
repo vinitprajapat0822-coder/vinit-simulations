@@ -11,9 +11,9 @@
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   var startedAt = performance.now();
-  var minDuration = reduceMotion ? 3500 : 9800;
-  var maxDuration = reduceMotion ? 5000 : 11500;
-  var messageInterval = reduceMotion ? 700 : 1850;
+  var minDuration = 9800;
+  var maxDuration = 11500;
+  var messageInterval = 1850;
   var loaded = document.readyState === "complete";
   var finished = false;
   var frameId = 0;
