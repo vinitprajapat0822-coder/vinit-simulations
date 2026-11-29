@@ -83,8 +83,27 @@
     setProperty("og:type", "website");
   }
 
+  function ensureVSHIconSystem() {
+    if (!document.head) return;
+    if (!document.getElementById("vsh-icon-system-css")) {
+      var css = document.createElement("link");
+      css.id = "vsh-icon-system-css";
+      css.rel = "stylesheet";
+      css.href = "/vsh-icon-system.css?v=1";
+      document.head.appendChild(css);
+    }
+    if (!document.getElementById("vsh-icon-system-script")) {
+      var script = document.createElement("script");
+      script.id = "vsh-icon-system-script";
+      script.src = "/vsh-icon-system.js?v=1";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+  }
+
   ensureAnalytics();
   ensureOpenGraph();
+  ensureVSHIconSystem();
 
   // ---- Favorites (same store as hub-features.js) ----
   var FAV_KEY = "vsh-favorites-v1";
