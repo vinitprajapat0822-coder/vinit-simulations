@@ -175,6 +175,12 @@
     if (settings.performance === "auto") applyPerformance();
   }, { passive: true });
 
+  function updateTabVisibility() {
+    body.setAttribute("data-tab-hidden", document.hidden ? "true" : "false");
+  }
+  document.addEventListener("visibilitychange", updateTabVisibility);
+  updateTabVisibility();
+
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && panel && panel.open) {
       panel.open = false;
