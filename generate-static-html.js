@@ -243,12 +243,12 @@ function getMetaAttribute(tag, attributeName) {
  * The 200-character description limit matches the existing lab-theme.js logic.
  */
 function injectLabMetadata(html, lab) {
-  const headMatch = html.match(/<head\\b[^>]*>[\\s\\S]*?<\\/head>/i);
+  const headMatch = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i);
   if (!headMatch) fail("Lab page has no valid <head>: " + lab.relativeFile);
 
   let head = headMatch[0];
-  head = head.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/gi, "");
-  head = head.replace(/<meta\\b[^>]*>/gi, function (tag) {
+  head = head.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "");
+  head = head.replace(/<meta\b[^>]*>/gi, function (tag) {
     const name = getMetaAttribute(tag, "name").toLowerCase();
     const property = getMetaAttribute(tag, "property").toLowerCase();
     const isTarget =
@@ -271,10 +271,10 @@ function injectLabMetadata(html, lab) {
     '<meta property="og:image" content="' + escapeHtml(SITE_URL_FOR_METADATA + "/og-image.png") + '">',
     '<meta property="og:image:alt" content="' + escapeHtml(imageAlt) + '">',
     '<meta name="twitter:card" content="summary_large_image">'
-  ].join("\\n");
+  ].join("\n");
 
-  const openingHead = head.match(/^<head\\b[^>]*>/i)[0];
-  const cleanHead = openingHead + "\\n" + tags + head.slice(openingHead.length);
+  const openingHead = head.match(/^<head\b[^>]*>/i)[0];
+  const cleanHead = openingHead + "\n" + tags + head.slice(openingHead.length);
   return html.replace(headMatch[0], cleanHead);
 }
 
