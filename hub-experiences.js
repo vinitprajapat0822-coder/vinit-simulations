@@ -14,12 +14,11 @@
   }
 
   function subjectOf(item) {
-    var c = (item && item.category) || "";
-    if (c === "chemistry" || c === "organic" || c === "general-organic") return "chemistry";
+    var c = String((item && item.category) || "").toLowerCase();
+    if (c.indexOf("chem-") === 0 || c === "chemistry" || c === "organic" || c === "general-organic") return "chemistry";
     if (c === "math" || c === "mathematics") return "math";
     return "physics";
-  }
-  function currentSubject() {
+  }  function currentSubject() {
     try {
       if (window.VSH_SUBJECT) return window.VSH_SUBJECT;
       return localStorage.getItem("vsh-subject") || "physics";
@@ -55,6 +54,7 @@
   var terminalHistory = ["VINIT SIM HUB // SECURE SHELL", "Type help | ls | open ID | clear"];
   var stackIndex = 0;
   var stackItems = live.slice();
+  var activeExperienceCleanup = null;
 
   function liveList(cat) {
     return live.filter(function (x) { return !cat || x.category === cat; });
@@ -159,14 +159,14 @@
   function bindSolarDrag() {
     var stage = document.getElementById("solar-stage");
     var scene = document.getElementById("solar-scene");
-    if (!stage || !scene) return;
+    if (!stage || !scene) return null;
+
     var rotX = -18, rotY = 12;
     var dragging = false, lx = 0, ly = 0;
+
     function apply() {
-      scene.style.transform =
-        "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+      scene.style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
     }
-    apply();
     function down(x, y) {
       dragging = true;
       lx = x;
@@ -181,33 +181,42 @@
       ly = y;
       apply();
     }
-    function up() {
-      dragging = false;
-    }
-    stage.addEventListener("mousedown", function (e) {
+    function up() { dragging = false; }
+    function onMouseDown(e) {
+      if (e.button !== undefined && e.button !== 0) return;
       down(e.clientX, e.clientY);
-    });
-    window.addEventListener("mousemove", function (e) {
-      move(e.clientX, e.clientY);
-    });
+    }
+    function onMouseMove(e) { move(e.clientX, e.clientY); }
+    function onTouchStart(e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var t = e.changedTouches[0];
+      down(t.clientX, t.clientY);
+    }
+    function onTouchMove(e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var t = e.changedTouches[0];
+      move(t.clientX, t.clientY);
+    }
+
+    apply();
+    stage.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", up);
-    stage.addEventListener(
-      "touchstart",
-      function (e) {
-        var t = e.changedTouches[0];
-        down(t.clientX, t.clientY);
-      },
-      { passive: true }
-    );
-    stage.addEventListener(
-      "touchmove",
-      function (e) {
-        var t = e.changedTouches[0];
-        move(t.clientX, t.clientY);
-      },
-      { passive: true }
-    );
+    stage.addEventListener("touchstart", onTouchStart, { passive: true });
+    stage.addEventListener("touchmove", onTouchMove, { passive: true });
     stage.addEventListener("touchend", up);
+    stage.addEventListener("touchcancel", up);
+
+    return function cleanupSolarDrag() {
+      up();
+      stage.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", up);
+      stage.removeEventListener("touchstart", onTouchStart);
+      stage.removeEventListener("touchmove", onTouchMove);
+      stage.removeEventListener("touchend", up);
+      stage.removeEventListener("touchcancel", up);
+    };
   }
 
 function holographic() {
@@ -361,13 +370,17 @@ function holographic() {
 
   function render() {
     var theme = picker.value;
+    if (activeExperienceCleanup) {
+      activeExperienceCleanup();
+      activeExperienceCleanup = null;
+    }
     try {
       if (theme === "holographic") stage.innerHTML = holographic();
       else if (theme === "constellation") stage.innerHTML = constellation();
       else if (theme === "terminal") stage.innerHTML = terminal();
       else stage.innerHTML = controlRoom();
       if (theme === "holographic") bindHolographicGestures();
-      if (theme === "constellation") bindSolarDrag();
+      if (theme === "constellation") activeExperienceCleanup = bindSolarDrag();
     } catch (err) {
       stage.innerHTML = '<div style="padding:20px;color:#f88">Render error: ' +
         esc(String(err && err.message ? err.message : err)) + "</div>";
