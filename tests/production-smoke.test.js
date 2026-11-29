@@ -1,0 +1,305 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const BASE_URL = (process.env.VSH_BASE_URL || 'https://vinit-simulation.is-a.dev').replace(/\/+$/, '');
+const BASE_ORIGIN = new URL(BASE_URL).origin;
+const failures = [];
+const summaries = [];
+
+function recordFailure(scope, error) {
+  const message = scope + ': ' + (error && error.message ? error.message : String(error));
+  failures.push(message);
+  console.error('FAIL:', message);
+}
+
+function attachRuntimeMonitors(page, scope) {
+  const pageErrors = [];
+  const failedSameOrigin = [];
+
+  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('requestfailed', request => {
+    try {
+      if (new URL(request.url()).origin === BASE_ORIGIN) {
+        failedSameOrigin.push(request.url() + ' — ' + (request.failure()?.errorText || 'request failed'));
+      }
+    } catch {}
+  });
+  page.on('response', response => {
+    try {
+      if (new URL(response.url()).origin === BASE_ORIGIN && response.status() >= 400) {
+        failedSameOrigin.push(response.url() + ' — HTTP ' + response.status());
+      }
+    } catch {}
+  });
+
+  return async function assertRuntimeClean() {
+    assert.deepEqual(pageErrors, [], scope + ' uncaught JavaScript errors:\n' + pageErrors.join('\n'));
+    assert.deepEqual(
+      [...new Set(failedSameOrigin)],
+      [],
+      scope + ' failed same-origin requests:\n' + [...new Set(failedSameOrigin)].join('\n')
+    );
+  };
+}
+
+async function withPage(browser, label, options, run) {
+  const context = await browser.newContext(options);
+  const page = await context.newPage();
+  const assertRuntimeClean = attachRuntimeMonitors(page, label);
+
+  try {
+    await run(page, assertRuntimeClean);
+  } finally {
+    await context.close();
+  }
+}
+
+async function checkHomeViewport(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport,
+    isMobile: mobile,
+    hasTouch: mobile,
+    deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    assert.ok(response && response.status() >= 200 && response.status() < 400,
+      'homepage returned an unsuccessful HTTP response');
+
+    await page.waitForFunction(() =>
+      typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
+      null,
+      { timeout: 25000 }
+    );
+    await page.waitForSelector('#project-grid .card', { timeout: 25000 });
+
+    await page.waitForFunction(() => {
+      const liveCount = CATALOG.filter(item => item && item.status === 'live').length;
+      const counter = document.getElementById('stat-live');
+      return liveCount > 0 && counter && Number(counter.textContent.trim()) === liveCount;
+    }, null, { timeout: 20000 });
+
+    const initial = await page.evaluate(() => ({
+      total: CATALOG.length,
+      live: CATALOG.filter(item => item && item.status === 'live').length,
+      cards: document.querySelectorAll('#project-grid .card').length,
+      title: document.title,
+      subject: document.body.getAttribute('data-subject'),
+      width: document.documentElement.scrollWidth,
+      viewport: window.innerWidth
+    }));
+
+    assert.ok(initial.live >= 100, 'unexpected live catalog size: ' + initial.live);
+    assert.ok(initial.cards > 0, 'homepage activity cards did not render');
+    assert.ok(initial.title.includes('Vinit Simulation Hub'), 'unexpected homepage title');
+    assert.ok(initial.width <= initial.viewport + 2,
+      'homepage has horizontal overflow: ' + initial.width + 'px > ' + initial.viewport + 'px');
+
+    const chemistryButton = page.locator('#subject-seg button[data-subject="chemistry"]');
+    const physicsButton = page.locator('#subject-seg button[data-subject="physics"]');
+    await chemistryButton.click();
+    await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'chemistry');
+    const chemistry = await page.evaluate(() => ({
+      subject: document.body.getAttribute('data-subject'),
+      cards: document.querySelectorAll('#project-grid .card').length
+    }));
+    assert.equal(chemistry.subject, 'chemistry');
+    assert.ok(chemistry.cards > 0, 'Chemistry selection rendered no catalog cards');
+
+    await physicsButton.click();
+    await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'physics');
+    const physicsCards = await page.locator('#project-grid .card').count();
+    assert.ok(physicsCards > 0, 'Physics selection rendered no catalog cards');
+
+    await assertRuntimeClean();
+    summaries.push({
+      test: label,
+      result: 'PASS',
+      liveCatalogEntries: initial.live,
+      totalCatalogEntries: initial.total,
+      initialRenderedCards: initial.cards,
+      chemistryCards: chemistry.cards,
+      physicsCards,
+      viewport: initial.viewport,
+      documentWidth: initial.width
+    });
+    console.log('PASS:', label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
+async function auditAllProductionLinks(browser) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const assertRuntimeClean = attachRuntimeMonitors(page, 'production-catalog-link-audit');
+
+  try {
+    await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForFunction(() =>
+      typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
+      null,
+      { timeout: 25000 }
+    );
+
+    const urls = await page.evaluate(() => [...new Set(
+      CATALOG
+        .filter(item => item && item.status === 'live' && item.url)
+        .map(item => new URL(item.url, window.location.href).href)
+    )]);
+
+    assert.ok(urls.length >= 100, 'catalog returned too few unique live page URLs');
+    for (const url of urls) {
+      assert.equal(new URL(url).origin, BASE_ORIGIN, 'live catalog URL is external: ' + url);
+    }
+
+    const failuresForUrls = [];
+    let nextIndex = 0;
+    const worker = async () => {
+      while (true) {
+        const index = nextIndex++;
+        if (index >= urls.length) return;
+        const url = urls[index];
+        try {
+          const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000) });
+          const contentType = response.headers.get('content-type') || '';
+          const body = await response.text();
+          if (!response.ok || !contentType.toLowerCase().includes('text/html') ||
+              !/<html\b|<!doctype html/i.test(body)) {
+            failuresForUrls.push(url + ' — HTTP ' + response.status + ', content-type=' + contentType);
+          }
+        } catch (error) {
+          failuresForUrls.push(url + ' — ' + error.message);
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: 10 }, worker));
+    assert.deepEqual(failuresForUrls, [], failuresForUrls.join('\n'));
+    await assertRuntimeClean();
+
+    summaries.push({
+      test: 'all-live-production-links',
+      result: 'PASS',
+      uniquePagesChecked: urls.length,
+      failedPages: 0
+    });
+    console.log('PASS: all-live-production-links', JSON.stringify(summaries[summaries.length - 1]));
+  } finally {
+    await context.close();
+  }
+}
+
+async function checkProjectile(browser) {
+  await withPage(browser, 'projectile-runtime-mobile', {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + '/projects/projectile.html', {
+      waitUntil: 'domcontentloaded',
+      timeout: 45000
+    });
+    assert.ok(response && response.status() === 200, 'Projectile page did not return HTTP 200');
+    await page.waitForSelector('#c', { state: 'visible', timeout: 20000 });
+    for (const selector of ['#u', '#th', '#g', '#playBtn', '#resetBtn']) {
+      await page.waitForSelector(selector, { state: 'visible', timeout: 10000 });
+    }
+
+    const launchSpeed = page.locator('#u');
+    await launchSpeed.evaluate(element => {
+      element.value = '32';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    assert.equal(await launchSpeed.inputValue(), '32');
+    await page.locator('#resetBtn').click();
+    await assertRuntimeClean();
+
+    summaries.push({ test: 'projectile-interactive-mobile', result: 'PASS', canvas: true, controls: 5 });
+    console.log('PASS: projectile-interactive-mobile');
+  });
+}
+
+async function checkChemistry(browser) {
+  await withPage(browser, 'chemistry-mole-concept-mobile', {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(
+      BASE_URL + '/simulations/chemistry/physical/mole-concept/index.html',
+      { waitUntil: 'domcontentloaded', timeout: 45000 }
+    );
+    assert.ok(response && response.status() === 200, 'Mole Concept page did not return HTTP 200');
+    await page.waitForSelector('#molecule-canvas', { state: 'visible', timeout: 20000 });
+    await page.waitForSelector('#reaction-input', { state: 'visible', timeout: 10000 });
+    await page.waitForSelector('#moles-one', { state: 'visible', timeout: 10000 });
+    await page.waitForSelector('#simulate-button', { state: 'visible', timeout: 10000 });
+
+    const range = page.locator('#moles-one');
+    await range.evaluate(element => {
+      element.value = '4';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    assert.equal(await range.inputValue(), '4');
+    await page.locator('#simulate-button').click();
+
+    const hubLink = await page.locator('a[href*="index.html"]').last().getAttribute('href');
+    assert.ok(hubLink, 'Chemistry simulation has no Hub navigation link');
+    const resolvedHubLink = new URL(hubLink, page.url());
+    assert.equal(resolvedHubLink.pathname, '/index.html',
+      'nested Chemistry Hub link does not resolve to the root homepage');
+
+    await assertRuntimeClean();
+    summaries.push({ test: 'chemistry-mole-concept-interactive-mobile', result: 'PASS', canvas: true, rangeControl: true });
+    console.log('PASS: chemistry-mole-concept-interactive-mobile');
+  });
+}
+
+async function checkOrganicChemistry(browser) {
+  await withPage(browser, 'chemistry-organic-interactive-desktop', {
+    viewport: { width: 1365, height: 900 }
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + '/projects/organic-carbocation.html', {
+      waitUntil: 'domcontentloaded',
+      timeout: 45000
+    });
+    assert.ok(response && response.status() === 200, 'Organic Chemistry page did not return HTTP 200');
+    await page.waitForSelector('#c', { state: 'visible', timeout: 20000 });
+    await page.waitForSelector('#kind', { state: 'visible', timeout: 10000 });
+
+    const select = page.locator('#kind');
+    const optionCount = await select.locator('option').count();
+    assert.ok(optionCount >= 2, 'Organic Chemistry selector has fewer than two options');
+    await select.selectOption({ index: 1 });
+    await page.locator('#resetBtn').click();
+
+    await assertRuntimeClean();
+    summaries.push({ test: 'chemistry-organic-interactive-desktop', result: 'PASS', selectorOptions: optionCount });
+    console.log('PASS: chemistry-organic-interactive-desktop');
+  });
+}
+
+(async () => {
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
+    await checkHomeViewport(browser, 'homepage-desktop', { width: 1365, height: 900 }, false);
+    await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);
+    await auditAllProductionLinks(browser);
+    await checkProjectile(browser);
+    await checkChemistry(browser);
+    await checkOrganicChemistry(browser);
+  } catch (error) {
+    recordFailure('production-smoke-suite', error);
+  } finally {
+    if (browser) await browser.close();
+  }
+
+  console.log('\nProduction smoke summary:');
+  console.log(JSON.stringify({ passed: summaries.length, failed: failures.length, summaries, failures }, null, 2));
+  if (failures.length) process.exitCode = 1;
+})();
