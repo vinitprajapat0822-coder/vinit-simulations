@@ -34,7 +34,9 @@
     svg.setAttribute("data-icon-name", name);
     icons[name].forEach(function (spec) {
       var node = document.createElementNS(NS, spec[0]);
-      Object.keys(spec[1]).forEach(function (key) { node.setAttribute(key, String(spec[1][key])); });
+      Object.keys(spec[1]).forEach(function (key) {
+        node.setAttribute(key === "strokeWidth" ? "stroke-width" : key, String(spec[1][key]));
+      });
       if (!node.hasAttribute("fill") && node.tagName !== "circle" && node.tagName !== "rect") node.setAttribute("fill", "none");
       node.setAttribute("stroke", node.getAttribute("stroke") || "currentColor");
       if (!node.hasAttribute("stroke-width")) node.setAttribute("stroke-width", "1.8");
