@@ -63,16 +63,29 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     hasTouch: mobile,
     deviceScaleFactor: mobile ? 2 : 1
   }, async (page, assertRuntimeClean) => {
-    const response = await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
-    assert.ok(response && response.status() >= 200 && response.status() < 400,
-      'homepage returned an unsuccessful HTTP response');
+    let response = null;
+    let unlocked = false;
 
-    await page.waitForFunction(() =>
-      typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
-      null,
-      { timeout: 25000 }
-    );
-    await page.waitForSelector('#project-grid .card', { timeout: 25000 });
+    // Pages deployment can finish shortly after the push workflow starts.
+    // Retry until the newest homepage build exposes the public Activity Catalog.
+    for (let attempt = 0; attempt < 18; attempt++) {
+      response = await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+      assert.ok(response && response.status() >= 200 && response.status() < 400,
+        'homepage returned an unsuccessful HTTP response');
+
+      await page.waitForFunction(() =>
+        typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
+        null,
+        { timeout: 25000 }
+      );
+
+      unlocked = await page.evaluate(() => !document.body.classList.contains('catalog-locked'));
+      if (unlocked) break;
+      await page.waitForTimeout(5000);
+    }
+
+    assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
+    await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 25000 });
 
     await page.waitForFunction(() => {
       const liveCount = CATALOG.filter(item => item && item.status === 'live').length;
