@@ -17,11 +17,8 @@
   overflow: visible;
   color: currentColor;
 }
-.vsh-icon-button {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: .52em;
+.vsh-icon-button > .vsh-icon-slot[data-vsh-auto="true"] {
+  margin-inline-end: .52em;
 }
 body[data-theme] #homepage-navigation a {
   display: inline-flex;
@@ -56,7 +53,8 @@ body[data-theme] .catalog-search-icon { width: 20px; height: 20px; }
 .hub-features-bar .hf-fav-count-value { font-variant-numeric: tabular-nums; }
 .fav-btn { width: 34px; min-height: 34px; border-radius: 10px; }
 .fav-btn .vsh-icon-slot { width: 19px; height: 19px; }
-.fav-btn.on .vsh-icon-slot svg { fill: currentColor; }
+.fav-btn.on .vsh-icon-slot svg path { fill: currentColor; }
+#vsh-lab-fav[data-on="1"] .vsh-icon-slot svg path { fill: currentColor; }
 @media (max-width: 520px) {
   body[data-theme] .appearance-bar .seg button { gap: 5px; padding-inline: 9px; }
   .hub-features-bar .hf-btn { min-height: 42px; }
