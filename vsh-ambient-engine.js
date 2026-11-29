@@ -30,8 +30,13 @@
     dimDuration: document.getElementById("ambient-dim-duration-value")
   };
   var motionStatus = document.getElementById("ambient-motion-status");
+  var performanceStatus = document.getElementById("ambient-performance-status");
+  var resetButton = document.getElementById("ambient-reset-defaults");
   var panel = document.querySelector(".ambient-settings");
   var scrollTimer = 0;
+  var recentLongTasks = [];
+  var adaptiveReason = "";
+  var longTaskObserver = null;
   var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   function clampNumber(value, min, max, fallback) {
@@ -110,11 +115,40 @@
   function applyPerformance() {
     var mode = settings.performance === "low" ? "low" :
       settings.performance === "full" ? "full" :
-      (hasLowPowerHints() ? "low" : "full");
+      ((hasLowPowerHints() || adaptiveReason) ? "low" : "full");
     body.setAttribute("data-performance", mode);
+    if (performanceStatus) {
+      var label = mode === "low" ? "Low-power" : "Full effects";
+      var reason = settings.performance !== "auto" ? "manual setting" :
+        adaptiveReason ? "reduced automatically after main-thread load" :
+        hasLowPowerHints() ? "device capability hints" : "device checks";
+      performanceStatus.textContent = "Performance: " + label + " (" + reason + ").";
+    }
     document.dispatchEvent(new CustomEvent("vsh-performance-change", {
-      detail: { mode: mode, preference: settings.performance }
+      detail: { mode: mode, preference: settings.performance, adaptive: !!adaptiveReason }
     }));
+  }
+
+  function observeRuntimeLoad() {
+    if (!("PerformanceObserver" in window) || !window.PerformanceObserver.supportedEntryTypes ||
+        window.PerformanceObserver.supportedEntryTypes.indexOf("longtask") < 0) return;
+    try {
+      longTaskObserver = new window.PerformanceObserver(function (list) {
+        if (settings.performance !== "auto" || adaptiveReason) return;
+        var now = Date.now();
+        recentLongTasks = recentLongTasks.filter(function (stamp) { return now - stamp < 12000; });
+        list.getEntries().forEach(function (entry) {
+          if (entry.duration >= 80) recentLongTasks.push(now);
+        });
+        if (recentLongTasks.length >= 3) {
+          adaptiveReason = "main-thread load";
+          applyPerformance();
+        }
+      });
+      longTaskObserver.observe({ entryTypes: ["longtask"] });
+    } catch (error) {
+      longTaskObserver = null;
+    }
   }
 
   function updateMotionPreference() {
@@ -151,6 +185,21 @@
     if (!field) return;
     field.addEventListener("input", function () { onControlInput(key, field); });
     field.addEventListener("change", function () { onControlInput(key, field); });
+  });
+
+  if (resetButton) {
+    resetButton.addEventListener("click", function () {
+      settings = Object.assign({}, defaults);
+      adaptiveReason = "";
+      recentLongTasks = [];
+      applySettings(true);
+      applyPerformance();
+      updateMotionPreference();
+    });
+  }
+
+  document.addEventListener("pointerdown", function (event) {
+    if (panel && panel.open && !panel.contains(event.target)) panel.open = false;
   });
 
   window.addEventListener("scroll", function () {
@@ -192,4 +241,5 @@
   applySettings(false);
   applyPerformance();
   updateMotionPreference();
+  observeRuntimeLoad();
 })();
