@@ -1450,7 +1450,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     .vsh-back-to-top { width: 44px; height: 44px; right: 14px; bottom: 14px; }
   }
 </style>
-<body class="catalog-locked" data-theme="holographic" data-appearance="evening" data-ambient="on">
+<body data-theme="holographic" data-appearance="evening" data-ambient="on">
 <canvas id="homepage-fluid-canvas" aria-hidden="true"></canvas>
 <div id="vsh-scroll-progress" aria-hidden="true"><span></span></div>
 
@@ -2410,8 +2410,17 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     if(unlocked){ unlock(); return; }
     var u=document.getElementById("auth-unlock");
     var s=document.getElementById("auth-skip");
+    var auth=document.getElementById("mini-auth");
     if(u) u.onclick=function(e){ e.preventDefault(); unlock(); };
     if(s) s.onclick=function(e){ e.preventDefault(); unlock(); };
+
+    // This repository currently has no rendered mini-auth gate. Never leave
+    // the public Activity Catalog hidden when no real unlock UI is present.
+    if(!auth && !u && !s){
+      unlock();
+      return;
+    }
+
     // event delegation fallback
     document.addEventListener("click", function(e){
       var t=e.target;
