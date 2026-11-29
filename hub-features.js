@@ -21,9 +21,14 @@
     } catch (e) {}
   }
 
-  var favorites = loadJSON(FAV_KEY, []);
-  var recent = loadJSON(RECENT_KEY, []);
-  var visited = loadJSON(VISIT_KEY, []);
+  function loadArray(key) {
+    var value = loadJSON(key, []);
+    return Array.isArray(value) ? value : [];
+  }
+
+  var favorites = loadArray(FAV_KEY);
+  var recent = loadArray(RECENT_KEY);
+  var visited = loadArray(VISIT_KEY);
 
   function isFav(id) {
     return favorites.indexOf(id) >= 0;
@@ -165,15 +170,23 @@
   }
 
   function refreshChrome() {
-    var live = liveLabs().length;
+    var labs = liveLabs();
+    var live = labs.length;
+    var liveIds = new Set(labs.map(function (item) { return item.id; }));
+    var visitedCount = new Set(visited.filter(function (id) { return liveIds.has(id); })).size;
     var prog = document.getElementById("hf-progress");
     var fc = document.getElementById("hf-fav-count");
-    if (prog)
-      prog.textContent =
-        "Progress " + visited.length + " / " + live + " live";
+    if (prog) prog.textContent = "Progress " + visitedCount + " / " + live + " live";
     var favValue = document.getElementById("hf-fav-count-value");
     if (favValue) favValue.textContent = String(favorites.length);
     else if (fc) fc.textContent = String(favorites.length);
+    document.querySelectorAll(".fav-btn[data-lab-id]").forEach(function (button) {
+      var active = isFav(button.getAttribute("data-lab-id"));
+      button.classList.toggle("on", active);
+      button.setAttribute("aria-label", active ? "Remove from favorites" : "Add to favorites");
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.title = active ? "Remove from favorites" : "Add to favorites";
+    });
     var statLive = document.getElementById("stat-live");
     if (statLive) statLive.textContent = String(live);
   }
@@ -193,6 +206,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "fav-btn" + (isFav(item.id) ? " on" : "");
+      btn.setAttribute("data-lab-id", item.id);
       btn.type = "button";
       btn.setAttribute("aria-label", isFav(item.id) ? "Remove from favorites" : "Add to favorites");
       btn.setAttribute("aria-pressed", isFav(item.id) ? "true" : "false");
@@ -243,6 +257,14 @@
     }).observe(grid, { childList: true });
   }
   document.addEventListener("vsh-fav-change", refreshChrome);
+  window.addEventListener("storage", function (event) {
+    if (event.key && [FAV_KEY, RECENT_KEY, VISIT_KEY].indexOf(event.key) < 0) return;
+    favorites = loadArray(FAV_KEY);
+    recent = loadArray(RECENT_KEY);
+    visited = loadArray(VISIT_KEY);
+    refreshChrome();
+    enhanceCards();
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
