@@ -77,13 +77,13 @@
     bar.className = "hub-features-bar";
     bar.innerHTML =
       '<div class="hf-left">' +
-      '<button type="button" id="hf-random" class="hf-btn primary">Random live lab</button>' +
-      '<button type="button" id="hf-favs" class="hf-btn">Favorites</button>' +
-      '<button type="button" id="hf-recent" class="hf-btn">Recent</button>' +
+      '<button type="button" id="hf-random" class="hf-btn primary"><span class="vsh-icon-slot" data-vsh-icon="shuffle" aria-hidden="true"></span><span>Random live lab</span></button>' +
+      '<button type="button" id="hf-favs" class="hf-btn"><span class="vsh-icon-slot" data-vsh-icon="heart" aria-hidden="true"></span><span>Favorites</span></button>' +
+      '<button type="button" id="hf-recent" class="hf-btn"><span class="vsh-icon-slot" data-vsh-icon="clock" aria-hidden="true"></span><span>Recent</span></button>' +
       "</div>" +
       '<div class="hf-right">' +
       '<span class="hf-pill" id="hf-progress">Progress —</span>' +
-      '<span class="hf-pill" id="hf-fav-count">★ 0</span>' +
+      '<span class="hf-pill" id="hf-fav-count"><span class="vsh-icon-slot" data-vsh-icon="star" aria-hidden="true"></span><span class="hf-fav-count-value" id="hf-fav-count-value">0</span></span>' +
       "</div>" +
       '<div id="hf-panel" class="hf-panel" hidden></div>';
     host.parentNode.insertBefore(bar, host);
@@ -139,7 +139,7 @@
     panel.innerHTML =
       "<div class='hf-panel-top'><strong>" +
       title +
-      '</strong><button type="button" id="hf-close">Close</button></div><div class="hf-list">' +
+      '</strong><button type="button" id="hf-close"><span class="vsh-icon-slot" data-vsh-icon="close" aria-hidden="true"></span><span>Close</span></button></div><div class="hf-list">' +
       items
         .map(function (x) {
           var url = x.url || "#";
@@ -171,7 +171,9 @@
     if (prog)
       prog.textContent =
         "Progress " + visited.length + " / " + live + " live";
-    if (fc) fc.textContent = "★ " + favorites.length;
+    var favValue = document.getElementById("hf-fav-count-value");
+    if (favValue) favValue.textContent = String(favorites.length);
+    else if (fc) fc.textContent = String(favorites.length);
     var statLive = document.getElementById("stat-live");
     if (statLive) statLive.textContent = String(live);
   }
@@ -191,14 +193,20 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "fav-btn" + (isFav(item.id) ? " on" : "");
-      btn.setAttribute("aria-label", "Toggle favorite");
-      btn.textContent = isFav(item.id) ? "★" : "☆";
+      btn.type = "button";
+      btn.setAttribute("aria-label", isFav(item.id) ? "Remove from favorites" : "Add to favorites");
+      btn.setAttribute("aria-pressed", isFav(item.id) ? "true" : "false");
+      btn.title = isFav(item.id) ? "Remove from favorites" : "Add to favorites";
+      btn.innerHTML = '<span class="vsh-icon-slot" data-vsh-icon="star" aria-hidden="true"></span>';
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
         toggleFav(item.id);
-        btn.textContent = isFav(item.id) ? "★" : "☆";
-        btn.classList.toggle("on", isFav(item.id));
+        var active = isFav(item.id);
+        btn.setAttribute("aria-label", active ? "Remove from favorites" : "Add to favorites");
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.title = active ? "Remove from favorites" : "Add to favorites";
+        btn.classList.toggle("on", active);
       });
       var top = card.querySelector(".card-top");
       if (top) top.appendChild(btn);
