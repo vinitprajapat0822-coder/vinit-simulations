@@ -1,19 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Vinit Simulation Hub glass emblem</title>
+  <desc id="desc">A translucent rounded glass frame enclosing a cyan and violet geometric V and N inspired monogram.</desc>
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#67e8f9"/>
-      <stop offset="50%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#6366f1"/>
+    <linearGradient id="frameEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8fbff"/>
+      <stop offset=".22" stop-color="#45e5ff"/>
+      <stop offset=".55" stop-color="#8daeff"/>
+      <stop offset=".82" stop-color="#c18bff"/>
+      <stop offset="1" stop-color="#f1dcff"/>
     </linearGradient>
-    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="frameFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8fbff" stop-opacity=".24"/>
+      <stop offset=".48" stop-color="#77cfff" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#b88cff" stop-opacity=".2"/>
     </linearGradient>
+    <linearGradient id="markEdge" x1=".08" y1=".05" x2=".94" y2=".92">
+      <stop offset="0" stop-color="#e4fdff"/>
+      <stop offset=".18" stop-color="#55efff"/>
+      <stop offset=".48" stop-color="#77baff"/>
+      <stop offset=".76" stop-color="#a783ff"/>
+      <stop offset="1" stop-color="#f0d5ff"/>
+    </linearGradient>
+    <linearGradient id="markCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#53edff"/>
+      <stop offset=".52" stop-color="#8abaff"/>
+      <stop offset="1" stop-color="#c28aff"/>
+    </linearGradient>
+    <linearGradient id="topShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".46" stop-color="#b9f7ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#e8c8ff" stop-opacity=".58"/>
+    </linearGradient>
+    <filter id="glassGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 .16  0 0 0 0 .74  0 0 0 0 1  0 0 0 .55 0" result="cyanGlow"/>
+      <feMerge><feMergeNode in="cyanGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="violetGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softShadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
+      <feOffset dy="11" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <rect x="8" y="8" width="176" height="176" rx="36" ry="36" fill="#080b16"/>
-  <rect x="8" y="8" width="176" height="176" rx="36" ry="36" fill="url(#g)" opacity="0.55"/>
-  <rect x="8" y="8" width="176" height="176" rx="36" ry="36" fill="url(#shine)"/>
-  <rect x="8" y="8" width="176" height="176" rx="36" ry="36" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
-  <text x="96" y="108" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-weight="900" font-size="92" fill="#f2f5ff" letter-spacing="-0.06em">V</text>
-  <text x="96" y="138" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-weight="800" font-size="18" fill="#62e7ff" letter-spacing="0.14em">SH</text>
+
+  <g filter="url(#softShadow)">
+    <rect x="43" y="43" width="426" height="426" rx="91" fill="url(#frameFace)" stroke="#101b3a" stroke-opacity=".88" stroke-width="26"/>
+    <rect x="43" y="43" width="426" height="426" rx="91" fill="none" stroke="url(#frameEdge)" stroke-width="16"/>
+    <rect x="54" y="54" width="404" height="404" rx="79" fill="none" stroke="url(#topShine)" stroke-opacity=".72" stroke-width="3"/>
+    <path d="M82 123 Q92 68 150 61 H348" fill="none" stroke="#effdff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M438 346 V365 Q438 429 377 440 H173" fill="none" stroke="#c9a8ff" stroke-opacity=".56" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#glassGlow)">
+    <path d="M128 293 L256 133 L384 293 H424 V345 H356 V254 L256 373 L175 272 V391 H239 V291 L351 397"
+      fill="none" stroke="#102b5a" stroke-opacity=".9" stroke-width="43" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 8)"/>
+    <path d="M128 293 L256 133 L384 293 H424 V345 H356 V254 L256 373 L175 272 V391 H239 V291 L351 397"
+      fill="none" stroke="url(#markEdge)" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M128 293 L256 133 L384 293 H424 V345 H356 V254 L256 373 L175 272 V391 H239 V291 L351 397"
+      fill="none" stroke="url(#topShine)" stroke-opacity=".8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M164 292 L256 178 L348 292" fill="none" stroke="url(#markCore)" stroke-opacity=".42" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#violetGlow)"/>
+  <path d="M188 275 L256 193 L323 276" fill="none" stroke="#e8fbff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+  <path d="M187 382 H224" stroke="#e9fdff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+  <path d="M359 333 H409" stroke="#eadcff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
 </svg>
