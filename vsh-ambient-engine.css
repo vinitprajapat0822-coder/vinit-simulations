@@ -224,6 +224,31 @@ body[data-performance="low"] #homepage-fluid-canvas {
   line-height: 1.5;
 }
 
+.ambient-reset-button {
+  justify-self: start;
+  padding: 7px 10px;
+  border: 1px solid var(--lg-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lg-muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.ambient-reset-button:hover,
+.ambient-reset-button:focus-visible {
+  color: var(--lg-text);
+  border-color: var(--lg-accent);
+  outline: none;
+}
+
+body[data-motion="reduced"]::before,
+body[data-motion="reduced"] #homepage-fluid-canvas {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
 @media (max-width: 760px) {
   .ambient-settings-panel {
     right: -4px;
