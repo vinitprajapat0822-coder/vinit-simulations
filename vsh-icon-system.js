@@ -81,6 +81,7 @@
 
   function enhanceButton(button) {
     if (!button || button.tagName !== "BUTTON" || button.hasAttribute("data-vsh-icon")) return;
+    if (button.querySelector(":scope > .vsh-icon-slot[data-vsh-icon]")) return;
     var name = detectButtonIcon(button);
     if (!name) return;
     var slot = button.querySelector(":scope > .vsh-icon-slot[data-vsh-auto='true']");
