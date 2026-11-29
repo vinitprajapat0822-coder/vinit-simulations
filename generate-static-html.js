@@ -247,6 +247,14 @@ function injectLabMetadata(html, lab) {
   if (!headMatch) fail("Lab page has no valid <head>: " + lab.relativeFile);
 
   let head = headMatch[0];
+
+  // Remove the previous generated block before rebuilding it.
+  head = head.replace(
+    /<!-- STATIC_LAB_SEO_START -->[\s\S]*?<!-- STATIC_LAB_SEO_END -->/gi,
+    ""
+  );
+
+  // Replace existing page-level values rather than creating duplicate tags.
   head = head.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "");
   head = head.replace(/<meta\b[^>]*>/gi, function (tag) {
     const name = getMetaAttribute(tag, "name").toLowerCase();
@@ -274,7 +282,24 @@ function injectLabMetadata(html, lab) {
   ].join("\n");
 
   const openingHead = head.match(/^<head\b[^>]*>/i)[0];
-  const cleanHead = openingHead + "\n" + tags + head.slice(openingHead.length);
+  const closingHeadIndex = head.toLowerCase().lastIndexOf("</head>");
+  if (closingHeadIndex < openingHead.length) {
+    fail("Malformed <head> in lab page: " + lab.relativeFile);
+  }
+
+  // Normalize whitespace at the insertion point so repeated runs are byte-stable.
+  const remainingHeadContent = head
+    .slice(openingHead.length, closingHeadIndex)
+    .replace(/^\s+/, "");
+  const closingHead = head.slice(closingHeadIndex);
+  const generatedBlock = [
+    "<!-- STATIC_LAB_SEO_START -->",
+    tags,
+    "<!-- STATIC_LAB_SEO_END -->"
+  ].join("\n");
+  const cleanHead = openingHead + "\n" + generatedBlock +
+    (remainingHeadContent ? "\n" + remainingHeadContent : "") + closingHead;
+
   return html.replace(headMatch[0], cleanHead);
 }
 
