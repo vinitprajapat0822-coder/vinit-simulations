@@ -43,7 +43,7 @@
   function tick(now) {
     if (finished) return;
     var elapsed = now - startedAt;
-    var catalogReady = Array.isArray(window.CATALOG);
+    var catalogReady = typeof CATALOG !== "undefined" && Array.isArray(CATALOG);
     var ready = loaded && catalogReady;
     var value = ready
       ? 92 + Math.min(8, Math.max(0, (elapsed - minDuration) / 360 * 8))
