@@ -51,12 +51,11 @@
   }
 
   function subjectOf(item) {
-    var c = (item && item.category) || "";
-    if (c === "chemistry" || c === "organic") return "chemistry";
+    var c = String((item && item.category) || "").toLowerCase();
+    if (c.indexOf("chem-") === 0 || c === "chemistry" || c === "organic" || c === "general-organic") return "chemistry";
     if (c === "math" || c === "mathematics") return "math";
     return "physics";
-  }
-  function currentSubject() {
+  }  function currentSubject() {
     try { return window.VSH_SUBJECT || localStorage.getItem("vsh-subject") || "physics"; }
     catch (e) { return "physics"; }
   }
