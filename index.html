@@ -2486,8 +2486,6 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           t.addEventListener("change", function(){
             window.__vshShowSoon = t.checked;
             try { document.querySelector("#search").dispatchEvent(new Event("input")); } catch(e) {}
-            var btn = document.querySelector(".filter[aria-pressed=\"true\"]");
-            if (btn) btn.click();
           });
         }
       })();
