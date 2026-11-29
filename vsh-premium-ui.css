@@ -138,7 +138,7 @@ body[data-theme] > #vsh-scroll-progress {
   border-radius: 50%;
   background: conic-gradient(
     from -90deg,
-    #22d3ee 0 var(--vsh-boot-progress, 0%),
+    #22d3ee 0%,
     #8b5cf6 var(--vsh-boot-progress, 0%),
     rgba(255,255,255,.105) var(--vsh-boot-progress, 0%) 100%
   );
@@ -273,6 +273,11 @@ body[data-theme] > #vsh-scroll-progress {
   body[data-theme] .topic-link-copy small { font-size: 11px; }
   body[data-theme] .topic-link-count { font-size: 11px; }
   body[data-theme] .chapter-navigation-foot { font-size: 11px; }
+}
+
+@media (min-width: 1101px) {
+  body[data-theme] .nav-toggle { display: none; }
+  body[data-theme] .nav-tools { display: flex; }
 }
 
 /* Calm, consistent phone scale; avoid cramped headings and tiny metadata. */
