@@ -1,6 +1,12 @@
 name: Production Runtime Smoke
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/production-smoke.yml"
+      - "tests/production-smoke.test.js"
   workflow_run:
     workflows:
       - pages build and deployment
