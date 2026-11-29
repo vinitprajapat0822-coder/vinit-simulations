@@ -169,7 +169,7 @@ function collectLiveLabs(source, siteUrl) {
 
       uniqueByUrl.set(absoluteUrl, {
         title: title || relativeFile,
-        description: description.replace(/\\s+/g, " ").trim().slice(0, 200),
+        description: description.replace(/\s+/g, " ").trim().slice(0, 200),
         icon,
         path: absolute.pathname,
         absoluteUrl,
