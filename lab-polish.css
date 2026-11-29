@@ -81,4 +81,9 @@ h1{
 @media(max-width:800px){
   .panel{border-radius:16px!important}
   canvas{height:280px!important}
+  input[type=range]{min-height:44px;touch-action:pan-y}
+  .btn,button.btn,button.primary,#playBtn,#play{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .panel,.btn,button.btn,button.primary,#playBtn,#play{transition:none!important}
 }
