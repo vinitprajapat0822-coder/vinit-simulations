@@ -7,15 +7,13 @@
   var ring = document.getElementById("vsh-splash-progress");
   var count = document.getElementById("vsh-splash-count");
   var message = document.getElementById("vsh-splash-message");
-  var percent = document.getElementById("vsh-splash-percent");
-  var skip = document.getElementById("vsh-splash-skip");
   var progressBar = document.querySelector("#vsh-scroll-progress span");
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   var startedAt = performance.now();
-  var minDuration = reduceMotion ? 1600 : 4200;
-  var maxDuration = reduceMotion ? 3200 : 7000;
-  var messageInterval = reduceMotion ? 1200 : 850;
+  var minDuration = reduceMotion ? 3500 : 9800;
+  var maxDuration = reduceMotion ? 5000 : 11500;
+  var messageInterval = reduceMotion ? 700 : 1850;
   var loaded = document.readyState === "complete";
   var finished = false;
   var frameId = 0;
@@ -38,7 +36,7 @@
       if (!message || finished) return;
       message.textContent = messages[index];
       message.classList.remove("is-changing");
-    }, reduceMotion ? 0 : 140);
+    }, reduceMotion ? 0 : 280);
   }
 
   function setProgress(value, label) {
@@ -49,7 +47,6 @@
         ring.style.setProperty("--vsh-boot-progress", p + "%");
         ring.setAttribute("aria-valuenow", String(p));
       }
-      if (percent) percent.textContent = p + "%";
     }
     if (label && count) count.textContent = label;
   }
@@ -69,7 +66,7 @@
       window.setTimeout(function () {
         if (splash.parentNode) splash.parentNode.removeChild(splash);
       }, reduceMotion ? 0 : 560);
-    }, reduceMotion ? 0 : 520);
+    }, reduceMotion ? 0 : 500);
   }
 
   function tick(now) {
@@ -83,12 +80,12 @@
 
     var stage = !loaded ? "Loading website resources…" :
       !catalogReady ? "Preparing the simulation catalog…" :
-      elapsed < 1500 ? "Setting up the visual workspace…" :
-      elapsed < 2900 ? "Organizing Physics and Chemistry labs…" :
-      "Finishing your learning space…";
+      elapsed < 2200 ? "Setting up the visual workspace…" :
+      elapsed < 4900 ? "Preparing Physics and Chemistry labs…" :
+      "Finalizing your learning environment…";
 
     updateMessage(Math.min(messages.length - 1, Math.floor(elapsed / messageInterval)));
-    setProgress(value, ready ? "Synchronizing your learning space…" : stage);
+    setProgress(value, ready ? "Preparing your interactive workspace…" : stage);
 
     if ((ready && elapsed >= minDuration) || elapsed >= maxDuration) {
       finish();
@@ -99,8 +96,22 @@
 
   document.documentElement.classList.add("vsh-booting");
   window.addEventListener("load", function () { loaded = true; }, { once: true });
-  if (skip) skip.addEventListener("click", finish);
   frameId = requestAnimationFrame(tick);
+
+  // Existing catalog search: "/" or Ctrl/Cmd + K focuses the same search field.
+  document.addEventListener("keydown", function (event) {
+    var target = event.target;
+    var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+    if (typing || event.altKey) return;
+    var key = String(event.key || "").toLowerCase();
+    if (key === "/" || ((event.ctrlKey || event.metaKey) && key === "k")) {
+      var search = document.getElementById("search");
+      if (!search) return;
+      event.preventDefault();
+      search.focus();
+      search.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    }
+  });
 
   if (progressBar) {
     var scrollFrame = 0;
