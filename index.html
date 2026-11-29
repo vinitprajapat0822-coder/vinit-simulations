@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://vinit-simulation.is-a.dev/">
   <link rel="apple-touch-icon" href="/pwa-icon-192.png">
   <link rel="icon" type="image/png" href="/pwa-icon-192.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
   <meta property="og:title" content="Vinit Simulation Hub">
   <meta property="og:description" content="Interactive science simulations and learning tools for students.">
   <meta property="og:url" content="https://vinit-simulation.is-a.dev/">
@@ -300,9 +300,8 @@
   <link rel="stylesheet" href="hub-features.css?v=1">
   <link rel="stylesheet" href="hub-experiences.css?v=22">
   <link rel="stylesheet" href="sim-ui.css?v=3">
-  <link rel="stylesheet" href="topic-navigation.css?v=2">
   <link rel="stylesheet" href="vsh-boot-experience.css?v=1">
-  <link rel="stylesheet" href="vsh-premium-ui.css?v=1">
+  <link rel="stylesheet" href="vsh-premium-ui.css?v=2">
 
 <style id="cat-section-styles">
 .cat-section{margin-bottom:22px;width:100%;grid-column:1/-1}
@@ -320,22 +319,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 </style>
 
 
-<style id="vinit-monogram">
-.vinit-mark{position:relative;width:42px;height:42px;border-radius:14px;display:grid!important;place-items:center;
-  background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 42%,rgba(120,80,255,.3)),
-  radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 46%),
-  linear-gradient(160deg,#67e8f9,#a78bfa 48%,#6366f1)!important;
-  border:1px solid rgba(255,255,255,.38)!important;
-  box-shadow:0 10px 28px rgba(99,102,241,.38),inset 0 1px 0 rgba(255,255,255,.55)!important;
-  overflow:hidden}
-.vinit-mark .vm-stack{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;line-height:1;color:#fff;
-  text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.vinit-mark .vm-v{font-size:13px;font-weight:900;letter-spacing:-.06em}
-.vinit-mark .vm-mid{font-size:7px;font-weight:800;letter-spacing:.14em;opacity:.95;margin-top:1px}
-.vinit-mark .vm-t{font-size:9px;font-weight:900;margin-top:1px;letter-spacing:-.04em}
-.vinit-mark::before{content:"";position:absolute;inset:2px;border-radius:12px;
-  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%);pointer-events:none}
-</style>
+
 
 
 <style id="homepage-liquid-system">
@@ -1478,7 +1462,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
   <div class="vsh-splash-card">
     <div class="vsh-splash-emblem" id="vsh-splash-progress" role="progressbar" aria-label="Loading Vinit Simulation Hub" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span class="vsh-splash-ring" aria-hidden="true"></span>
-      <span class="vsh-splash-logo vinit-mark" aria-hidden="true"><span class="vm-stack"><span class="vm-v">V</span><span class="vm-mid">INI</span><span class="vm-t">T</span></span></span>
+      <img class="vsh-splash-logo" src="/assets/vsh-glass-mark.svg" alt="" width="96" height="96" decoding="async">
     </div>
     <span class="vsh-splash-kicker">VSH · INTERACTIVE SCIENCE SYSTEM</span>
     <h1>Vinit <span>Simulation Hub</span></h1>
@@ -1497,7 +1481,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
   <header class="nav-wrap">
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="#home" aria-label="Vinit Simulation Hub home">
-        <span class="brand-icon vinit-mark" aria-hidden="true"><span class="vm-stack"><span class="vm-v">V</span><span class="vm-mid">INI</span><span class="vm-t">T</span></span></span>
+        <img class="brand-icon vinit-glass-logo" src="/assets/vsh-glass-mark.svg" alt="" width="48" height="48" decoding="async">
         <span class="brand-wordmark">VINIT SIMULATION HUB<small>SCIENCE · VISUALIZED</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false"
@@ -1507,8 +1491,8 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       <div class="nav-tools" id="primary-navigation">
         <div class="nav-links" id="homepage-navigation">
           <span class="nav-pill" aria-hidden="true"></span>
-          <a href="#simulations" class="is-active" aria-current="page">Explore</a>
-          <a href="#chapter-navigation">Topics</a>
+          <a href="#home" class="is-active" aria-current="page">Explore</a>
+          <a href="#simulations">Catalog</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </div>
@@ -1740,12 +1724,21 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       </div>
     </section>
     <section class="section container" id="simulations">
+      <div class="catalog-search-row">
+        <label class="catalog-search-label" for="search">
+          <span>SEARCH THE ACTIVITY CATALOG</span>
+          <span class="catalog-search-control">
+            <span class="catalog-search-icon" aria-hidden="true">⌕</span>
+            <input class="search" id="search" type="search" placeholder="Search simulations, concepts or chapters…" aria-label="Search activities">
+            <kbd>/</kbd>
+          </span>
+        </label>
+      </div>
       <div class="section-head">
         <div>
           <h2>Activity Catalog <span style="font-weight:500;font-size:12px;opacity:.7">(live only)</span></h2>
           <p>Search or filter. Only live activities open a working simulator.</p>
         </div>
-        <input class="search" id="search" type="search" placeholder="Search activities…" aria-label="Search">
       </div>
 
       <div class="subject-picker">
@@ -1754,153 +1747,6 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           <button type="button" data-subject="physics" aria-pressed="true">Physics</button>
           <button type="button" data-subject="chemistry" aria-pressed="false">Chemistry</button>
           <span class="subject-pill" aria-hidden="true"></span>
-        </div>
-      </div>
-
-      <div class="chapter-navigation" id="chapter-navigation" aria-label="Subject chapter navigation">
-        <div class="chapter-navigation-head">
-          <div class="chapter-navigation-title">
-            <span>CHAPTER MAP</span>
-            <strong>Choose a chapter</strong>
-            <small>Select a topic to filter the activities below.</small>
-          </div>
-          <div class="chapter-navigation-actions">
-            <button class="chapter-action" id="topic-search-trigger" type="button"><span aria-hidden="true">⌕</span> Find a lab <kbd>/</kbd></button>
-            <button class="chapter-action chapter-reset" id="topic-reset" type="button">All labs</button>
-          </div>
-        </div>
-
-        <div class="topic-panel" data-topic-panel="physics">
-          <div class="topic-groups">
-            <section class="topic-group topic-group-wide" aria-labelledby="topic-mechanics-title">
-              <div class="topic-group-head">
-                <h3 id="topic-mechanics-title">Mechanics</h3>
-                <span>Six foundation chapters</span>
-              </div>
-              <div class="topic-grid topic-grid-mechanics">
-                <button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="kinematics">
-      <span class="topic-link-icon" aria-hidden="true">↗</span>
-      <span class="topic-link-copy"><strong>Kinematics</strong><small>Motion, graphs and projectiles</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="forces">
-      <span class="topic-link-icon" aria-hidden="true">⚖</span>
-      <span class="topic-link-copy"><strong>Laws of Motion</strong><small>Newton’s laws, friction and tension</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-ids="work-energy,potential-energy,power,energy-conservation">
-      <span class="topic-link-icon" aria-hidden="true">⚡</span>
-      <span class="topic-link-copy"><strong>Work, Energy &amp; Power</strong><small>Work, energy conservation and power</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-ids="momentum-1d,momentum-live,momentum-2d,impulse,rocket-momentum">
-      <span class="topic-link-icon" aria-hidden="true">⇄</span>
-      <span class="topic-link-copy"><strong>Momentum &amp; Collision</strong><small>Impulse and 1D / 2D collisions</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="rotation">
-      <span class="topic-link-icon" aria-hidden="true">↻</span>
-      <span class="topic-link-copy"><strong>Rotational Motion</strong><small>Torque, inertia and rolling</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="fluids">
-      <span class="topic-link-icon" aria-hidden="true">≈</span>
-      <span class="topic-link-copy"><strong>Fluid Mechanics</strong><small>Pressure, buoyancy and flow</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-              </div>
-            </section>
-            <div class="topic-chapter-grid">
-              <button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="waves">
-      <span class="topic-link-icon" aria-hidden="true">〰</span>
-      <span class="topic-link-copy"><strong>Oscillations &amp; Waves</strong><small>SHM, wave motion, sound and resonance</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="optics">
-      <span class="topic-link-icon" aria-hidden="true">◈</span>
-      <span class="topic-link-copy"><strong>Optics</strong><small>Mirrors, lenses and wave optics</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-ids="coulomb,electric-field,potential,capacitors">
-      <span class="topic-link-icon" aria-hidden="true">⊕</span>
-      <span class="topic-link-copy"><strong>Electrostatics</strong><small>Charges, electric field and potential</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-ids="current-electricity,kirchhoff,ohm-live,rc-charging,capacitor-live">
-      <span class="topic-link-icon" aria-hidden="true">⌁</span>
-      <span class="topic-link-copy"><strong>Current Electricity</strong><small>Resistance, circuits and RC charging</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-ids="magnetic-field,lorentz,magnetic-force,emi,em-quiz">
-      <span class="topic-link-icon" aria-hidden="true">🧲</span>
-      <span class="topic-link-copy"><strong>Magnetism &amp; EMI</strong><small>Magnetic force, fields and induction</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="modern">
-      <span class="topic-link-icon" aria-hidden="true">⚛</span>
-      <span class="topic-link-copy"><strong>Modern Physics</strong><small>Photoelectric effect and atomic models</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="tools">
-      <span class="topic-link-icon" aria-hidden="true">⌘</span>
-      <span class="topic-link-copy"><strong>Interactive Tools</strong><small>Graphs, vectors, rays and units</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="physics" data-nav-categories="mechanics,fun">
-      <span class="topic-link-icon" aria-hidden="true">✦</span>
-      <span class="topic-link-copy"><strong>Physics Exploration</strong><small>Gravity, collisions, orbital motion and puzzles</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-panel" data-topic-panel="chemistry" hidden>
-          <div class="topic-chapter-grid chemistry-grid">
-            <button class="topic-link" type="button" data-topic-subject="chemistry" data-nav-categories="chem-physical">
-      <span class="topic-link-icon" aria-hidden="true">⚗</span>
-      <span class="topic-link-copy"><strong>Physical Chemistry</strong><small>Mole concept, equilibrium, kinetics and calculations</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="chemistry" data-nav-categories="chem-organic">
-      <span class="topic-link-icon" aria-hidden="true">⌬</span>
-      <span class="topic-link-copy"><strong>Organic Chemistry</strong><small>Inductive effect, resonance and stability</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="chemistry" data-nav-categories="chem-inorganic">
-      <span class="topic-link-icon" aria-hidden="true">▦</span>
-      <span class="topic-link-copy"><strong>Inorganic Chemistry</strong><small>Periodic properties, bonding and coordination</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-<button class="topic-link" type="button" data-topic-subject="chemistry" data-nav-categories="chem-practical">
-      <span class="topic-link-icon" aria-hidden="true">🧪</span>
-      <span class="topic-link-copy"><strong>Practical Chemistry</strong><small>Titration, salt analysis and indicators</small></span>
-      <span class="topic-link-arrow" aria-hidden="true">›</span>
-      <span class="topic-link-count" data-topic-count>…</span>
-    </button>
-          </div>
-        </div>
-
-        <div class="chapter-navigation-foot">
-          <span id="chapter-nav-status" aria-live="polite">Physics · Loading catalog…</span>
-          <span>Keyboard search: <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd></span>
         </div>
       </div>
 
@@ -2693,8 +2539,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
     if ("IntersectionObserver" in window) {
       var sectionToLink = {
-        home: "#simulations",
-        "chapter-navigation": "#chapter-navigation",
+        home: "#home",
         simulations: "#simulations",
         about: "#about",
         contact: "#contact"
@@ -2708,7 +2553,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           if (link) setActive(link);
         });
       }, { rootMargin: "-38% 0px -48% 0px", threshold: 0 });
-      ["home", "chapter-navigation", "simulations", "about", "contact"].forEach(function (id) {
+      ["home", "simulations", "about", "contact"].forEach(function (id) {
         var section = document.getElementById(id);
         if (section) observer.observe(section);
       });
@@ -3347,7 +3192,6 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
 })();
 </script>
 
-  <script src="topic-navigation.js?v=2"></script>
   <script src="vsh-boot-experience.js?v=2"></script>
 </body>
 </html>
