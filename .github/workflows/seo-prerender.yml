@@ -32,13 +32,13 @@ jobs:
 
       - name: Commit generated SEO files
         run: |
-          if git diff --quiet -- index.html sitemap.xml; then
+          if git diff --quiet -- index.html sitemap.xml projects/ simulations/; then
             echo "SEO output is already up to date."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html sitemap.xml
+          git add index.html sitemap.xml projects/ simulations/
           git commit -m "chore: regenerate static SEO links and sitemap"
           git push origin HEAD:main
