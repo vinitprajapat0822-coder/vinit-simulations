@@ -2,27 +2,55 @@
   "use strict";
 
   var splash = document.getElementById("vsh-splash");
-  var fill = document.getElementById("vsh-splash-fill");
-  var count = document.getElementById("vsh-splash-count");
-  var percent = document.getElementById("vsh-splash-percent");
-  var progress = splash && splash.querySelector('[role="progressbar"]');
-  var skip = document.getElementById("vsh-splash-skip");
-  var progressBar = document.querySelector("#vsh-scroll-progress span");
   if (!splash) return;
 
+  var ring = document.getElementById("vsh-splash-progress");
+  var count = document.getElementById("vsh-splash-count");
+  var message = document.getElementById("vsh-splash-message");
+  var percent = document.getElementById("vsh-splash-percent");
+  var skip = document.getElementById("vsh-splash-skip");
+  var progressBar = document.querySelector("#vsh-scroll-progress span");
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
   var startedAt = performance.now();
-  var minDuration = reduceMotion ? 280 : 850;
-  var maxDuration = reduceMotion ? 1300 : 3000;
+  var minDuration = reduceMotion ? 1600 : 4200;
+  var maxDuration = reduceMotion ? 3200 : 7000;
+  var messageInterval = reduceMotion ? 1200 : 850;
   var loaded = document.readyState === "complete";
   var finished = false;
   var frameId = 0;
+  var lastPercent = -1;
+  var lastMessageIndex = -1;
+
+  var messages = [
+    "Every concept starts with curiosity.",
+    "Explore Physics through interactive visual models.",
+    "Bring Chemistry topics to life with visual experiments.",
+    "Adjust variables. Observe graphs. Understand the result.",
+    "Your JEE learning workspace is almost ready."
+  ];
+
+  function updateMessage(index) {
+    if (!message || index === lastMessageIndex) return;
+    lastMessageIndex = index;
+    if (!reduceMotion) message.classList.add("is-changing");
+    window.setTimeout(function () {
+      if (!message || finished) return;
+      message.textContent = messages[index];
+      message.classList.remove("is-changing");
+    }, reduceMotion ? 0 : 140);
+  }
 
   function setProgress(value, label) {
     var p = Math.max(0, Math.min(100, Math.round(value)));
-    if (fill) fill.style.width = p + "%";
-    if (percent) percent.textContent = p + "%";
-    if (progress) progress.setAttribute("aria-valuenow", String(p));
+    if (p !== lastPercent) {
+      lastPercent = p;
+      if (ring) {
+        ring.style.setProperty("--vsh-boot-progress", p + "%");
+        ring.setAttribute("aria-valuenow", String(p));
+      }
+      if (percent) percent.textContent = p + "%";
+    }
     if (label && count) count.textContent = label;
   }
 
@@ -30,6 +58,10 @@
     if (finished) return;
     finished = true;
     if (frameId) cancelAnimationFrame(frameId);
+    if (message) {
+      message.classList.remove("is-changing");
+      message.textContent = "Your learning space is ready. Let's explore.";
+    }
     setProgress(100, "Ready · Opening your workspace");
     window.setTimeout(function () {
       splash.classList.add("is-leaving");
@@ -37,7 +69,7 @@
       window.setTimeout(function () {
         if (splash.parentNode) splash.parentNode.removeChild(splash);
       }, reduceMotion ? 0 : 560);
-    }, reduceMotion ? 0 : 180);
+    }, reduceMotion ? 0 : 520);
   }
 
   function tick(now) {
@@ -49,11 +81,14 @@
       ? 12 + Math.min(88, (elapsed / minDuration) * 88)
       : Math.min(92, 12 + (elapsed / maxDuration) * 80);
 
-    var labels = elapsed < 420 ? "Initializing interface…" :
-      elapsed < 1050 ? "Loading visual modules…" :
-      elapsed < 1850 ? "Preparing simulation catalog…" :
-      "Finalizing workspace…";
-    setProgress(value, ready ? (elapsed < minDuration * 0.72 ? "Syncing your workspace…" : "Workspace ready…") : labels);
+    var stage = !loaded ? "Loading website resources…" :
+      !catalogReady ? "Preparing the simulation catalog…" :
+      elapsed < 1500 ? "Setting up the visual workspace…" :
+      elapsed < 2900 ? "Organizing Physics and Chemistry labs…" :
+      "Finishing your learning space…";
+
+    updateMessage(Math.min(messages.length - 1, Math.floor(elapsed / messageInterval)));
+    setProgress(value, ready ? "Synchronizing your learning space…" : stage);
 
     if ((ready && elapsed >= minDuration) || elapsed >= maxDuration) {
       finish();
