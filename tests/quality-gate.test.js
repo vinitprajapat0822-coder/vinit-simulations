@@ -159,27 +159,31 @@ check('all repository JavaScript files pass Node syntax parsing', () => {
   assert.deepEqual(failures, [], failures.join('\n'));
 });
 
-check('homepage inline JavaScript passes syntax parsing', () => {
+check('all HTML inline JavaScript passes syntax parsing', () => {
   const failures = [];
-  let index = 0;
-  for (const match of indexHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
-    const attributes = match[1];
-    const source = match[2].trim();
-    if (!source || /\bsrc\s*=/.test(attributes)) continue;
-    const type = (attributes.match(/\btype=["']([^"']+)["']/i) || [])[1] || 'text/javascript';
-    if (!/(?:java|ecma)script|module/i.test(type)) continue;
-    index++;
-    const result = spawnSync(process.execPath, ['--input-type=module', '--check'], {
-      cwd: ROOT,
-      input: source,
-      encoding: 'utf8'
-    });
-    if (result.status !== 0) {
-      failures.push('inline script ' + index + ': ' + (result.stderr || result.stdout).trim());
+  const htmlFiles = walk(ROOT, '.html');
+  for (const htmlFile of htmlFiles) {
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    let index = 0;
+    for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)) {
+      const attributes = match[1];
+      const source = match[2].trim();
+      if (!source || /\\bsrc\\s*=/.test(attributes)) continue;
+      const type = (attributes.match(/\\btype=["']([^"']+)["']/i) || [])[1] || 'text/javascript';
+      if (!/(?:java|ecma)script|module/i.test(type)) continue;
+      index++;
+      const result = spawnSync(process.execPath, ['--input-type=module', '--check'], {
+        cwd: ROOT,
+        input: source,
+        encoding: 'utf8'
+      });
+      if (result.status !== 0) {
+        failures.push(path.relative(ROOT, htmlFile) + ' inline script ' + index + ': ' + (result.stderr || result.stdout).trim());
+      }
     }
   }
-  assert.deepEqual(failures, [], failures.join('\n'));
+  assert.deepEqual(failures, [], failures.join('\\n'));
 });
 
-console.log('\n' + checks + 'quality checks passed.');
+console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
