@@ -206,6 +206,11 @@ async function checkProjectile(browser) {
       await page.waitForSelector(selector, { state: 'visible', timeout: 10000 });
     }
 
+    const startButton = page.locator('#startSimulationBtn');
+    if (await startButton.count() && await startButton.isVisible()) {
+      await startButton.click();
+    }
+
     const launchSpeed = page.locator('#u');
     await launchSpeed.evaluate(element => {
       element.value = '32';
@@ -247,7 +252,7 @@ async function checkChemistry(browser) {
     assert.equal(await range.inputValue(), '4');
     await page.locator('#simulate-button').click();
 
-    const hubLink = await page.locator('a[href*="index.html"]').last().getAttribute('href');
+    const hubLink = await page.locator('header .mole-nav-links a.mole-nav-link').last().getAttribute('href');
     assert.ok(hubLink, 'Chemistry simulation has no Hub navigation link');
     const resolvedHubLink = new URL(hubLink, page.url());
     assert.equal(resolvedHubLink.pathname, '/index.html',
