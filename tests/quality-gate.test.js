@@ -181,5 +181,5 @@ check('homepage inline JavaScript passes syntax parsing', () => {
   assert.deepEqual(failures, [], failures.join('\n'));
 });
 
-console.log('\n' + checks + '/12 quality checks passed.');
+console.log('\n' + checks + 'quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
