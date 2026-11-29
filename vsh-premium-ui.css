@@ -268,11 +268,6 @@ body[data-theme] > #vsh-scroll-progress {
   body[data-theme] .daily-quiz-score,
   body[data-theme] .recommended-next-head > span,
   body[data-theme] .daily-quiz-status { font-size: 11px; }
-  body[data-theme] .chapter-navigation-title strong { font-size: 20px; }
-  body[data-theme] .topic-link-copy strong { font-size: 13px; }
-  body[data-theme] .topic-link-copy small { font-size: 11px; }
-  body[data-theme] .topic-link-count { font-size: 11px; }
-  body[data-theme] .chapter-navigation-foot { font-size: 11px; }
 }
 
 @media (min-width: 1101px) {
@@ -308,10 +303,6 @@ body[data-theme] > #vsh-scroll-progress {
   body[data-theme] .recent-empty { font-size: 11px; }
   body[data-theme] .recent-activity-list a,
   body[data-theme] .quiz-option { font-size: 12px; }
-  body[data-theme] .chapter-navigation { margin-top: 15px; }
-  body[data-theme] .topic-link-copy strong { font-size: 10px; }
-  body[data-theme] .topic-link-copy small { font-size: 9px; }
-  body[data-theme] .topic-link-count { font-size: 9px; }
 }
 @media (max-width: 420px) {
   body[data-theme] .brand-wordmark { font-size: 10px; letter-spacing: .035em; }
@@ -324,8 +315,6 @@ body[data-theme] > #vsh-scroll-progress {
 
 /* Touch targets and overflow safety across every theme. */
 body[data-theme] .nav-toggle,
-body[data-theme] .chapter-action,
-body[data-theme] .topic-link,
 body[data-theme] .filter,
 body[data-theme] .view-more-btn {
   touch-action: manipulation;
@@ -335,7 +324,6 @@ body[data-theme] .topic-grid > *,
 body[data-theme] .topic-chapter-grid > * {
   min-width: 0;
 }
-body[data-theme] .topic-link-copy,
 body[data-theme] .recent-activity-title,
 body[data-theme] .brand-wordmark {
   overflow-wrap: anywhere;
@@ -346,4 +334,198 @@ body[data-theme] .brand-wordmark {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* VSH glass emblem: same SVG mark in the header and the loading screen. */
+body[data-theme] .brand-icon.vinit-glass-logo {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  flex: 0 0 46px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  object-fit: contain;
+  overflow: visible;
+  filter: drop-shadow(0 5px 12px rgba(72, 187, 255, .24));
+}
+body[data-theme] .brand-icon.vinit-glass-logo::before,
+body[data-theme] .brand-icon.vinit-glass-logo::after { display: none !important; }
+body[data-theme] .brand:hover .brand-icon.vinit-glass-logo {
+  filter: drop-shadow(0 7px 16px rgba(117, 120, 255, .38));
+}
+.vsh-splash-emblem {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.025), rgba(255,255,255,.008) 68%, transparent 72%);
+}
+.vsh-splash-ring { inset: -4px; }
+.vsh-splash-logo {
+  display: block;
+  width: 92px !important;
+  height: 92px !important;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 15px rgba(83, 186, 255, .23));
+}
+.vsh-splash-card p {
+  min-height: 48px;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: opacity .34s ease, transform .34s cubic-bezier(.22,1,.36,1);
+}
+.vsh-splash-card p.is-changing {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.vsh-splash-meta { justify-content: center; gap: 8px; }
+.vsh-splash-meta strong { display: none; }
+.vsh-splash-foot {
+  justify-content: center;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+/* Premium centered hero with a consistent safe gutter on every viewport mode. */
+body[data-theme] .container {
+  width: min(1120px, calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+body[data-theme] .hero.container {
+  width: min(1040px, calc(100% - 56px));
+  max-width: 1040px;
+  margin: 26px auto 0;
+  padding: clamp(34px, 5vw, 62px) clamp(22px, 6vw, 64px);
+  border-radius: clamp(22px, 3vw, 30px);
+  text-align: center;
+}
+body[data-theme] .hero .eyebrow { margin-left: auto; margin-right: auto; }
+body[data-theme] .hero-title {
+  max-width: 900px;
+  margin: 20px auto 16px;
+  text-align: center;
+  letter-spacing: -.04em;
+}
+body[data-theme] .hero > p {
+  max-width: 680px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+body[data-theme] .hero .stats { justify-content: center; }
+body[data-theme] .hero .stat { text-align: left; }
+
+/* The original catalog search remains the single search engine, now placed first. */
+.catalog-search-row {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0 0 15px;
+}
+.catalog-search-label {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 520px);
+  color: var(--lg-muted, #9ba8c5);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+.catalog-search-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 5px 11px;
+  border: 1px solid var(--lg-border, rgba(190,216,255,.16));
+  border-radius: 14px;
+  background: var(--lg-panel-strong, rgba(14,20,40,.72));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.08);
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.catalog-search-control:focus-within {
+  border-color: color-mix(in srgb, var(--lg-accent, #62e7ff) 52%, var(--lg-border, transparent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-accent, #62e7ff) 10%, transparent), 0 10px 26px rgba(0,0,0,.12);
+}
+.catalog-search-icon {
+  color: var(--lg-accent, #62e7ff);
+  font-size: 21px;
+  line-height: 1;
+}
+.catalog-search-control .search {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--lg-text, #f2f5ff) !important;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: .005em;
+}
+.catalog-search-control .search::placeholder { color: var(--lg-muted, #9ba8c5); opacity: .82; }
+.catalog-search-control kbd {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid var(--lg-border, rgba(190,216,255,.16));
+  border-radius: 7px;
+  color: var(--lg-muted, #9ba8c5);
+  background: rgba(255,255,255,.045);
+  font: 800 10px/1 system-ui, sans-serif;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  body[data-theme] .container { width: min(1040px, calc(100% - 56px)); }
+  body[data-theme] .hero.container {
+    width: min(1000px, calc(100% - 72px));
+    margin-top: 24px;
+    padding: 42px 44px;
+  }
+  body[data-theme] .hero-title { font-size: clamp(42px, 5vw, 56px); }
+  body[data-theme] .nav { width: min(1040px, calc(100% - 48px)); }
+}
+@media (max-width: 760px) {
+  body[data-theme] .container { width: min(720px, calc(100% - 36px)); }
+  body[data-theme] .hero.container {
+    width: min(720px, calc(100% - 40px));
+    margin-top: 20px;
+    padding: 32px 20px;
+  }
+  body[data-theme] .hero-title { font-size: clamp(30px, 8.2vw, 38px); }
+  body[data-theme] .hero > p { max-width: 560px; }
+  .catalog-search-row { justify-content: stretch; margin-bottom: 13px; }
+  .catalog-search-label { width: 100%; }
+  .catalog-search-control { min-height: 46px; }
+}
+@media (max-width: 420px) {
+  body[data-theme] .container { width: calc(100% - 32px); }
+  body[data-theme] .hero.container {
+    width: calc(100% - 36px);
+    padding: 28px 17px;
+    margin-top: 18px;
+  }
+  body[data-theme] .hero-title { font-size: clamp(29px, 8vw, 34px); }
+  body[data-theme] .brand-icon.vinit-glass-logo {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px;
+  }
+  .vsh-splash-emblem { width: 124px; height: 124px; }
+  .vsh-splash-logo { width: 84px !important; height: 84px !important; }
+  .catalog-search-label { font-size: 8px; }
+  .catalog-search-control .search { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsh-splash-card p { transition: none !important; }
 }
