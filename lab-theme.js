@@ -134,7 +134,7 @@
       var favs = loadFavs();
       var on = favs.indexOf(id) >= 0;
       btn.setAttribute("data-on", on ? "1" : "0");
-      btn.textContent = on ? "★ Favorited" : "☆ Favorite";
+      btn.textContent = on ? "Favorited" : "Favorite";
       btn.title = on ? "Remove from favorites" : "Add to favorites (Hub → Favorites)";
     }
     btn.addEventListener("click", function () {
@@ -1295,7 +1295,7 @@
     var reportButton = document.getElementById("vsh-feedback-trigger");
     if (!reportButton) return;
 
-    reportButton.textContent = "🐞 Report Bug";
+    reportButton.textContent = "Report Bug";
     reportButton.title = "Report a bug on this simulation";
 
     var group = document.createElement("div");
@@ -1315,7 +1315,7 @@
     var shareButton = document.createElement("button");
     shareButton.id = "vsh-share-trigger";
     shareButton.type = "button";
-    shareButton.textContent = "↗ Share";
+    shareButton.textContent = "Share";
     shareButton.title = "Share this simulation";
     shareButton.setAttribute("aria-label", "Share this simulation");
     shareButton.style.cssText = "position:static;display:inline-flex;align-items:center;justify-content:center;min-height:40px;max-width:calc(50vw - 20px);margin:0;padding:11px 15px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#07111b;font:800 13px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.35);cursor:pointer;";
