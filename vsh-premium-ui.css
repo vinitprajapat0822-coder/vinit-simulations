@@ -1,0 +1,344 @@
+/* VSH premium readability pass — responsive type, spacing and boot experience */
+html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body[data-theme] {
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+body[data-theme] :where(h1,h2,h3,h4,p,small,strong,a,button,span) {
+  text-wrap: pretty;
+}
+body[data-theme] .brand-wordmark {
+  font-size: 12px;
+  letter-spacing: .045em;
+  line-height: 1.35;
+}
+body[data-theme] .brand-wordmark small {
+  font-size: 9px;
+  letter-spacing: .14em;
+  line-height: 1.35;
+}
+body[data-theme] .eyebrow {
+  letter-spacing: .085em;
+  line-height: 1.45;
+}
+body[data-theme] .hero-title {
+  letter-spacing: -.043em;
+  line-height: 1.065;
+  word-spacing: .015em;
+}
+body[data-theme] .hero > p {
+  max-width: 590px;
+  font-size: 15px;
+  line-height: 1.78;
+  letter-spacing: .002em;
+}
+body[data-theme] .stat {
+  min-width: 124px;
+  border-radius: 18px;
+}
+body[data-theme] .stat strong {
+  letter-spacing: -.025em;
+  line-height: 1.18;
+}
+body[data-theme] .stat span {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .005em;
+}
+body[data-theme] .section h2,
+body[data-theme] .dashboard-card h3,
+body[data-theme] .quick-start-heading h2 {
+  letter-spacing: -.028em;
+  line-height: 1.18;
+}
+body[data-theme] .dashboard-kicker {
+  font-size: 10px;
+  letter-spacing: .105em;
+  line-height: 1.4;
+}
+body[data-theme] .dashboard-card-note,
+body[data-theme] .mastery-summary p,
+body[data-theme] .mastery-summary > span,
+body[data-theme] .recent-empty,
+body[data-theme] .quick-start-copy small {
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: .005em;
+}
+body[data-theme] .recent-activity-list a,
+body[data-theme] .quiz-option {
+  font-size: 12px;
+  line-height: 1.45;
+}
+body[data-theme] .daily-quiz-number,
+body[data-theme] .daily-quiz-score,
+body[data-theme] .recommended-next-head > span,
+body[data-theme] .daily-quiz-status {
+  font-size: 10px;
+  line-height: 1.45;
+}
+body[data-theme] .chapter-navigation-title > span {
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+body[data-theme] .chapter-navigation-title strong {
+  font-size: 18px;
+  letter-spacing: -.025em;
+}
+body[data-theme] .chapter-navigation-title small {
+  font-size: 11px;
+  line-height: 1.55;
+}
+body[data-theme] .topic-group-head h3 { font-size: 13px; }
+body[data-theme] .topic-group-head span { font-size: 10px; }
+body[data-theme] .topic-link-copy strong { font-size: 11px; line-height: 1.4; }
+body[data-theme] .topic-link-copy small { font-size: 10px; line-height: 1.45; }
+body[data-theme] .topic-link-count { font-size: 10px; }
+body[data-theme] .chapter-navigation-foot { font-size: 10px; line-height: 1.5; }
+
+/* The theme layer positions every direct body child. Keep the loader fixed above it. */
+body[data-theme] > #vsh-splash {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+}
+body[data-theme] > #vsh-scroll-progress {
+  position: fixed !important;
+  z-index: 100001 !important;
+}
+
+/* Circular, determinate loading ring. The original VINIT mark remains untouched. */
+.vsh-splash { min-height: 100svh; }
+.vsh-splash-card {
+  width: min(460px, 92vw);
+  padding: clamp(25px, 5vw, 40px);
+}
+.vsh-splash-emblem {
+  position: relative;
+  isolation: isolate;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  border: 1px solid rgba(203,220,255,.12);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.045), rgba(255,255,255,.012) 68%, transparent 70%);
+  box-shadow: 0 0 34px rgba(103,232,249,.08), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.vsh-splash-ring {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    #22d3ee 0 var(--vsh-boot-progress, 0%),
+    #8b5cf6 var(--vsh-boot-progress, 0%) calc(var(--vsh-boot-progress, 0%) + 1%),
+    rgba(255,255,255,.105) calc(var(--vsh-boot-progress, 0%) + 1%) 100%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  filter: drop-shadow(0 0 7px rgba(103,232,249,.28));
+}
+.vsh-splash-logo {
+  position: relative;
+  z-index: 1;
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 18px !important;
+}
+.vsh-splash-kicker {
+  margin-bottom: 11px;
+  font-size: 10px;
+  letter-spacing: .13em;
+  line-height: 1.5;
+}
+.vsh-splash-card h1 {
+  margin-bottom: 12px;
+  font-size: clamp(23px, 5vw, 29px);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+}
+.vsh-splash-card h1 span { margin-top: 2px; }
+.vsh-splash-card p {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  max-width: 340px;
+  color: #c0cbe0;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: .005em;
+  transition: opacity .24s ease, transform .24s ease;
+}
+.vsh-splash-card p.is-changing { opacity: .25; transform: translateY(3px); }
+.vsh-splash-meta {
+  margin-top: 18px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.vsh-splash-meta strong { font-size: 12px; }
+.vsh-splash-foot {
+  margin-top: 23px;
+  letter-spacing: .09em;
+}
+.vsh-splash-foot button {
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 10px;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.vsh-splash-foot button:hover {
+  border-color: rgba(103,232,249,.42);
+  background: rgba(103,232,249,.1);
+}
+.vsh-splash-foot button:active { transform: scale(.96); }
+
+/* Compact desktop and browser "Desktop site" layout on phones/tablets. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  body[data-theme] { font-size: 16px; }
+  body[data-theme] .container { width: min(100% - 38px, 1040px); }
+  body[data-theme] .nav { min-height: 72px; flex-wrap: wrap; gap: 10px; }
+  body[data-theme] .brand-wordmark { font-size: 14px; }
+  body[data-theme] .brand-wordmark small { font-size: 10px; }
+  body[data-theme] .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    font-size: 20px;
+  }
+  body[data-theme] .nav-tools {
+    display: none;
+    flex: 0 0 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0 10px;
+  }
+  body[data-theme] .nav-tools.is-open { display: flex; }
+  body[data-theme] .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    border-radius: 15px;
+  }
+  body[data-theme] .nav-links a { min-height: 42px; padding: 9px 16px; font-size: 14px; }
+  body[data-theme] .nav-pill { display: none; }
+  body[data-theme] .theme-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+  }
+  body[data-theme] .theme-picker label { margin: 0; font-size: 11px; }
+  body[data-theme] .theme-picker select { max-width: none; font-size: 13px; }
+  body[data-theme] .hero { padding-top: 40px; padding-bottom: 40px; }
+  body[data-theme] .hero-title {
+    max-width: 900px;
+    font-size: clamp(42px, 5.1vw, 56px);
+    letter-spacing: -.04em;
+  }
+  body[data-theme] .hero > p { font-size: 17px; }
+  body[data-theme] .eyebrow { font-size: 11px; }
+  body[data-theme] .stats { gap: 12px; }
+  body[data-theme] .stat { min-width: 142px; padding: 14px 17px; }
+  body[data-theme] .stat strong { font-size: 26px; }
+  body[data-theme] .stat span { font-size: 12px; }
+  body[data-theme] .section h2 { font-size: clamp(26px, 3.2vw, 36px); }
+  body[data-theme] .section-head p { font-size: 14px; }
+  body[data-theme] .dashboard-card { padding: 20px; }
+  body[data-theme] .dashboard-card h3 { font-size: 19px; }
+  body[data-theme] .dashboard-kicker { font-size: 11px; letter-spacing: .1em; }
+  body[data-theme] .dashboard-card-note,
+  body[data-theme] .mastery-summary p,
+  body[data-theme] .mastery-summary > span,
+  body[data-theme] .recent-empty { font-size: 12px; }
+  body[data-theme] .recent-activity-list a,
+  body[data-theme] .quiz-option { font-size: 13px; }
+  body[data-theme] .daily-quiz-number,
+  body[data-theme] .daily-quiz-score,
+  body[data-theme] .recommended-next-head > span,
+  body[data-theme] .daily-quiz-status { font-size: 11px; }
+  body[data-theme] .chapter-navigation-title strong { font-size: 20px; }
+  body[data-theme] .topic-link-copy strong { font-size: 13px; }
+  body[data-theme] .topic-link-copy small { font-size: 11px; }
+  body[data-theme] .topic-link-count { font-size: 11px; }
+  body[data-theme] .chapter-navigation-foot { font-size: 11px; }
+}
+
+/* Calm, consistent phone scale; avoid cramped headings and tiny metadata. */
+@media (max-width: 760px) {
+  body[data-theme] .container { width: min(calc(100% - 28px), 720px); }
+  body[data-theme] .hero { padding-top: 35px; padding-bottom: 31px; }
+  body[data-theme] .hero-title {
+    font-size: clamp(31px, 8.7vw, 39px);
+    line-height: 1.09;
+    letter-spacing: -.035em;
+    word-spacing: .005em;
+  }
+  body[data-theme] .hero > p { font-size: 14.5px; line-height: 1.75; }
+  body[data-theme] .stats { gap: 10px; margin-top: 22px; }
+  body[data-theme] .stat { min-width: 0; padding: 12px 13px; border-radius: 17px; }
+  body[data-theme] .stat strong { font-size: 22px; }
+  body[data-theme] .stat span { font-size: 11px; }
+  body[data-theme] .section { padding-top: 30px; padding-bottom: 40px; }
+  body[data-theme] .section h2 { font-size: clamp(23px, 6vw, 29px); }
+  body[data-theme] .section-head p { font-size: 13px; line-height: 1.65; }
+  body[data-theme] .learning-dashboard { padding-top: 14px; }
+  body[data-theme] .dashboard-card { padding: 16px; border-radius: 19px; }
+  body[data-theme] .dashboard-card h3 { font-size: 17px; }
+  body[data-theme] .dashboard-kicker { font-size: 9.5px; letter-spacing: .09em; }
+  body[data-theme] .dashboard-card-note,
+  body[data-theme] .mastery-summary p,
+  body[data-theme] .mastery-summary > span,
+  body[data-theme] .recent-empty { font-size: 11px; }
+  body[data-theme] .recent-activity-list a,
+  body[data-theme] .quiz-option { font-size: 12px; }
+  body[data-theme] .chapter-navigation { margin-top: 15px; }
+  body[data-theme] .topic-link-copy strong { font-size: 10px; }
+  body[data-theme] .topic-link-copy small { font-size: 9px; }
+  body[data-theme] .topic-link-count { font-size: 9px; }
+}
+@media (max-width: 420px) {
+  body[data-theme] .brand-wordmark { font-size: 10px; letter-spacing: .035em; }
+  body[data-theme] .brand-wordmark small { font-size: 8px; letter-spacing: .12em; }
+  body[data-theme] .hero-title { font-size: clamp(30px, 8.2vw, 35px); letter-spacing: -.03em; }
+  body[data-theme] .eyebrow { font-size: 9px; letter-spacing: .075em; }
+  body[data-theme] .stat span { font-size: 10.5px; }
+  body[data-theme] .dashboard-card { padding: 15px; }
+}
+
+/* Touch targets and overflow safety across every theme. */
+body[data-theme] .nav-toggle,
+body[data-theme] .chapter-action,
+body[data-theme] .topic-link,
+body[data-theme] .filter,
+body[data-theme] .view-more-btn {
+  touch-action: manipulation;
+}
+body[data-theme] .dashboard-grid > *,
+body[data-theme] .topic-grid > *,
+body[data-theme] .topic-chapter-grid > * {
+  min-width: 0;
+}
+body[data-theme] .topic-link-copy,
+body[data-theme] .recent-activity-title,
+body[data-theme] .brand-wordmark {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsh-splash-card, .vsh-splash-glow, .vsh-splash-orbit,
+  .vsh-splash-ring, .vsh-splash-card p, .vsh-splash-foot button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
