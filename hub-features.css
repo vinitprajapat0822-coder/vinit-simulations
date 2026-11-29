@@ -89,3 +89,15 @@ body[data-appearance="daylight"] .hf-pill { color: #475569; }
 @media (max-width: 640px) {
   .hub-features-bar { border-radius: 16px; }
 }
+
+/* Fluent icon alignment for dynamically rendered catalog controls. */
+.hub-features-bar .hf-btn,
+.hub-features-bar .hf-pill,
+.hub-features-bar #hf-close,
+.fav-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.hub-features-bar .hf-btn { min-height:38px; }
+.hub-features-bar .hf-fav-count-value { font-variant-numeric:tabular-nums; }
+.fav-btn { width:34px; min-height:34px; border-radius:10px; }
+.fav-btn .vsh-icon-slot { width:19px; height:19px; }
+.fav-btn.on .vsh-icon-slot svg { fill:currentColor; }
+@media (max-width:520px) { .hub-features-bar .hf-btn { min-height:42px; } }
