@@ -1,11 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
+<title>Chemical Equilibrium | Vinit Simulation Hub</title>
+<meta name="description" content="Explore dynamic equilibrium, reaction quotient, equilibrium constant and Le Chatelier's principle with live concentration graphs.">
+<meta property="og:title" content="Chemical Equilibrium | Vinit Simulation Hub">
+<meta property="og:description" content="Explore dynamic equilibrium, reaction quotient, equilibrium constant and Le Chatelier's principle with live concentration graphs.">
+<meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
+<meta property="og:image:alt" content="⚗️ Chemical Equilibrium | Vinit Simulation Hub">
+<meta name="twitter:card" content="summary_large_image">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080914">
-  <meta name="description" content="Explore dynamic chemical equilibrium, reaction quotient, equilibrium constant and Le Chatelier's principle in an interactive Chemistry lab.">
-  <title>Chemical Equilibrium Lab | Vinit Simulation Hub</title>
+  
+  
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="../../atomic-structure/style.css">
   <style>
@@ -164,7 +171,259 @@
   </style>
   <script>
     window.MathJax = {
-      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']] },
+      tex: { inlineMath: [['\\(', '\\)'], ['
+<body>
+  <header class="eq-topbar">
+    <nav class="eq-shell eq-nav" aria-label="Chemical Equilibrium lab navigation">
+      <a class="eq-brand" href="../../../../index.html" aria-label="Vinit Simulation Hub home">
+        <span class="eq-brand-mark" aria-hidden="true">⇌</span>
+        <span class="eq-brand-copy">Vinit Simulation Hub<small>Chemistry Laboratory</small></span>
+      </a>
+      <div class="eq-nav-links">
+        <a class="eq-nav-link" href="../../atomic-structure/index.html">Chemistry Dashboard</a>
+        <a class="eq-nav-link" href="../../../../index.html">← Hub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="eq-shell">
+    <section class="eq-hero" aria-labelledby="page-title">
+      <div>
+        <span class="eq-eyebrow">JEE Physical Chemistry · Dynamic Systems</span>
+        <h1 id="page-title">Chemical <span>Equilibrium Lab</span></h1>
+        <p>Watch a reversible reaction approach dynamic equilibrium. Change the starting amounts, compare Qc with Kc, and test Le Chatelier's principle by injecting a species while the reaction is running.</p>
+      </div>
+      <span class="eq-chip">DYNAMIC EQUILIBRIUM · 1.00 L</span>
+    </section>
+
+    <section class="eq-layout" aria-label="Chemical equilibrium simulator">
+      <aside class="eq-glass eq-input" aria-labelledby="inputs-title">
+        <div class="eq-panel-head"><h2 id="inputs-title">Reaction Workspace</h2><span class="eq-index">01 / INPUT</span></div>
+        <div class="eq-field">
+          <label for="reaction-select">Select reversible reaction</label>
+          <select class="eq-select" id="reaction-select">
+            <option value="h2-i2" selected>Hydrogen + Iodine ⇌ Hydrogen Iodide</option>
+            <option value="n2o4">Dinitrogen Tetroxide ⇌ Nitrogen Dioxide</option>
+            <option value="co-water">Carbon Monoxide + Water ⇌ Carbon Dioxide + Hydrogen</option>
+          </select>
+        </div>
+        <div class="eq-field">
+          <label>Initial species amounts</label>
+          <small>Adjust the amounts before starting. All calculations use a fixed 1.00 L vessel.</small>
+        </div>
+        <div class="species-control" id="control-r1">
+          <div class="eq-field-label"><label class="species-name" id="label-r1" for="amount-r1">Reactant 1 · H₂</label><output class="species-value" id="value-r1" for="amount-r1">1.20 mol</output></div>
+          <input type="range" id="amount-r1" min="0" max="5" step=".05" value="1.2" aria-label="Initial amount of reactant one"><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <div class="species-control" id="control-r2">
+          <div class="eq-field-label"><label class="species-name" id="label-r2" for="amount-r2">Reactant 2 · I₂</label><output class="species-value" id="value-r2" for="amount-r2">1.00 mol</output></div>
+          <input type="range" id="amount-r2" min="0" max="5" step=".05" value="1" aria-label="Initial amount of reactant two"><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <div class="species-control" id="control-p1">
+          <div class="eq-field-label"><label class="species-name" id="label-p1" for="amount-p1">Product 1 · HI</label><output class="species-value" id="value-p1" for="amount-p1">0.00 mol</output></div>
+          <input type="range" id="amount-p1" min="0" max="5" step=".05" value="0" aria-label="Initial amount of product one"><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <div class="species-control" id="control-p2">
+          <div class="eq-field-label"><label class="species-name" id="label-p2" for="amount-p2">Product 2 · —</label><output class="species-value" id="value-p2" for="amount-p2">—</output></div>
+          <input type="range" id="amount-p2" min="0" max="5" step=".05" value="0" aria-label="Initial amount of product two" disabled><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <p class="volume-note">Model assumption: constant volume = 1.00 L, so numeric moles equal mol L⁻¹. This is a simplified homogeneous, elementary reversible-reaction model.</p>
+        <section class="prediction-panel" id="prediction-panel" aria-labelledby="prediction-title">
+          <h3 id="prediction-title">Make a Prediction</h3>
+          <p class="prediction-prompt" id="prediction-prompt">If we add more Reactant 1, which way will the equilibrium shift?</p>
+          <div class="prediction-actions" role="group" aria-label="Choose your predicted equilibrium shift">
+            <button class="prediction-choice" id="predict-forward" type="button" aria-pressed="false">Shift Forward (→)</button>
+            <button class="prediction-choice" id="predict-reverse" type="button" aria-pressed="false">Shift Reverse (←)</button>
+          </div>
+          <p class="prediction-feedback" id="prediction-feedback" data-state="info" role="status" aria-live="polite">Choose a direction first. Then enable Le Chatelier Effect and inject the selected species.</p>
+        </section>
+        <label class="eq-toggle-row" for="le-chatelier-toggle"><input type="checkbox" id="le-chatelier-toggle"> Show Le Chatelier Effect</label>
+        <div class="inject-panel" id="inject-panel" hidden>
+          <label for="inject-species">Choose a species to add</label>
+          <select class="eq-select" id="inject-species"></select>
+          <label for="inject-amount">Added amount <output id="inject-value">0.25 mol</output></label>
+          <input type="range" id="inject-amount" min=".05" max="1" step=".05" value=".25" aria-label="Amount to inject">
+          <button class="inject-action" id="inject-button" type="button">＋ Inject Species</button>
+        </div>
+        <div class="eq-actions">
+          <button class="eq-button primary" id="start-button" type="button">▶ Start Reaction</button>
+          <button class="eq-button" id="pause-button" type="button" disabled>Ⅱ Pause</button>
+          <button class="eq-button" id="reset-button" type="button">↺ Reset</button>
+        </div>
+        <p class="app-status" id="app-status" role="status" aria-live="polite">Ready. Choose a reaction and start the simulation.</p>
+      </aside>
+
+      <div class="eq-center">
+        <section class="eq-glass visual-card" aria-labelledby="particle-title">
+          <div class="visual-title"><div><h2 id="particle-title">Molecular Reaction View</h2><p>Particle population follows simulated species concentrations.</p></div><span class="visual-live" id="particle-state">● READY</span></div>
+          <div class="canvas-wrap"><canvas id="particle-canvas" width="960" height="550" role="img" aria-label="Animated molecular particles in a reversible reaction"></canvas></div>
+          <div class="canvas-caption"><span>Reactant population</span><span>↔</span><span>Product population</span></div>
+          <div class="particle-legend">
+            <span class="legend-item"><i class="legend-dot" style="color:#62e7ff;background:#62e7ff"></i> Reactants</span>
+            <span class="legend-item"><i class="legend-dot" style="color:#7df0bd;background:#7df0bd"></i> Products</span>
+            <span class="legend-item"><i class="legend-dot" style="color:#f472d0;background:#f472d0"></i> Injected species</span>
+          </div>
+        </section>
+        <section class="eq-glass visual-card" aria-labelledby="chart-title">
+          <div class="visual-title"><div><h2 id="chart-title">Concentration vs Time</h2><p>Track each species as the system moves toward equilibrium.</p></div><span class="eq-index">LIVE DATA</span></div>
+          <div class="chart-wrap"><canvas id="concentration-chart" role="img" aria-label="Line chart of species concentration over simulation time"></canvas></div>
+          <p class="chart-note">An instantaneous jump after injection is followed by the curve toward the new equilibrium.</p>
+        </section>
+      </div>
+
+      <aside class="eq-glass eq-results" aria-labelledby="results-title" aria-live="polite">
+        <div class="eq-panel-head"><h2 id="results-title">Equilibrium Monitor</h2><span class="eq-index">02 / OUTPUT</span></div>
+        <div class="equation-card"><div class="eq-label">Selected reaction</div><div class="equation-line" id="reaction-equation">\(H_2 + I_2 \rightleftharpoons 2HI\)</div></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="eq-label">Reaction quotient · Qc</div><div class="stat-value" id="qc-value">0.000</div><div class="stat-sub">Current concentrations</div></div>
+          <div class="stat-card"><div class="eq-label">Equilibrium constant · Kc</div><div class="stat-value" id="kc-value">3.000</div><div class="stat-sub">Fixed for this selected temperature</div></div>
+        </div>
+        <div>
+          <div class="eq-label">System status</div>
+          <span class="equilibrium-status" id="equilibrium-status" data-state="reaching">Reaching Equilibrium</span>
+          <div class="rate-pair">
+            <div class="rate-box"><span>Forward rate</span><strong id="forward-rate">0.0000</strong></div>
+            <div class="rate-box"><span>Reverse rate</span><strong id="reverse-rate">0.0000</strong></div>
+          </div>
+        </div>
+        <div class="formula-card">
+          <div class="eq-label">Equilibrium expression</div>
+          <div class="formula-display" id="kc-formula">\(K_c = \frac{[HI]^2}{[H_2][I_2]} = \frac{k_f}{k_r}\)</div>
+          <div class="formula-display" id="qc-relation">\(Q_c < K_c\;\Rightarrow\;\text{forward shift}\)</div>
+        </div>
+        <p class="model-note">At dynamic equilibrium, forward and reverse rates are equal. Both reactions continue; concentrations remain constant because the rates balance.</p>
+      </aside>
+    </section>
+    <footer class="eq-footer"><span><strong>Vinit Simulation Hub</strong> · Physical Chemistry</span><span>Dynamic equilibrium · Le Chatelier's principle</span></footer>
+  </main>
+</body>
+</html>, '
+<body>
+  <header class="eq-topbar">
+    <nav class="eq-shell eq-nav" aria-label="Chemical Equilibrium lab navigation">
+      <a class="eq-brand" href="../../../../index.html" aria-label="Vinit Simulation Hub home">
+        <span class="eq-brand-mark" aria-hidden="true">⇌</span>
+        <span class="eq-brand-copy">Vinit Simulation Hub<small>Chemistry Laboratory</small></span>
+      </a>
+      <div class="eq-nav-links">
+        <a class="eq-nav-link" href="../../atomic-structure/index.html">Chemistry Dashboard</a>
+        <a class="eq-nav-link" href="../../../../index.html">← Hub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="eq-shell">
+    <section class="eq-hero" aria-labelledby="page-title">
+      <div>
+        <span class="eq-eyebrow">JEE Physical Chemistry · Dynamic Systems</span>
+        <h1 id="page-title">Chemical <span>Equilibrium Lab</span></h1>
+        <p>Watch a reversible reaction approach dynamic equilibrium. Change the starting amounts, compare Qc with Kc, and test Le Chatelier's principle by injecting a species while the reaction is running.</p>
+      </div>
+      <span class="eq-chip">DYNAMIC EQUILIBRIUM · 1.00 L</span>
+    </section>
+
+    <section class="eq-layout" aria-label="Chemical equilibrium simulator">
+      <aside class="eq-glass eq-input" aria-labelledby="inputs-title">
+        <div class="eq-panel-head"><h2 id="inputs-title">Reaction Workspace</h2><span class="eq-index">01 / INPUT</span></div>
+        <div class="eq-field">
+          <label for="reaction-select">Select reversible reaction</label>
+          <select class="eq-select" id="reaction-select">
+            <option value="h2-i2" selected>Hydrogen + Iodine ⇌ Hydrogen Iodide</option>
+            <option value="n2o4">Dinitrogen Tetroxide ⇌ Nitrogen Dioxide</option>
+            <option value="co-water">Carbon Monoxide + Water ⇌ Carbon Dioxide + Hydrogen</option>
+          </select>
+        </div>
+        <div class="eq-field">
+          <label>Initial species amounts</label>
+          <small>Adjust the amounts before starting. All calculations use a fixed 1.00 L vessel.</small>
+        </div>
+        <div class="species-control" id="control-r1">
+          <div class="eq-field-label"><label class="species-name" id="label-r1" for="amount-r1">Reactant 1 · H₂</label><output class="species-value" id="value-r1" for="amount-r1">1.20 mol</output></div>
+          <input type="range" id="amount-r1" min="0" max="5" step=".05" value="1.2" aria-label="Initial amount of reactant one"><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <div class="species-control" id="control-r2">
+          <div class="eq-field-label"><label class="species-name" id="label-r2" for="amount-r2">Reactant 2 · I₂</label><output class="species-value" id="value-r2" for="amount-r2">1.00 mol</output></div>
+          <input type="range" id="amount-r2" min="0" max="5" step=".05" value="1" aria-label="Initial amount of reactant two"><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <div class="species-control" id="control-p1">
+          <div class="eq-field-label"><label class="species-name" id="label-p1" for="amount-p1">Product 1 · HI</label><output class="species-value" id="value-p1" for="amount-p1">0.00 mol</output></div>
+          <input type="range" id="amount-p1" min="0" max="5" step=".05" value="0" aria-label="Initial amount of product one"><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <div class="species-control" id="control-p2">
+          <div class="eq-field-label"><label class="species-name" id="label-p2" for="amount-p2">Product 2 · —</label><output class="species-value" id="value-p2" for="amount-p2">—</output></div>
+          <input type="range" id="amount-p2" min="0" max="5" step=".05" value="0" aria-label="Initial amount of product two" disabled><div class="range-scale"><span>0 mol</span><span>5 mol</span></div>
+        </div>
+        <p class="volume-note">Model assumption: constant volume = 1.00 L, so numeric moles equal mol L⁻¹. This is a simplified homogeneous, elementary reversible-reaction model.</p>
+        <section class="prediction-panel" id="prediction-panel" aria-labelledby="prediction-title">
+          <h3 id="prediction-title">Make a Prediction</h3>
+          <p class="prediction-prompt" id="prediction-prompt">If we add more Reactant 1, which way will the equilibrium shift?</p>
+          <div class="prediction-actions" role="group" aria-label="Choose your predicted equilibrium shift">
+            <button class="prediction-choice" id="predict-forward" type="button" aria-pressed="false">Shift Forward (→)</button>
+            <button class="prediction-choice" id="predict-reverse" type="button" aria-pressed="false">Shift Reverse (←)</button>
+          </div>
+          <p class="prediction-feedback" id="prediction-feedback" data-state="info" role="status" aria-live="polite">Choose a direction first. Then enable Le Chatelier Effect and inject the selected species.</p>
+        </section>
+        <label class="eq-toggle-row" for="le-chatelier-toggle"><input type="checkbox" id="le-chatelier-toggle"> Show Le Chatelier Effect</label>
+        <div class="inject-panel" id="inject-panel" hidden>
+          <label for="inject-species">Choose a species to add</label>
+          <select class="eq-select" id="inject-species"></select>
+          <label for="inject-amount">Added amount <output id="inject-value">0.25 mol</output></label>
+          <input type="range" id="inject-amount" min=".05" max="1" step=".05" value=".25" aria-label="Amount to inject">
+          <button class="inject-action" id="inject-button" type="button">＋ Inject Species</button>
+        </div>
+        <div class="eq-actions">
+          <button class="eq-button primary" id="start-button" type="button">▶ Start Reaction</button>
+          <button class="eq-button" id="pause-button" type="button" disabled>Ⅱ Pause</button>
+          <button class="eq-button" id="reset-button" type="button">↺ Reset</button>
+        </div>
+        <p class="app-status" id="app-status" role="status" aria-live="polite">Ready. Choose a reaction and start the simulation.</p>
+      </aside>
+
+      <div class="eq-center">
+        <section class="eq-glass visual-card" aria-labelledby="particle-title">
+          <div class="visual-title"><div><h2 id="particle-title">Molecular Reaction View</h2><p>Particle population follows simulated species concentrations.</p></div><span class="visual-live" id="particle-state">● READY</span></div>
+          <div class="canvas-wrap"><canvas id="particle-canvas" width="960" height="550" role="img" aria-label="Animated molecular particles in a reversible reaction"></canvas></div>
+          <div class="canvas-caption"><span>Reactant population</span><span>↔</span><span>Product population</span></div>
+          <div class="particle-legend">
+            <span class="legend-item"><i class="legend-dot" style="color:#62e7ff;background:#62e7ff"></i> Reactants</span>
+            <span class="legend-item"><i class="legend-dot" style="color:#7df0bd;background:#7df0bd"></i> Products</span>
+            <span class="legend-item"><i class="legend-dot" style="color:#f472d0;background:#f472d0"></i> Injected species</span>
+          </div>
+        </section>
+        <section class="eq-glass visual-card" aria-labelledby="chart-title">
+          <div class="visual-title"><div><h2 id="chart-title">Concentration vs Time</h2><p>Track each species as the system moves toward equilibrium.</p></div><span class="eq-index">LIVE DATA</span></div>
+          <div class="chart-wrap"><canvas id="concentration-chart" role="img" aria-label="Line chart of species concentration over simulation time"></canvas></div>
+          <p class="chart-note">An instantaneous jump after injection is followed by the curve toward the new equilibrium.</p>
+        </section>
+      </div>
+
+      <aside class="eq-glass eq-results" aria-labelledby="results-title" aria-live="polite">
+        <div class="eq-panel-head"><h2 id="results-title">Equilibrium Monitor</h2><span class="eq-index">02 / OUTPUT</span></div>
+        <div class="equation-card"><div class="eq-label">Selected reaction</div><div class="equation-line" id="reaction-equation">\(H_2 + I_2 \rightleftharpoons 2HI\)</div></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="eq-label">Reaction quotient · Qc</div><div class="stat-value" id="qc-value">0.000</div><div class="stat-sub">Current concentrations</div></div>
+          <div class="stat-card"><div class="eq-label">Equilibrium constant · Kc</div><div class="stat-value" id="kc-value">3.000</div><div class="stat-sub">Fixed for this selected temperature</div></div>
+        </div>
+        <div>
+          <div class="eq-label">System status</div>
+          <span class="equilibrium-status" id="equilibrium-status" data-state="reaching">Reaching Equilibrium</span>
+          <div class="rate-pair">
+            <div class="rate-box"><span>Forward rate</span><strong id="forward-rate">0.0000</strong></div>
+            <div class="rate-box"><span>Reverse rate</span><strong id="reverse-rate">0.0000</strong></div>
+          </div>
+        </div>
+        <div class="formula-card">
+          <div class="eq-label">Equilibrium expression</div>
+          <div class="formula-display" id="kc-formula">\(K_c = \frac{[HI]^2}{[H_2][I_2]} = \frac{k_f}{k_r}\)</div>
+          <div class="formula-display" id="qc-relation">\(Q_c < K_c\;\Rightarrow\;\text{forward shift}\)</div>
+        </div>
+        <p class="model-note">At dynamic equilibrium, forward and reverse rates are equal. Both reactions continue; concentrations remain constant because the rates balance.</p>
+      </aside>
+    </section>
+    <footer class="eq-footer"><span><strong>Vinit Simulation Hub</strong> · Physical Chemistry</span><span>Dynamic equilibrium · Le Chatelier's principle</span></footer>
+  </main>
+</body>
+</html>]], displayMath: [['\\[', '\\]']] },
       chtml: { scale: .96 },
       options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
     };
