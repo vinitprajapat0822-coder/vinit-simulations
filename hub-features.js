@@ -23,7 +23,14 @@
 
   function loadArray(key) {
     var value = loadJSON(key, []);
-    return Array.isArray(value) ? value : [];
+    if (!Array.isArray(value)) return [];
+    if (key === RECENT_KEY) {
+      return value.filter(function (entry) {
+        return entry && typeof entry === "object" &&
+          typeof entry.id === "string" && typeof entry.url === "string";
+      });
+    }
+    return value.filter(function (entry) { return typeof entry === "string"; });
   }
 
   var favorites = loadArray(FAV_KEY);
