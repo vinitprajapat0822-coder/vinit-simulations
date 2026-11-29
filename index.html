@@ -1563,7 +1563,9 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
             <option value="low">Low-power</option>
           </select>
         </label>
-        <p class="ambient-settings-note" id="ambient-motion-status">System motion preference is respected. Animations pause when this tab is hidden.</p>
+        <p class="ambient-settings-note" id="ambient-motion-status" aria-live="polite">System motion preference is respected. Animations pause when this tab is hidden.</p>
+        <p class="ambient-settings-note" id="ambient-performance-status" aria-live="polite">Performance: checking device…</p>
+        <button class="ambient-reset-button" id="ambient-reset-defaults" type="button">Reset settings to defaults</button>
       </div>
     </details>
   </div>
