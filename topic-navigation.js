@@ -158,15 +158,15 @@
     var revealObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        root.classList.add("is-visible");
+        observer.unobserve(root);
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -18px 0px" });
     root.classList.add("chapter-reveal");
     topicButtons.forEach(function (button, index) {
       button.style.transitionDelay = Math.min(index % 6, 5) * 35 + "ms";
-      revealObserver.observe(button);
     });
+    revealObserver.observe(root);
   } else {
     root.classList.add("is-visible");
   }
