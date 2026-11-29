@@ -1,0 +1,66 @@
+/* VSH Fluent-inspired SVG icon system — consistent, lightweight, theme-aware. */
+.vsh-icon-slot {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 1.12em;
+  height: 1.12em;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  line-height: 0;
+  vertical-align: -0.16em;
+}
+.vsh-icon-slot > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: currentColor;
+}
+.vsh-icon-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: .52em;
+}
+body[data-theme] #homepage-navigation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-theme] .appearance-bar .seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+body[data-theme] .amb-toggle { gap: 8px; }
+body[data-theme] .nav-toggle-icon,
+body[data-theme] .catalog-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body[data-theme] .nav-toggle-icon { width: 22px; height: 22px; }
+body[data-theme] .catalog-search-icon { width: 20px; height: 20px; }
+.hub-features-bar .hf-btn,
+.hub-features-bar .hf-pill,
+.hub-features-bar #hf-close,
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.hub-features-bar .hf-btn { min-height: 38px; }
+.hub-features-bar .hf-fav-count-value { font-variant-numeric: tabular-nums; }
+.fav-btn { width: 34px; min-height: 34px; border-radius: 10px; }
+.fav-btn .vsh-icon-slot { width: 19px; height: 19px; }
+.fav-btn.on .vsh-icon-slot svg { fill: currentColor; }
+@media (max-width: 520px) {
+  body[data-theme] .appearance-bar .seg button { gap: 5px; padding-inline: 9px; }
+  .hub-features-bar .hf-btn { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsh-icon-slot, .vsh-icon-slot > svg { transition: none !important; }
+}
