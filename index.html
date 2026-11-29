@@ -2184,7 +2184,6 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       var select = document.getElementById("theme-select");
       var appearSeg = document.getElementById("appearance-seg");
       var ambientToggle = document.getElementById("ambient-toggle");
-      var logo = document.querySelector(".brand-icon");
 
       function applyTheme(value, persist) {
         var theme = themes.indexOf(value) >= 0 ? value : "holographic";
@@ -2216,11 +2215,15 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       }
 
       function applyAmbient(on, persist) {
-        document.body.setAttribute("data-ambient", on ? "on" : "off");
-        if (ambientToggle) ambientToggle.checked = !!on;
+        var enabled = !!on;
+        document.body.setAttribute("data-ambient", enabled ? "on" : "off");
+        if (ambientToggle) ambientToggle.checked = enabled;
         if (persist) {
-          try { localStorage.setItem(ambientKey, on ? "on" : "off"); } catch (e) {}
+          try { localStorage.setItem(ambientKey, enabled ? "on" : "off"); } catch (e) {}
         }
+        document.dispatchEvent(new CustomEvent("vsh-ambient-change", {
+          detail: { enabled: enabled }
+        }));
       }
 
       // restore
@@ -2237,7 +2240,6 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
       if (select) {
         select.addEventListener("change", function () { applyTheme(select.value, true); });
-        select.addEventListener("input", function () { applyTheme(select.value, true); });
       }
       if (appearSeg) {
         appearSeg.addEventListener("click", function (e) {
@@ -2252,21 +2254,6 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         });
       }
 
-      // Logo spin on click
-      if (logo) {
-        var brand = document.querySelector(".brand");
-        if (brand) {
-          brand.addEventListener("click", function (e) {
-            if (brand.getAttribute("href") === "#home" || brand.getAttribute("href") === "#") {
-              e.preventDefault();
-            }
-            logo.classList.remove("spin");
-            void logo.offsetWidth;
-            logo.classList.add("spin");
-            setTimeout(function () { logo.classList.remove("spin"); }, 700);
-          });
-        }
-      }
     })();
     </script>
   <script src="hub-experiences.js?v=44"></script>
@@ -2631,13 +2618,33 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false };
       var frameId = 0;
       var hidden = document.hidden;
+      var ambientEnabled = document.body.getAttribute("data-ambient") !== "off";
       var mobile = window.matchMedia ? window.matchMedia("(max-width: 700px)") : { matches: false };
+      var palette = { cyan: "98,231,255", secondary: "167,139,250", softCyan: "", softSecondary: "" };
       var colors = [
-        { color: "rgba(98,231,255,.145)", x: .15, y: .26, size: .31, speed: .00015, phase: .4 },
-        { color: "rgba(167,139,250,.14)", x: .82, y: .31, size: .29, speed: .00012, phase: 2.1 },
-        { color: "rgba(98,231,255,.095)", x: .52, y: .83, size: .34, speed: .0001, phase: 4.2 },
-        { color: "rgba(167,139,250,.09)", x: .94, y: .79, size: .24, speed: .00013, phase: 1.2 }
+        { color: "", alpha: .66, x: .15, y: .26, size: .31, speed: .00015, phase: .4 },
+        { color: "", alpha: .64, x: .82, y: .31, size: .29, speed: .00012, phase: 2.1 },
+        { color: "", alpha: .43, x: .52, y: .83, size: .34, speed: .0001, phase: 4.2 },
+        { color: "", alpha: .41, x: .94, y: .79, size: .24, speed: .00013, phase: 1.2 }
       ];
+
+      function updateCanvasPalette() {
+        var style = window.getComputedStyle(document.body);
+        palette.cyan = style.getPropertyValue("--vsh-cyan-rgb").trim() || "98,231,255";
+        palette.secondary = style.getPropertyValue("--vsh-purple-rgb").trim() || "167,139,250";
+        var strength = parseFloat(style.getPropertyValue("--vsh-ambient-strength"));
+        if (!isFinite(strength)) strength = 22;
+        strength = Math.max(0, Math.min(100, strength)) / 100;
+        colors.forEach(function (blob, i) {
+          var rgb = i % 2 === 0 ? palette.cyan : palette.secondary;
+          blob.color = "rgba(" + rgb + "," + (blob.alpha * strength).toFixed(3) + ")";
+        });
+        palette.softCyan = "rgba(" + palette.cyan + "," + (.205 * strength).toFixed(3) + ")";
+        palette.softSecondary = "rgba(" + palette.secondary + "," + (.205 * strength).toFixed(3) + ")";
+      }
+
+      updateCanvasPalette();
+      canvas.style.opacity = ambientEnabled ? ".82" : "0";
 
       function resizeCanvas() {
         width = Math.max(1, window.innerWidth);
@@ -2652,7 +2659,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       }
 
       function draw(time) {
-        if (!context || hidden) return;
+        if (!context || hidden || !ambientEnabled) return;
         context.clearRect(0, 0, width, height);
         pointer.x += (pointer.targetX - pointer.x) * .035;
         pointer.y += (pointer.targetY - pointer.y) * .035;
@@ -2670,14 +2677,14 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           var radius = base * blob.size * (mobile.matches ? .82 : 1);
           var gradient = context.createRadialGradient(x, y, 0, x, y, radius);
           gradient.addColorStop(0, blob.color);
-          gradient.addColorStop(.58, i % 2 === 0 ? "rgba(98,231,255,.045)" : "rgba(167,139,250,.045)");
+          gradient.addColorStop(.58, i % 2 === 0 ? palette.softCyan : palette.softSecondary);
           gradient.addColorStop(1, "rgba(8,11,22,0)");
           context.fillStyle = gradient;
           context.beginPath();
           context.ellipse(x, y, radius, radius * .72, Math.sin(angle) * .15, 0, Math.PI * 2);
           context.fill();
         }
-        if (!reduceMotion && !hidden) frameId = window.requestAnimationFrame(draw);
+        if (!reduceMotion && !hidden && ambientEnabled) frameId = window.requestAnimationFrame(draw);
       }
 
       window.addEventListener("pointermove", function (event) {
@@ -2693,7 +2700,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       window.addEventListener("resize", resizeCanvas, { passive: true });
       document.addEventListener("visibilitychange", function () {
         hidden = document.hidden;
-        if (hidden) {
+        if (hidden || !ambientEnabled) {
           if (frameId) window.cancelAnimationFrame(frameId);
           frameId = 0;
         } else if (!reduceMotion) {
@@ -2702,6 +2709,24 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           draw(performance.now());
         }
       });
+
+      document.addEventListener("vsh-ambient-change", function (event) {
+        ambientEnabled = !!(event.detail && event.detail.enabled);
+        canvas.style.opacity = ambientEnabled ? ".82" : "0";
+        if (!ambientEnabled) {
+          if (frameId) window.cancelAnimationFrame(frameId);
+          frameId = 0;
+          context.clearRect(0, 0, width, height);
+          return;
+        }
+        if (!hidden) {
+          if (reduceMotion) draw(performance.now());
+          else if (!frameId) frameId = window.requestAnimationFrame(draw);
+        }
+      });
+
+      document.addEventListener("vsh-theme-change", updateCanvasPalette);
+      document.addEventListener("vsh-subject-change", updateCanvasPalette);
       resizeCanvas();
       if (!reduceMotion && !hidden) frameId = window.requestAnimationFrame(draw);
     }
@@ -3192,5 +3217,6 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
 </script>
 
   <script src="vsh-boot-experience.js?v=4"></script>
+  <script src="vsh-navigation-controller.js?v=1"></script>
 </body>
 </html>
