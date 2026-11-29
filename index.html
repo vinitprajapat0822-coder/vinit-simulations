@@ -303,7 +303,7 @@
   <link rel="stylesheet" href="vsh-boot-experience.css?v=1">
   <link rel="stylesheet" href="vsh-premium-ui.css?v=3">
   <link rel="stylesheet" href="vsh-icon-system.css?v=1">
-  <link rel="stylesheet" href="vsh-ambient-engine.css?v=1">
+  <link rel="stylesheet" href="vsh-ambient-engine.css?v=2">
 
 <style id="cat-section-styles">
 .cat-section{margin-bottom:22px;width:100%;grid-column:1/-1}
@@ -1450,7 +1450,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     .vsh-back-to-top { width: 44px; height: 44px; right: 14px; bottom: 14px; }
   }
 </style>
-<body class="catalog-locked catalog-locked" data-theme="holographic" data-appearance="evening" data-ambient="on">
+<body class="catalog-locked" data-theme="holographic" data-appearance="evening" data-ambient="on">
 <canvas id="homepage-fluid-canvas" aria-hidden="true"></canvas>
 <div id="vsh-scroll-progress" aria-hidden="true"><span></span></div>
 
@@ -2335,10 +2335,9 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         link.addEventListener("click", function () { setOpen(false); });
       });
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          setOpen(false);
-          toggle.focus();
-        }
+        if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+        setOpen(false);
+        toggle.focus();
       });
       document.addEventListener("click", function (event) {
         if (!menu.contains(event.target) && !toggle.contains(event.target)) {
