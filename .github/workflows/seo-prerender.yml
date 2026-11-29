@@ -30,6 +30,9 @@ jobs:
       - name: Generate static SEO links and sitemap
         run: node generate-static-html.js
 
+      - name: Verify generated SEO output is idempotent
+        run: node generate-static-html.js --check
+
       - name: Commit generated SEO files
         run: |
           if git diff --quiet -- index.html sitemap.xml projects/ simulations/; then
