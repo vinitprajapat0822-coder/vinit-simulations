@@ -32,7 +32,7 @@ label.row b{color:var(--text)}input[type=range]{width:100%;accent-color:var(--cy
 .actions{display:flex;gap:8px;margin-top:12px}
 .btn{border:1px solid #34425e;border-radius:12px;background:#141e33;color:var(--text);padding:11px;font-weight:750;cursor:pointer;flex:1}
 .btn.primary{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#07111b;border:0}
-canvas{display:block;width:100%;height:min(430px,54vh);background:#0a1220;border-radius:14px;border:1px solid #24314b}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0}.presets .btn{padding:7px 4px;font-size:11px}.presets .btn.active{border-color:var(--cyan);color:var(--cyan)}.scrubber-bar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(8,14,28,.65)}.scrubber-bar label{font-size:11px;color:var(--muted);white-space:nowrap}.scrubber-bar input{flex:1;min-width:0}.scrubber-bar strong{font-size:12px;color:var(--cyan);min-width:52px;text-align:right}
+canvas{display:block;width:100%;height:min(430px,54vh);background:#0a1220;border-radius:14px;border:1px solid #24314b}.scrubber-bar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(8,14,28,.65)}.scrubber-bar label{font-size:11px;color:var(--muted);white-space:nowrap}.scrubber-bar input{flex:1;min-width:0}.scrubber-bar strong{font-size:12px;color:var(--cyan);min-width:52px;text-align:right}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .result{background:rgba(8,14,28,.9);border:1px solid #2a3a58;border-radius:12px;padding:10px}
 .result span{display:block;font-size:10px;color:var(--muted)}.result strong{font-size:14px}
@@ -126,7 +126,7 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 <aside>
 <div class="panel control-panel"><div class="ph">Parameters · launch setup</div><div class="pb"><div class="control-group"><div class="control-group-title">Launch parameters</div><label class="row">Launch speed u <b id="uV">28 m/s</b></label><input type="range" id="u" min="5" max="50" step="0.5" value="28">
 <label class="row">Angle θ <b id="thV">40°</b></label><input type="range" id="th" min="5" max="90" step="1" value="40"><label class="row">Launch height h <b id="hV">0.0 m</b></label><input type="range" id="h" min="0" max="20" step="0.5" value="0"></div><div class="control-group environment-group"><div class="control-group-title">Environment</div>
-<label class="row">g <b id="gV">9.8</b></label><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8"><div class="presets" role="group" aria-label="Gravity presets"><button class="btn active" type="button" data-g="9.8">Earth 9.8</button><button class="btn" type="button" data-g="1.6">Moon 1.6</button><button class="btn" type="button" data-g="3.7">Mars 3.7</button></div><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="speedMode" type="button">1.0x</button><button class="btn" id="resetBtn">Reset</button></div>
+<label class="row">g <b id="gV">9.8</b></label><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8"><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="speedMode" type="button">1.0x</button><button class="btn" id="resetBtn">Reset</button></div>
 <div class="actions challenge-actions"><button class="btn" type="button" id="challengeBtn">Challenge Mode</button></div>
 <div class="challenge-panel" id="challengePanel" hidden>
   <p class="challenge-mission">Mission: Hit the target at 100m.</p>
@@ -246,9 +246,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     thValue.textContent = thEl.value + "°";
     gValue.textContent = Number(gEl.value).toFixed(1) + " m/s²";
     hValue.textContent = Number(hEl.value).toFixed(1) + " m";
-    document.querySelectorAll(".presets [data-g]").forEach(function (button) {
-      button.classList.toggle("active", Math.abs(Number(button.dataset.g) - Number(gEl.value)) < 0.05);
-    });
   }
 
   function updateMotionInsight(phase, title, message) {
@@ -696,7 +693,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   showVectorsInput.addEventListener("change", function () { engine.renderNow(); });
   componentsInput.addEventListener("change", function () { engine.renderNow(); });
   compareInput.addEventListener("change", function () { if (!compareInput.checked) ghostPath = null; else savePreviousPath(); engine.renderNow(); });
-  document.querySelectorAll(".presets [data-g]").forEach(function (button) { button.addEventListener("click", function () { savePreviousPath(); gEl.value = button.dataset.g; handleParameterChange(); }); });
   speedMode.addEventListener("click", function () { playbackRateIndex = (playbackRateIndex + 1) % playbackRates.length; speedMode.textContent = playbackRates[playbackRateIndex].toFixed(1) + "x"; });
   scrubber.addEventListener("input", function () { if (!hasStarted) return; engine.pause(); const p = getProjectileParameters(); const physics = ProjectilePhysics.calculate(p); simulationTime = Number(scrubber.value) / 1000 * physics.flightTime; trail = []; for (let i = 0; i <= 120; i += 1) { const point = ProjectilePhysics.positionAt(p, simulationTime * i / 120); if (point.y >= p.h - 1e-8) trail.push([point.x, point.y]); } engine.renderNow(); });
 
