@@ -549,7 +549,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       simulationTime
     );
 
-    if (position.y >= parameters.h - 1e-8) {
+    if (position.y >= -1e-8) {
       trail.push([position.x, position.y]);
     }
 
@@ -694,7 +694,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   componentsInput.addEventListener("change", function () { engine.renderNow(); });
   compareInput.addEventListener("change", function () { if (!compareInput.checked) ghostPath = null; else savePreviousPath(); engine.renderNow(); });
   speedMode.addEventListener("click", function () { playbackRateIndex = (playbackRateIndex + 1) % playbackRates.length; speedMode.textContent = playbackRates[playbackRateIndex].toFixed(1) + "x"; });
-  scrubber.addEventListener("input", function () { if (!hasStarted) return; engine.pause(); const p = getProjectileParameters(); const physics = ProjectilePhysics.calculate(p); simulationTime = Number(scrubber.value) / 1000 * physics.flightTime; trail = []; for (let i = 0; i <= 120; i += 1) { const point = ProjectilePhysics.positionAt(p, simulationTime * i / 120); if (point.y >= p.h - 1e-8) trail.push([point.x, point.y]); } engine.renderNow(); });
+  scrubber.addEventListener("input", function () { if (!hasStarted) return; engine.pause(); const p = getProjectileParameters(); const physics = ProjectilePhysics.calculate(p); simulationTime = Number(scrubber.value) / 1000 * physics.flightTime; trail = []; for (let i = 0; i <= 120; i += 1) { const point = ProjectilePhysics.positionAt(p, simulationTime * i / 120); if (point.y >= -1e-8) trail.push([point.x, point.y]); } engine.renderNow(); });
 
   function savePreviousPath() { if (!compareInput.checked) return; const p = getProjectileParameters(); const physics = ProjectilePhysics.calculate(p); const points = []; for (let i = 0; i <= 100; i += 1) { const point = ProjectilePhysics.positionAt(p, physics.flightTime * i / 100); points.push([point.x, point.y]); } ghostPath = { points: points, range: physics.range, maxHeight: physics.maxHeight, angle: Number(thEl.value) }; }
 
