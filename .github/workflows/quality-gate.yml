@@ -7,6 +7,7 @@ on:
     paths:
       - "**/*.js"
       - "**/*.html"
+      - "index.html"
       - "**/*.css"
       - "catalog.js"
       - ".github/workflows/quality-gate.yml"
@@ -16,6 +17,7 @@ on:
     paths:
       - "**/*.js"
       - "**/*.html"
+      - "index.html"
       - "**/*.css"
       - "catalog.js"
       - ".github/workflows/quality-gate.yml"
