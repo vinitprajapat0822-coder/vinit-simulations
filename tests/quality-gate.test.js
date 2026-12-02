@@ -104,6 +104,18 @@ check('homepage local script and stylesheet references exist', () => {
   }
 });
 
+check('homepage premium status badge is integrated with isolated local assets', () => {
+  assert.match(indexHtml, /components\/premium-ui\/status-badge\.css\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/status-badge\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/home-integration\.js\?v=1/);
+  assert.match(indexHtml, /data-pui-status-badge[^>]*data-state=[\"']ready[\"'][^>]*>Saved locally/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/status-badge.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/status-badge.js')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/home-integration.js')));
+  assert.doesNotMatch(indexHtml, /components\/premium-ui\/premium-ui\.css/,
+    'do not import the un-namespaced global component stylesheet on the homepage');
+});
+
 check('homepage IDs are unique', () => {
   const ids = [...indexHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
