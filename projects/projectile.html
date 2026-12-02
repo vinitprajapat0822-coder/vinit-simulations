@@ -32,7 +32,7 @@ label.row b{color:var(--text)}input[type=range]{width:100%;accent-color:var(--cy
 .actions{display:flex;gap:8px;margin-top:12px}
 .btn{border:1px solid #34425e;border-radius:12px;background:#141e33;color:var(--text);padding:11px;font-weight:750;cursor:pointer;flex:1}
 .btn.primary{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#07111b;border:0}
-canvas{display:block;width:100%;height:min(430px,54vh);background:#0a1220;border-radius:14px;border:1px solid #24314b}.scrubber-bar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(8,14,28,.65)}.scrubber-bar label{font-size:11px;color:var(--muted);white-space:nowrap}.scrubber-bar input{flex:1;min-width:0}.scrubber-bar strong{font-size:12px;color:var(--cyan);min-width:52px;text-align:right}
+canvas{display:block;width:100%;height:min(430px,54vh);background:#0a1220;border-radius:14px;border:1px solid #24314b}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .result{background:rgba(8,14,28,.9);border:1px solid #2a3a58;border-radius:12px;padding:10px}
 .result span{display:block;font-size:10px;color:var(--muted)}.result strong{font-size:14px}
@@ -125,8 +125,8 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 <div class="layout">
 <aside>
 <div class="panel control-panel"><div class="ph">Parameters · launch setup</div><div class="pb"><div class="control-group"><div class="control-group-title">Launch parameters</div><label class="row">Launch speed u <b id="uV">28 m/s</b></label><input type="range" id="u" min="5" max="50" step="0.5" value="28">
-<label class="row">Angle θ <b id="thV">40°</b></label><input type="range" id="th" min="5" max="90" step="1" value="40"><label class="row">Launch height h <b id="hV">0.0 m</b></label><input type="range" id="h" min="0" max="20" step="0.5" value="0"></div><div class="control-group environment-group"><div class="control-group-title">Environment</div>
-<label class="row">g <b id="gV">9.8</b></label><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8"><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="speedMode" type="button">1.0x</button><button class="btn" id="resetBtn">Reset</button></div>
+<label class="row">Angle θ <b id="thV">40°</b></label><input type="range" id="th" min="10" max="90" step="1" value="40"></div><div class="control-group environment-group"><div class="control-group-title">Environment</div>
+<label class="row">g <b id="gV">9.8</b></label><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8"><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div>
 <div class="actions challenge-actions"><button class="btn" type="button" id="challengeBtn">Challenge Mode</button></div>
 <div class="challenge-panel" id="challengePanel" hidden>
   <p class="challenge-mission">Mission: Hit the target at 100m.</p>
@@ -137,8 +137,6 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
   <input id="showVectors" type="checkbox" checked aria-label="Show vectors">
   <span class="vector-switch" aria-hidden="true"></span>
 </label>
-<label class="vector-toggle"><span class="vector-toggle-copy"><span>Show velocity components</span><small>Separate horizontal and vertical vectors</small></span><input id="showComponents" type="checkbox" checked><span class="vector-switch" aria-hidden="true"></span></label>
-<label class="vector-toggle"><span class="vector-toggle-copy"><span>Compare previous path</span><small>Keep the previous trajectory when changing parameters</small></span><input id="comparePath" type="checkbox"><span class="vector-switch" aria-hidden="true"></span></label>
 </div></div>
 <div class="panel"><div class="ph">What to notice</div><div class="pb explain"><div class="tip">Range is maximum near 45° (flat ground, no air). Complementary angles (30° and 60°) give the same range but different flight times and max heights.</div>
 <ul>
@@ -158,7 +156,6 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
     <small>Adjust the launch parameters after entering the lab.</small>
   </div>
 </div>
-<div class="scrubber-bar"><label for="timeScrubber">Timeline</label><input id="timeScrubber" type="range" min="0" max="1000" value="0"><strong id="scrubberTime">0.00 s</strong></div>
 </div></div>
 <div class="panel"><div class="ph">Step-by-step physics insight</div><div class="pb">
   <div class="motion-insight" id="motionInsight" data-phase="ascending" role="status" aria-live="polite">
@@ -192,13 +189,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   const uEl = document.getElementById("u");
   const thEl = document.getElementById("th");
   const gEl = document.getElementById("g");
-  const hEl = document.getElementById("h");
-  const hValue = document.getElementById("hV");
-  const scrubber = document.getElementById("timeScrubber");
-  const scrubberTime = document.getElementById("scrubberTime");
-  const speedMode = document.getElementById("speedMode");
-  const componentsInput = document.getElementById("showComponents");
-  const compareInput = document.getElementById("comparePath");
   const uValue = document.getElementById("uV");
   const thValue = document.getElementById("thV");
   const gValue = document.getElementById("gV");
@@ -215,9 +205,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   const motionInsightTitle = document.getElementById("motionInsightTitle");
   const motionInsightText = document.getElementById("motionInsightText");
   const targetRange = 100;
-  const playbackRates = [1, 0.5, 1.5];
-  let playbackRateIndex = 0;
-  let ghostPath = null;
 
   if (!window.ProjectilePhysics ||
       !window.CanvasManager ||
@@ -236,7 +223,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     return {
       u: Number(uEl.value),
       theta: Number(thEl.value) * Math.PI / 180,
-      h: Number(hEl.value),
+      h: 0,
       g: Number(gEl.value)
     };
   }
@@ -244,8 +231,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   function syncControls() {
     uValue.textContent = uEl.value + " m/s";
     thValue.textContent = thEl.value + "°";
-    gValue.textContent = Number(gEl.value).toFixed(1) + " m/s²";
-    hValue.textContent = Number(hEl.value).toFixed(1) + " m";
+    gValue.textContent = gEl.value;
   }
 
   function updateMotionInsight(phase, title, message) {
@@ -301,10 +287,10 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 
   function world(physics, width, height) {
     const padding = 48;
-    let maxRange = challengeActive ? Math.max(physics.range, targetRange) : physics.range;
-    let maxHeight = physics.maxHeight;
-    if (compareInput.checked && ghostPath) { maxRange = Math.max(maxRange, ghostPath.range); maxHeight = Math.max(maxHeight, ghostPath.maxHeight); }
-    maxHeight = Math.max(maxHeight, 1);
+    const maxRange = challengeActive
+      ? Math.max(physics.range, targetRange)
+      : physics.range;
+    const maxHeight = Math.max(physics.maxHeight, 1);
     const scaleX = (width - 2 * padding) /
       Math.max(maxRange * 1.15, 1);
     const scaleY = (height - 2 * padding) /
@@ -344,13 +330,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 
     context.fillStyle = gradient;
     context.fillRect(0, 0, width, height);
-
-    // Dynamic coordinate grid with numeric ticks.
-    const stepX = niceStep((width - 2 * mapping.padding) / mapping.scale, 7);
-    const stepY = niceStep((height - 2 * mapping.padding) / mapping.scale, 5);
-    context.strokeStyle = "rgba(155,180,220,.11)"; context.fillStyle = "rgba(155,168,197,.8)"; context.font = "10px system-ui";
-    for (let x = stepX; x < (width - 2 * mapping.padding) / mapping.scale; x += stepX) { const px = mapping.X(x); context.beginPath(); context.moveTo(px, 16); context.lineTo(px, height - mapping.padding); context.stroke(); context.fillText(x.toFixed(0), px - 6, height - mapping.padding + 14); }
-    for (let y = stepY; y < (height - 2 * mapping.padding) / mapping.scale; y += stepY) { const py = mapping.Y(y); context.beginPath(); context.moveTo(mapping.padding, py); context.lineTo(width - 16, py); context.stroke(); context.fillText(y.toFixed(0), 8, py + 3); }
 
     // Ground line.
     context.strokeStyle = "#1e293b";
@@ -394,14 +373,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       context.restore();
     }
 
-    // Previous trajectory overlay.
-    if (compareInput.checked && ghostPath) {
-      context.save(); context.beginPath();
-      ghostPath.points.forEach(function (point, index) { const x = mapping.X(point[0]), y = mapping.Y(point[1]); if (index === 0) context.moveTo(x, y); else context.lineTo(x, y); });
-      context.setLineDash([6, 4]); context.strokeStyle = "rgba(251,191,36,.75)"; context.lineWidth = 2; context.stroke(); context.setLineDash([]);
-      context.fillStyle = "#fbbf24"; context.font = "10px system-ui"; context.fillText("Previous " + ghostPath.angle + "° · R " + ghostPath.range.toFixed(1) + "m", mapping.padding + 8, 16); context.restore();
-    }
-
     // Ideal trajectory is calculated by the shared physics core.
     context.strokeStyle = "rgba(148,163,184,.35)";
     context.setLineDash([4, 4]);
@@ -414,7 +385,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
         sampleTime
       );
       const x = mapping.X(position.x);
-      const y = mapping.Y(position.y);
+      const y = mapping.Y(position.y - parameters.h);
 
       if (index === 0) context.moveTo(x, y);
       else context.lineTo(x, y);
@@ -422,10 +393,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 
     context.stroke();
     context.setLineDash([]);
-
-    // Apex marker and height guide.
-    const apexX = mapping.X(physics.ux * physics.timeToPeak), apexY = mapping.Y(physics.maxHeight);
-    context.save(); context.setLineDash([3, 3]); context.strokeStyle = "rgba(124,240,189,.55)"; context.beginPath(); context.moveTo(apexX, apexY); context.lineTo(apexX, height - mapping.padding); context.stroke(); context.setLineDash([]); context.fillStyle = "#7cf0bd"; context.beginPath(); context.arc(apexX, apexY, 4, 0, Math.PI * 2); context.fill(); context.font = "10px system-ui"; context.fillText("H " + physics.maxHeight.toFixed(1) + "m", Math.min(width - 70, apexX + 6), Math.max(12, apexY - 8)); context.restore();
 
     // Live trail.
     context.strokeStyle = "#63e6ff";
@@ -446,7 +413,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     const currentTime = Math.min(simulationTime, physics.flightTime);
     const position = ProjectilePhysics.positionAt(parameters, currentTime);
     const velocity = ProjectilePhysics.velocityAt(parameters, currentTime);
-    const visibleHeight = Math.max(0, position.y);
+    const visibleHeight = Math.max(0, position.y - parameters.h);
     const pointX = mapping.X(position.x);
     const pointY = mapping.Y(visibleHeight);
 
@@ -464,10 +431,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       const velocityColor = styles.getPropertyValue("--cyan").trim() || "#62e7ff";
       const gravityColor = styles.getPropertyValue("--purple").trim() || "#a78bfa";
       const velocityLength = Math.max(34, Math.min(88, velocity.speed * 2.1));
-      if (componentsInput.checked) {
-        drawVectorArrow(context, pointX, pointY, velocity.vx, 0, velocityColor, "vₓ", velocityLength * Math.abs(velocity.vx) / Math.max(velocity.speed, 0.001), width, height);
-        drawVectorArrow(context, pointX, pointY, 0, -velocity.vy, "#7cf0bd", "vᵧ", velocityLength * Math.abs(velocity.vy) / Math.max(velocity.speed, 0.001), width, height);
-      }
       drawVectorArrow(context, pointX, pointY, velocity.vx, -velocity.vy, velocityColor, "Velocity", velocityLength, width, height);
       drawVectorArrow(context, pointX + 9, pointY + 8, 0, 1, gravityColor, "g", 58, width, height);
     }
@@ -476,18 +439,18 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if (showVectorsInput.checked && currentTime < 0.05) {
       context.strokeStyle = "rgba(167,139,250,.8)";
       context.beginPath();
-      context.moveTo(mapping.X(0), mapping.Y(parameters.h));
+      context.moveTo(mapping.X(0), mapping.Y(0));
       context.lineTo(
         mapping.X(0) + physics.ux * 1.1,
-        mapping.Y(parameters.h)
+        mapping.Y(0)
       );
       context.stroke();
 
       context.beginPath();
-      context.moveTo(mapping.X(0), mapping.Y(parameters.h));
+      context.moveTo(mapping.X(0), mapping.Y(0));
       context.lineTo(
         mapping.X(0),
-        mapping.Y(parameters.h) - physics.uy * 1.1
+        mapping.Y(0) - physics.uy * 1.1
       );
       context.stroke();
     }
@@ -512,21 +475,16 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     context.fillText(
       "H",
       8,
-      mapping.Y(physics.maxHeight) + 4
+      mapping.Y(physics.maxHeight - parameters.h) + 4
     );
 
-    const elapsed = Math.min(simulationTime, physics.flightTime);
-    scrubber.value = physics.flightTime > 0 ? String(Math.round(elapsed / physics.flightTime * 1000)) : "0";
-    scrubberTime.textContent = elapsed.toFixed(2) + " s";
     resultPanel.innerHTML =
-      '<div class="result"><span>Elapsed time</span><strong>' + elapsed.toFixed(2) + " s</strong></div>" +
-      '<div class="result"><span>Position (x, y)</span><strong>' + position.x.toFixed(1) + ", " + Math.max(0, position.y).toFixed(1) + " m</strong></div>" +
       '<div class="result"><span>Time of flight</span><strong>' +
       physics.flightTime.toFixed(2) + " s</strong></div>" +
       '<div class="result"><span>Range R</span><strong>' +
       physics.range.toFixed(2) + " m</strong></div>" +
-      '<div class="result"><span>Max height from ground</span><strong>' +
-      physics.maxHeight.toFixed(2) + " m</strong></div>" +
+      '<div class="result"><span>Max height H</span><strong>' +
+      (physics.maxHeight - parameters.h).toFixed(2) + " m</strong></div>" +
       '<div class="result"><span>v_x (const)</span><strong>' +
       velocity.vx.toFixed(2) + " m/s</strong></div>" +
       '<div class="result"><span>v_y now</span><strong>' +
@@ -540,7 +498,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     const physics = ProjectilePhysics.calculate(parameters);
 
     simulationTime = Math.min(
-      simulationTime + deltaTime * playbackRates[playbackRateIndex],
+      simulationTime + deltaTime,
       physics.flightTime
     );
 
@@ -549,8 +507,8 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       simulationTime
     );
 
-    if (position.y >= -1e-8) {
-      trail.push([position.x, position.y]);
+    if (position.y >= parameters.h - 1e-8) {
+      trail.push([position.x, position.y - parameters.h]);
     }
 
     if (simulationTime >= physics.flightTime) {
@@ -669,8 +627,6 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     engine.reset();
   });
 
-  function niceStep(maxValue, targetTicks) { if (!Number.isFinite(maxValue) || maxValue <= 0) return 1; const rough = maxValue / targetTicks; const power = Math.pow(10, Math.floor(Math.log10(rough))); const normalized = rough / power; return (normalized > 5 ? 10 : normalized > 2 ? 5 : normalized > 1 ? 2 : 1) * power; }
-
   function handleParameterChange() {
     syncControls();
 
@@ -682,21 +638,12 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     engine.renderNow();
   }
 
-  uEl.addEventListener("pointerdown", savePreviousPath);
-  thEl.addEventListener("pointerdown", savePreviousPath);
-  gEl.addEventListener("pointerdown", savePreviousPath);
-  hEl.addEventListener("pointerdown", savePreviousPath);
   uEl.addEventListener("input", handleParameterChange);
   thEl.addEventListener("input", handleParameterChange);
   gEl.addEventListener("input", handleParameterChange);
-  hEl.addEventListener("input", handleParameterChange);
-  showVectorsInput.addEventListener("change", function () { engine.renderNow(); });
-  componentsInput.addEventListener("change", function () { engine.renderNow(); });
-  compareInput.addEventListener("change", function () { if (!compareInput.checked) ghostPath = null; else savePreviousPath(); engine.renderNow(); });
-  speedMode.addEventListener("click", function () { playbackRateIndex = (playbackRateIndex + 1) % playbackRates.length; speedMode.textContent = playbackRates[playbackRateIndex].toFixed(1) + "x"; });
-  scrubber.addEventListener("input", function () { if (!hasStarted) return; engine.pause(); const p = getProjectileParameters(); const physics = ProjectilePhysics.calculate(p); simulationTime = Number(scrubber.value) / 1000 * physics.flightTime; trail = []; for (let i = 0; i <= 120; i += 1) { const point = ProjectilePhysics.positionAt(p, simulationTime * i / 120); if (point.y >= -1e-8) trail.push([point.x, point.y]); } engine.renderNow(); });
-
-  function savePreviousPath() { if (!compareInput.checked) return; const p = getProjectileParameters(); const physics = ProjectilePhysics.calculate(p); const points = []; for (let i = 0; i <= 100; i += 1) { const point = ProjectilePhysics.positionAt(p, physics.flightTime * i / 100); points.push([point.x, point.y]); } ghostPath = { points: points, range: physics.range, maxHeight: physics.maxHeight, angle: Number(thEl.value) }; }
+  showVectorsInput.addEventListener("change", function () {
+    engine.renderNow();
+  });
 
   window.addEventListener("pagehide", function () {
     engine.destroy();
