@@ -302,6 +302,7 @@
   <link rel="stylesheet" href="sim-ui.css?v=3">
   <link rel="stylesheet" href="vsh-boot-experience.css?v=1">
   <link rel="stylesheet" href="vsh-premium-ui.css?v=3">
+  <link rel="stylesheet" href="components/premium-ui/status-badge.css?v=1">
   <link rel="stylesheet" href="vsh-icon-system.css?v=1">
   <link rel="stylesheet" href="vsh-ambient-engine.css?v=2">
 
@@ -1602,7 +1603,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
               <span class="dashboard-kicker">YOUR MASTERY</span>
               <h3>Mastery Ring</h3>
             </div>
-            <span class="dashboard-live-dot" aria-label="Progress synced"></span>
+            <span data-pui-status-badge data-state="ready">Saved locally</span>
           </div>
           <div class="mastery-content">
             <div class="mastery-ring-wrap">
@@ -3304,6 +3305,8 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="vsh-boot-experience.js?v=4"></script>
   <script src="vsh-navigation-controller.js?v=1"></script>
   <script src="vsh-icon-system.js?v=1"></script>
+  <script src="components/premium-ui/status-badge.js?v=1"></script>
+  <script src="components/premium-ui/home-integration.js?v=1"></script>
   <script src="vsh-ambient-engine.js?v=1"></script>
 </body>
 </html>
