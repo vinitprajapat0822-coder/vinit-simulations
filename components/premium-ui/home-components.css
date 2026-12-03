@@ -79,6 +79,42 @@
   gap: 10px;
   min-width: 0;
 }
+
+/* Keep the quiz letter tile styled like the original direct-child span. */
+.quiz-option.pui-success-state-button > .pui-success-state-button__label {
+  width: auto;
+  height: auto;
+  flex: 1 1 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.quiz-option.pui-success-state-button .pui-success-state-button__label > span:first-child {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  place-items: center;
+  border: 1px solid rgba(var(--vsh-cyan-rgb), .18);
+  border-radius: 8px;
+  background: rgba(var(--vsh-cyan-rgb), .07);
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 900;
+}
+.quiz-option.pui-success-state-button > .pui-success-state-button__mark {
+  width: 0;
+  height: 1.1em;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
 .quiz-option.pui-success-state-button .pui-success-state-button__mark {
   display: inline-grid;
   flex: 0 0 auto;
