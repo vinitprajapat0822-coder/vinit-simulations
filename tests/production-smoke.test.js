@@ -66,7 +66,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     let response = null;
     let unlocked = false;
 
-    // The workflow runs after a successful Pages deployment. Allow for CDN propagation
+    // Wait until this push's homepage build marker is live. Allow for CDN propagation
     // and retry catalogue readiness without failing on the first transient timeout.
     for (let attempt = 0; attempt < 18; attempt++) {
       response = await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
