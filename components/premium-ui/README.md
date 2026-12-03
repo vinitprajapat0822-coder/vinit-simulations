@@ -1,32 +1,33 @@
 # VSH Premium UI Components
 
-This folder contains framework-free JavaScript component controllers and their isolated styles for Vinit Simulation Hub.
+Framework-free UI controllers for Vinit Simulation Hub. This folder intentionally avoids adding React or a build step to the existing vanilla HTML/CSS/JavaScript application.
 
-## Integration rules
+## Integration status
 
-- Keep the VSH vanilla HTML/CSS/JavaScript architecture; do not introduce React solely to use a component.
-- Load only the component JavaScript required by a page.
-- Prefer component-scoped CSS. Do not import `premium-ui.css` globally until its `:root` tokens are namespaced; it currently defines generic variables such as `--cyan` and can override VSH theme tokens.
-- Initialize only elements explicitly marked with the relevant `data-pui-*` attribute.
-- Preserve existing simulation IDs, event handlers, physics code and shared runtime files.
-- Check reduced-motion behaviour, keyboard focus, mobile interaction and local asset references before integrating.
-- Third-party snippets must be reviewed and adapted; do not paste unreviewed scripts directly into production.
-
-## Existing controllers
-
-| Controller | Purpose | Integration status |
+| Component | Homepage / lab integration | Behaviour |
 |---|---|---|
-| `StatusBadge` | Accessible ready/calculating/success/error status | Homepage integration started |
-| `FocusGlowInput` | Focus treatment for input and textarea | Pending |
-| `GlassSimulationCard` | Glass panel styling and header/body/footer slots | Pending |
-| `AdvancedParameterSlider` | Range slider fill, value tooltip and output binding | Pending review |
-| `MagneticGlowButton` | Hover glow, optional magnetic movement and ripple | Pending review |
-| `ThinkingState` | Accessible loading/thinking indicator | Pending review |
-| `SuccessStateButton` | Temporary success feedback for buttons | Pending review |
-| `HoldToConfirmButton` | Press-and-hold confirmation | Pending security/interaction fix |
+| StatusBadge | Learning Dashboard | Accessible Ready / Calculating / Success / Error status |
+| FocusGlowInput | Activity Catalog search | Theme-aware focus ring and input feedback |
+| GlassSimulationCard | Learning Dashboard cards | Subtle glass surface and hover treatment |
+| AdvancedParameterSlider | Projectile Motion Lab | Numeric tooltip, filled track and synced value label |
+| MagneticGlowButton | Dynamic catalog category and View More buttons | Desktop hover magnetism and pointer ripple; disabled on touch/reduced-motion |
+| ThinkingState | Experience theme switching and Projectile Motion startup | Accessible loading state with reduced-motion support |
+| SuccessStateButton | Daily Quiz correct answer | Temporary success feedback while preserving original child nodes |
+| HoldToConfirmButton | Ambient settings reset | Requires a 1.1-second pointer or keyboard hold; ordinary click is not a confirmation path |
 
-## Status badge
+## Files
 
-The homepage loads `status-badge.css`, `status-badge.js` and `home-integration.js`. Add `data-pui-status-badge` to an element and supply a valid `data-state` (`ready`, `calculating`, `success`, or `error`). Existing text content is preserved as the visible label.
+- Each controller is a standalone browser script under `components/premium-ui/`.
+- `home-components.css` and `lab-components.css` contain scoped styles. They do not import the generic `premium-ui.css`.
+- `home-integration.js` initializes homepage elements, including dynamically-created filter controls.
+- `lab-integration.js` initializes explicitly marked Projectile Motion sliders and the startup thinking indicator.
+- `README.md` documents the integration contract.
 
-No external package, build step or network request is required.
+## Safety and maintenance rules
+
+- Keep the VSH vanilla architecture; do not add React solely to consume a component.
+- Do not load `premium-ui.css` globally: it defines generic root variables such as `--cyan` that can override VSH theme tokens.
+- Preserve simulation physics, existing event handlers, DOM IDs and storage keys.
+- Components must be explicitly initialized and provide teardown where they attach listeners or observers.
+- Respect reduced-motion preferences and mobile touch behaviour.
+- Inspect third-party registry code and its licence before importing any external component.

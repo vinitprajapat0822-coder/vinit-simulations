@@ -1,0 +1,88 @@
+/* Scoped Premium UI styles for vanilla VSH simulation controls. */
+.pui-slider-shell.pui-slider {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding-top: 22px;
+}
+.pui-slider-shell.pui-slider input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--cyan);
+  touch-action: pan-y;
+}
+.pui-slider-shell .pui-slider__tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  min-width: 48px;
+  padding: .2rem .45rem;
+  border: 1px solid rgba(98,231,255,.38);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(5,15,29,.95);
+  box-shadow: 0 0 14px rgba(98,231,255,.16);
+  font: 700 10px/1.4 system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.pui-slider-shell .pui-slider__tooltip[hidden] { display: none; }
+
+#simulation-thinking-state.pui-thinking-state {
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+  background: rgba(5,11,24,.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  pointer-events: none;
+}
+#simulation-thinking-state[hidden] { display: none !important; }
+#simulation-thinking-state.pui-thinking-state--overlay {
+  position: absolute;
+  inset: 12px;
+}
+#simulation-thinking-state .pui-thinking-state__ring {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(98,231,255,.2);
+  border-top-color: var(--cyan);
+  border-right-color: var(--purple);
+  border-radius: 50%;
+  animation: pui-lab-spin .9s linear infinite;
+}
+#simulation-thinking-state .pui-thinking-state__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+#simulation-thinking-state .pui-thinking-state__dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: pui-lab-pulse .9s ease-in-out infinite;
+}
+#simulation-thinking-state .pui-thinking-state__dots span:nth-child(2) { animation-delay: .12s; }
+#simulation-thinking-state .pui-thinking-state__dots span:nth-child(3) { animation-delay: .24s; }
+@keyframes pui-lab-spin { to { transform: rotate(360deg); } }
+@keyframes pui-lab-pulse {
+  50% { opacity: .35; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #simulation-thinking-state .pui-thinking-state__ring,
+  #simulation-thinking-state .pui-thinking-state__dots span { animation: none !important; }
+}

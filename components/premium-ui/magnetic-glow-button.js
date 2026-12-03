@@ -22,8 +22,9 @@
   }
   MagneticGlowButton.prototype._onMove = function (event) {
     var rect = this.element.getBoundingClientRect();
-    var x = (event.clientX - rect.left) / rect.width;
-    var y = (event.clientY - rect.top) / rect.height;
+    if (!rect.width || !rect.height) return;
+    var x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
     var dx = (x - 0.5) * (this.options.strength || 7);
     var dy = (y - 0.5) * (this.options.strength || 7);
     this.element.style.setProperty("--pui-button-x", dx.toFixed(2) + "px");
@@ -38,6 +39,7 @@
   MagneticGlowButton.prototype._onDown = function (event) {
     if (reducedMotion || this.element.disabled || this.element.getAttribute("aria-busy") === "true") return;
     var rect = this.element.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     var ripple = global.document.createElement("span");
     ripple.className = "pui-ripple";
     ripple.setAttribute("aria-hidden", "true");

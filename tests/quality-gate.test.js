@@ -116,6 +116,49 @@ check('homepage premium status badge is integrated with isolated local assets', 
     'do not import the un-namespaced global component stylesheet on the homepage');
 });
 
+check('all eight Premium UI components are integrated into the intended VSH surfaces', () => {
+  assert.match(indexHtml, /components\/premium-ui\/home-components\.css\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/focus-glow-input\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/glass-simulation-card\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/magnetic-glow-button\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/thinking-state\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/success-state-button\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/hold-to-confirm-button\.js\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/index\.js\?v=1/);
+  assert.match(indexHtml, /id="search"[^>]*type="search"/);
+  assert.match(indexHtml, /id="experience-loading-state"/);
+  assert.match(indexHtml, /id="ambient-reset-defaults"[^>]*aria-describedby="ambient-reset-help"/);
+  assert.match(indexHtml, /class="dashboard-card mastery-card"/);
+  assert.match(indexHtml, /id="daily-quiz-options"/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/home-components.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/home-integration.js')));
+});
+
+check('Projectile Motion uses the Premium UI slider and startup thinking integrations', () => {
+  const projectile = fs.readFileSync(path.join(ROOT, 'projects/projectile.html'), 'utf8');
+  assert.match(projectile, /lab-components\.css\?v=1/);
+  assert.match(projectile, /advanced-parameter-slider\.js\?v=1/);
+  assert.match(projectile, /lab-integration\.js\?v=1/);
+  assert.equal((projectile.match(/data-pui-slider/g) || []).length, 3);
+  assert.match(projectile, /id="simulation-thinking-state"/);
+  assert.match(projectile, /vsh-simulation-ready/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/lab-components.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/lab-integration.js')));
+});
+
+check('hold confirmation is required for ambient reset and success feedback preserves child nodes', () => {
+  const ambientSource = fs.readFileSync(path.join(ROOT, 'vsh-ambient-engine.js'), 'utf8');
+  const holdSource = fs.readFileSync(path.join(ROOT, 'components/premium-ui/hold-to-confirm-button.js'), 'utf8');
+  const successSource = fs.readFileSync(path.join(ROOT, 'components/premium-ui/success-state-button.js'), 'utf8');
+  assert.match(ambientSource, /resetButton\.addEventListener\("holdconfirm"/);
+  assert.doesNotMatch(ambientSource, /resetButton\.addEventListener\("click"/);
+  assert.match(holdSource, /stopImmediatePropagation/);
+  assert.match(holdSource, /dispatchEvent\(new global\.CustomEvent\("holdconfirm"/);
+  assert.match(successSource, /originalChildren/);
+  assert.match(successSource, /replaceChildren/);
+  assert.doesNotMatch(successSource, /element\.innerHTML\s*=/);
+});
+
 check('homepage IDs are unique', () => {
   const ids = [...indexHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);

@@ -117,6 +117,7 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 .motion-insight-text{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 
 </style>
+<link rel="stylesheet" href="../components/premium-ui/lab-components.css?v=1">
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>KINEMATICS</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
@@ -124,9 +125,9 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 <section class="hero"><div class="eyebrow">PROJECTILE</div><h1>Projectile Motion Laboratory</h1><p class="lead">Launch a projectile under constant gravity. Horizontal velocity stays constant; vertical motion is uniformly accelerated. Compare the dashed ideal path with the live trail and velocity vector.</p></section>
 <div class="layout">
 <aside>
-<div class="panel control-panel"><div class="ph">Parameters · launch setup</div><div class="pb"><div class="control-group"><div class="control-group-title">Launch parameters</div><label class="row">Launch speed u <b id="uV">28 m/s</b></label><input type="range" id="u" min="5" max="50" step="0.5" value="28">
-<label class="row">Angle θ <b id="thV">40°</b></label><input type="range" id="th" min="10" max="90" step="1" value="40"></div><div class="control-group environment-group"><div class="control-group-title">Environment</div>
-<label class="row">g <b id="gV">9.8</b></label><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8"><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div>
+<div class="panel control-panel"><div class="ph">Parameters · launch setup</div><div class="pb"><div class="control-group"><div class="control-group-title">Launch parameters</div><label class="row">Launch speed u <b id="uV">28 m/s</b></label><div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="5" max="50" step="0.5" value="28" data-value-output="#uV"></div>
+<label class="row">Angle θ <b id="thV">40°</b></label><div class="pui-slider-shell" data-pui-slider><input type="range" id="th" min="10" max="90" step="1" value="40" data-value-output="#thV"></div></div><div class="control-group environment-group"><div class="control-group-title">Environment</div>
+<label class="row">g <b id="gV">9.8</b></label><div class="pui-slider-shell" data-pui-slider><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8" data-value-output="#gV"></div><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div>
 <div class="actions challenge-actions"><button class="btn" type="button" id="challengeBtn">Challenge Mode</button></div>
 <div class="challenge-panel" id="challengePanel" hidden>
   <p class="challenge-mission">Mission: Hit the target at 100m.</p>
@@ -156,6 +157,9 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
     <small>Adjust the launch parameters after entering the lab.</small>
   </div>
 </div>
+<div class="pui-thinking-state pui-thinking-state--overlay" id="simulation-thinking-state" hidden>
+  <span data-thinking-text>Preparing simulation…</span>
+</div>
 </div></div>
 <div class="panel"><div class="ph">Step-by-step physics insight</div><div class="pb">
   <div class="motion-insight" id="motionInsight" data-phase="ascending" role="status" aria-live="polite">
@@ -181,6 +185,9 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 <script src="../physics-core.js"></script>
 <script src="../core/CanvasManager.js"></script>
 <script src="../core/SimulationEngine.js"></script>
+<script src="../components/premium-ui/advanced-parameter-slider.js?v=1"></script>
+<script src="../components/premium-ui/thinking-state.js?v=1"></script>
+<script src="../components/premium-ui/lab-integration.js?v=1"></script>
 <script>
 (function () {
   "use strict";
@@ -214,6 +221,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 
   let challengeActive = false;
   let hasStarted = false;
+  let firstFrameAfterStart = false;
   let simulationTime = 0;
   let trail = [];
   let engine = null;
@@ -491,6 +499,11 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       velocity.vy.toFixed(2) + " m/s</strong></div>" +
       '<div class="result"><span>speed now</span><strong>' +
       velocity.speed.toFixed(2) + " m/s</strong></div>";
+
+    if (hasStarted && !firstFrameAfterStart) {
+      firstFrameAfterStart = true;
+      document.dispatchEvent(new CustomEvent("vsh-simulation-ready"));
+    }
   }
 
   function updateSimulation(deltaTime) {
@@ -590,7 +603,9 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     startScreen.setAttribute("aria-hidden", "true");
     startButton.setAttribute("tabindex", "-1");
 
-    // The first animation frame is scheduled only after this user action.
+    // Show a brief accessible preparation state until the first live frame renders.
+    firstFrameAfterStart = false;
+    if (window.VSHProjectilePremiumUI) window.VSHProjectilePremiumUI.showPreparing();
     engine.start();
   });
 

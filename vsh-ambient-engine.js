@@ -188,7 +188,7 @@
   });
 
   if (resetButton) {
-    resetButton.addEventListener("click", function () {
+    resetButton.addEventListener("holdconfirm", function () {
       settings = Object.assign({}, defaults);
       adaptiveReason = "";
       recentLongTasks = [];

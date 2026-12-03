@@ -303,6 +303,7 @@
   <link rel="stylesheet" href="vsh-boot-experience.css?v=1">
   <link rel="stylesheet" href="vsh-premium-ui.css?v=3">
   <link rel="stylesheet" href="components/premium-ui/status-badge.css?v=1">
+  <link rel="stylesheet" href="components/premium-ui/home-components.css?v=1">
   <link rel="stylesheet" href="vsh-icon-system.css?v=1">
   <link rel="stylesheet" href="vsh-ambient-engine.css?v=2">
 
@@ -1566,7 +1567,8 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         </label>
         <p class="ambient-settings-note" id="ambient-motion-status" aria-live="polite">System motion preference is respected. Animations pause when this tab is hidden.</p>
         <p class="ambient-settings-note" id="ambient-performance-status" aria-live="polite">Performance: checking device…</p>
-        <button class="ambient-reset-button" id="ambient-reset-defaults" type="button">Reset settings to defaults</button>
+        <p class="ambient-settings-note" id="ambient-reset-help">Press and hold for 1.1 seconds to restore the default visual settings.</p>
+        <button class="ambient-reset-button" id="ambient-reset-defaults" type="button" aria-describedby="ambient-reset-help">Hold to reset settings to defaults</button>
       </div>
     </details>
   </div>
@@ -1699,6 +1701,9 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     <section class="section container" id="experience-deck" aria-label="Interactive interface experience">
       <div class="exp-shell">
         <div id="experience-stage"></div>
+        <div class="pui-thinking-state pui-thinking-state--overlay" id="experience-loading-state" hidden>
+          <span data-thinking-text>Updating interactive experience…</span>
+        </div>
       </div>
     </section>
 
@@ -3305,8 +3310,16 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="vsh-boot-experience.js?v=4"></script>
   <script src="vsh-navigation-controller.js?v=1"></script>
   <script src="vsh-icon-system.js?v=1"></script>
-  <script src="components/premium-ui/status-badge.js?v=1"></script>
-  <script src="components/premium-ui/home-integration.js?v=1"></script>
   <script src="vsh-ambient-engine.js?v=1"></script>
+  <script src="components/premium-ui/status-badge.js?v=1"></script>
+  <script src="components/premium-ui/focus-glow-input.js?v=1"></script>
+  <script src="components/premium-ui/glass-simulation-card.js?v=1"></script>
+  <script src="components/premium-ui/advanced-parameter-slider.js?v=1"></script>
+  <script src="components/premium-ui/magnetic-glow-button.js?v=1"></script>
+  <script src="components/premium-ui/thinking-state.js?v=1"></script>
+  <script src="components/premium-ui/success-state-button.js?v=1"></script>
+  <script src="components/premium-ui/hold-to-confirm-button.js?v=1"></script>
+  <script src="components/premium-ui/index.js?v=1"></script>
+  <script src="components/premium-ui/home-integration.js?v=2"></script>
 </body>
 </html>

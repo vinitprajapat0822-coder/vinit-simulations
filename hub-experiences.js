@@ -370,6 +370,7 @@ function holographic() {
 
   function render() {
     var theme = picker.value;
+    document.dispatchEvent(new CustomEvent("vsh-experience-render-start"));
     if (activeExperienceCleanup) {
       activeExperienceCleanup();
       activeExperienceCleanup = null;
@@ -384,6 +385,8 @@ function holographic() {
     } catch (err) {
       stage.innerHTML = '<div style="padding:20px;color:#f88">Render error: ' +
         esc(String(err && err.message ? err.message : err)) + "</div>";
+    } finally {
+      document.dispatchEvent(new CustomEvent("vsh-experience-render-end"));
     }
   }
 
