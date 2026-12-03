@@ -75,7 +75,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
       try {
         await page.waitForFunction(() =>
-          typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
+          typeof CATALOG !== 'undefined' &&
+          Array.isArray(CATALOG) &&
+          CATALOG.length > 0 &&
+          !!document.querySelector('link[href*="home-components.css?v=2"]'),
           null,
           { timeout: 8000 }
         );
