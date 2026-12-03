@@ -226,6 +226,20 @@ async function checkProjectile(browser) {
     });
     assert.ok(response && response.status() === 200, 'Projectile page did not return HTTP 200');
     await page.waitForSelector('#c', { state: 'visible', timeout: 20000 });
+
+    // On mobile the shared VSH lab theme moves the control panel into a
+    // collapsed bottom dock. Open it before asserting the native sliders are visible.
+    const dockToggle = page.locator('#vsh-control-dock-toggle');
+    if (await dockToggle.count() && await dockToggle.isVisible()) {
+      if (await dockToggle.getAttribute('aria-expanded') !== 'true') {
+        await dockToggle.click();
+      }
+      await page.waitForFunction(() => {
+        const dock = document.getElementById('vsh-control-dock');
+        return !!dock && dock.classList.contains('is-open');
+      }, null, { timeout: 10000 });
+    }
+
     for (const selector of ['#u', '#th', '#g', '#playBtn', '#resetBtn']) {
       await page.waitForSelector(selector, { state: 'visible', timeout: 10000 });
     }
