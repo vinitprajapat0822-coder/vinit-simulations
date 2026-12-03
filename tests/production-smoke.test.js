@@ -66,22 +66,28 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     let response = null;
     let unlocked = false;
 
-    // Pages deployment can finish shortly after the push workflow starts.
-    // Retry until the newest homepage build exposes the public Activity Catalog.
+    // The workflow runs after a successful Pages deployment. Allow for CDN propagation
+    // and retry catalogue readiness without failing on the first transient timeout.
     for (let attempt = 0; attempt < 18; attempt++) {
       response = await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
       assert.ok(response && response.status() >= 200 && response.status() < 400,
         'homepage returned an unsuccessful HTTP response');
 
-      await page.waitForFunction(() =>
-        typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
-        null,
-        { timeout: 25000 }
-      );
+      try {
+        await page.waitForFunction(() =>
+          typeof CATALOG !== 'undefined' && Array.isArray(CATALOG) && CATALOG.length > 0,
+          null,
+          { timeout: 8000 }
+        );
+      } catch (error) {
+        if (attempt === 17) throw error;
+        await page.waitForTimeout(2500);
+        continue;
+      }
 
       unlocked = await page.evaluate(() => !document.body.classList.contains('catalog-locked'));
       if (unlocked) break;
-      await page.waitForTimeout(5000);
+      if (attempt < 17) await page.waitForTimeout(2500);
     }
 
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
