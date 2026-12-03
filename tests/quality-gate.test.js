@@ -117,7 +117,7 @@ check('homepage premium status badge is integrated with isolated local assets', 
 });
 
 check('all eight Premium UI components are integrated into the intended VSH surfaces', () => {
-  assert.match(indexHtml, /components\/premium-ui\/home-components\.css\?v=1/);
+  assert.match(indexHtml, /components\/premium-ui\/home-components\.css\?v=2/);
   assert.match(indexHtml, /components\/premium-ui\/focus-glow-input\.js\?v=1/);
   assert.match(indexHtml, /components\/premium-ui\/glass-simulation-card\.js\?v=1/);
   assert.match(indexHtml, /components\/premium-ui\/magnetic-glow-button\.js\?v=1/);
