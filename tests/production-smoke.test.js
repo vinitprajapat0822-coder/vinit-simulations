@@ -79,8 +79,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=1"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=1"]'),
+          !!document.querySelector('link[href*="vsh-app-shell.css?v=2"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=2"]'),
+          !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]'),
           null,
           { timeout: 8000 }
         );
@@ -104,6 +105,17 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(await headerSearch.isVisible(), 'global pill search is not visible in the header');
     const searchBox = await headerSearch.boundingBox();
     assert.ok(searchBox && searchBox.width >= 140, 'global search pill is too narrow');
+    assert.equal(await headerSearch.getAttribute('data-liquid-physics'), 'mass-spring-damper',
+      'header search glass is missing its liquid response engine');
+    const searchPulse = await headerSearch.evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      node.dispatchEvent(new PointerEvent('pointerdown', {
+        bubbles: true, clientX: rect.left + rect.width * 0.35,
+        clientY: rect.top + rect.height * 0.5, pointerType: 'touch'
+      }));
+      return Number(node.style.getPropertyValue('--vsh-liquid-energy'));
+    });
+    assert.ok(searchPulse > 0, 'search pill did not react to a pointer impulse');
     if (mobile) {
       assert.ok(searchBox.x >= viewport.width * 0.40,
         'mobile search should begin around the centred camera region');
@@ -139,22 +151,85 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
       'active workspace page must remain interactive');
 
-    const experienceLayout = await page.locator('#experience-stage').evaluate(node =>
-      node.firstElementChild ? node.firstElementChild.className : ''
-    );
+    assert.equal(await page.locator('#experience-deck, #experience-stage').count(), 0,
+      'the extra Featured Experiences catalogue must not be present');
+    const catalogLayout = await page.locator('#project-grid .cat-grid').first().evaluate(node => {
+      const card = node.querySelector('.card');
+      const gridStyle = getComputedStyle(node);
+      const cardStyle = getComputedStyle(card);
+      return {
+        display: gridStyle.display,
+        columns: gridStyle.gridTemplateColumns,
+        cardDisplay: cardStyle.display,
+        cardDirection: cardStyle.flexDirection,
+        cardAspectRatio: cardStyle.aspectRatio
+      };
+    });
     for (const theme of ['holographic', 'control-room', 'constellation', 'terminal']) {
       await page.locator('#vsh-view-root [data-vsh-theme-choice="' + theme + '"]').click();
       await page.waitForFunction(value => document.body.dataset.theme === value, theme);
-      const currentLayout = await page.locator('#experience-stage').evaluate(node =>
-        node.firstElementChild ? node.firstElementChild.className : ''
-      );
-      assert.equal(currentLayout, experienceLayout,
-        'Featured Experiences structure changed when selecting theme ' + theme);
+      const currentLayout = await page.locator('#project-grid .cat-grid').first().evaluate(node => {
+        const card = node.querySelector('.card');
+        const gridStyle = getComputedStyle(node);
+        const cardStyle = getComputedStyle(card);
+        return {
+          display: gridStyle.display,
+          columns: gridStyle.gridTemplateColumns,
+          cardDisplay: cardStyle.display,
+          cardDirection: cardStyle.flexDirection,
+          cardAspectRatio: cardStyle.aspectRatio
+        };
+      });
+      assert.deepEqual(currentLayout, catalogLayout,
+        'Activity Catalog geometry changed when selecting theme ' + theme);
     }
 
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+
+    const subjectPill = page.locator('#subject-seg .subject-pill');
+    assert.equal(await subjectPill.getAttribute('data-liquid-physics'), 'mass-spring-damper',
+      'subject switcher is missing its spring-damper liquid engine');
+    await page.locator('#subject-seg button[data-subject="chemistry"]').click();
+    await page.waitForFunction(() => document.body.dataset.subject === 'chemistry');
+    await page.waitForTimeout(950);
+    const chemistryPillX = await subjectPill.evaluate(node => {
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+      if (!match) return 0;
+      const values = match[1].split(',').map(Number);
+      return values.length === 6 ? values[4] : values[12];
+    });
+    const pillWidth = await subjectPill.evaluate(node => node.offsetWidth);
+    assert.ok(Math.abs(chemistryPillX - pillWidth) < 2,
+      'subject pill did not settle in the Chemistry position');
+
+    const chemistryPalettes = await page.evaluate(() => {
+      const body = document.body;
+      const currentTheme = body.dataset.theme;
+      const themeIds = ['holographic', 'control-room', 'constellation', 'terminal'];
+      const result = themeIds.map(theme => {
+        body.dataset.theme = theme;
+        return { theme, accent: getComputedStyle(body).getPropertyValue('--lg-accent').trim() };
+      });
+      body.dataset.theme = currentTheme;
+      return result;
+    });
+    assert.deepEqual(chemistryPalettes.map(item => item.accent),
+      ['#2dd4bf', '#0f9d8a', '#34d399', '#84cc16'],
+      'Chemistry must use its emerald palette in all four existing themes');
+
+    await page.locator('#subject-seg button[data-subject="physics"]').click();
+    await page.waitForFunction(() => document.body.dataset.subject === 'physics');
+    await page.waitForTimeout(950);
+    const physicsPillX = await subjectPill.evaluate(node => {
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+      if (!match) return 0;
+      const values = match[1].split(',').map(Number);
+      return values.length === 6 ? values[4] : values[12];
+    });
+    assert.ok(Math.abs(physicsPillX) < 2, 'subject pill did not settle in the Physics position');
+
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();

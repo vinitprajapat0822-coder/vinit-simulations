@@ -139,7 +139,7 @@ check('all eight Premium UI components are integrated into the intended VSH surf
   assert.match(indexHtml, /components\/premium-ui\/hold-to-confirm-button\.js\?v=1/);
   assert.match(indexHtml, /components\/premium-ui\/index\.js\?v=1/);
   assert.match(indexHtml, /id="search"[^>]*type="search"/);
-  assert.match(indexHtml, /id="experience-loading-state"/);
+  assert.doesNotMatch(indexHtml, /id="experience-deck"|id="experience-stage"|hub-experiences\.(?:js|css)/);
   assert.match(indexHtml, /id="ambient-reset-defaults"[^>]*aria-describedby="ambient-reset-help"/);
   assert.match(indexHtml, /class="dashboard-card mastery-card"/);
   assert.match(indexHtml, /id="daily-quiz-options"/);
@@ -256,18 +256,20 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=1'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=1'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=2'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=2'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css')));
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js')));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-liquid-physics.js?v=1'));
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-liquid-physics.js')));
 });
 
 check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  for (const destination of ['dashboard', 'featured', 'quickstart', 'recent', 'saved', 'themes', 'appearance', 'ambient', 'about', 'help', 'profile']) {
+  for (const destination of ['dashboard', 'quickstart', 'recent', 'saved', 'themes', 'appearance', 'ambient', 'about', 'help', 'profile']) {
     assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing sidebar destination: ' + destination);
   }
   assert.ok(shell.includes('aria-modal'));
@@ -297,12 +299,25 @@ check('global search remains in the header with liquid pill and mobile camera-sa
   assert.ok(shell.includes('data-vsh-suggestion'));
 });
 
-check('all four themes keep one Featured Experiences layout', () => {
-  const experience = fs.readFileSync(path.join(ROOT, 'hub-experiences.js'), 'utf8');
-  assert.ok(experience.includes('stage.innerHTML = holographic()'));
-  assert.ok(!experience.includes('if (theme === "holographic") stage.innerHTML'));
-  assert.ok(experience.includes('data-experience-skin'));
-  assert.ok(experience.includes('vsh-theme-change'));
+check('all four themes skin one default Activity Catalog without a second Explore catalogue', () => {
+  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.ok(indexHtml.includes('id="project-grid"'));
+  assert.doesNotMatch(indexHtml, /experience-deck|experience-stage|hub-experiences\.(?:js|css)/);
+  assert.match(shellCss, /body\[data-theme\] #project-grid \.cat-grid[\s\S]*?display: grid !important/);
+  assert.match(shellCss, /body\[data-theme\] #project-grid \.card p \{ display: block !important; \}/);
+});
+
+check('liquid glass interactions use a damped spring model for touch and keyboard input', () => {
+  const liquid = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-liquid-physics.js'), 'utf8');
+  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.ok(liquid.includes('data-liquid-physics'));
+  assert.ok(liquid.includes('positionStiffness'));
+  assert.ok(liquid.includes('positionDamping'));
+  assert.ok(liquid.includes('requestAnimationFrame'));
+  assert.ok(liquid.includes('prefers-reduced-motion'));
+  assert.ok(shellCss.includes('.subject-seg .subject-pill::after'));
+  assert.ok(shellCss.includes('.catalog-search-control::after'));
+  assert.ok(shellCss.includes('var(--lg-accent'));
 });
 
 check('Physics and Chemistry have four subject-aware visual palettes', () => {

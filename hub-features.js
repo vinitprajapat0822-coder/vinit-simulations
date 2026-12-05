@@ -202,7 +202,6 @@
     var grid = document.getElementById("project-grid");
     if (!grid) return;
     grid.querySelectorAll(".card").forEach(function (card) {
-      if (card.querySelector(".fav-btn")) return;
       var link = card.querySelector("a.card-link[href]");
       if (!link) return;
       var href = link.getAttribute("href") || "";
@@ -210,6 +209,16 @@
         return x.url === href || (x.url && href.indexOf(x.url) >= 0);
       });
       if (!item) return;
+      if (card.querySelector("[data-vsh-save-lab]")) {
+        if (!link.__vshVisitTracker) {
+          link.__vshVisitTracker = true;
+          link.addEventListener("click", function () {
+            markVisited(item.id, item.title, item.url);
+          });
+        }
+        return;
+      }
+      if (card.querySelector(".fav-btn")) return;
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "fav-btn" + (isFav(item.id) ? " on" : "");

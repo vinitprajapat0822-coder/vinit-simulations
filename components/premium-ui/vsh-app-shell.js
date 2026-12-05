@@ -216,7 +216,6 @@
           '<button class="vsh-side-link" type="button" data-vsh-scroll="home"><span>⌂</span>Explore</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-scroll="simulations"><span>▦</span>Activity Catalog</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>◉</span>Learning Dashboard</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="featured"><span>✧</span>Featured Labs</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="quickstart"><span>↗</span>Quick Start</button>' +
         '</section>' +
         '<section class="vsh-side-group"><h2>My Learning</h2>' +
@@ -545,7 +544,7 @@
       lastViewKey = key;
       viewTitle.textContent = "";
       var titlesReplace = {
-        dashboard: "Learning Dashboard", featured: "Featured Labs", quickstart: "Quick Start",
+        dashboard: "Learning Dashboard", quickstart: "Quick Start",
         recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
         appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
         help: "Help & Documentation", profile: "Local Profile"
@@ -554,7 +553,7 @@
       window.history.replaceState({ vshSubpage: key }, "", window.location.pathname + window.location.search + "#vsh-" + key);
     } else {
       var titles = {
-        dashboard: "Learning Dashboard", featured: "Featured Labs", quickstart: "Quick Start",
+        dashboard: "Learning Dashboard", quickstart: "Quick Start",
         recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
         appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
         help: "Help & Documentation", profile: "Local Profile"
@@ -564,8 +563,6 @@
 
     if (key === "dashboard") {
       moveNode(document.getElementById("learning-dashboard"));
-    } else if (key === "featured") {
-      moveNode(document.getElementById("experience-deck"));
     } else if (key === "quickstart") {
       moveNode(document.getElementById("quick-start"));
     } else if (key === "recent") {
@@ -688,7 +685,6 @@
     var why = document.getElementById("why-vsh");
     var sections = [
       document.getElementById("simulations"),
-      document.getElementById("experience-deck"),
       document.getElementById("learning-dashboard"),
       document.getElementById("quick-start")
     ];
