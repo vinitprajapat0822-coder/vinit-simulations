@@ -86,8 +86,32 @@ async function testWorkspace(browser, label, viewport, mobile) {
 
     await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
+    const searchDebug = await page.evaluate(() => {
+      const slot = document.getElementById('vsh-header-search-slot');
+      const view = document.getElementById('vsh-view-content');
+      const chain = [];
+      for (let node = slot; node && chain.length < 6; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        chain.push({
+          tag: node.tagName,
+          id: node.id,
+          className: String(node.className || ''),
+          display: style.display,
+          visibility: style.visibility,
+          hidden: !!node.hidden,
+          inert: !!node.inert,
+          connected: node.isConnected
+        });
+      }
+      return {
+        slotExists: !!slot,
+        parentIsView: !!(slot && view && slot.parentElement === view),
+        rootOpen: !!document.getElementById('vsh-view-root')?.classList.contains('is-open'),
+        chain
+      };
+    });
     assert.ok(await page.locator('#vsh-view-content #vsh-header-search-slot').isVisible(),
-      'global search must move into the Catalog workspace so the background header can remain inert');
+      'global search must move into the Catalog workspace: ' + JSON.stringify(searchDebug));
     const search = page.locator('#search');
     await search.fill('Projectile');
     await page.waitForFunction(() => [...document.querySelectorAll('#vsh-view-content #project-grid .card')]
