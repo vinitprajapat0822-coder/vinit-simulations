@@ -256,7 +256,7 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=4'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=5'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=4'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
@@ -278,7 +278,7 @@ check('VSH V2.1 is the default homepage with Physics, Chemistry, Math and Classi
   assert.ok(shell.includes('body.classList.add("vsh-shell-pinned")'));
   assert.ok(shellCss.includes('body.vsh-shell-pinned #vsh-sidebar'));
   assert.ok(shellCss.includes('body.vsh-shell-pinned #vsh-view-root'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=4'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=5'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=4'));
 });
 

@@ -401,7 +401,10 @@ body.vsh-sidebar-open { overflow: hidden; }
   body.vsh-shell-pinned #vsh-view-root { left: var(--vsh-shell-dock-width); }
   body.vsh-shell-pinned > .nav-wrap,
   body.vsh-shell-pinned > main,
-  body.vsh-shell-pinned > footer { margin-left: var(--vsh-shell-dock-width); }
+  body.vsh-shell-pinned > footer {
+    width: calc(100% - var(--vsh-shell-dock-width));
+    margin-left: var(--vsh-shell-dock-width);
+  }
   body.vsh-shell-pinned .vsh-nav-leading .nav-toggle,
   body.vsh-shell-pinned #vsh-sidebar .vsh-sidebar-close { display: none !important; }
 }
