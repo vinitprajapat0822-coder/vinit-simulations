@@ -35,9 +35,9 @@
   var inertSnapshots = [];
   var lastViewKey = "";
 
-  var SAVED_KEY = "vsh-saved-labs-v1";
+  var SAVED_KEY = "vsh-favorites-v1";
   var PROFILE_KEY = "vsh-local-profile-v1";
-  var RECENT_KEY = "vsh-recent-activity-v1";
+  var RECENT_KEY = "vsh-recent-v1";
 
   if (!nav || !main || !searchRow || !searchInput || !menuButton) return;
 
@@ -63,10 +63,12 @@
   function writeSavedIds(ids) {
     var clean = Array.from(new Set(ids.filter(function (id) { return typeof id === "string" && id; })));
     safeWrite(SAVED_KEY, JSON.stringify(clean));
+    document.dispatchEvent(new CustomEvent("vsh-fav-change"));
     return clean;
   }
 
   function catalogItems() {
+    if (typeof CATALOG !== "undefined" && Array.isArray(CATALOG)) return CATALOG;
     return Array.isArray(window.CATALOG) ? window.CATALOG : [];
   }
 
@@ -106,27 +108,21 @@
     var cards = [];
     if (root.matches && root.matches("#project-grid .card")) cards.push(root);
     if (root.querySelectorAll) {
-      Array.prototype.forEach.call(root.querySelectorAll("#project-grid .card, .card"), function (card) {
-        if (cards.indexOf(card) < 0 && card.closest("#project-grid")) cards.push(card);
+      Array.prototype.forEach.call(root.querySelectorAll("#project-grid .card"), function (card) {
+        if (cards.indexOf(card) < 0) cards.push(card);
       });
     }
     cards.forEach(function (card) {
       var item = itemForCard(card);
       if (!item) return;
       card.setAttribute("data-vsh-lab-id", item.id);
-      var top = card.querySelector(".card-top");
-      if (!top) return;
-      var button = top.querySelector("[data-vsh-save-lab]");
-      if (!button) {
-        button = document.createElement("button");
-        button.type = "button";
-        button.className = "vsh-card-save";
-        button.setAttribute("data-vsh-save-lab", item.id);
-        top.appendChild(button);
-      } else {
-        button.setAttribute("data-vsh-save-lab", item.id);
-      }
-      updateSaveButton(button, saved.indexOf(item.id) >= 0);
+      var button = card.querySelector(".fav-btn[data-lab-id]");
+      if (!button) return;
+      var isSaved = saved.indexOf(item.id) >= 0;
+      button.classList.toggle("on", isSaved);
+      button.setAttribute("aria-pressed", isSaved ? "true" : "false");
+      button.setAttribute("aria-label", isSaved ? "Remove from Saved Labs" : "Save this lab");
+      button.title = isSaved ? "Saved to your library" : "Save lab";
     });
   }
 
@@ -761,15 +757,7 @@
         toggleSaved(id);
       }
     });
-    document.addEventListener("click", function (event) {
-      var saveButton = event.target.closest("[data-vsh-save-lab]");
-      if (!saveButton) return;
-      event.preventDefault();
-      event.stopPropagation();
-      var id = saveButton.getAttribute("data-vsh-save-lab");
-      var saved = toggleSaved(id);
-      updateSaveButton(saveButton, saved);
-    });
+;
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         if (viewIsOpen) { event.preventDefault(); closeView(); }
@@ -796,6 +784,10 @@
         body.style.paddingLeft = "";
       }
     }, { passive: true });
+    document.addEventListener("vsh-fav-change", function () {
+      if (catalogGrid) syncSaveButtons(catalogGrid);
+      if (viewIsOpen && lastViewKey === "saved") renderSavedLabs();
+    });
     document.addEventListener("vsh-theme-change", updateThemeChoices);
     document.addEventListener("vsh-subject-change", function () {
       if (searchSuggestions) searchSuggestions.classList.remove("is-open");
