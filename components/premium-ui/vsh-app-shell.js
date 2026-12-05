@@ -271,12 +271,12 @@
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
     }
     setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
-    // Focus the panel itself, never its search input: opening navigation must not summon the phone keyboard.
-    window.requestAnimationFrame(function () {
-      if (sidebarIsOpen && sidebar) {
-        try { sidebar.focus({ preventScroll: true }); } catch (error) { sidebar.focus(); }
-      }
-    });
+    // Focus the close control, not either search input: this keeps keyboard access
+    // predictable without summoning the phone keyboard or jumping to search.
+    var closeControl = sidebar && sidebar.querySelector("[data-vsh-sidebar-close]");
+    if (sidebarIsOpen && closeControl) {
+      try { closeControl.focus({ preventScroll: true }); } catch (error) { closeControl.focus(); }
+    }
   }
 
   function closeSidebar(restoreFocus) {
