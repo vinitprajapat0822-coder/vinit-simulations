@@ -47,6 +47,19 @@ check('catalog exports a non-empty array', () => {
   assert.ok(catalog.length > 0);
 });
 
+check('catalog and category data are explicitly exported for browser controllers', () => {
+  const browserContext = { window: {} };
+  vm.runInNewContext(
+    catalogSource + '\n;globalThis.__catalog = CATALOG; globalThis.__categories = CATEGORIES;',
+    browserContext,
+    { filename: 'catalog-browser-export.js', timeout: 3000 }
+  );
+  assert.strictEqual(browserContext.window.CATALOG, browserContext.__catalog);
+  assert.strictEqual(browserContext.window.CATEGORIES, browserContext.__categories);
+  assert.ok(browserContext.window.CATALOG.length > 0);
+  assert.ok(browserContext.window.CATEGORIES.length > 0);
+});
+
 check('catalog IDs are present and unique', () => {
   const ids = catalog.map(item => item && item.id);
   assert.ok(ids.every(id => typeof id === 'string' && id.trim()));
