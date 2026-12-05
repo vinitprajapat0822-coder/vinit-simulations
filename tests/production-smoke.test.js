@@ -80,7 +80,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
           !!document.querySelector('link[href*="vsh-app-shell.css?v=6"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=10"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=11"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
@@ -133,6 +133,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')), false,
       'opening navigation must not focus the sidebar search field');
     await page.keyboard.press('/');
+    await page.waitForFunction(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input'), null, { timeout: 1200 });
     assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')), true,
       'slash should focus the sidebar search only when explicitly pressed');
 

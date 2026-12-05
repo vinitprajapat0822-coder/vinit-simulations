@@ -961,7 +961,7 @@
       var saved = toggleSaved(id);
       updateSaveButton(saveButton, saved);
     });
-    document.addEventListener("keydown", function (event) {
+    window.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         if (viewIsOpen) { event.preventDefault(); closeView(); }
         else if (sidebarIsOpen) { event.preventDefault(); closeSidebar(); }
@@ -1002,7 +1002,7 @@
         event.preventDefault();
         first.focus();
       }
-    });
+    }, true);
     window.addEventListener("resize", function () {
       if (sidebarIsOpen && window.innerWidth > 760) {
         body.style.paddingLeft = "";
