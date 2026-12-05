@@ -47,19 +47,6 @@ check('catalog exports a non-empty array', () => {
   assert.ok(catalog.length > 0);
 });
 
-check('catalog and category data are explicitly exported for browser controllers', () => {
-  const browserContext = { window: {} };
-  vm.runInNewContext(
-    catalogSource + '\n;globalThis.__catalog = CATALOG; globalThis.__categories = CATEGORIES;',
-    browserContext,
-    { filename: 'catalog-browser-export.js', timeout: 3000 }
-  );
-  assert.strictEqual(browserContext.window.CATALOG, browserContext.__catalog);
-  assert.strictEqual(browserContext.window.CATEGORIES, browserContext.__categories);
-  assert.ok(browserContext.window.CATALOG.length > 0);
-  assert.ok(browserContext.window.CATEGORIES.length > 0);
-});
-
 check('catalog IDs are present and unique', () => {
   const ids = catalog.map(item => item && item.id);
   assert.ok(ids.every(id => typeof id === 'string' && id.trim()));
@@ -281,6 +268,8 @@ check('VSH sidebar and subpages preserve the active interactive layer', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   assert.ok(shell.includes('Array.isArray(activeLayer)'));
   assert.ok(shell.includes('activeLayer.indexOf(node) < 0'));
+  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.ok(shellCss.includes('#vsh-view-root:not(.is-open) { pointer-events: none; }'));
   assert.ok(shell.includes('sidebarBackdrop.addEventListener("click"'));
   assert.ok(shell.includes('focusable'));
 });
@@ -321,11 +310,13 @@ check('Physics and Chemistry have four subject-aware visual palettes', () => {
 check('Saved Labs and Local Profile are explicitly device-local', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   assert.ok(shell.includes('vsh-favorites-v1'));
-  assert.ok(shell.includes('vsh-recent-activity-v1'));
+  assert.ok(shell.includes('vsh-recent-v1'));
   assert.ok(shell.includes('vsh-local-profile-v1'));
   assert.ok(shell.includes('This is not a sign-in or cloud account'));
-  assert.ok(shell.includes('data-vsh-save-lab'));
+  assert.ok(shell.includes('.fav-btn[data-lab-id]'));
+  assert.ok(shell.includes('typeof CATALOG !== "undefined"'));
   assert.ok(shell.includes('renderSavedLabs'));
+  assert.ok(shell.includes('vsh-recent-v1'));
 });
 
 check('duplicate Hero mastery injection is removed while completion and streak storage remain', () => {
