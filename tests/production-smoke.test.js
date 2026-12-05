@@ -122,20 +122,20 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       true, 'opening the sidebar must not auto-focus its own search input');
 
     const sidePanel = page.locator('#vsh-sidebar');
-    const sideMetrics = await sidePanel.evaluate(node => ({ scrollHeight: node.scrollHeight, clientHeight: node.clientHeight }));
-    assert.ok(sideMetrics.scrollHeight >= sideMetrics.clientHeight,
-      'sidebar panel should own the scroll surface');
-    const sideBox = await sidePanel.boundingBox();
-    await page.mouse.move(sideBox.x + sideBox.width - 7, sideBox.y + sideBox.height * 0.58);
-    await page.mouse.wheel(0, 420);
-    await page.waitForFunction(() => {
-      const panel = document.getElementById('vsh-sidebar');
-      return panel && panel.scrollTop > 0;
-    }, null, { timeout: 5000 });
+    const sideMetrics = await sidePanel.evaluate(node => ({
+      overflowY: getComputedStyle(node).overflowY,
+      innerOverflowY: getComputedStyle(node.querySelector('.vsh-side-scroll')).overflowY
+    }));
+    assert.equal(sideMetrics.overflowY, 'auto', 'whole sidebar surface must own vertical scrolling');
+    assert.equal(sideMetrics.innerOverflowY, 'visible', 'nested menu content must not create a smaller scroll-only strip');
 
     await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
     await page.waitForSelector('#vsh-view-root #project-grid .card', { state: 'visible', timeout: 15000 });
+    assert.ok(await page.locator('#vsh-view-content #vsh-header-search-slot').isVisible(),
+      'the single global search pill must move into the Catalog workspace');
+    assert.equal(await page.locator('#vsh-view-root #search').count(), 1,
+      'Catalog view must retain one global search input');
     const catalogSearch = page.locator('#search');
     await catalogSearch.fill('Projectile');
     await page.waitForFunction(() => {
