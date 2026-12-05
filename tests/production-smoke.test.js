@@ -79,8 +79,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=3"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=3"]') &&
+          !!document.querySelector('link[href*="vsh-app-shell.css?v=4"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=4"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
@@ -99,6 +99,47 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     }
 
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
+    await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
+
+    const openNavigation = async () => {
+      if (mobile) {
+        await page.locator('.nav-toggle').click();
+        await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+      } else {
+        await page.waitForFunction(() => {
+          const sidebar = document.getElementById('vsh-sidebar');
+          return !!sidebar && getComputedStyle(sidebar).visibility === 'visible';
+        });
+      }
+    };
+
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="physics"]').count(), 'Physics route is missing');
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').count(), 'Chemistry route is missing');
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="math"]').count(), 'Math route is missing');
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-classic-view]').count(), 'Classic View route is missing');
+    assert.equal(await page.locator('#vsh-sidebar').isVisible(), !mobile,
+      'desktop must show the persistent sidebar; mobile must keep the navigation drawer closed');
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
+    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => document.body.dataset.subject === 'physics');
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').click();
+    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => document.body.dataset.subject === 'chemistry');
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="math"]').click();
+    await page.waitForSelector('#vsh-view-root .vsh-math-tool-grid', { state: 'visible', timeout: 10000 });
+    assert.equal(await page.locator('#vsh-view-root .vsh-math-tool-link').count(), 3,
+      'Math route did not show its three existing tools');
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-classic-view]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 25000 });
 
     // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
@@ -142,9 +183,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
       'catalog Save Lab action did not update its pressed state');
 
-    await page.locator('.nav-toggle').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.waitForTimeout(80);
+    await openNavigation();
+    if (mobile) await page.waitForTimeout(80);
     assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')),
       false, 'opening the sidebar must not auto-focus its internal search');
     await page.locator('#vsh-sidebar [data-vsh-view="settings"]').click();
@@ -155,8 +195,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'unified Settings must include Appearance controls');
     assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').count(),
       'unified Settings must include Ambient controls');
-    assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
-      'background sidebar must be inert while a workspace page is open');
+    assert.equal(await page.locator('#vsh-sidebar').evaluate(node => node.inert), mobile,
+      'sidebar must remain interactive in the pinned desktop shell and inert behind mobile workspace pages');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
       'active workspace page must remain interactive');
 
@@ -197,7 +237,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
 
-    await page.locator('.nav-toggle').click();
+    await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="practice"]').click();
     await page.waitForSelector('#vsh-pyq-root', { state: 'visible', timeout: 10000 });
     assert.ok(await page.locator('#vsh-pyq-subject').isVisible(), 'PYQ subject selector is missing');
@@ -276,8 +316,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     });
     assert.ok(Math.abs(physicsPillX) < 2, 'subject pill did not settle in the Physics position');
 
-    await page.locator('.nav-toggle').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
     assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),

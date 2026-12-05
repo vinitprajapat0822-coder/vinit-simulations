@@ -215,8 +215,11 @@
       '<div class="vsh-side-scroll">' +
         '<section class="vsh-side-group"><h2>Navigation</h2>' +
           '<button class="vsh-side-link" type="button" data-vsh-scroll="home"><span>⌂</span>Explore</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-scroll="simulations"><span>▦</span>Activity Catalog</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="practice"><span>✎</span>JEE Main PYQ Practice</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="physics"><span>◉</span>Physics</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="chemistry"><span>⚗</span>Chemistry</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="math"><span>∑</span>Math</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="practice"><span>✎</span>PYQ Practice</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-classic-view><span>▦</span>Classic View · Full Catalog</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>◉</span>Learning Dashboard</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="quickstart"><span>↗</span>Quick Start</button>' +
         '</section>' +
@@ -266,8 +269,20 @@
     viewTitle = viewRoot.querySelector("#vsh-view-title");
   }
 
+  function isPinnedDesktop() {
+    return body.classList.contains("vsh-shell-pinned") &&
+      !!(window.matchMedia && window.matchMedia("(min-width: 761px)").matches);
+  }
+
+  function setWorkspaceBackgroundInert() {
+    viewRoot.setAttribute("aria-modal", "false");
+    var activeLayers = [nav.closest(".nav-wrap"), viewRoot];
+    if (isPinnedDesktop()) activeLayers.push(sidebar);
+    setModalBackgroundInert(true, activeLayers);
+  }
+
   function openSidebar() {
-    if (viewIsOpen || sidebarIsOpen) return;
+    if (sidebarIsOpen) return;
     sidebarIsOpen = true;
     body.classList.add("vsh-sidebar-open");
     menuButton.setAttribute("aria-expanded", "true");
@@ -309,7 +324,7 @@
     viewTitle.textContent = title;
     viewContent.textContent = "";
     body.classList.add("vsh-view-open");
-    setModalBackgroundInert(true, viewRoot);
+    setWorkspaceBackgroundInert();
     requestAnimationFrame(function () { viewRoot.classList.add("is-open"); });
     if (!viewHistoryPending) {
       var nextUrl = window.location.pathname + window.location.search + "#vsh-" + key;
@@ -604,9 +619,51 @@
     viewContent.appendChild(card);
   }
 
+  function renderMathWorkspace() {
+    viewContent.appendChild(createIntro(
+      "Mathematics tools",
+      "Open the available vector and measurement tools from the existing simulation library."
+    ));
+    var grid = element("div", "vsh-math-tool-grid");
+    var tools = [
+      { title: "2D Vector Lab", description: "Resolve vectors, inspect components and calculate resultants.", url: "projects/vectors-2d.html" },
+      { title: "Vector Diagram Tool", description: "Draw vector diagrams and work with vector directions.", url: "projects/vector-draw.html" },
+      { title: "Unit Converter", description: "Convert common measurement units used in numerical problems.", url: "projects/unit-converter.html" }
+    ];
+    tools.forEach(function (entry) {
+      var card = element("article", "vsh-math-tool-card");
+      card.appendChild(element("h3", "", entry.title));
+      card.appendChild(element("p", "", entry.description));
+      var link = element("a", "vsh-math-tool-link", "Open tool →");
+      link.href = entry.url;
+      card.appendChild(link);
+      grid.appendChild(card);
+    });
+    viewContent.appendChild(grid);
+  }
+
+  function showClassicView() {
+    if (sidebarIsOpen) closeSidebar(false);
+    if (viewIsOpen) {
+      viewHistoryPending = false;
+      window.history.replaceState({ vshClassicView: true }, "", window.location.pathname + window.location.search);
+      finishCloseView();
+    }
+    window.setTimeout(function () {
+      var target = document.getElementById("simulations");
+      if (target) target.scrollIntoView({
+        behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+    }, 40);
+  }
+
   function openView(key) {
     if (!key) return;
-    if (sidebarIsOpen) closeSidebar(false);
+    if (sidebarIsOpen) {
+      closeSidebar(false);
+      if (viewIsOpen) setWorkspaceBackgroundInert();
+    }
     if (viewIsOpen) {
       restoreMovedNodes();
       viewContent.textContent = "";
@@ -615,8 +672,9 @@
       var titlesReplace = {
         dashboard: "Learning Dashboard", quickstart: "Quick Start",
         recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
-         appearance: "Appearance", ambient: "Ambient Settings", settings: "Settings",
-         practice: "JEE Main PYQ Practice", about: "About VSH",
+        physics: "Physics", chemistry: "Chemistry", math: "Math Tools",
+        appearance: "Appearance", ambient: "Ambient Settings", settings: "Settings",
+        practice: "JEE Main PYQ Practice", about: "About VSH",
         help: "Help & Documentation", profile: "Local Profile"
       };
       viewTitle.textContent = titlesReplace[key] || "VSH Workspace";
@@ -625,8 +683,9 @@
       var titles = {
         dashboard: "Learning Dashboard", quickstart: "Quick Start",
         recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
-         appearance: "Appearance", ambient: "Ambient Settings", settings: "Settings",
-         practice: "JEE Main PYQ Practice", about: "About VSH",
+        physics: "Physics", chemistry: "Chemistry", math: "Math Tools",
+        appearance: "Appearance", ambient: "Ambient Settings", settings: "Settings",
+        practice: "JEE Main PYQ Practice", about: "About VSH",
         help: "Help & Documentation", profile: "Local Profile"
       };
       openViewFrame(key, titles[key] || "VSH Workspace");
@@ -634,6 +693,12 @@
 
     if (key === "dashboard") {
       moveNode(document.getElementById("learning-dashboard"));
+    } else if (key === "physics" || key === "chemistry") {
+      moveNode(document.getElementById("simulations"));
+      var subjectButton = document.querySelector('#subject-seg button[data-subject="' + key + '"]');
+      if (subjectButton && subjectButton.getAttribute("aria-pressed") !== "true") subjectButton.click();
+    } else if (key === "math") {
+      renderMathWorkspace();
     } else if (key === "quickstart") {
       moveNode(document.getElementById("quick-start"));
     } else if (key === "recent") {
@@ -666,6 +731,7 @@
 
   function scrollToSection(id) {
     closeSidebar(false);
+    if (viewIsOpen) finishCloseView();
     var target = document.getElementById(id);
     if (!target) return;
     window.setTimeout(function () {
@@ -823,6 +889,10 @@
     });
     sidebarBackdrop.addEventListener("click", function () { closeSidebar(); });
     sidebar.addEventListener("click", function (event) {
+      if (event.target.closest("[data-vsh-classic-view]")) {
+        showClassicView();
+        return;
+      }
       if (event.target.closest("[data-vsh-settings]")) {
         openView("settings");
         return;
@@ -889,10 +959,13 @@
         else if (sidebarIsOpen) { event.preventDefault(); closeSidebar(); }
         return;
       }
-      var activeRoot = viewIsOpen ? viewRoot : sidebarIsOpen ? sidebar : null;
+      var activeRoot = viewIsOpen ? document : sidebarIsOpen ? sidebar : null;
       if (!activeRoot || event.key !== "Tab") return;
       var focusable = Array.prototype.slice.call(activeRoot.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]'))
-        .filter(function (node) { return !node.hidden && node.getAttribute("aria-hidden") !== "true"; });
+        .filter(function (node) {
+          return !node.hidden && node.getAttribute("aria-hidden") !== "true" &&
+            !node.closest("[inert], [hidden]");
+        });
       if (!focusable.length) { event.preventDefault(); return; }
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
@@ -940,6 +1013,7 @@
   }
 
   function init() {
+    body.classList.add("vsh-shell-pinned");
     var leading = nav.querySelector(".vsh-nav-leading");
     if (!leading) {
       leading = element("div", "vsh-nav-leading");
@@ -965,9 +1039,15 @@
       closeSidebar: closeSidebar,
       openView: openView,
       closeView: closeView,
+      showClassicView: showClassicView,
       newExploration: newExploration,
       refreshSavedLabs: renderSavedLabs
     };
+
+    var requestedView = (window.location.hash.match(/^#vsh-(dashboard|quickstart|recent|saved|settings|practice|profile|physics|chemistry|math|about|help)$/i) || [])[1];
+    window.setTimeout(function () {
+      openView(requestedView || body.getAttribute("data-vsh-default-view") || "dashboard");
+    }, 0);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

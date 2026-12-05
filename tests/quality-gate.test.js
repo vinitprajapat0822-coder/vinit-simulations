@@ -256,8 +256,8 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=3'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=3'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=4'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=4'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -265,6 +265,21 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js')));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-liquid-physics.js?v=1'));
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-liquid-physics.js')));
+});
+
+check('VSH V2.1 is the default homepage with Physics, Chemistry, Math and Classic View routes', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.match(indexHtml, /data-vsh-default-view="dashboard"/);
+  assert.match(shell, /openView\(requestedView \|\| body\.getAttribute\("data-vsh-default-view"\) \|\| "dashboard"\)/);
+  for (const destination of ['physics', 'chemistry', 'math']) assert.ok(shell.includes('data-vsh-view="' + destination + '"'));
+  assert.ok(shell.includes('data-vsh-classic-view'));
+  assert.ok(shell.includes('function showClassicView()'));
+  assert.ok(shell.includes('body.classList.add("vsh-shell-pinned")'));
+  assert.ok(shellCss.includes('body.vsh-shell-pinned #vsh-sidebar'));
+  assert.ok(shellCss.includes('body.vsh-shell-pinned #vsh-view-root'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=4'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=4'));
 });
 
 check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
