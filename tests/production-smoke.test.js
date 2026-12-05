@@ -118,7 +118,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await catalogSearch.fill('');
     await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 10000 });
 
-    const saveButton = page.locator('#project-grid .vsh-card-save').first();
+    const firstCatalogCard = page.locator('#project-grid .card').first();
+    const savedTitle = await firstCatalogCard.locator('h3').innerText();
+    const saveButton = firstCatalogCard.locator('.vsh-card-save');
     await saveButton.waitFor({ state: 'visible', timeout: 10000 });
     await saveButton.click();
     assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
@@ -150,12 +152,13 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root').getByText(/Projectile/i).count(),
-      'Saved Labs screen did not list the saved simulation');
+    assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
+      'Saved Labs screen did not list the saved simulation: ' + savedTitle);
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
 
