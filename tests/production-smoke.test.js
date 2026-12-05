@@ -132,8 +132,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root #theme-select').isVisible(),
-      'theme settings did not open as a dedicated full-screen view');
+    assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
+      'theme settings did not open with the four visible theme tiles');
     assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
       'background sidebar must be inert while a workspace page is open');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
