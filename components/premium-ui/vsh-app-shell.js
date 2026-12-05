@@ -35,7 +35,7 @@
   var inertSnapshots = [];
   var lastViewKey = "";
 
-  var SAVED_KEY = "vsh-saved-labs-v1";
+  var SAVED_KEY = "vsh-favorites-v1";
   var PROFILE_KEY = "vsh-local-profile-v1";
   var RECENT_KEY = "vsh-recent-activity-v1";
 
@@ -136,6 +136,7 @@
     if (index >= 0) saved.splice(index, 1);
     else saved.push(id);
     saved = writeSavedIds(saved);
+    document.dispatchEvent(new CustomEvent("vsh-fav-change"));
     if (catalogGrid) syncSaveButtons(catalogGrid);
     if (viewIsOpen && lastViewKey === "saved") renderSavedLabs();
     return saved.indexOf(id) >= 0;
