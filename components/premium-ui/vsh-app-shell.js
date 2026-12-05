@@ -18,6 +18,9 @@
   var catalogGrid = document.getElementById("project-grid");
   var menuButton = document.querySelector(".nav-toggle");
   var profileButton = null;
+  var overflowWrap = null;
+  var overflowMenu = null;
+  var overflowProfile = null;
   var sidebar = null;
   var sidebarBackdrop = null;
   var viewRoot = null;
@@ -67,6 +70,7 @@
   }
 
   function catalogItems() {
+    if (typeof CATALOG !== "undefined" && Array.isArray(CATALOG)) return CATALOG;
     return Array.isArray(window.CATALOG) ? window.CATALOG : [];
   }
 
@@ -210,23 +214,21 @@
         '<div><strong>VINIT SIMULATION HUB</strong><small>SCIENCE · VISUALIZED</small></div>' +
       '</div>' +
       '<button class="vsh-sidebar-close" type="button" data-vsh-sidebar-close aria-label="Close navigation">×</button>' +
-      '<label class="vsh-side-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a section…" aria-label="Find a navigation item"></label>' +
+      '<label class="vsh-side-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a section…" aria-label="Find a navigation item" autocomplete="off"></label>' +
       '<div class="vsh-side-scroll">' +
-        '<section class="vsh-side-group"><h2>Navigation</h2>' +
+        '<section class="vsh-side-group"><h2>Explore</h2>' +
           '<button class="vsh-side-link" type="button" data-vsh-scroll="home"><span>⌂</span>Explore</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-scroll="simulations"><span>▦</span>Activity Catalog</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>◉</span>Learning Dashboard</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="featured"><span>✧</span>Featured Labs</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="quickstart"><span>↗</span>Quick Start</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="catalog"><span>▦</span>Activity Catalog</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="featured"><span>✧</span>Featured Experiences</button>' +
         '</section>' +
-        '<section class="vsh-side-group"><h2>My Learning</h2>' +
+        '<section class="vsh-side-group"><h2>Learning</h2>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>◉</span>Learning Dashboard</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="quickstart"><span>↗</span>Quick Start</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="recent"><span>◷</span>Recent Activity</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="saved"><span>☆</span>Saved Labs</button>' +
         '</section>' +
         '<section class="vsh-side-group"><h2>Customization</h2>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="themes"><span>◈</span>Interface Themes</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="appearance"><span>◐</span>Appearance</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="ambient"><span>✦</span>Ambient Settings</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="appearance"><span>◐</span>Appearance &amp; Ambient</button>' +
         '</section>' +
         '<section class="vsh-side-group"><h2>Information</h2>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="about"><span>ⓘ</span>About VSH</button>' +
@@ -235,10 +237,6 @@
       '</div>' +
       '<div class="vsh-side-footer">' +
         '<button class="vsh-side-link" type="button" data-vsh-new-exploration><span>＋</span>New Exploration</button>' +
-        '<button class="vsh-side-profile" type="button" data-vsh-view="profile">' +
-          '<span class="vsh-side-avatar" data-vsh-avatar>V</span>' +
-          '<span><strong data-vsh-profile-name>Local Profile</strong><small>This device only · Not signed in</small></span>' +
-        '</button>' +
       '</div>';
 
     document.body.appendChild(sidebarBackdrop);
@@ -267,6 +265,9 @@
   function openSidebar() {
     if (viewIsOpen || sidebarIsOpen) return;
     sidebarIsOpen = true;
+    if (menuSearch) menuSearch.blur();
+    if (searchInput) searchInput.blur();
+    if (searchSuggestions) searchSuggestions.classList.remove("is-open");
     body.classList.add("vsh-sidebar-open");
     menuButton.setAttribute("aria-expanded", "true");
     menuButton.setAttribute("aria-label", "Close navigation menu");
@@ -276,9 +277,12 @@
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
     }
     setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
-    window.setTimeout(function () {
-      if (menuSearch) menuSearch.focus();
-    }, 40);
+    // Focus the panel itself, never its search input: opening navigation must not summon the phone keyboard.
+    window.requestAnimationFrame(function () {
+      if (sidebarIsOpen && sidebar) {
+        try { sidebar.focus({ preventScroll: true }); } catch (error) { sidebar.focus(); }
+      }
+    });
   }
 
   function closeSidebar(restoreFocus) {
@@ -430,21 +434,21 @@
   }
 
   function renderThemeSettings() {
-    var wrapper = element("div");
-    var heading = createIntro("Choose your interface skin", "The page layout, navigation and component positions stay the same. Only the visual palette and surface treatment change.");
-    wrapper.appendChild(heading);
+    var wrapper = element("section", "vsh-settings-section");
+    wrapper.appendChild(element("h2", "", "Interface Theme"));
+    wrapper.appendChild(element("p", "vsh-settings-description", "Four visual identities. The Featured Experiences layout and component positions remain the same."));
     var options = element("div", "vsh-theme-cards");
     var chemistry = body.getAttribute("data-subject") === "chemistry";
     var choices = chemistry ? [
-      { value: "holographic", title: "Holographic", subtitle: "Emerald aqua · soft mint", one: "#2dd4bf", two: "#6ee7b7", icon: "◈" },
-      { value: "control-room", title: "Control Room", subtitle: "Deep teal · fresh jade", one: "#0f9d8a", two: "#86efac", icon: "▦" },
-      { value: "constellation", title: "Constellation", subtitle: "Emerald · lime starlight", one: "#34d399", two: "#a3e635", icon: "✧" },
-      { value: "terminal", title: "Terminal", subtitle: "Electric lime · teal signal", one: "#84cc16", two: "#10b981", icon: "▣" }
+      { value: "holographic", title: "Holographic", subtitle: "Emerald aqua · soft mint", one: "#2dd4bf", two: "#6ee7b7" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep teal · fresh jade", one: "#0f9d8a", two: "#86efac" },
+      { value: "constellation", title: "Constellation", subtitle: "Emerald · lime starlight", one: "#34d399", two: "#a3e635" },
+      { value: "terminal", title: "Terminal", subtitle: "Electric lime · teal signal", one: "#84cc16", two: "#10b981" }
     ] : [
-      { value: "holographic", title: "Holographic", subtitle: "Liquid glass · cyan and violet", one: "#a78bfa", two: "#67e8f9", icon: "◈" },
-      { value: "control-room", title: "Control Room", subtitle: "Deep blue · focused panels", one: "#60a5fa", two: "#818cf8", icon: "▦" },
-      { value: "constellation", title: "Constellation", subtitle: "Sky blue · starlight gold", one: "#38bdf8", two: "#fbbf24", icon: "✧" },
-      { value: "terminal", title: "Terminal", subtitle: "Matrix green · signal rose", one: "#4ade80", two: "#fb7185", icon: "▣" }
+      { value: "holographic", title: "Holographic", subtitle: "Liquid glass · cyan and violet", one: "#c084fc", two: "#67e8f9" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep blue · focused panels", one: "#38bdf8", two: "#818cf8" },
+      { value: "constellation", title: "Constellation", subtitle: "Sky blue · starlight gold", one: "#7dd3fc", two: "#f0c674" },
+      { value: "terminal", title: "Terminal", subtitle: "Matrix green · signal rose", one: "#4ade80", two: "#fb7185" }
     ];
     var select = themePicker ? themePicker.querySelector("#theme-select") : document.getElementById("theme-select");
     var current = select ? select.value : "holographic";
@@ -463,31 +467,39 @@
       options.appendChild(button);
     });
     wrapper.appendChild(options);
-    if (themePicker) {
-      moveNode(themePicker);
-      wrapper.appendChild(themePicker);
-    }
-    viewContent.appendChild(wrapper);
+    if (themePicker) moveNode(themePicker);
+    return wrapper;
   }
 
   function renderAppearanceSettings() {
-    var panel = element("div", "vsh-appearance-panel");
-    panel.appendChild(element("h2", "", "Appearance"));
-    if (appearanceSegment) moveNode(appearanceSegment);
-    if (ambientToggle) moveNode(ambientToggle);
-    if (appearanceSegment) panel.appendChild(appearanceSegment);
-    if (ambientToggle) panel.appendChild(ambientToggle);
-    viewContent.appendChild(panel);
-  }
+    var workspace = element("div", "vsh-appearance-workspace");
+    workspace.appendChild(createIntro("Appearance & Ambient", "Theme, display mode and lighting controls are together here. Changes are saved on this device."));
+    workspace.appendChild(renderThemeSettings());
 
-  function renderAmbientSettings() {
-    viewContent.appendChild(createIntro("Ambient engine", "Tune the background lighting and motion behaviour. These settings are stored locally on this device."));
-    if (ambientPanel) {
-      moveNode(ambientPanel);
-      viewContent.appendChild(ambientPanel);
-    } else {
-      addEmptyState(viewContent, "Ambient controls are unavailable in this build.");
+    var appearancePanel = element("section", "vsh-appearance-panel");
+    appearancePanel.appendChild(element("h2", "", "Display Appearance"));
+    appearancePanel.appendChild(element("p", "vsh-settings-description", "Choose the overall display tone."));
+    if (appearanceSegment) {
+      moveNode(appearanceSegment);
+      appearancePanel.appendChild(appearanceSegment);
     }
+    if (ambientToggle) {
+      moveNode(ambientToggle);
+      appearancePanel.appendChild(ambientToggle);
+    }
+    workspace.appendChild(appearancePanel);
+
+    if (ambientDetails) {
+      moveNode(ambientDetails);
+      ambientDetails.open = true;
+      workspace.appendChild(ambientDetails);
+    } else if (ambientPanel) {
+      moveNode(ambientPanel);
+      workspace.appendChild(ambientPanel);
+    } else {
+      addEmptyState(workspace, "Ambient controls are unavailable in this build.");
+    }
+    viewContent.appendChild(workspace);
   }
 
   function renderLocalProfile() {
@@ -543,26 +555,39 @@
       restoreMovedNodes();
       viewContent.textContent = "";
       lastViewKey = key;
-      viewTitle.textContent = "";
-      var titlesReplace = {
-        dashboard: "Learning Dashboard", featured: "Featured Labs", quickstart: "Quick Start",
-        recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
-        appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
-        help: "Help & Documentation", profile: "Local Profile"
+      var replaceTitles = {
+        catalog: "Activity Catalog",
+        dashboard: "Learning Dashboard",
+        featured: "Featured Experiences",
+        quickstart: "Quick Start",
+        recent: "Recent Activity",
+        saved: "Saved Labs",
+        appearance: "Appearance & Ambient",
+        about: "About VSH",
+        help: "Help & Documentation",
+        profile: "Local Profile"
       };
-      viewTitle.textContent = titlesReplace[key] || "VSH Workspace";
+      viewTitle.textContent = replaceTitles[key] || "VSH Workspace";
       window.history.replaceState({ vshSubpage: key }, "", window.location.pathname + window.location.search + "#vsh-" + key);
     } else {
       var titles = {
-        dashboard: "Learning Dashboard", featured: "Featured Labs", quickstart: "Quick Start",
-        recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
-        appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
-        help: "Help & Documentation", profile: "Local Profile"
+        catalog: "Activity Catalog",
+        dashboard: "Learning Dashboard",
+        featured: "Featured Experiences",
+        quickstart: "Quick Start",
+        recent: "Recent Activity",
+        saved: "Saved Labs",
+        appearance: "Appearance & Ambient",
+        about: "About VSH",
+        help: "Help & Documentation",
+        profile: "Local Profile"
       };
       openViewFrame(key, titles[key] || "VSH Workspace");
     }
 
-    if (key === "dashboard") {
+    if (key === "catalog") {
+      moveNode(document.getElementById("simulations"));
+    } else if (key === "dashboard") {
       moveNode(document.getElementById("learning-dashboard"));
     } else if (key === "featured") {
       moveNode(document.getElementById("experience-deck"));
@@ -573,12 +598,8 @@
       renderRecentActivity();
     } else if (key === "saved") {
       renderSavedLabs();
-    } else if (key === "themes") {
-      renderThemeSettings();
     } else if (key === "appearance") {
       renderAppearanceSettings();
-    } else if (key === "ambient") {
-      renderAmbientSettings();
     } else if (key === "about") {
       ["why-vsh", "about", "contact"].forEach(function (id) {
         moveNode(document.getElementById(id));
@@ -593,13 +614,17 @@
 
   function scrollToSection(id) {
     closeSidebar(false);
+    if (id === "simulations") {
+      openView("catalog");
+      return;
+    }
     var target = document.getElementById(id);
     if (!target) return;
     window.setTimeout(function () {
-      target.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      if (id === "simulations" && searchInput) {
-        window.setTimeout(function () { searchInput.focus({ preventScroll: true }); }, 320);
-      }
+      target.scrollIntoView({
+        behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
     }, 50);
   }
 
@@ -611,15 +636,16 @@
     }
     var allFilter = document.querySelector('#filters .filter[data-filter="all"]');
     if (allFilter) allFilter.click();
-    scrollToSection("simulations");
+    openView("catalog");
   }
 
   function updateProfileLabel() {
     var name = safeRead(PROFILE_KEY) || "Local Profile";
     var avatarText = name.trim().charAt(0).toUpperCase() || "V";
-    sidebar.querySelector("[data-vsh-profile-name]").textContent = name;
-    sidebar.querySelector("[data-vsh-avatar]").textContent = avatarText;
-    if (profileButton) profileButton.textContent = avatarText;
+    if (overflowProfile) {
+      overflowProfile.querySelector("[data-vsh-overflow-avatar]").textContent = avatarText;
+      overflowProfile.querySelector("[data-vsh-overflow-name]").textContent = name;
+    }
   }
 
   function makeSearchTools() {
@@ -648,11 +674,38 @@
       searchSuggestions.appendChild(button);
     });
     slot.appendChild(searchSuggestions);
-    profileButton = element("button", "vsh-profile-trigger", "V");
+
+    overflowWrap = element("div", "vsh-overflow-wrap");
+    profileButton = element("button", "vsh-overflow-trigger", "⋮");
     profileButton.type = "button";
-    profileButton.setAttribute("aria-label", "Open local profile");
-    profileButton.addEventListener("click", function () { openView("profile"); });
-    nav.appendChild(profileButton);
+    profileButton.setAttribute("aria-label", "More options");
+    profileButton.setAttribute("aria-haspopup", "menu");
+    profileButton.setAttribute("aria-expanded", "false");
+    overflowMenu = element("div", "vsh-overflow-menu");
+    overflowMenu.hidden = true;
+    overflowMenu.setAttribute("role", "menu");
+    overflowProfile = element("button", "vsh-overflow-profile");
+    overflowProfile.type = "button";
+    overflowProfile.setAttribute("role", "menuitem");
+    overflowProfile.setAttribute("data-vsh-overflow-profile", "");
+    overflowProfile.innerHTML =
+      '<span class="vsh-overflow-avatar" data-vsh-overflow-avatar>V</span>' +
+      '<span><strong data-vsh-overflow-name>Local Profile</strong><small>On this device</small></span>';
+    overflowMenu.appendChild(overflowProfile);
+    overflowWrap.appendChild(profileButton);
+    overflowWrap.appendChild(overflowMenu);
+    nav.appendChild(overflowWrap);
+
+    profileButton.addEventListener("click", function () {
+      var open = overflowMenu.hidden;
+      overflowMenu.hidden = !open;
+      profileButton.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    overflowProfile.addEventListener("click", function () {
+      overflowMenu.hidden = true;
+      profileButton.setAttribute("aria-expanded", "false");
+      openView("profile");
+    });
 
     if (searchClear) {
       searchClear.addEventListener("click", function () {
@@ -674,13 +727,19 @@
         if (searchSuggestions && !searchSuggestions.contains(document.activeElement)) searchSuggestions.classList.remove("is-open");
       }, 140);
     });
+    searchInput.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" || !searchInput.value.trim()) return;
+      event.preventDefault();
+      if (searchSuggestions) searchSuggestions.classList.remove("is-open");
+      openView("catalog");
+    });
     searchSuggestions.addEventListener("click", function (event) {
       var button = event.target.closest("[data-vsh-suggestion]");
       if (!button) return;
       searchInput.value = button.getAttribute("data-vsh-suggestion");
       searchInput.dispatchEvent(new Event("input", { bubbles: true }));
       searchSuggestions.classList.remove("is-open");
-      scrollToSection("simulations");
+      openView("catalog");
     });
   }
 
@@ -699,7 +758,7 @@
   }
 
   function updateThemeChoices() {
-    if (!viewIsOpen || lastViewKey !== "themes") return;
+    if (!viewIsOpen || lastViewKey !== "appearance") return;
     var active = document.getElementById("theme-select");
     var value = active ? active.value : "holographic";
     viewContent.querySelectorAll("[data-vsh-theme-choice]").forEach(function (button) {
@@ -763,13 +822,22 @@
       }
     });
     document.addEventListener("click", function (event) {
-      var saveButton = event.target.closest("[data-vsh-save-lab]");
-      if (!saveButton) return;
-      event.preventDefault();
-      event.stopPropagation();
-      var id = saveButton.getAttribute("data-vsh-save-lab");
-      var saved = toggleSaved(id);
-      updateSaveButton(saveButton, saved);
+      if (overflowWrap && !overflowWrap.contains(event.target)) {
+        overflowMenu.hidden = true;
+        profileButton.setAttribute("aria-expanded", "false");
+      }
+      var overflowAction = event.target.closest("[data-vsh-overflow-profile]");
+      if (overflowAction) {
+        overflowMenu.hidden = true;
+        profileButton.setAttribute("aria-expanded", "false");
+        openView("profile");
+        return;
+      }
+      var catalogAnchor = event.target.closest('a[href="#simulations"]');
+      if (catalogAnchor && !catalogAnchor.closest("#vsh-view-root")) {
+        event.preventDefault();
+        openView("catalog");
+      }
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
@@ -800,10 +868,10 @@
     document.addEventListener("vsh-theme-change", updateThemeChoices);
     document.addEventListener("vsh-subject-change", function () {
       if (searchSuggestions) searchSuggestions.classList.remove("is-open");
-      if (viewIsOpen && lastViewKey === "themes") {
+      if (viewIsOpen && lastViewKey === "appearance") {
         restoreMovedNodes();
         viewContent.textContent = "";
-        renderThemeSettings();
+        renderAppearanceSettings();
       }
     });
   }
