@@ -69,6 +69,8 @@ async function testWorkspace(browser, label, viewport, mobile) {
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'vsh-sidebar',
+      null, { timeout: 3000 });
     assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), 'vsh-sidebar',
       'sidebar opening must focus the panel, not a text input');
     assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search');
