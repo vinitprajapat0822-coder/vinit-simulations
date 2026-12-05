@@ -969,10 +969,15 @@
       }
       var target = event.target;
       var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      if (event.key === "/" && (!typing || target === searchInput || target === menuSearch) && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      var slashShortcut = event.key === "/" || event.code === "Slash";
+      if (slashShortcut && (!typing || target === searchInput || target === menuSearch) && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
-        var destinationSearch = (sidebarIsOpen || isPinnedDesktop()) && menuSearch ? menuSearch : searchInput;
-        if (destinationSearch) destinationSearch.focus({ preventScroll: true });
+        var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
+        var destinationSearch = sidebarVisible && menuSearch ? menuSearch : searchInput;
+        if (destinationSearch) requestAnimationFrame(function () {
+          try { destinationSearch.focus({ preventScroll: true }); }
+          catch (error) { destinationSearch.focus(); }
+        });
         return;
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
