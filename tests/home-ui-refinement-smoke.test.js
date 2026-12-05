@@ -206,13 +206,34 @@ async function testWholePanelSwipe(browser) {
       clientHeight: node.clientHeight
     }));
     assert.ok(metrics.scrollHeight > metrics.clientHeight, 'short viewport should make sidebar content scrollable');
+
     const box = await panel.boundingBox();
-    // Scroll from the blank right-side padding of the drawer (inside its content
-    // surface, outside the narrow scrollbar gutter).
-    await page.mouse.move(box.x + box.width - 24, box.y + box.height * .58);
-    await page.mouse.wheel(0, 500);
-    await page.waitForFunction(() => document.getElementById('vsh-sidebar').scrollTop > 0, null, { timeout: 5000 });
+    // Use Chromium touch input on the blank right-side padding, not the inner
+    // navigation list or the narrow scrollbar gutter.
+    const touchX = Math.round(box.x + box.width - 24);
+    const startY = Math.round(box.y + box.height * .72);
+    const endY = Math.max(Math.round(box.y + box.height * .28), startY - 190);
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: touchX, y: startY, id: 1, radiusX: 3, radiusY: 3, force: 1 }]
+    });
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: touchX, y: endY, id: 1, radiusX: 3, radiusY: 3, force: 1 }]
+    });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(150);
+    const touchMetrics = await panel.evaluate(node => ({
+      scrollTop: node.scrollTop,
+      overflowY: getComputedStyle(node).overflowY,
+      touchAction: getComputedStyle(node).touchAction,
+      pointTarget: document.elementFromPoint( + touchX, endY)?.id || ''
+    }));
+    assert.ok(touchMetrics.scrollTop > 0,
+      'touch swipe from the full-panel padding should scroll the sidebar: ' + JSON.stringify(touchMetrics));
     assertClean();
+    await cdp.detach();
     console.log('PASS: sidebar whole-panel scroll');
   } finally {
     await context.close();
