@@ -199,7 +199,12 @@
   }
 
   document.addEventListener("pointerdown", function (event) {
-    if (panel && panel.open && !panel.contains(event.target)) panel.open = false;
+    // The unified Appearance & Ambient workspace keeps this details panel expanded
+    // while users interact with theme cards or display controls on the same screen.
+    var inUnifiedWorkspace = panel && panel.closest("#vsh-view-content");
+    if (panel && panel.open && !inUnifiedWorkspace && !panel.contains(event.target)) {
+      panel.open = false;
+    }
   });
 
   window.addEventListener("scroll", function () {
