@@ -968,7 +968,7 @@
       }
       var target = event.target;
       var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (event.key === "/" && (!typing || target === searchInput || target === menuSearch) && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
         var destinationSearch = (sidebarIsOpen || isPinnedDesktop()) && menuSearch ? menuSearch : searchInput;
         if (destinationSearch) destinationSearch.focus({ preventScroll: true });
