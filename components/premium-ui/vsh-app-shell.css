@@ -147,8 +147,8 @@ body[data-theme] > .nav-wrap .nav {
   z-index: 2;
   display: none;
   flex: 0 0 27px;
-  width: 27px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   border: 0;
   border-radius: 50%;
@@ -838,7 +838,7 @@ body[data-subject="chemistry"] .vsh-side-search {
   .vsh-header-search-slot .catalog-search-control .search { font-size: 11px; }
   .vsh-header-search-slot .catalog-search-control kbd,
   .vsh-profile-trigger { display: none !important; }
-  .vsh-search-clear { width: 23px; height: 23px; flex-basis: 23px; }
+  .vsh-search-clear { width: 26px; height: 26px; flex-basis: 26px; }
   #vsh-sidebar {
     top: env(safe-area-inset-top, 0px);
     bottom: env(safe-area-inset-bottom, 0px);
