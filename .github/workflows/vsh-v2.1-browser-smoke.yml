@@ -1,0 +1,66 @@
+name: VSH V2.1 Browser Smoke
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "hub-experiences.js"
+      - "hub-home-themes.css"
+      - "vsh-progress.js"
+      - "components/premium-ui/**"
+      - "tests/production-smoke.test.js"
+      - "tests/static-server.js"
+      - ".github/workflows/vsh-v2.1-browser-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vsh-v2-browser-smoke
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    name: Desktop and mobile V2.1 browser journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start local VSH preview server
+        run: |
+          node tests/static-server.js > /tmp/vsh-static-server.log 2>&1 &
+          echo $! > /tmp/vsh-static-server.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/vsh-static-server.log
+          exit 1
+
+      - name: Run V2.1 desktop and mobile browser journeys
+        env:
+          VSH_BASE_URL: http://127.0.0.1:4173
+        run: node tests/production-smoke.test.js
+
+      - name: Print local server log on failure
+        if: failure()
+        run: cat /tmp/vsh-static-server.log

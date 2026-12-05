@@ -1025,3 +1025,6 @@ body[data-subject="chemistry"][data-appearance="daylight"] {
 
 /* The four theme tiles are the user-facing selector; retain the native select for controller state. */
 #vsh-view-content .theme-picker { display: none !important; }
+
+#vsh-view-root:not(.is-open) { pointer-events: none; }
+#vsh-view-root.is-open { pointer-events: auto; }
