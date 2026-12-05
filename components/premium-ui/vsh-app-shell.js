@@ -313,7 +313,8 @@
     }
     window.setTimeout(function () {
       var back = viewRoot.querySelector("[data-vsh-view-back]");
-      if (back) back.focus();
+      // Do not steal focus if the user moved it after the workspace opened.
+      if (back && document.activeElement === active) back.focus();
     }, 40);
   }
 
