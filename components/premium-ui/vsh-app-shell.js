@@ -580,6 +580,9 @@
     }
 
     if (key === "catalog") {
+      // The app header is inert behind a workspace view, so move the same global
+      // search slot into the catalog screen instead of cloning another input.
+      moveNode(document.getElementById("vsh-header-search-slot"));
       moveNode(document.getElementById("simulations"));
     } else if (key === "dashboard") {
       moveNode(document.getElementById("learning-dashboard"));
