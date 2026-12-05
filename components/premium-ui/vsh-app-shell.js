@@ -199,6 +199,7 @@
 
     sidebar = element("aside");
     sidebar.id = "vsh-sidebar";
+    sidebar.setAttribute("role", "dialog");
     sidebar.setAttribute("aria-label", "Vinit Simulation Hub navigation");
     sidebar.setAttribute("aria-modal", "true");
     sidebar.tabIndex = -1;
