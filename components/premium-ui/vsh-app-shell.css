@@ -864,3 +864,43 @@ body[data-subject="chemistry"] .vsh-side-search {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Final V2.1 layout guardrails: persistent search, one catalog grid and safe focus states. */
+body[data-theme] > .nav-wrap.is-scroll-hidden,
+body[data-theme] > .nav-wrap.is-scroll-hidden:focus-within {
+  transform: translate3d(0,0,0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+body[data-theme] #project-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+body[data-theme] #project-grid .cat-section {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+body[data-theme] #project-grid .cat-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important;
+}
+body[data-theme] .vsh-side-link:focus-visible,
+body[data-theme] .vsh-theme-choice:focus-visible,
+body[data-theme] .vsh-view-back:focus-visible,
+body[data-theme] .vsh-search-clear:focus-visible {
+  outline: 2px solid var(--lg-accent, #67e8f9);
+  outline-offset: 3px;
+}
+body[data-theme] #vsh-view-root a:focus-visible,
+body[data-theme] #vsh-view-root button:focus-visible,
+body[data-theme] #vsh-view-root input:focus-visible,
+body[data-theme] #vsh-view-root select:focus-visible {
+  outline: 2px solid var(--lg-accent, #67e8f9);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  body[data-theme] #project-grid { grid-template-columns: minmax(0,1fr); }
+  body[data-theme] #project-grid .cat-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
