@@ -373,7 +373,7 @@ check('Sidebar scrolls from its full surface and opening it never autofocuses se
 check('Local Profile is reachable through the header three-dot overflow menu only', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   const sidebar = shell.slice(shell.indexOf('function makeSidebar()'), shell.indexOf('function makeViewRoot()'));
-  assert.ok(shell.includes('class="vsh-overflow-trigger"'));
+  assert.ok(shell.includes('element("button", "vsh-overflow-trigger", "⋮")'));
   assert.ok(shell.includes('data-vsh-overflow-profile'));
   assert.ok(sidebar.includes('Activity Catalog'));
   assert.ok(!sidebar.includes('vsh-side-profile'));
