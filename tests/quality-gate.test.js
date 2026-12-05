@@ -307,10 +307,12 @@ check('Physics and Chemistry have four subject-aware visual palettes', () => {
 
 check('Saved Labs and Local Profile are explicitly device-local', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  assert.ok(shell.includes('vsh-saved-labs-v1'));
+  assert.ok(shell.includes('vsh-favorites-v1'));
+  assert.ok(shell.includes('vsh-recent-v1'));
   assert.ok(shell.includes('vsh-local-profile-v1'));
   assert.ok(shell.includes('This is not a sign-in or cloud account'));
-  assert.ok(shell.includes('data-vsh-save-lab'));
+  assert.ok(shell.includes('.fav-btn[data-lab-id]'));
+  assert.ok(shell.includes('typeof CATALOG !== "undefined"'));
   assert.ok(shell.includes('renderSavedLabs'));
 });
 
