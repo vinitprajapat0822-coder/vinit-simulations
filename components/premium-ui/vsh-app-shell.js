@@ -118,19 +118,13 @@
       var item = itemForCard(card);
       if (!item) return;
       card.setAttribute("data-vsh-lab-id", item.id);
-      var top = card.querySelector(".card-top");
-      if (!top) return;
-      var button = top.querySelector("[data-vsh-save-lab]");
-      if (!button) {
-        button = document.createElement("button");
-        button.type = "button";
-        button.className = "vsh-card-save";
-        button.setAttribute("data-vsh-save-lab", item.id);
-        top.appendChild(button);
-      } else {
-        button.setAttribute("data-vsh-save-lab", item.id);
-      }
-      updateSaveButton(button, saved.indexOf(item.id) >= 0);
+      var button = card.querySelector(".fav-btn[data-lab-id]");
+      if (!button) return; // hub-features.js owns the single favorite/star control.
+      var active = saved.indexOf(item.id) >= 0;
+      button.classList.toggle("on", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.setAttribute("aria-label", active ? "Remove from Saved Labs" : "Save this lab");
+      button.title = active ? "Saved to your library" : "Save lab";
     });
   }
 
