@@ -224,12 +224,12 @@ async function testWholePanelSwipe(browser) {
     });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForTimeout(150);
-    const touchMetrics = await panel.evaluate(node => ({
+    const touchMetrics = await panel.evaluate((node, point) => ({
       scrollTop: node.scrollTop,
       overflowY: getComputedStyle(node).overflowY,
       touchAction: getComputedStyle(node).touchAction,
-      pointTarget: document.elementFromPoint( + touchX, endY)?.id || ''
-    }));
+      pointTarget: document.elementFromPoint(point.x, point.y)?.id || ''
+    }), { x: touchX, y: endY });
     assert.ok(touchMetrics.scrollTop > 0,
       'touch swipe from the full-panel padding should scroll the sidebar: ' + JSON.stringify(touchMetrics));
     assertClean();
