@@ -1263,3 +1263,19 @@ body[data-performance="low"] .vsh-side-link { transition: none !important; }
   #vsh-view-content > .vsh-header-search-slot { width: 100%; margin-bottom: 12px; }
   #vsh-view-content > .vsh-header-search-slot .catalog-search-control { min-height: 46px; }
 }
+
+/* Keep the liquid shimmer compositor-only; avoid animating left/top layout properties. */
+.vsh-header-search-slot .catalog-search-control::before {
+  left: 0;
+  transform: translate3d(-135%,0,0) skewX(-18deg);
+  animation: vsh-liquid-search-flow-compositor 8.5s ease-in-out infinite;
+}
+@keyframes vsh-liquid-search-flow-compositor {
+  0%, 100% { transform: translate3d(-135%,0,0) skewX(-18deg); opacity: .18; }
+  50% { transform: translate3d(360%,0,0) skewX(-18deg); opacity: .52; }
+}
+#vsh-view-root:not(.is-open) { pointer-events: none; }
+#vsh-view-root.is-open { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .vsh-header-search-slot .catalog-search-control::before { animation: none !important; }
+}
