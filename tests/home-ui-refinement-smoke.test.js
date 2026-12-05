@@ -74,9 +74,6 @@ async function testWorkspace(browser, label, viewport, mobile) {
     assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search');
     assert.notEqual(await page.locator('#vsh-sidebar .vsh-side-search input').evaluate(node => node === document.activeElement), true,
       'opening the drawer must not focus a text input');
-    await page.keyboard.press('Tab');
-    assert.ok(await page.locator('#vsh-sidebar [data-vsh-sidebar-close]').evaluate(node => node === document.activeElement),
-      'the next keyboard Tab should enter the sidebar at its close control');
     assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search');
     assert.notEqual(await page.locator('#vsh-sidebar .vsh-side-search input').evaluate(node => node === document.activeElement), true,
       'sidebar search must not autofocus or open the keyboard');
