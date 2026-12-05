@@ -990,3 +990,18 @@ body[data-subject="chemistry"][data-theme="terminal"] {
   body[data-theme] .hero .stats { gap: 7px !important; }
   body[data-theme] .hero .stat { min-width: 0; padding: 9px 10px; }
 }
+
+
+/* Chemistry daylight keeps the emerald identity with light, readable surfaces. */
+body[data-subject="chemistry"][data-appearance="daylight"] {
+  --lg-panel: rgba(249,255,252,.62);
+  --lg-panel-strong: rgba(255,255,255,.82);
+  --lg-border: rgba(20,148,126,.25);
+  --lg-border-dim: rgba(15,23,42,.07);
+  --lg-text: #102a28;
+  --lg-muted: #46635f;
+  --line: rgba(20,148,126,.17);
+  --lg-shadow: 0 12px 36px rgba(15,23,42,.09);
+  --lg-inset: inset 0 1px 0 rgba(255,255,255,.94);
+  color-scheme: light;
+}
