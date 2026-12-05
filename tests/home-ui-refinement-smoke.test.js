@@ -125,9 +125,13 @@ async function testWorkspace(browser, label, viewport, mobile) {
       await page.waitForFunction(value => document.body.dataset.theme === value, theme);
       const nextMarkup = await page.locator('#experience-stage').evaluate(node => node.firstElementChild?.className || '');
       assert.equal(nextMarkup, experienceMarkup, 'theme changed the Featured Experiences structure');
+      assert.equal(await page.locator('#vsh-view-root .ambient-settings').evaluate(node => node.open), true,
+        'Ambient controls must stay expanded while changing theme');
     }
     await page.locator('#vsh-view-root #appearance-seg button[data-appearance="night"]').click();
     await page.waitForFunction(() => document.body.dataset.appearance === 'night');
+    assert.equal(await page.locator('#vsh-view-root .ambient-settings').evaluate(node => node.open), true,
+      'Ambient controls must stay expanded while changing appearance mode');
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden' });
