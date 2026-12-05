@@ -270,13 +270,13 @@
       icon.setAttribute("data-vsh-icon", "close");
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
     }
-    setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
-    // Focus the close control, not either search input: this keeps keyboard access
-    // predictable without summoning the phone keyboard or jumping to search.
-    var closeControl = sidebar && sidebar.querySelector("[data-vsh-sidebar-close]");
-    if (sidebarIsOpen && closeControl) {
-      try { closeControl.focus({ preventScroll: true }); } catch (error) { closeControl.focus(); }
-    }
+    // Keep the toggle as the active control; never autofocus either search input.
+    // The rest of the page and its content are inert while the drawer is open.
+    setModalBackgroundInert(true, [
+      sidebar,
+      sidebarBackdrop,
+      document.querySelector(".nav-wrap")
+    ]);
   }
 
   function closeSidebar(restoreFocus) {
@@ -852,6 +852,11 @@
       if (!focusable.length) { event.preventDefault(); return; }
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
+      if (!activeRoot.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
