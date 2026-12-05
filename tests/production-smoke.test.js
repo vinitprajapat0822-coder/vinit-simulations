@@ -242,8 +242,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(initial.width <= initial.viewport + 2,
       'homepage has horizontal overflow: ' + initial.width + 'px > ' + initial.viewport + 'px');
 
-    const chemistryButton = page.locator('#subject-seg button[data-subject="chemistry"]');
-    const physicsButton = page.locator('#subject-seg button[data-subject="physics"]');
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    const chemistryButton = page.locator('#vsh-view-content #subject-seg button[data-subject="chemistry"]');
+    const physicsButton = page.locator('#vsh-view-content #subject-seg button[data-subject="physics"]');
     await chemistryButton.click();
     await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'chemistry');
     const chemistry = await page.evaluate(() => ({
@@ -255,8 +259,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await physicsButton.click();
     await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'physics');
-    const physicsCards = await page.locator('#project-grid .card').count();
+    const physicsCards = await page.locator('#vsh-view-content #project-grid .card').count();
     assert.ok(physicsCards > 0, 'Physics selection rendered no catalog cards');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
 
     await assertRuntimeClean();
     summaries.push({
