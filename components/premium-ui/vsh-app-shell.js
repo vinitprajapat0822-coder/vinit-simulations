@@ -293,7 +293,8 @@
   }
 
   function openViewFrame(key, title) {
-    previousFocus = document.activeElement;
+    var active = document.activeElement;
+    previousFocus = sidebar && sidebar.contains(active) ? menuButton : active;
     previousScrollY = window.scrollY || 0;
     viewIsOpen = true;
     lastViewKey = key;
@@ -427,7 +428,13 @@
     var heading = createIntro("Choose your interface skin", "The page layout, navigation and component positions stay the same. Only the visual palette and surface treatment change.");
     wrapper.appendChild(heading);
     var options = element("div", "vsh-theme-cards");
-    var choices = [
+    var chemistry = body.getAttribute("data-subject") === "chemistry";
+    var choices = chemistry ? [
+      { value: "holographic", title: "Holographic", subtitle: "Emerald aqua · soft mint", one: "#2dd4bf", two: "#6ee7b7", icon: "◈" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep teal · fresh jade", one: "#0f9d8a", two: "#86efac", icon: "▦" },
+      { value: "constellation", title: "Constellation", subtitle: "Emerald · lime starlight", one: "#34d399", two: "#a3e635", icon: "✧" },
+      { value: "terminal", title: "Terminal", subtitle: "Electric lime · teal signal", one: "#84cc16", two: "#10b981", icon: "▣" }
+    ] : [
       { value: "holographic", title: "Holographic", subtitle: "Liquid glass · cyan and violet", one: "#a78bfa", two: "#67e8f9", icon: "◈" },
       { value: "control-room", title: "Control Room", subtitle: "Deep blue · focused panels", one: "#60a5fa", two: "#818cf8", icon: "▦" },
       { value: "constellation", title: "Constellation", subtitle: "Sky blue · starlight gold", one: "#38bdf8", two: "#fbbf24", icon: "✧" },
@@ -787,6 +794,11 @@
     document.addEventListener("vsh-theme-change", updateThemeChoices);
     document.addEventListener("vsh-subject-change", function () {
       if (searchSuggestions) searchSuggestions.classList.remove("is-open");
+      if (viewIsOpen && lastViewKey === "themes") {
+        restoreMovedNodes();
+        viewContent.textContent = "";
+        renderThemeSettings();
+      }
     });
   }
 
