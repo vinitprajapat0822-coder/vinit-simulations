@@ -369,7 +369,8 @@ check('PYQ bank and mobile-first practice module are integrated as text-only Phy
   assert.match(bank, /p26a2q28/);
   assert.match(bank, /p25j23-com-disc/);
   assert.match(bank, /p24j31q33-kinematics/);
-  assert.ok((bank.match(/"subject":"Physics"/g) || []).length >= 20);
+  assert.match(bank, /question\.subject = "Physics"/);
+  assert.ok((bank.match(/"id":"p/g) || []).length >= 20, 'expected at least 20 stable Physics question IDs');
   assert.doesNotMatch(bank, /<img|data:image|https?:\/\/[^\s"']+\.(?:png|jpe?g|webp)/i);
   assert.match(module, /questionPool/);
   assert.match(module, /Math\.random/);
