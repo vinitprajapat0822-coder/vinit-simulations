@@ -365,7 +365,10 @@ check('Sidebar scrolls from its full surface and opening it never autofocuses se
   assert.ok(css.includes('.vsh-side-scroll {'));
   assert.ok(css.includes('overflow: visible;'));
   assert.ok(css.includes('touch-action: pan-y;'));
-  assert.ok(open.includes('closeControl.focus({ preventScroll: true })'));
+  assert.ok(open.includes('document.querySelector(".nav-wrap")'));
+  assert.ok(!open.includes('searchInput.focus'));
+  assert.ok(!open.includes('menuSearch.focus'));
+  assert.ok(shell.includes('!activeRoot.contains(document.activeElement)'));
   assert.ok(!open.includes('menuSearch.focus'));
   assert.ok(!open.includes('searchInput.focus'));
 });
