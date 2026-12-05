@@ -85,7 +85,7 @@ async function testWorkspace(browser, label, viewport, mobile) {
       'inner menu content must not create a nested scroll-only strip');
 
     await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.ok(await page.locator('#vsh-view-content #vsh-header-search-slot').isVisible(),
       'global search must move into the Catalog workspace so the background header can remain inert');
     const search = page.locator('#search');
@@ -109,7 +109,7 @@ async function testWorkspace(browser, label, viewport, mobile) {
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4, 'four theme options must be present');
     assert.equal(await page.locator('#vsh-view-root #appearance-seg button').count(), 3, 'three appearance modes must be present');
     assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').isVisible(), 'ambient controls must be on this same screen');
@@ -138,7 +138,7 @@ async function testWorkspace(browser, label, viewport, mobile) {
     await page.locator('.vsh-overflow-trigger').click();
     assert.ok(await page.locator('.vsh-overflow-menu').isVisible(), 'three-dot menu must open');
     await page.locator('.vsh-overflow-menu [data-vsh-overflow-profile]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     await page.locator('#vsh-view-root #vsh-local-profile-name').fill('VSH Test Profile');
     await page.locator('#vsh-view-root button[type="submit"]').click();
     assert.ok(await page.locator('.vsh-overflow-menu [data-vsh-overflow-name]').textContent().then(t => t.includes('VSH Test Profile')),
@@ -150,7 +150,7 @@ async function testWorkspace(browser, label, viewport, mobile) {
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.ok(await page.locator('#vsh-view-root').getByText(title, { exact: true }).count(),
       'Saved Labs did not read the existing Favorites storage');
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
