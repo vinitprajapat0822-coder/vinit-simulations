@@ -276,7 +276,8 @@ check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   assert.ok(!shell.includes('data-vsh-view="profile"'));
   assert.ok(shell.includes('aria-modal'));
   assert.ok(shell.includes('setModalBackgroundInert(true, viewRoot)'));
-  assert.ok(shell.includes('setModalBackgroundInert(true, [sidebar, sidebarBackdrop])'));
+  assert.ok(shell.includes('setModalBackgroundInert(true, ['));
+  assert.ok(shell.includes('document.querySelector(".nav-wrap")'));
   assert.ok(shell.includes('vsh-view-open'));
   assert.ok(shell.includes('history.pushState'));
   assert.ok(shell.includes('moveNode(document.getElementById("simulations"))'));
