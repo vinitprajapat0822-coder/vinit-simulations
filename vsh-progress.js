@@ -63,56 +63,10 @@
     return completed;
   }
 
-  function ensureMasteryCard() {
-    var hero = document.querySelector(".hero");
-    if (!hero || document.getElementById("vsh-mastery-card")) return null;
-
-    var card = document.createElement("section");
-    card.id = "vsh-mastery-card";
-    card.className = "vsh-mastery-card";
-    card.setAttribute("aria-label", "Learning mastery progress");
-
-    var ring = document.createElement("div");
-    ring.className = "vsh-mastery-ring";
-    ring.setAttribute("role", "img");
-    ring.setAttribute("aria-label", "Simulation completion progress");
-    var ringInner = document.createElement("div");
-    ringInner.className = "vsh-mastery-ring__inner";
-    var percent = document.createElement("strong");
-    percent.className = "vsh-mastery-ring__value";
-    var ringLabel = document.createElement("span");
-    ringLabel.className = "vsh-mastery-ring__label";
-    ringLabel.textContent = "MASTERY";
-    ringInner.appendChild(percent);
-    ringInner.appendChild(ringLabel);
-    ring.appendChild(ringInner);
-
-    var meta = document.createElement("div");
-    meta.className = "vsh-mastery-meta";
-    var heading = document.createElement("strong");
-    heading.textContent = "Your mastery";
-    var detail = document.createElement("p");
-    var badges = document.createElement("div");
-    badges.className = "vsh-mastery-badges";
-    meta.appendChild(heading);
-    meta.appendChild(detail);
-    meta.appendChild(badges);
-    card.appendChild(ring);
-    card.appendChild(meta);
-
-    var stats = hero.querySelector(".stats");
-    if (stats && stats.parentNode) stats.parentNode.insertBefore(card, stats.nextSibling);
-    else hero.appendChild(card);
-
-    card._vshElements = { ring: ring, percent: percent, detail: detail, badges: badges };
-    return card;
-  }
-
   function applyProgress() {
     var completed = getCompleted();
     var total = livePaths.size;
     var count = completed.size;
-    var ratio = total ? Math.round(count / total * 100) : 0;
     if (progressStat) progressStat.textContent = count + " / " + total;
 
     if (grid) {
@@ -134,17 +88,9 @@
       });
     }
 
-    var card = ensureMasteryCard();
-    if (!card) return;
-    var elements = card._vshElements;
-    elements.ring.style.setProperty("--mastery-angle", (ratio * 3.6).toFixed(1) + "deg");
-    elements.ring.setAttribute("aria-label", ratio + " percent complete");
-    elements.percent.textContent = ratio + "%";
-
-    var streak = updateDailyStreak();
-    elements.detail.textContent = count + " of " + total + " labs completed · " + (streak.streak || 0) + " day streak";
-    elements.badges.textContent = "";
-
+    // Keep the existing streak and milestone storage, but render mastery only
+    // inside the dedicated Learning Dashboard to avoid a duplicate Hero widget.
+    updateDailyStreak();
     var milestones = [
       { at: 1, label: "First Lab" },
       { at: 5, label: "Explorer" },
@@ -157,13 +103,6 @@
     try {
       window.localStorage.setItem(BADGES_KEY, JSON.stringify(earned.map(function (milestone) { return milestone.label; })));
     } catch (error) {}
-    if (!earned.length) earned = [{ at: 1, label: "First Lab" }];
-    earned.forEach(function (milestone) {
-      var badge = document.createElement("span");
-      badge.className = "vsh-mastery-badge" + (count >= milestone.at ? "" : " is-locked");
-      badge.textContent = (count >= milestone.at ? "✦ " : "◇ ") + milestone.label;
-      elements.badges.appendChild(badge);
-    });
   }
 
   var style = document.createElement("style");
