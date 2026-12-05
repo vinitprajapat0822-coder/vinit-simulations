@@ -961,23 +961,31 @@
       var saved = toggleSaved(id);
       updateSaveButton(saveButton, saved);
     });
+    // Global slash shortcut: keep normal text entry intact while allowing
+    // the active workspace/sidebar search to be opened from anywhere else.
+    document.addEventListener("keydown", function (event) {
+      var activeElement = document.activeElement;
+      var activeTagName = activeElement && activeElement.tagName;
+      var typing = !!activeElement && (
+        activeElement.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(activeTagName)
+      );
+      var slashShortcut = event.key === "/" || event.code === "Slash";
+      if (!slashShortcut || typing || event.ctrlKey || event.metaKey || event.altKey) return;
+
+      var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
+      var destinationSearch = sidebarVisible && menuSearch ? menuSearch : searchInput;
+      if (!destinationSearch || destinationSearch.disabled) return;
+
+      event.preventDefault();
+      try { destinationSearch.focus({ preventScroll: true }); }
+      catch (error) { destinationSearch.focus(); }
+    }, true);
+
     window.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         if (viewIsOpen) { event.preventDefault(); closeView(); }
         else if (sidebarIsOpen) { event.preventDefault(); closeSidebar(); }
-        return;
-      }
-      var target = event.target;
-      var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      var slashShortcut = event.key === "/" || event.code === "Slash";
-      if (slashShortcut && (!typing || target === searchInput || target === menuSearch) && !event.ctrlKey && !event.metaKey && !event.altKey) {
-        event.preventDefault();
-        var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
-        var destinationSearch = sidebarVisible && menuSearch ? menuSearch : searchInput;
-        if (destinationSearch) requestAnimationFrame(function () {
-          try { destinationSearch.focus({ preventScroll: true }); }
-          catch (error) { destinationSearch.focus(); }
-        });
         return;
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
