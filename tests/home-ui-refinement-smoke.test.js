@@ -69,10 +69,12 @@ async function testWorkspace(browser, label, viewport, mobile) {
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'vsh-sidebar',
-      null, { timeout: 3000 });
-    assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), 'vsh-sidebar',
-      'sidebar opening must focus the panel, not a text input');
+    await page.waitForFunction(() => {
+      const active = document.activeElement;
+      return active && active.matches('#vsh-sidebar [data-vsh-sidebar-close]');
+    }, null, { timeout: 3000 });
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-sidebar-close]').evaluate(node => node === document.activeElement),
+      'sidebar opening must focus its close control, not a text input');
     assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search');
     assert.notEqual(await page.locator('#vsh-sidebar .vsh-side-search input').evaluate(node => node === document.activeElement), true,
       'sidebar search must not autofocus or open the keyboard');
