@@ -296,7 +296,8 @@
 
   function openViewFrame(key, title) {
     var active = document.activeElement;
-    previousFocus = sidebar && sidebar.contains(active) ? menuButton : active;
+    previousFocus = sidebar && sidebar.contains(active) ? menuButton :
+      (overflowWrap && overflowWrap.contains(active) ? profileButton : active);
     previousScrollY = window.scrollY || 0;
     viewIsOpen = true;
     lastViewKey = key;
@@ -835,6 +836,13 @@
       if (event.key === "Escape") {
         if (viewIsOpen) { event.preventDefault(); closeView(); }
         else if (sidebarIsOpen) { event.preventDefault(); closeSidebar(); }
+        else if (overflowMenu && !overflowMenu.hidden) {
+          event.preventDefault();
+          overflowMenu.hidden = true;
+          profileButton.setAttribute("aria-expanded", "false");
+          profileButton.focus();
+        }
+        if (searchSuggestions) searchSuggestions.classList.remove("is-open");
         return;
       }
       var activeRoot = viewIsOpen ? viewRoot : sidebarIsOpen ? sidebar : null;
