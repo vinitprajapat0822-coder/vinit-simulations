@@ -394,6 +394,7 @@
   function renderSavedLabs() {
     if (!viewContent) return;
     viewContent.textContent = "";
+    viewContent.appendChild(createIntro("Your saved simulation library", "Save a lab from its catalog card with the star control."));
     var host = element("div", "vsh-saved-list");
     var ids = readSavedIds();
     var items = ids.map(itemById).filter(function (item) { return item && item.status === "live" && item.url; });
@@ -558,7 +559,6 @@
       viewContent.appendChild(createIntro("Pick up where you left off", "Your three most recently opened live simulations."));
       renderRecentActivity();
     } else if (key === "saved") {
-      viewContent.appendChild(createIntro("Your saved simulation library", "Save a lab from its catalog card with the star control."));
       renderSavedLabs();
     } else if (key === "themes") {
       renderThemeSettings();
@@ -610,10 +610,13 @@
   }
 
   function makeSearchTools() {
-    var slot = element("div", "vsh-header-search-slot");
-    slot.id = "vsh-header-search-slot";
+    var slot = nav.querySelector("#vsh-header-search-slot");
+    if (!slot) {
+      slot = element("div", "vsh-header-search-slot");
+      slot.id = "vsh-header-search-slot";
+      nav.appendChild(slot);
+    }
     slot.appendChild(searchRow);
-    nav.appendChild(slot);
 
     searchClear = element("button", "vsh-search-clear", "×");
     searchClear.type = "button";
