@@ -207,7 +207,9 @@ async function testWholePanelSwipe(browser) {
     }));
     assert.ok(metrics.scrollHeight > metrics.clientHeight, 'short viewport should make sidebar content scrollable');
     const box = await panel.boundingBox();
-    await page.mouse.move(box.x + box.width - 5, box.y + box.height * .58);
+    // Scroll from the blank right-side padding of the drawer (inside its content
+    // surface, outside the narrow scrollbar gutter).
+    await page.mouse.move(box.x + box.width - 24, box.y + box.height * .58);
     await page.mouse.wheel(0, 500);
     await page.waitForFunction(() => document.getElementById('vsh-sidebar').scrollTop > 0, null, { timeout: 5000 });
     assertClean();
