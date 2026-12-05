@@ -231,6 +231,26 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       return values.length === 6 ? values[4] : values[12];
     });
     const pillWidth = await subjectPill.evaluate(node => node.offsetWidth);
+    const pillDiagnostics = await subjectPill.evaluate(node => {
+      const segment = document.getElementById('subject-seg');
+      const chemistry = segment.querySelector('button[data-subject="chemistry"]');
+      const rect = node.getBoundingClientRect();
+      const chemistryRect = chemistry.getBoundingClientRect();
+      return {
+        transform: getComputedStyle(node).transform,
+        inlineTransform: node.style.transform,
+        pillWidth: node.offsetWidth,
+        pillOffsetLeft: node.offsetLeft,
+        pillRectLeft: rect.left,
+        chemistryOffsetLeft: chemistry.offsetLeft,
+        chemistryRectLeft: chemistryRect.left,
+        segmentWidth: segment.getBoundingClientRect().width,
+        activeSubject: segment.getAttribute('data-active-subject'),
+        chemistryPressed: chemistry.getAttribute('aria-pressed'),
+        liquidReady: node.getAttribute('data-liquid-physics')
+      };
+    });
+    console.log('DEBUG subject-pill chemistry:', JSON.stringify({ chemistryPillX, pillWidth, ...pillDiagnostics }));
     assert.ok(Math.abs(chemistryPillX - pillWidth) < 2,
       'subject pill did not settle in the Chemistry position');
 
