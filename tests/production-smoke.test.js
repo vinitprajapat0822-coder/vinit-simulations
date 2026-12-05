@@ -79,9 +79,11 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=2"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=2"]'),
-          !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]'),
+          !!document.querySelector('link[href*="vsh-app-shell.css?v=3"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=3"]') &&
+          !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
+          !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
+          !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
           null,
           { timeout: 8000 }
         );
@@ -142,10 +144,17 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
+    await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')),
+      false, 'opening the sidebar must not auto-focus its internal search');
+    await page.locator('#vsh-sidebar [data-vsh-view="settings"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
-      'theme settings did not open with the four visible theme tiles');
+      'unified Settings did not expose the four existing theme tiles');
+    assert.ok(await page.locator('#vsh-view-root .vsh-appearance-panel').count(),
+      'unified Settings must include Appearance controls');
+    assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').count(),
+      'unified Settings must include Ambient controls');
     assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
       'background sidebar must be inert while a workspace page is open');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
@@ -183,6 +192,25 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       assert.deepEqual(currentLayout, catalogLayout,
         'Activity Catalog geometry changed when selecting theme ' + theme);
     }
+
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+
+    await page.locator('.nav-toggle').click();
+    await page.locator('#vsh-sidebar [data-vsh-view="practice"]').click();
+    await page.waitForSelector('#vsh-pyq-root', { state: 'visible', timeout: 10000 });
+    assert.ok(await page.locator('#vsh-pyq-subject').isVisible(), 'PYQ subject selector is missing');
+    assert.ok(await page.locator('#vsh-pyq-chapter').isVisible(), 'PYQ chapter selector is missing');
+    assert.ok(await page.locator('#vsh-pyq-difficulty').isVisible(), 'PYQ difficulty selector is missing');
+    await page.locator('#vsh-pyq-start').click();
+    await page.waitForSelector('#vsh-pyq-hint-button', { state: 'visible', timeout: 10000 });
+    await page.locator('#vsh-pyq-hint-button').click();
+    assert.ok(await page.locator('.vsh-pyq-hint').isVisible(), 'Practice Mode hint did not reveal');
+    await page.locator('#vsh-pyq-mode-test').click();
+    await page.locator('#vsh-pyq-start').click();
+    assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
+      'Test Mode must not render hints');
 
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));

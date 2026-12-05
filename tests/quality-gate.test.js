@@ -256,8 +256,8 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=2'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=2'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=3'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=3'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -269,7 +269,7 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
 
 check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  for (const destination of ['dashboard', 'quickstart', 'recent', 'saved', 'themes', 'appearance', 'ambient', 'about', 'help', 'profile']) {
+  for (const destination of ['dashboard', 'quickstart', 'recent', 'saved', 'settings', 'practice', 'about', 'help', 'profile']) {
     assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing sidebar destination: ' + destination);
   }
   assert.ok(shell.includes('aria-modal'));
@@ -297,6 +297,8 @@ check('global search remains in the header with liquid pill and mobile camera-sa
   assert.ok(shellCss.includes('flex: 0 0 50%'));
   assert.ok(shellCss.includes('is-scroll-hidden'));
   assert.ok(shell.includes('data-vsh-suggestion'));
+  assert.ok(shell.includes('sidebar.focus({ preventScroll: true })'));
+  assert.doesNotMatch(shell, /menuSearch\.focus\(/);
 });
 
 check('all four themes skin one default Activity Catalog without a second Explore catalogue', () => {
@@ -338,6 +340,11 @@ check('Saved Labs and Local Profile are explicitly device-local', () => {
   assert.ok(shell.includes('vsh-favorites-v1'));
   assert.ok(shell.includes('vsh-recent-activity-v1'));
   assert.ok(shell.includes('vsh-local-profile-v1'));
+  assert.ok(shell.includes('vsh-local-profile-avatar-v1'));
+  assert.ok(shell.includes('initialsFromName'));
+  assert.ok(shell.includes('canvas.toDataURL("image/webp", 0.78)'));
+  assert.ok(shell.includes('data-vsh-settings'));
+  assert.ok(shell.includes('renderUnifiedSettings'));
   assert.ok(shell.includes('This is not a sign-in or cloud account'));
   assert.ok(shell.includes('data-vsh-save-lab'));
   assert.ok(shell.includes('renderSavedLabs'));
@@ -350,6 +357,27 @@ check('duplicate Hero mastery injection is removed while completion and streak s
   assert.ok(source.includes('vsh-daily-streak-v1'));
   assert.ok(source.includes('updateDailyStreak()'));
   assert.ok(indexHtml.includes('class="dashboard-card mastery-card"'));
+});
+
+check('PYQ bank and mobile-first practice module are integrated as text-only Physics questions', () => {
+  const bank = fs.readFileSync(path.join(ROOT, 'vsh-pyq-bank.js'), 'utf8');
+  const module = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.css'), 'utf8');
+  assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=1'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=1'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=1'));
+  assert.match(bank, /p26a2q28/);
+  assert.match(bank, /p25j23-com-disc/);
+  assert.match(bank, /p24j31q33-kinematics/);
+  assert.ok((bank.match(/"subject":"Physics"/g) || []).length >= 20);
+  assert.doesNotMatch(bank, /<img|data:image|https?:\/\/[^\s"']+\.(?:png|jpe?g|webp)/i);
+  assert.match(module, /questionPool/);
+  assert.match(module, /Math\.random/);
+  assert.match(module, /Multi-conceptual/);
+  assert.match(module, /vsh-pyq-practiced-v1/);
+  assert.match(module, /state\.mode === "practice"/);
+  assert.match(module, /state\.mode === "test"/);
+  assert.match(styles, /@media\(max-width:680px\)/);
 });
 
 console.log('\n' + checks + ' quality checks passed.');

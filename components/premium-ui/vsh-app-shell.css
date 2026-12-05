@@ -1115,3 +1115,23 @@ body[data-theme] #project-grid .card .vsh-card-save[aria-pressed="true"] {
     animation: none !important;
   }
 }
+
+/* Profile avatar, paired Settings gear and local image upload. */
+.vsh-profile-actions { display:flex; flex:0 0 auto; align-items:center; gap:7px; }
+.vsh-profile-trigger { overflow:hidden; padding:0; }
+.vsh-profile-trigger .vsh-avatar-image { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.vsh-side-profile-row { display:flex; align-items:center; gap:7px; }
+.vsh-side-profile-row .vsh-side-profile { flex:1 1 auto; min-width:0; }
+.vsh-side-settings,.vsh-settings-trigger {
+  display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center;
+  border:1px solid var(--lg-border,rgba(255,255,255,.14)); border-radius:13px;
+  background:var(--lg-panel,rgba(255,255,255,.04)); color:var(--lg-accent,#67e8f9);
+  font-size:17px; cursor:pointer; touch-action:manipulation;
+}
+.vsh-side-avatar.has-image { overflow:hidden; padding:0; }
+.vsh-side-avatar .vsh-avatar-image { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.vsh-profile-help { display:block; color:var(--lg-muted,#a9b6cf); font-size:10px; line-height:1.5; }
+#vsh-local-profile-avatar-file { padding:9px; min-height:46px; border:1px dashed var(--lg-border,rgba(255,255,255,.18)); border-radius:12px; background:var(--lg-panel,rgba(255,255,255,.035)); color:var(--lg-muted,#a9b6cf); font-size:11px; }
+.vsh-side-settings:hover,.vsh-settings-trigger:hover { border-color:var(--lg-accent,#67e8f9); background:color-mix(in srgb,var(--lg-accent,#67e8f9) 10%,transparent); }
+.vsh-side-profile-row .vsh-side-settings:focus-visible,.vsh-settings-trigger:focus-visible { outline:2px solid var(--lg-accent,#67e8f9); outline-offset:3px; }
+@media(max-width:760px) { .vsh-profile-actions { display:none !important; } }

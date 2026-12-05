@@ -37,6 +37,7 @@
 
   var SAVED_KEY = "vsh-favorites-v1";
   var PROFILE_KEY = "vsh-local-profile-v1";
+  var PROFILE_AVATAR_KEY = "vsh-local-profile-avatar-v1";
   var RECENT_KEY = "vsh-recent-activity-v1";
 
   if (!nav || !main || !searchRow || !searchInput || !menuButton) return;
@@ -215,6 +216,7 @@
         '<section class="vsh-side-group"><h2>Navigation</h2>' +
           '<button class="vsh-side-link" type="button" data-vsh-scroll="home"><span>⌂</span>Explore</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-scroll="simulations"><span>▦</span>Activity Catalog</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="practice"><span>✎</span>JEE Main PYQ Practice</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>◉</span>Learning Dashboard</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="quickstart"><span>↗</span>Quick Start</button>' +
         '</section>' +
@@ -223,9 +225,7 @@
           '<button class="vsh-side-link" type="button" data-vsh-view="saved"><span>☆</span>Saved Labs</button>' +
         '</section>' +
         '<section class="vsh-side-group"><h2>Customization</h2>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="themes"><span>◈</span>Interface Themes</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="appearance"><span>◐</span>Appearance</button>' +
-          '<button class="vsh-side-link" type="button" data-vsh-view="ambient"><span>✦</span>Ambient Settings</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="settings"><span>⚙</span>Settings</button>' +
         '</section>' +
         '<section class="vsh-side-group"><h2>Information</h2>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="about"><span>ⓘ</span>About VSH</button>' +
@@ -234,10 +234,13 @@
       '</div>' +
       '<div class="vsh-side-footer">' +
         '<button class="vsh-side-link" type="button" data-vsh-new-exploration><span>＋</span>New Exploration</button>' +
-        '<button class="vsh-side-profile" type="button" data-vsh-view="profile">' +
-          '<span class="vsh-side-avatar" data-vsh-avatar>V</span>' +
-          '<span><strong data-vsh-profile-name>Local Profile</strong><small>This device only · Not signed in</small></span>' +
-        '</button>' +
+        '<div class="vsh-side-profile-row">' +
+          '<button class="vsh-side-profile" type="button" data-vsh-view="profile">' +
+            '<span class="vsh-side-avatar" data-vsh-avatar>LP</span>' +
+            '<span><strong data-vsh-profile-name>Local Profile</strong><small>This device only · Not signed in</small></span>' +
+          '</button>' +
+          '<button class="vsh-side-settings" type="button" data-vsh-settings aria-label="Open Settings" title="Settings">⚙</button>' +
+        '</div>' +
       '</div>';
 
     document.body.appendChild(sidebarBackdrop);
@@ -276,8 +279,9 @@
     }
     setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
     window.setTimeout(function () {
-      if (menuSearch) menuSearch.focus();
-    }, 40);
+      if (!sidebarIsOpen || !sidebar) return;
+      try { sidebar.focus({ preventScroll: true }); } catch (error) { sidebar.focus(); }
+    }, 0);
   }
 
   function closeSidebar(restoreFocus) {
@@ -469,6 +473,13 @@
     viewContent.appendChild(wrapper);
   }
 
+  function renderUnifiedSettings() {
+    viewContent.appendChild(createIntro("Settings", "One workspace for interface themes, appearance and ambient behaviour."));
+    renderThemeSettings();
+    renderAppearanceSettings();
+    renderAmbientSettings();
+  }
+
   function renderAppearanceSettings() {
     var panel = element("div", "vsh-appearance-panel");
     panel.appendChild(element("h2", "", "Appearance"));
@@ -493,15 +504,73 @@
     var card = element("form", "vsh-local-profile-card");
     card.innerHTML =
       '<h2>Local Profile</h2>' +
-      '<p>Your display name is stored only in this browser on this device. This is not a sign-in or cloud account.</p>' +
+      '<p>Your display name and profile image stay in this browser on this device. This is not a sign-in or cloud account.</p>' +
       '<label for="vsh-local-profile-name">Display name</label>' +
       '<input id="vsh-local-profile-name" name="displayName" maxlength="32" autocomplete="nickname" placeholder="Enter a display name">' +
+      '<label for="vsh-local-profile-avatar-file">Profile image</label>' +
+      '<input id="vsh-local-profile-avatar-file" type="file" accept="image/png,image/jpeg,image/webp">' +
+      '<small class="vsh-profile-help">Centre-cropped and resized to 192 × 192 before local storage. Maximum source file: 8 MB.</small>' +
       '<button type="submit">Save local profile</button>' +
       '<p class="vsh-local-profile-status" role="status" aria-live="polite"></p>';
-    var input = card.querySelector("input");
+    var input = card.querySelector("#vsh-local-profile-name");
+    var upload = card.querySelector("#vsh-local-profile-avatar-file");
     var status = card.querySelector(".vsh-local-profile-status");
     var saved = safeRead(PROFILE_KEY);
     if (input && saved) input.value = saved;
+
+    if (upload) upload.addEventListener("change", function () {
+      var file = upload.files && upload.files[0];
+      if (!file) return;
+      if (!/^image\/(?:png|jpeg|webp)$/i.test(file.type || "") || file.size > 8 * 1024 * 1024) {
+        status.textContent = "Choose a PNG, JPEG or WebP image smaller than 8 MB.";
+        upload.value = "";
+        return;
+      }
+      var objectUrl = URL.createObjectURL(file);
+      var image = new Image();
+      image.onerror = function () {
+        URL.revokeObjectURL(objectUrl);
+        status.textContent = "This image could not be decoded. Choose another PNG, JPEG or WebP file.";
+      };
+      image.onload = function () {
+        try {
+          var size = 192;
+          var canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          var context = canvas.getContext("2d");
+          if (!context) throw new Error("Canvas is unavailable");
+          var scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+          var drawWidth = image.naturalWidth * scale;
+          var drawHeight = image.naturalHeight * scale;
+          context.drawImage(image, (size - drawWidth) / 2, (size - drawHeight) / 2, drawWidth, drawHeight);
+          var imageData = canvas.toDataURL("image/webp", 0.78);
+          if (imageData.indexOf("data:image/webp;base64,") !== 0) {
+            imageData = canvas.toDataURL("image/jpeg", 0.76);
+          }
+          if (imageData.length > 260000) {
+            var smallCanvas = document.createElement("canvas");
+            smallCanvas.width = 128;
+            smallCanvas.height = 128;
+            var smallContext = smallCanvas.getContext("2d");
+            smallContext.drawImage(canvas, 0, 0, 128, 128);
+            imageData = smallCanvas.toDataURL("image/jpeg", 0.68);
+          }
+          if (!safeWrite(PROFILE_AVATAR_KEY, imageData)) {
+            status.textContent = "Browser storage is full. Remove site data or choose a smaller image.";
+            return;
+          }
+          updateProfileLabel();
+          status.textContent = "Profile image resized and saved on this device.";
+        } catch (error) {
+          status.textContent = "Image processing failed in this browser.";
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      };
+      image.src = objectUrl;
+    });
+
     card.addEventListener("submit", function (event) {
       event.preventDefault();
       var name = input.value.trim().slice(0, 32);
@@ -546,7 +615,8 @@
       var titlesReplace = {
         dashboard: "Learning Dashboard", quickstart: "Quick Start",
         recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
-        appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
+         appearance: "Appearance", ambient: "Ambient Settings", settings: "Settings",
+         practice: "JEE Main PYQ Practice", about: "About VSH",
         help: "Help & Documentation", profile: "Local Profile"
       };
       viewTitle.textContent = titlesReplace[key] || "VSH Workspace";
@@ -555,7 +625,8 @@
       var titles = {
         dashboard: "Learning Dashboard", quickstart: "Quick Start",
         recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
-        appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
+         appearance: "Appearance", ambient: "Ambient Settings", settings: "Settings",
+         practice: "JEE Main PYQ Practice", about: "About VSH",
         help: "Help & Documentation", profile: "Local Profile"
       };
       openViewFrame(key, titles[key] || "VSH Workspace");
@@ -576,6 +647,11 @@
       renderAppearanceSettings();
     } else if (key === "ambient") {
       renderAmbientSettings();
+    } else if (key === "settings") {
+      renderUnifiedSettings();
+    } else if (key === "practice") {
+      if (window.VSHPYQ && typeof window.VSHPYQ.render === "function") window.VSHPYQ.render(viewContent);
+      else addEmptyState(viewContent, "The PYQ practice module is unavailable in this page build.");
     } else if (key === "about") {
       ["why-vsh", "about", "contact"].forEach(function (id) {
         moveNode(document.getElementById(id));
@@ -611,12 +687,39 @@
     scrollToSection("simulations");
   }
 
+  function initialsFromName(name) {
+    var words = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return "V";
+    if (words.length === 1) return words[0].charAt(0).toUpperCase();
+    return (words[0].charAt(0) + words[words.length - 1].charAt(0)).toUpperCase();
+  }
+
+  function setAvatarContent(node, name, imageData) {
+    if (!node) return;
+    node.textContent = "";
+    node.classList.remove("has-image");
+    if (imageData && /^data:image\/(?:webp|jpeg|png);base64,/i.test(imageData)) {
+      var image = element("img", "vsh-avatar-image");
+      image.src = imageData;
+      image.alt = "";
+      image.setAttribute("aria-hidden", "true");
+      node.appendChild(image);
+      node.classList.add("has-image");
+    } else {
+      node.textContent = initialsFromName(name);
+    }
+  }
+
   function updateProfileLabel() {
     var name = safeRead(PROFILE_KEY) || "Local Profile";
-    var avatarText = name.trim().charAt(0).toUpperCase() || "V";
-    sidebar.querySelector("[data-vsh-profile-name]").textContent = name;
-    sidebar.querySelector("[data-vsh-avatar]").textContent = avatarText;
-    if (profileButton) profileButton.textContent = avatarText;
+    var imageData = safeRead(PROFILE_AVATAR_KEY) || "";
+    if (sidebar) {
+      var label = sidebar.querySelector("[data-vsh-profile-name]");
+      if (label) label.textContent = name;
+      setAvatarContent(sidebar.querySelector("[data-vsh-avatar]"), name, imageData);
+    }
+    setAvatarContent(profileButton, name, imageData);
+    if (profileButton) profileButton.setAttribute("aria-label", "Open local profile for " + name);
   }
 
   function makeSearchTools() {
@@ -645,11 +748,20 @@
       searchSuggestions.appendChild(button);
     });
     slot.appendChild(searchSuggestions);
-    profileButton = element("button", "vsh-profile-trigger", "V");
+    var profileActions = element("div", "vsh-profile-actions");
+    profileButton = element("button", "vsh-profile-trigger");
     profileButton.type = "button";
     profileButton.setAttribute("aria-label", "Open local profile");
     profileButton.addEventListener("click", function () { openView("profile"); });
-    nav.appendChild(profileButton);
+    profileActions.appendChild(profileButton);
+
+    var headerSettings = element("button", "vsh-settings-trigger", "⚙");
+    headerSettings.type = "button";
+    headerSettings.setAttribute("aria-label", "Open Settings");
+    headerSettings.title = "Settings";
+    headerSettings.addEventListener("click", function () { openView("settings"); });
+    profileActions.appendChild(headerSettings);
+    nav.appendChild(profileActions);
 
     if (searchClear) {
       searchClear.addEventListener("click", function () {
@@ -711,6 +823,10 @@
     });
     sidebarBackdrop.addEventListener("click", function () { closeSidebar(); });
     sidebar.addEventListener("click", function (event) {
+      if (event.target.closest("[data-vsh-settings]")) {
+        openView("settings");
+        return;
+      }
       if (event.target.closest("[data-vsh-sidebar-close]")) {
         closeSidebar();
         return;
@@ -800,6 +916,10 @@
         restoreMovedNodes();
         viewContent.textContent = "";
         renderThemeSettings();
+      } else if (viewIsOpen && lastViewKey === "settings") {
+        restoreMovedNodes();
+        viewContent.textContent = "";
+        renderUnifiedSettings();
       }
     });
   }
