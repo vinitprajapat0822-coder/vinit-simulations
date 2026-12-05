@@ -129,7 +129,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return document.body.classList.contains('vsh-view-open') && view && view.classList.contains('is-open');
+    }, null, { timeout: 10000 });
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
       'theme settings did not render the four visual palette choices');
     assert.ok(await page.locator('#vsh-view-root .vsh-theme-choice').first().isVisible(),
@@ -153,35 +156,56 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     }
 
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return !document.body.classList.contains('vsh-view-open') && !!view && view.hidden;
+    }, null, { timeout: 10000 });
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return document.body.classList.contains('vsh-view-open') && view && view.classList.contains('is-open');
+    }, null, { timeout: 10000 });
     assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
       'Saved Labs screen did not list the saved simulation: ' + savedTitle);
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return !document.body.classList.contains('vsh-view-open') && !!view && view.hidden;
+    }, null, { timeout: 10000 });
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return document.body.classList.contains('vsh-view-open') && view && view.classList.contains('is-open');
+    }, null, { timeout: 10000 });
     await page.locator('#vsh-view-root #appearance-seg button[data-appearance="night"]').click();
     await page.waitForFunction(() => document.body.dataset.appearance === 'night');
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return !document.body.classList.contains('vsh-view-open') && !!view && view.hidden;
+    }, null, { timeout: 10000 });
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
     await page.locator('#vsh-sidebar [data-vsh-view="ambient"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return document.body.classList.contains('vsh-view-open') && view && view.classList.contains('is-open');
+    }, null, { timeout: 10000 });
     assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').isVisible(),
       'Ambient Settings did not show its dedicated settings panel');
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => {
+      const view = document.getElementById('vsh-view-root');
+      return !document.body.classList.contains('vsh-view-open') && !!view && view.hidden;
+    }, null, { timeout: 10000 });
 
 
     await page.waitForFunction(() => {
