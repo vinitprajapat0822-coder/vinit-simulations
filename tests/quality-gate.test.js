@@ -257,7 +257,7 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=6'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=5'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=6'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -281,11 +281,12 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shell.includes('var search = element("input", "vsh-settings-search")'));
   assert.ok(shell.includes('event.key === "/"'));
   assert.ok(!shell.includes('sidebar.focus({ preventScroll: true })'));
+  assert.doesNotMatch(shell, /showClassicView/);
   assert.ok(shellCss.includes('body.vsh-shell-pinned > main'));
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=6'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=5'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=6'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
 });
@@ -323,6 +324,7 @@ check('global search remains in the header with liquid pill and mobile camera-sa
   assert.ok(shellCss.includes('is-scroll-hidden'));
   assert.ok(shell.includes('data-vsh-suggestion'));
   assert.ok(!shell.includes('sidebar.focus({ preventScroll: true })'));
+  assert.doesNotMatch(shell, /showClassicView/);
   assert.ok(shell.includes('event.key === "/"'));
   assert.ok(shell.includes('vsh-settings-search'));
   assert.doesNotMatch(shell, /menuSearch\.focus\(/);

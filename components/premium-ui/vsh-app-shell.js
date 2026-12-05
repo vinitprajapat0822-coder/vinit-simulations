@@ -1064,7 +1064,6 @@
       closeSidebar: closeSidebar,
       openView: openView,
       closeView: closeView,
-      showClassicView: showClassicView,
       newExploration: newExploration,
       refreshSavedLabs: renderSavedLabs
     };

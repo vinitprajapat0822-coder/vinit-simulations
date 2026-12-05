@@ -79,8 +79,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=5"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=4"]') &&
+          !!document.querySelector('link[href*="vsh-app-shell.css?v=6"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=6"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
