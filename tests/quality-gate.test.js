@@ -256,8 +256,8 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=5'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=4'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=6'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=5'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -267,24 +267,34 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-liquid-physics.js')));
 });
 
-check('VSH V2.1 is the default homepage with Physics, Chemistry, Math and Classic View routes', () => {
+check('VSH V2.1 default UI exposes only the six requested workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
   assert.match(indexHtml, /data-vsh-default-view="dashboard"/);
-  assert.match(shell, /openView\(requestedView \|\| body\.getAttribute\("data-vsh-default-view"\) \|\| "dashboard"\)/);
-  for (const destination of ['physics', 'chemistry', 'math']) assert.ok(shell.includes('data-vsh-view="' + destination + '"'));
-  assert.ok(shell.includes('data-vsh-classic-view'));
-  assert.ok(shell.includes('function showClassicView()'));
-  assert.ok(shell.includes('body.classList.add("vsh-shell-pinned")'));
-  assert.ok(shellCss.includes('body.vsh-shell-pinned #vsh-sidebar'));
-  assert.ok(shellCss.includes('body.vsh-shell-pinned #vsh-view-root'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=5'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=4'));
+  assert.match(indexHtml, /data-vsh-workspace="physics"/);
+  for (const destination of ['physics', 'chemistry', 'math', 'practice', 'profile', 'settings']) {
+    assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing workspace route: ' + destination);
+  }
+  assert.ok(!shell.includes('data-vsh-classic-view'));
+  assert.ok(!shell.includes('Classic View · Full Catalog'));
+  assert.ok(shell.includes('function updateSidebarActive(key)'));
+  assert.ok(shell.includes('var search = element("input", "vsh-settings-search")'));
+  assert.ok(shell.includes('event.key === "/"'));
+  assert.ok(!shell.includes('sidebar.focus({ preventScroll: true })'));
+  assert.ok(shellCss.includes('body.vsh-shell-pinned > main'));
+  assert.ok(shellCss.includes('Cormorant Garamond'));
+  assert.ok(shellCss.includes('Playfair Display'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=6'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=5'));
+  assert.ok(indexHtml.includes('Cormorant+Garamond'));
+  assert.ok(indexHtml.includes('Playfair+Display'));
 });
+
+
 
 check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  for (const destination of ['dashboard', 'quickstart', 'recent', 'saved', 'settings', 'practice', 'about', 'help', 'profile']) {
+  for (const destination of ['physics', 'chemistry', 'math', 'settings', 'practice', 'profile']) {
     assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing sidebar destination: ' + destination);
   }
   assert.ok(shell.includes('aria-modal'));
@@ -312,7 +322,9 @@ check('global search remains in the header with liquid pill and mobile camera-sa
   assert.ok(shellCss.includes('flex: 0 0 50%'));
   assert.ok(shellCss.includes('is-scroll-hidden'));
   assert.ok(shell.includes('data-vsh-suggestion'));
-  assert.ok(shell.includes('sidebar.focus({ preventScroll: true })'));
+  assert.ok(!shell.includes('sidebar.focus({ preventScroll: true })'));
+  assert.ok(shell.includes('event.key === "/"'));
+  assert.ok(shell.includes('vsh-settings-search'));
   assert.doesNotMatch(shell, /menuSearch\.focus\(/);
 });
 

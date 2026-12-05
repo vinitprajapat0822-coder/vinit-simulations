@@ -28,6 +28,9 @@
   <meta name="twitter:title" content="Vinit Simulation Hub">
   <meta name="twitter:description" content="Interactive science simulations and learning tools for students.">
   <title>Vinit Simulation Hub | Interactive Physics &amp; Science Simulations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -1454,9 +1457,9 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     .vsh-back-to-top { width: 44px; height: 44px; right: 14px; bottom: 14px; }
   }
 </style>
-<link rel="stylesheet" href="components/premium-ui/vsh-app-shell.css?v=5">
+<link rel="stylesheet" href="components/premium-ui/vsh-app-shell.css?v=6">
 <link rel="stylesheet" href="vsh-pyq-practice.css?v=1">
-<body data-theme="holographic" data-appearance="evening" data-ambient="on" data-vsh-default-view="dashboard">
+<body data-theme="holographic" data-appearance="evening" data-ambient="on" data-vsh-default-view="dashboard" data-vsh-workspace="physics">
 <canvas id="homepage-fluid-canvas" aria-hidden="true"></canvas>
 <div id="vsh-scroll-progress" aria-hidden="true"><span></span></div>
 
@@ -1603,8 +1606,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           <h2 id="learning-dashboard-title">Your Learning Dashboard</h2>
           <p>A quick view of your progress, consistency and recently explored labs.</p>
         </div>
-        <a class="dashboard-catalog-link" href="#simulations">Explore activities <span aria-hidden="true">↗</span></a>
-      </div>
+        </div>
 
       <div class="dashboard-grid">
         <article class="dashboard-card mastery-card" data-dashboard-card>
@@ -1779,7 +1781,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     <section class="section container" id="simulations">
       <div class="catalog-search-row">
         <label class="catalog-search-label" for="search">
-          <span>SEARCH THE ACTIVITY CATALOG</span>
+          <span>SEARCH THIS WORKSPACE</span>
           <span class="catalog-search-control">
             <span class="catalog-search-icon vsh-icon-slot" data-vsh-icon="search" aria-hidden="true"></span>
             <input class="search" id="search" type="search" placeholder="Search simulations, concepts or chapters…" aria-label="Search activities">
@@ -1789,8 +1791,8 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       </div>
       <div class="section-head">
         <div>
-          <h2>Activity Catalog <span style="font-weight:500;font-size:12px;opacity:.7">(live only)</span></h2>
-          <p>Search or filter. Only live activities open a working simulator.</p>
+          <h2>Subject Workspace</h2>
+          <p>Choose a subject workspace to browse and open its interactive labs.</p>
         </div>
       </div>
 
@@ -3266,7 +3268,7 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="components/premium-ui/home-integration.js?v=2"></script>
   <script src="vsh-pyq-bank.js?v=1"></script>
   <script src="vsh-pyq-practice.js?v=1"></script>
-  <script src="components/premium-ui/vsh-app-shell.js?v=4"></script>
+  <script src="components/premium-ui/vsh-app-shell.js?v=5"></script>
   <script src="components/premium-ui/vsh-liquid-physics.js?v=1"></script>
 </body>
 </html>

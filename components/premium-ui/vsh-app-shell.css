@@ -1165,3 +1165,72 @@ body[data-theme] #project-grid .card .vsh-card-save[aria-pressed="true"] {
 .vsh-math-tool-card h3 { margin:0 0 7px; font-size:15px; }
 .vsh-math-tool-card p { flex:1; margin:0 0 14px; color:var(--lg-muted,#a9b6cf); font-size:12px; }
 .vsh-math-tool-link { color:var(--lg-accent,#67e8f9); font-size:12px; font-weight:800; }
+
+
+/* The V2.1 shell is the only visible application surface. Legacy catalog markup remains for subject workspace rendering. */
+body.vsh-shell-pinned > main,
+body.vsh-shell-pinned > footer,
+body.vsh-shell-pinned > .footer { display:none !important; }
+
+/* Independent touch scrolling and tap stability for sidebar and workspace panels. */
+#vsh-sidebar, #vsh-sidebar .vsh-side-scroll, #vsh-view-root, #vsh-view-root .vsh-view-content {
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#vsh-sidebar .vsh-side-scroll { overflow-y:auto; overflow-x:hidden; touch-action:pan-y; }
+#vsh-sidebar .vsh-side-link { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+#vsh-sidebar .vsh-side-link[aria-current="page"] {
+  border-color:color-mix(in srgb,var(--lg-accent,#67e8f9) 38%,transparent);
+  background:color-mix(in srgb,var(--lg-accent,#67e8f9) 13%,transparent);
+  color:var(--lg-accent,#67e8f9);
+}
+.vsh-profile-nav-link { align-items:center; }
+.vsh-profile-nav-link .vsh-side-avatar { flex:0 0 25px; width:25px; height:25px; padding:0; font-size:10px; }
+.vsh-profile-nav-link > span:last-child { display:grid; min-width:0; }
+.vsh-profile-nav-link strong { font-size:12px; }
+.vsh-profile-nav-link small { color:var(--lg-muted,#a9b6cf); font-size:9px; }
+
+/* Searchable Unified Settings. */
+.vsh-settings-search-wrap { display:grid; gap:7px; margin:17px 0; color:var(--lg-muted,#a9b6cf); font-size:9px; font-weight:800; letter-spacing:.13em; }
+.vsh-settings-search {
+  width:100%; min-height:46px; padding:10px 14px; border:1px solid var(--lg-border,rgba(255,255,255,.14));
+  border-radius:14px; background:var(--lg-panel,rgba(255,255,255,.04)); color:var(--lg-text,#fff);
+  font:500 13px Inter,system-ui,sans-serif; letter-spacing:normal;
+}
+.vsh-settings-groups { display:grid; gap:16px; }
+.vsh-settings-group { min-width:0; padding:16px; border:1px solid var(--lg-border,rgba(255,255,255,.13)); border-radius:20px; background:color-mix(in srgb,var(--lg-panel-strong,#111827) 68%,transparent); }
+.vsh-settings-group > h2 { margin:0 0 9px; font-size:14px; color:var(--lg-accent,#67e8f9); }
+.vsh-settings-group .vsh-help-card { margin-top:0; padding:4px 0 12px; border:0; background:transparent; }
+.vsh-settings-group[hidden] { display:none !important; }
+
+/* Chemistry and Math typography; all four base themes retain their surface identity. */
+body[data-vsh-workspace="chemistry"] { --vsh-display-font:"Playfair Display",Georgia,serif; }
+body[data-vsh-workspace="math"] { --vsh-display-font:"Cormorant Garamond","Times New Roman",serif; }
+body[data-vsh-workspace="chemistry"] #vsh-view-root .vsh-view-heading h1,
+body[data-vsh-workspace="chemistry"] #vsh-view-content h1,
+body[data-vsh-workspace="chemistry"] #vsh-view-content h2,
+body[data-vsh-workspace="chemistry"] #vsh-view-content h3 { font-family:"Playfair Display",Georgia,serif !important; letter-spacing:-.015em; }
+body[data-vsh-workspace="math"] #vsh-view-root .vsh-view-heading h1,
+body[data-vsh-workspace="math"] #vsh-view-content h1,
+body[data-vsh-workspace="math"] #vsh-view-content h2,
+body[data-vsh-workspace="math"] #vsh-view-content h3 {
+  font-family:"Cormorant Garamond","Times New Roman",serif !important; font-weight:700; letter-spacing:-.01em;
+}
+body[data-vsh-workspace="chemistry"] #vsh-view-root .vsh-view-heading h1,
+body[data-vsh-workspace="chemistry"] #vsh-view-content h2 { color:var(--lg-accent,#2dd4bf); }
+body[data-vsh-workspace="math"][data-theme="holographic"] {
+  --lg-accent:#fbbf24; --lg-accent-2:#f59e0b; --lg-glow:rgba(251,191,36,.25); --cyan:#fbbf24; --purple:#f59e0b; --green:#fde68a; --line:rgba(251,191,36,.18);
+}
+body[data-vsh-workspace="math"][data-theme="control-room"] {
+  --lg-accent:#d97706; --lg-accent-2:#fbbf24; --lg-glow:rgba(217,119,6,.24); --cyan:#f59e0b; --purple:#fbbf24; --green:#fde68a; --line:rgba(245,158,11,.18);
+}
+body[data-vsh-workspace="math"][data-theme="constellation"] {
+  --lg-accent:#f59e0b; --lg-accent-2:#fcd34d; --lg-glow:rgba(245,158,11,.22); --cyan:#f59e0b; --purple:#fcd34d; --green:#fde68a; --line:rgba(252,211,77,.18);
+}
+body[data-vsh-workspace="math"][data-theme="terminal"] {
+  --lg-accent:#eab308; --lg-accent-2:#fb923c; --lg-glow:rgba(234,179,8,.20); --cyan:#eab308; --purple:#fb923c; --green:#fde68a; --line:rgba(234,179,8,.18);
+}
+body[data-vsh-workspace="math"] #vsh-view-root .vsh-view-heading h1,
+body[data-vsh-workspace="math"] #vsh-view-content h2 { color:var(--lg-accent,#fbbf24); }
+.vsh-math-tool-card h3 { font-family:"Cormorant Garamond","Times New Roman",serif; font-size:21px; font-weight:700; }
+@media(max-width:760px) { .vsh-settings-group { padding:13px; } .vsh-settings-search { min-height:43px; } }
