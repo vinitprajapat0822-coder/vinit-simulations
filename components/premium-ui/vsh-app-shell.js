@@ -978,6 +978,9 @@
       if (!destinationSearch || destinationSearch.disabled) return;
 
       event.preventDefault();
+      // Another legacy document listener also handles "/"; stop it from
+      // overriding the selected V2.1 search destination.
+      event.stopImmediatePropagation();
       try { destinationSearch.focus({ preventScroll: true }); }
       catch (error) { destinationSearch.focus(); }
     }, true);
