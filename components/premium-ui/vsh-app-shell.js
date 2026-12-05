@@ -168,16 +168,18 @@
     movedNodes = [];
   }
 
-  function setModalBackgroundInert(inert) {
+  function setModalBackgroundInert(inert, activeLayer) {
     var targets = [
       document.querySelector(".nav-wrap"),
       document.querySelector(".appearance-bar"),
       main,
+      document.querySelector("footer"),
       document.querySelector(".footer"),
       document.getElementById("vsh-back-to-top"),
       sidebar,
-      sidebarBackdrop
-    ];
+      sidebarBackdrop,
+      viewRoot
+    ].filter(function (node) { return node && node !== activeLayer; });
     inertSnapshots.forEach(function (entry) {
       if (entry.node) entry.node.inert = entry.wasInert;
     });
@@ -271,7 +273,7 @@
       icon.setAttribute("data-vsh-icon", "close");
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
     }
-    setModalBackgroundInert(true);
+    setModalBackgroundInert(true, sidebar);
     window.setTimeout(function () {
       if (menuSearch) menuSearch.focus();
     }, 40);
@@ -302,7 +304,7 @@
     viewTitle.textContent = title;
     viewContent.textContent = "";
     body.classList.add("vsh-view-open");
-    setModalBackgroundInert(true);
+    setModalBackgroundInert(true, viewRoot);
     requestAnimationFrame(function () { viewRoot.classList.add("is-open"); });
     if (!viewHistoryPending) {
       var nextUrl = window.location.pathname + window.location.search + "#vsh-" + key;
