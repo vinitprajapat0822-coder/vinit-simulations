@@ -826,7 +826,7 @@
         return;
       }
       var catalogAnchor = event.target.closest('a[href="#simulations"]');
-      if (catalogAnchor && !catalogAnchor.closest("#vsh-view-root")) {
+      if (catalogAnchor) {
         event.preventDefault();
         openView("catalog");
       }
@@ -868,20 +868,7 @@
     });
   }
 
-  function installCatalogSaveControls() {
-    if (!catalogGrid) return;
-    syncSaveButtons(catalogGrid);
-    if (window.MutationObserver) {
-      var observer = new MutationObserver(function (mutations) {
-        mutations.forEach(function (mutation) {
-          mutation.addedNodes.forEach(function (node) {
-            if (node.nodeType === 1) syncSaveButtons(node);
-          });
-        });
-      });
-      observer.observe(catalogGrid, { childList: true, subtree: true });
-    }
-  }
+
 
   function init() {
     var leading = nav.querySelector(".vsh-nav-leading");
@@ -896,7 +883,6 @@
     makeViewRoot();
     makeSearchTools();
     arrangeHomepage();
-    installCatalogSaveControls();
     setupEvents();
     updateProfileLabel();
 
