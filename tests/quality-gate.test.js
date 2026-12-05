@@ -267,14 +267,21 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
 
 check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  for (const destination of ['dashboard', 'featured', 'quickstart', 'recent', 'saved', 'themes', 'appearance', 'ambient', 'about', 'help', 'profile']) {
+  for (const destination of ['catalog', 'dashboard', 'featured', 'quickstart', 'recent', 'saved', 'appearance', 'about', 'help']) {
     assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing sidebar destination: ' + destination);
   }
+  assert.ok(shell.includes('Appearance &amp; Ambient'));
+  assert.ok(!shell.includes('data-vsh-view="themes"'));
+  assert.ok(!shell.includes('data-vsh-view="ambient"'));
+  assert.ok(!shell.includes('data-vsh-view="profile"'));
   assert.ok(shell.includes('aria-modal'));
   assert.ok(shell.includes('setModalBackgroundInert(true, viewRoot)'));
-  assert.ok(shell.includes('setModalBackgroundInert(true, [sidebar, sidebarBackdrop])'));
+  assert.ok(shell.includes('setModalBackgroundInert(true, ['));
+  assert.ok(shell.includes('document.querySelector(".nav-wrap")'));
   assert.ok(shell.includes('vsh-view-open'));
   assert.ok(shell.includes('history.pushState'));
+  assert.ok(shell.includes('moveNode(document.getElementById("simulations"))'));
+  assert.ok(shell.includes('renderAppearanceSettings()'));
 });
 
 check('VSH sidebar and subpages preserve the active interactive layer', () => {
@@ -292,7 +299,7 @@ check('global search remains in the header with liquid pill and mobile camera-sa
   assert.ok(shellCss.includes('border-radius: 999px !important'));
   assert.ok(shellCss.includes('vsh-liquid-search-flow'));
   assert.ok(shellCss.includes('env(safe-area-inset-top'));
-  assert.ok(shellCss.includes('flex: 0 0 50%'));
+  assert.ok(shellCss.includes('flex: 0 0 46%'));
   assert.ok(shellCss.includes('is-scroll-hidden'));
   assert.ok(shell.includes('data-vsh-suggestion'));
 });
@@ -324,7 +331,7 @@ check('Saved Labs and Local Profile are explicitly device-local', () => {
   assert.ok(shell.includes('vsh-recent-activity-v1'));
   assert.ok(shell.includes('vsh-local-profile-v1'));
   assert.ok(shell.includes('This is not a sign-in or cloud account'));
-  assert.ok(shell.includes('data-vsh-save-lab'));
+  assert.ok(shell.includes('.fav-btn[data-lab-id]'));
   assert.ok(shell.includes('renderSavedLabs'));
 });
 
@@ -335,6 +342,81 @@ check('duplicate Hero mastery injection is removed while completion and streak s
   assert.ok(source.includes('vsh-daily-streak-v1'));
   assert.ok(source.includes('updateDailyStreak()'));
   assert.ok(indexHtml.includes('class="dashboard-card mastery-card"'));
+});
+
+
+check('Appearance, theme palettes and ambient controls live in one workspace screen', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.ok(shell.includes('function renderAppearanceSettings()'));
+  assert.ok(shell.includes('workspace.appendChild(renderThemeSettings())'));
+  assert.ok(shell.includes('moveNode(appearanceSegment)'));
+  assert.ok(shell.includes('moveNode(ambientToggle)'));
+  assert.ok(shell.includes('moveNode(ambientDetails)'));
+  assert.ok(shell.includes('ambientDetails.open = true'));
+  assert.ok(css.includes('#vsh-view-content .ambient-settings > summary'));
+});
+
+check('Sidebar scrolls from its full surface and opening it never autofocuses search', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  const open = shell.slice(shell.indexOf('function openSidebar()'), shell.indexOf('function closeSidebar'));
+  assert.ok(css.includes('#vsh-sidebar {'));
+  assert.ok(css.includes('overflow-y: auto;'));
+  assert.ok(css.includes('.vsh-side-scroll {'));
+  assert.ok(css.includes('overflow: visible;'));
+  assert.ok(css.includes('touch-action: pan-y;'));
+  assert.ok(open.includes('document.querySelector(".nav-wrap")'));
+  assert.ok(!open.includes('searchInput.focus'));
+  assert.ok(!open.includes('menuSearch.focus'));
+  assert.ok(shell.includes('!activeRoot.contains(document.activeElement)'));
+  assert.ok(!open.includes('menuSearch.focus'));
+  assert.ok(!open.includes('searchInput.focus'));
+});
+
+check('Local Profile is reachable through the header three-dot overflow menu only', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const sidebar = shell.slice(shell.indexOf('function makeSidebar()'), shell.indexOf('function makeViewRoot()'));
+  assert.ok(shell.includes('element("button", "vsh-overflow-trigger", "⋮")'));
+  assert.ok(shell.includes('data-vsh-overflow-profile'));
+  assert.ok(sidebar.includes('Activity Catalog'));
+  assert.ok(!sidebar.includes('vsh-side-profile'));
+  assert.ok(!sidebar.includes('data-vsh-view="profile"'));
+});
+
+check('homepage Explore is Hero plus Featured Experiences; catalog remains available as a page', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.ok(indexHtml.includes('Explore Featured Experiences'));
+  assert.ok(css.includes('body[data-theme] > main #simulations'));
+  assert.ok(css.includes('#vsh-view-content #simulations'));
+  assert.ok(shell.includes('data-vsh-view="catalog"'));
+  assert.ok(shell.includes('moveNode(document.getElementById("experience-deck"))'));
+});
+
+check('combined Appearance & Ambient keeps the panel expanded while other controls are used', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'vsh-ambient-engine.js'), 'utf8');
+  assert.ok(source.includes('panel.closest("#vsh-view-content")'));
+  assert.ok(source.includes('!inUnifiedWorkspace && !panel.contains(event.target)'));
+});
+
+check('low-power mode throttles the ambient canvas and removes unnecessary polling', () => {
+  assert.ok(indexHtml.includes('time - lastDrawTime < 40'));
+  assert.ok(indexHtml.includes('Math.min(window.devicePixelRatio || 1, .9)'));
+  assert.ok(!indexHtml.includes('refreshDashboard(false)\\n  }, 1200'));
+  assert.ok(!indexHtml.includes('refresh()},1200)'));
+  const css = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.ok(css.includes('body[data-performance="low"]'));
+  assert.ok(css.includes('will-change: auto !important'));
+});
+
+check('Saved Labs uses one shared Favorites star and state changes sync across components', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const features = fs.readFileSync(path.join(ROOT, 'hub-features.js'), 'utf8');
+  assert.ok(shell.includes('vsh-favorites-v1'));
+  assert.ok(shell.includes('.fav-btn[data-lab-id]'));
+  assert.ok(!shell.includes('data-vsh-save-lab'));
+  assert.ok(features.includes('favorites = loadArray(FAV_KEY)'));
 });
 
 console.log('\n' + checks + ' quality checks passed.');

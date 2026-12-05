@@ -1583,7 +1583,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       <div class="eyebrow">Interactive Physics · Chemistry · JEE</div>
       <h1 class="hero-title" data-lens="Learn science by experimenting">Learn science by <span class="gradient-text">experimenting</span></h1>
       <p>Visual simulations, accurate calculations and concept-focused activities. Built for students who want to understand, not just memorize.</p>
-      <a class="vsh-hero-catalog-action" href="#simulations">Explore Simulations <span aria-hidden="true">→</span></a>
+      <a class="vsh-hero-catalog-action" href="#experience-deck">Explore Featured Experiences <span aria-hidden="true">→</span></a>
       <div class="stats">
         <div class="stat"><strong id="stat-total">139</strong><span>Planned activities</span></div>
         <div class="stat"><strong id="stat-live">100+</strong><span>Live now</span></div>
@@ -2650,6 +2650,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       var hidden = document.hidden;
       var ambientEnabled = document.body.getAttribute("data-ambient") !== "off";
       var performanceMode = "full";
+      var lastDrawTime = 0;
       var mobile = window.matchMedia ? window.matchMedia("(max-width: 700px)") : { matches: false };
       var palette = { cyan: "98,231,255", secondary: "167,139,250", softCyan: "", softSecondary: "" };
       var colors = [
@@ -2680,7 +2681,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       function resizeCanvas() {
         width = Math.max(1, window.innerWidth);
         height = Math.max(1, window.innerHeight);
-        pixelRatio = Math.min(window.devicePixelRatio || 1, performanceMode === "low" ? 1 : (mobile.matches ? 1.15 : 1.5));
+        pixelRatio = performanceMode === "low" ? Math.min(window.devicePixelRatio || 1, .9) : Math.min(window.devicePixelRatio || 1, mobile.matches ? 1.15 : 1.5);
         canvas.width = Math.round(width * pixelRatio);
         canvas.height = Math.round(height * pixelRatio);
         canvas.style.width = width + "px";
@@ -2691,10 +2692,15 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
       function draw(time) {
         if (!context || hidden || !ambientEnabled) return;
+        if (performanceMode === "low" && time - lastDrawTime < 40) {
+          frameId = window.requestAnimationFrame(draw);
+          return;
+        }
+        lastDrawTime = time;
         context.clearRect(0, 0, width, height);
         pointer.x += (pointer.targetX - pointer.x) * .035;
         pointer.y += (pointer.targetY - pointer.y) * .035;
-        var count = performanceMode === "low" ? (mobile.matches ? 1 : 2) : (mobile.matches ? 2 : 4);
+        var count = performanceMode === "low" ? 1 : (mobile.matches ? 2 : 4);
         var base = Math.max(width, height);
         for (var i = 0; i < count; i++) {
           var blob = colors[i];
@@ -2763,6 +2769,8 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       document.addEventListener("vsh-ambient-settings-change", updateCanvasPalette);
       document.addEventListener("vsh-performance-change", function (event) {
         performanceMode = event.detail && event.detail.mode === "low" ? "low" : "full";
+        canvas.style.opacity = ambientEnabled ? (performanceMode === "low" ? ".34" : ".82") : "0";
+        lastDrawTime = 0;
         pointer.active = false;
         resizeCanvas();
         if (frameId) window.cancelAnimationFrame(frameId);
@@ -3139,10 +3147,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     refreshDashboard(true);
   });
 
-  var pollId = window.setInterval(function () {
-    if (!document.hidden) refreshDashboard(false);
-  }, 1200);
-  window.addEventListener("pagehide", function () { window.clearInterval(pollId); }, { once: true });
+  // Dashboard refresh is event-driven (storage, focus and visibility); no 1.2s polling loop.
 })();
 </script>
 
@@ -3200,8 +3205,7 @@ window.addEventListener("storage",function(e){if(!e.key||e.key===quizKey||e.key=
 window.addEventListener("focus",function(){snapshot="";refresh()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden){snapshot="";refresh()}});
 renderQuiz();recommendations();
-var timer=window.setInterval(function(){if(!document.hidden)refresh()},1200);
-window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once:true});
+// Quiz state refreshes on answer, storage, focus and visibility events; no background polling.
 })();
 </script>
 
@@ -3214,17 +3218,7 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
 (function () {
   "use strict";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revealSelectors = [
-    "#learning-dashboard",
-    "#learning-dashboard .dashboard-card",
-    "#quick-start",
-    "#quick-start .quick-start-card",
-    "#why-vsh",
-    "#why-vsh .why-card",
-    "#about .about-panel",
-    "#contact .contact-card",
-    ".footer"
-  ];
+  var revealSelectors = ["#experience-deck", ".footer"];
   var revealTargets = [];
   revealSelectors.forEach(function (selector) {
     document.querySelectorAll(selector).forEach(function (node) {

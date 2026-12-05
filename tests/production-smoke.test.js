@@ -96,14 +96,17 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     }
 
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
-    await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 25000 });
+    await page.waitForSelector('#experience-stage > *', { state: 'visible', timeout: 25000 });
+    assert.ok(await page.locator('#simulations').evaluate(node => getComputedStyle(node).display === 'none'),
+      'Activity Catalog should not appear as a second homepage Explore section');
 
-    // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
+    // VSH Home UX refinement: camera-aligned global search, one Experiences surface,
+    // full-panel sidebar scroll, one Appearance & Ambient page and overflow Local Profile.
     const headerSearch = page.locator('#vsh-header-search-slot .catalog-search-control');
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
     assert.ok(await headerSearch.isVisible(), 'global pill search is not visible in the header');
     const searchBox = await headerSearch.boundingBox();
-    assert.ok(searchBox && searchBox.width >= 140, 'global search pill is too narrow');
+    assert.ok(searchBox && searchBox.width >= 135, 'global search pill is too narrow');
     if (mobile) {
       assert.ok(searchBox.x >= viewport.width * 0.40,
         'mobile search should begin around the centred camera region');
@@ -111,29 +114,63 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         'mobile search extends beyond the right display edge');
     }
 
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search',
+      'opening the sidebar must not focus global search or summon the mobile keyboard');
+    assert.notEqual(await page.locator('#vsh-sidebar .vsh-side-search input').evaluate(node => node === document.activeElement),
+      true, 'opening the sidebar must not auto-focus its own search input');
+
+    const sidePanel = page.locator('#vsh-sidebar');
+    const sideMetrics = await sidePanel.evaluate(node => ({
+      overflowY: getComputedStyle(node).overflowY,
+      innerOverflowY: getComputedStyle(node.querySelector('.vsh-side-scroll')).overflowY
+    }));
+    assert.equal(sideMetrics.overflowY, 'auto', 'whole sidebar surface must own vertical scrolling');
+    assert.equal(sideMetrics.innerOverflowY, 'visible', 'nested menu content must not create a smaller scroll-only strip');
+
+    await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
+    await page.waitForSelector('#vsh-view-root #project-grid .card', { state: 'visible', timeout: 15000 });
+    assert.ok(await page.locator('#vsh-view-content #vsh-header-search-slot').isVisible(),
+      'the single global search pill must move into the Catalog workspace');
+    assert.equal(await page.locator('#vsh-view-root #search').count(), 1,
+      'Catalog view must retain one global search input');
     const catalogSearch = page.locator('#search');
     await catalogSearch.fill('Projectile');
     await page.waitForFunction(() => {
-      const cards = document.querySelectorAll('#project-grid .card');
+      const cards = document.querySelectorAll('#vsh-view-root #project-grid .card');
       return cards.length > 0 && [...cards].some(card => /projectile/i.test(card.textContent));
     }, null, { timeout: 10000 });
     await catalogSearch.fill('');
-    await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 10000 });
+    await page.waitForSelector('#vsh-view-root #project-grid .card', { state: 'visible', timeout: 10000 });
 
-    const firstCatalogCard = page.locator('#project-grid .card').first();
+    const firstCatalogCard = page.locator('#vsh-view-root #project-grid .card').first();
     const savedTitle = await firstCatalogCard.locator('h3').innerText();
-    const saveButton = firstCatalogCard.locator('.vsh-card-save');
+    const saveButton = firstCatalogCard.locator('.fav-btn[data-lab-id]');
     await saveButton.waitFor({ state: 'visible', timeout: 10000 });
     await saveButton.click();
     assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
-      'catalog Save Lab action did not update its pressed state');
+      'shared Favorites control did not update its saved state');
+    assert.equal(await page.locator('#vsh-view-root #project-grid .vsh-card-save').count(), 0,
+      'duplicate Saved Labs star controls must not be injected');
+
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
-      'theme settings did not open with the four visible theme tiles');
+      'unified settings page must show exactly four theme choices');
+    assert.ok(await page.locator('#vsh-view-root #appearance-seg').isVisible(),
+      'Daylight / Evening / Night controls are missing from unified settings');
+    assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').isVisible(),
+      'Ambient controls must be inside the same settings screen');
+    assert.equal(await page.locator('#vsh-view-root .ambient-settings').evaluate(node => node.open), true,
+      'Ambient settings should be expanded in the unified screen');
     assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
       'background sidebar must be inert while a workspace page is open');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
@@ -151,39 +188,36 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       assert.equal(currentLayout, experienceLayout,
         'Featured Experiences structure changed when selecting theme ' + theme);
     }
-
-    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
-    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
-    await page.locator('.nav-toggle').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
-      'Saved Labs screen did not list the saved simulation: ' + savedTitle);
-    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
-
-    await page.locator('.nav-toggle').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
     await page.locator('#vsh-view-root #appearance-seg button[data-appearance="night"]').click();
     await page.waitForFunction(() => document.body.dataset.appearance === 'night');
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+
+    const moreButton = page.locator('.vsh-overflow-trigger');
+    assert.ok(await moreButton.isVisible(), 'header three-dot menu is missing');
+    await moreButton.click();
+    assert.ok(await page.locator('.vsh-overflow-menu').isVisible(), 'three-dot menu did not open');
+    assert.ok(await page.locator('.vsh-overflow-menu [data-vsh-overflow-profile]').isVisible(),
+      'Local Profile is not available inside the three-dot menu');
+    assert.equal(await page.locator('#vsh-sidebar [data-vsh-view="profile"]').count(), 0,
+      'Local Profile should not be duplicated in sidebar navigation');
+    await page.locator('.vsh-overflow-menu [data-vsh-overflow-profile]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
+    assert.ok(await page.locator('#vsh-view-root #vsh-local-profile-name').isVisible(),
+      'Local Profile page did not open from the three-dot menu');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
-    await page.locator('#vsh-sidebar [data-vsh-view="ambient"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').isVisible(),
-      'Ambient Settings did not show its dedicated settings panel');
+    await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
+    assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
+      'Saved Labs screen did not list the saved simulation: ' + savedTitle);
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
-
-
     await page.waitForFunction(() => {
       const liveCount = CATALOG.filter(item => item && item.status === 'live').length;
       const counter = document.getElementById('stat-live');
@@ -208,8 +242,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(initial.width <= initial.viewport + 2,
       'homepage has horizontal overflow: ' + initial.width + 'px > ' + initial.viewport + 'px');
 
-    const chemistryButton = page.locator('#subject-seg button[data-subject="chemistry"]');
-    const physicsButton = page.locator('#subject-seg button[data-subject="physics"]');
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
+    const chemistryButton = page.locator('#vsh-view-content #subject-seg button[data-subject="chemistry"]');
+    const physicsButton = page.locator('#vsh-view-content #subject-seg button[data-subject="physics"]');
     await chemistryButton.click();
     await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'chemistry');
     const chemistry = await page.evaluate(() => ({
@@ -221,8 +259,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await physicsButton.click();
     await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'physics');
-    const physicsCards = await page.locator('#project-grid .card').count();
+    const physicsCards = await page.locator('#vsh-view-content #project-grid .card').count();
     assert.ok(physicsCards > 0, 'Physics selection rendered no catalog cards');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
 
     await assertRuntimeClean();
     summaries.push({

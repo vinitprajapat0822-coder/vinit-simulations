@@ -263,7 +263,11 @@
       enhanceCards();
     }).observe(grid, { childList: true });
   }
-  document.addEventListener("vsh-fav-change", refreshChrome);
+  document.addEventListener("vsh-fav-change", function () {
+    favorites = loadArray(FAV_KEY);
+    refreshChrome();
+    enhanceCards();
+  });
   window.addEventListener("storage", function (event) {
     if (event.key && [FAV_KEY, RECENT_KEY, VISIT_KEY].indexOf(event.key) < 0) return;
     favorites = loadArray(FAV_KEY);
