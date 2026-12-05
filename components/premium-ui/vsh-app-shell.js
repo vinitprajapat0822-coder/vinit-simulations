@@ -1,0 +1,858 @@
+/* VSH Main Interface V2.1 — one navigation shell, four visual skins, preserved catalog runtime. */
+(function (window, document) {
+  "use strict";
+
+  if (window.VSHAppShell) return;
+
+  var body = document.body;
+  var nav = document.querySelector(".nav-wrap .nav");
+  var main = document.querySelector("main");
+  var searchRow = document.querySelector(".catalog-search-row");
+  var searchInput = document.getElementById("search");
+  var themePicker = document.querySelector(".theme-picker");
+  var appearanceBar = document.querySelector(".appearance-bar");
+  var appearanceSegment = document.getElementById("appearance-seg");
+  var ambientToggle = document.querySelector(".appearance-bar .amb-toggle");
+  var ambientDetails = document.querySelector(".ambient-settings");
+  var ambientPanel = ambientDetails ? ambientDetails.querySelector(".ambient-settings-panel") : null;
+  var catalogGrid = document.getElementById("project-grid");
+  var menuButton = document.querySelector(".nav-toggle");
+  var profileButton = null;
+  var sidebar = null;
+  var sidebarBackdrop = null;
+  var viewRoot = null;
+  var viewContent = null;
+  var viewTitle = null;
+  var menuSearch = null;
+  var searchSuggestions = null;
+  var searchClear = null;
+  var movedNodes = [];
+  var viewIsOpen = false;
+  var sidebarIsOpen = false;
+  var viewHistoryPending = false;
+  var previousFocus = null;
+  var previousScrollY = 0;
+  var inertSnapshots = [];
+  var lastViewKey = "";
+
+  var SAVED_KEY = "vsh-saved-labs-v1";
+  var PROFILE_KEY = "vsh-local-profile-v1";
+  var RECENT_KEY = "vsh-recent-activity-v1";
+
+  if (!nav || !main || !searchRow || !searchInput || !menuButton) return;
+
+  function safeRead(key) {
+    try { return window.localStorage.getItem(key); }
+    catch (error) { return null; }
+  }
+
+  function safeWrite(key, value) {
+    try { window.localStorage.setItem(key, value); return true; }
+    catch (error) { return false; }
+  }
+
+  function readSavedIds() {
+    var raw = safeRead(SAVED_KEY);
+    if (!raw) return [];
+    try {
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter(function (id) { return typeof id === "string"; }) : [];
+    } catch (error) { return []; }
+  }
+
+  function writeSavedIds(ids) {
+    var clean = Array.from(new Set(ids.filter(function (id) { return typeof id === "string" && id; })));
+    safeWrite(SAVED_KEY, JSON.stringify(clean));
+    return clean;
+  }
+
+  function catalogItems() {
+    return Array.isArray(window.CATALOG) ? window.CATALOG : [];
+  }
+
+  function itemById(id) {
+    return catalogItems().find(function (item) { return item && item.id === id; }) || null;
+  }
+
+  function normalizePath(value) {
+    try {
+      var url = new URL(value, window.location.href);
+      if (url.origin !== window.location.origin) return "";
+      return url.pathname.replace(/\/+$/, "") || "/";
+    } catch (error) { return ""; }
+  }
+
+  function itemForCard(card) {
+    if (!card) return null;
+    var link = card.querySelector(".card-link[href]");
+    if (!link) return null;
+    var path = normalizePath(link.href);
+    return catalogItems().find(function (item) {
+      return item && item.status === "live" && normalizePath(item.url) === path;
+    }) || null;
+  }
+
+  function updateSaveButton(button, saved) {
+    if (!button) return;
+    button.setAttribute("aria-pressed", saved ? "true" : "false");
+    button.setAttribute("aria-label", saved ? "Remove from Saved Labs" : "Save this lab");
+    button.title = saved ? "Saved to your library" : "Save lab";
+    button.textContent = saved ? "★" : "☆";
+  }
+
+  function syncSaveButtons(root) {
+    if (!root) return;
+    var saved = readSavedIds();
+    var cards = [];
+    if (root.matches && root.matches("#project-grid .card")) cards.push(root);
+    if (root.querySelectorAll) {
+      Array.prototype.forEach.call(root.querySelectorAll("#project-grid .card, .card"), function (card) {
+        if (cards.indexOf(card) < 0 && card.closest("#project-grid")) cards.push(card);
+      });
+    }
+    cards.forEach(function (card) {
+      var item = itemForCard(card);
+      if (!item) return;
+      card.setAttribute("data-vsh-lab-id", item.id);
+      var top = card.querySelector(".card-top");
+      if (!top) return;
+      var button = top.querySelector("[data-vsh-save-lab]");
+      if (!button) {
+        button = document.createElement("button");
+        button.type = "button";
+        button.className = "vsh-card-save";
+        button.setAttribute("data-vsh-save-lab", item.id);
+        top.appendChild(button);
+      } else {
+        button.setAttribute("data-vsh-save-lab", item.id);
+      }
+      updateSaveButton(button, saved.indexOf(item.id) >= 0);
+    });
+  }
+
+  function toggleSaved(id) {
+    var saved = readSavedIds();
+    var index = saved.indexOf(id);
+    if (index >= 0) saved.splice(index, 1);
+    else saved.push(id);
+    saved = writeSavedIds(saved);
+    if (catalogGrid) syncSaveButtons(catalogGrid);
+    if (viewIsOpen && lastViewKey === "saved") renderSavedLabs();
+    return saved.indexOf(id) >= 0;
+  }
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function moveNode(node) {
+    if (!node || !node.parentNode || !viewContent) return false;
+    var placeholder = document.createComment("vsh-v2.1-location");
+    node.parentNode.insertBefore(placeholder, node);
+    movedNodes.push({ node: node, placeholder: placeholder });
+    viewContent.appendChild(node);
+    return true;
+  }
+
+  function restoreMovedNodes() {
+    for (var i = movedNodes.length - 1; i >= 0; i--) {
+      var entry = movedNodes[i];
+      if (entry.placeholder.parentNode) {
+        entry.placeholder.parentNode.insertBefore(entry.node, entry.placeholder);
+        entry.placeholder.parentNode.removeChild(entry.placeholder);
+      }
+    }
+    movedNodes = [];
+  }
+
+  function setModalBackgroundInert(inert, activeLayer) {
+    var targets = [
+      document.querySelector(".nav-wrap"),
+      document.querySelector(".appearance-bar"),
+      main,
+      document.querySelector("footer"),
+      document.querySelector(".footer"),
+      document.getElementById("vsh-back-to-top"),
+      sidebar,
+      sidebarBackdrop,
+      viewRoot
+    ].filter(function (node) { return node && (Array.isArray(activeLayer) ? activeLayer.indexOf(node) < 0 : node !== activeLayer); });
+    inertSnapshots.forEach(function (entry) {
+      if (entry.node) entry.node.inert = entry.wasInert;
+    });
+    inertSnapshots = [];
+    if (!inert) return;
+    targets.forEach(function (node) {
+      if (!node) return;
+      inertSnapshots.push({ node: node, wasInert: !!node.inert });
+      node.inert = true;
+    });
+  }
+
+  function makeSidebar() {
+    sidebarBackdrop = element("div");
+    sidebarBackdrop.id = "vsh-sidebar-backdrop";
+    sidebarBackdrop.setAttribute("aria-hidden", "true");
+
+    sidebar = element("aside");
+    sidebar.id = "vsh-sidebar";
+    sidebar.setAttribute("role", "dialog");
+    sidebar.setAttribute("aria-label", "Vinit Simulation Hub navigation");
+    sidebar.setAttribute("aria-modal", "true");
+    sidebar.tabIndex = -1;
+    sidebar.innerHTML =
+      '<div class="vsh-side-brand">' +
+        '<img src="/assets/vsh-glass-mark.svg" alt="" width="42" height="42">' +
+        '<div><strong>VINIT SIMULATION HUB</strong><small>SCIENCE · VISUALIZED</small></div>' +
+      '</div>' +
+      '<button class="vsh-sidebar-close" type="button" data-vsh-sidebar-close aria-label="Close navigation">×</button>' +
+      '<label class="vsh-side-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a section…" aria-label="Find a navigation item"></label>' +
+      '<div class="vsh-side-scroll">' +
+        '<section class="vsh-side-group"><h2>Navigation</h2>' +
+          '<button class="vsh-side-link" type="button" data-vsh-scroll="home"><span>⌂</span>Explore</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-scroll="simulations"><span>▦</span>Activity Catalog</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>◉</span>Learning Dashboard</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="featured"><span>✧</span>Featured Labs</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="quickstart"><span>↗</span>Quick Start</button>' +
+        '</section>' +
+        '<section class="vsh-side-group"><h2>My Learning</h2>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="recent"><span>◷</span>Recent Activity</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="saved"><span>☆</span>Saved Labs</button>' +
+        '</section>' +
+        '<section class="vsh-side-group"><h2>Customization</h2>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="themes"><span>◈</span>Interface Themes</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="appearance"><span>◐</span>Appearance</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="ambient"><span>✦</span>Ambient Settings</button>' +
+        '</section>' +
+        '<section class="vsh-side-group"><h2>Information</h2>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="about"><span>ⓘ</span>About VSH</button>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="help"><span>?</span>Help &amp; Documentation</button>' +
+        '</section>' +
+      '</div>' +
+      '<div class="vsh-side-footer">' +
+        '<button class="vsh-side-link" type="button" data-vsh-new-exploration><span>＋</span>New Exploration</button>' +
+        '<button class="vsh-side-profile" type="button" data-vsh-view="profile">' +
+          '<span class="vsh-side-avatar" data-vsh-avatar>V</span>' +
+          '<span><strong data-vsh-profile-name>Local Profile</strong><small>This device only · Not signed in</small></span>' +
+        '</button>' +
+      '</div>';
+
+    document.body.appendChild(sidebarBackdrop);
+    document.body.appendChild(sidebar);
+    menuSearch = sidebar.querySelector(".vsh-side-search input");
+  }
+
+  function makeViewRoot() {
+    viewRoot = element("section");
+    viewRoot.id = "vsh-view-root";
+    viewRoot.hidden = true;
+    viewRoot.setAttribute("role", "dialog");
+    viewRoot.setAttribute("aria-modal", "true");
+    viewRoot.setAttribute("aria-labelledby", "vsh-view-title");
+    viewRoot.innerHTML =
+      '<header class="vsh-view-header">' +
+        '<button class="vsh-view-back" type="button" data-vsh-view-back aria-label="Back to previous screen">←</button>' +
+        '<div class="vsh-view-heading"><small>VSH WORKSPACE</small><h1 id="vsh-view-title">Workspace</h1></div>' +
+      '</header>' +
+      '<div class="vsh-view-content" id="vsh-view-content"></div>';
+    document.body.appendChild(viewRoot);
+    viewContent = viewRoot.querySelector("#vsh-view-content");
+    viewTitle = viewRoot.querySelector("#vsh-view-title");
+  }
+
+  function openSidebar() {
+    if (viewIsOpen || sidebarIsOpen) return;
+    sidebarIsOpen = true;
+    body.classList.add("vsh-sidebar-open");
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Close navigation menu");
+    var icon = menuButton.querySelector(".nav-toggle-icon");
+    if (icon) {
+      icon.setAttribute("data-vsh-icon", "close");
+      if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
+    }
+    setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
+    window.setTimeout(function () {
+      if (menuSearch) menuSearch.focus();
+    }, 40);
+  }
+
+  function closeSidebar(restoreFocus) {
+    if (!sidebarIsOpen) return;
+    sidebarIsOpen = false;
+    body.classList.remove("vsh-sidebar-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    var icon = menuButton.querySelector(".nav-toggle-icon");
+    if (icon) {
+      icon.setAttribute("data-vsh-icon", "menu");
+      if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "menu");
+    }
+    setModalBackgroundInert(false);
+    if (restoreFocus !== false) menuButton.focus();
+  }
+
+  function openViewFrame(key, title) {
+    var active = document.activeElement;
+    previousFocus = sidebar && sidebar.contains(active) ? menuButton : active;
+    previousScrollY = window.scrollY || 0;
+    viewIsOpen = true;
+    lastViewKey = key;
+    viewRoot.hidden = false;
+    viewTitle.textContent = title;
+    viewContent.textContent = "";
+    body.classList.add("vsh-view-open");
+    setModalBackgroundInert(true, viewRoot);
+    requestAnimationFrame(function () { viewRoot.classList.add("is-open"); });
+    if (!viewHistoryPending) {
+      var nextUrl = window.location.pathname + window.location.search + "#vsh-" + key;
+      window.history.pushState({ vshSubpage: key }, "", nextUrl);
+      viewHistoryPending = true;
+    } else {
+      var nextReplaceUrl = window.location.pathname + window.location.search + "#vsh-" + key;
+      window.history.replaceState({ vshSubpage: key }, "", nextReplaceUrl);
+    }
+    window.setTimeout(function () {
+      var back = viewRoot.querySelector("[data-vsh-view-back]");
+      if (back) back.focus();
+    }, 40);
+  }
+
+  function finishCloseView() {
+    if (!viewIsOpen) return;
+    viewIsOpen = false;
+    lastViewKey = "";
+    viewRoot.classList.remove("is-open");
+    body.classList.remove("vsh-view-open");
+    restoreMovedNodes();
+    setModalBackgroundInert(false);
+    window.setTimeout(function () {
+      if (!viewIsOpen) viewRoot.hidden = true;
+    }, 390);
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      try { previousFocus.focus({ preventScroll: true }); } catch (error) { previousFocus.focus(); }
+    }
+    window.scrollTo(0, previousScrollY);
+  }
+
+  function closeView() {
+    if (!viewIsOpen) return;
+    if (viewHistoryPending) {
+      viewHistoryPending = false;
+      window.history.back();
+    } else {
+      finishCloseView();
+    }
+  }
+
+  window.addEventListener("popstate", function () {
+    if (viewIsOpen) {
+      viewHistoryPending = false;
+      finishCloseView();
+    }
+  });
+
+  function createIntro(title, description) {
+    var intro = element("div", "vsh-help-card");
+    var heading = element("h2", "", title);
+    var paragraph = element("p", "", description);
+    intro.appendChild(heading);
+    intro.appendChild(paragraph);
+    return intro;
+  }
+
+  function addEmptyState(host, text) {
+    host.appendChild(element("div", "vsh-library-empty", text));
+  }
+
+  function renderRecentActivity() {
+    var host = element("div", "vsh-recent-list");
+    var raw = safeRead(RECENT_KEY);
+    var list = [];
+    try { list = raw ? JSON.parse(raw) : []; } catch (error) { list = []; }
+    if (!Array.isArray(list) || !list.length) {
+      addEmptyState(host, "No recent labs yet. Open a live simulation and it will appear here.");
+      viewContent.appendChild(host);
+      return;
+    }
+    list.slice(0, 3).forEach(function (entry) {
+      if (!entry || !entry.title || !entry.url) return;
+      var safePath = normalizePath(entry.url);
+      if (!safePath) return;
+      var item = element("article", "vsh-library-item");
+      var copy = element("div");
+      var link = element("a", "", entry.title);
+      link.href = safePath;
+      var meta = element("small", "", "Recently opened");
+      copy.appendChild(link);
+      copy.appendChild(meta);
+      item.appendChild(copy);
+      item.appendChild(element("span", "", entry.icon || "◈"));
+      host.appendChild(item);
+    });
+    if (!host.children.length) addEmptyState(host, "No recent labs yet.");
+    viewContent.appendChild(host);
+  }
+
+  function renderSavedLabs() {
+    if (!viewContent) return;
+    viewContent.textContent = "";
+    viewContent.appendChild(createIntro("Your saved simulation library", "Save a lab from its catalog card with the star control."));
+    var host = element("div", "vsh-saved-list");
+    var ids = readSavedIds();
+    var items = ids.map(itemById).filter(function (item) { return item && item.status === "live" && item.url; });
+    if (!items.length) {
+      addEmptyState(host, "Your Saved Labs library is empty. Use the star button on any simulation card to save it here.");
+      viewContent.appendChild(host);
+      return;
+    }
+    items.forEach(function (item) {
+      var card = element("article", "vsh-library-item");
+      var copy = element("div");
+      var link = element("a", "", item.title);
+      link.href = item.url;
+      var meta = element("small", "", item.category || "Simulation");
+      copy.appendChild(link);
+      copy.appendChild(meta);
+      var remove = element("button", "", "★");
+      remove.type = "button";
+      remove.setAttribute("data-vsh-remove-saved", item.id);
+      remove.setAttribute("aria-label", "Remove " + item.title + " from Saved Labs");
+      card.appendChild(copy);
+      card.appendChild(remove);
+      host.appendChild(card);
+    });
+    viewContent.appendChild(host);
+  }
+
+  function renderThemeSettings() {
+    var wrapper = element("div");
+    var heading = createIntro("Choose your interface skin", "The page layout, navigation and component positions stay the same. Only the visual palette and surface treatment change.");
+    wrapper.appendChild(heading);
+    var options = element("div", "vsh-theme-cards");
+    var chemistry = body.getAttribute("data-subject") === "chemistry";
+    var choices = chemistry ? [
+      { value: "holographic", title: "Holographic", subtitle: "Emerald aqua · soft mint", one: "#2dd4bf", two: "#6ee7b7", icon: "◈" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep teal · fresh jade", one: "#0f9d8a", two: "#86efac", icon: "▦" },
+      { value: "constellation", title: "Constellation", subtitle: "Emerald · lime starlight", one: "#34d399", two: "#a3e635", icon: "✧" },
+      { value: "terminal", title: "Terminal", subtitle: "Electric lime · teal signal", one: "#84cc16", two: "#10b981", icon: "▣" }
+    ] : [
+      { value: "holographic", title: "Holographic", subtitle: "Liquid glass · cyan and violet", one: "#a78bfa", two: "#67e8f9", icon: "◈" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep blue · focused panels", one: "#60a5fa", two: "#818cf8", icon: "▦" },
+      { value: "constellation", title: "Constellation", subtitle: "Sky blue · starlight gold", one: "#38bdf8", two: "#fbbf24", icon: "✧" },
+      { value: "terminal", title: "Terminal", subtitle: "Matrix green · signal rose", one: "#4ade80", two: "#fb7185", icon: "▣" }
+    ];
+    var select = themePicker ? themePicker.querySelector("#theme-select") : document.getElementById("theme-select");
+    var current = select ? select.value : "holographic";
+    choices.forEach(function (choice) {
+      var button = element("button", "vsh-theme-choice");
+      button.type = "button";
+      button.setAttribute("data-vsh-theme-choice", choice.value);
+      button.setAttribute("aria-pressed", choice.value === current ? "true" : "false");
+      button.style.setProperty("--swatch-one", choice.one);
+      button.style.setProperty("--swatch-two", choice.two);
+      button.appendChild(element("span", "vsh-theme-swatch"));
+      var labels = element("span");
+      labels.appendChild(element("strong", "", choice.title));
+      labels.appendChild(element("small", "", choice.subtitle));
+      button.appendChild(labels);
+      options.appendChild(button);
+    });
+    wrapper.appendChild(options);
+    if (themePicker) {
+      moveNode(themePicker);
+      wrapper.appendChild(themePicker);
+    }
+    viewContent.appendChild(wrapper);
+  }
+
+  function renderAppearanceSettings() {
+    var panel = element("div", "vsh-appearance-panel");
+    panel.appendChild(element("h2", "", "Appearance"));
+    if (appearanceSegment) moveNode(appearanceSegment);
+    if (ambientToggle) moveNode(ambientToggle);
+    if (appearanceSegment) panel.appendChild(appearanceSegment);
+    if (ambientToggle) panel.appendChild(ambientToggle);
+    viewContent.appendChild(panel);
+  }
+
+  function renderAmbientSettings() {
+    viewContent.appendChild(createIntro("Ambient engine", "Tune the background lighting and motion behaviour. These settings are stored locally on this device."));
+    if (ambientPanel) {
+      moveNode(ambientPanel);
+      viewContent.appendChild(ambientPanel);
+    } else {
+      addEmptyState(viewContent, "Ambient controls are unavailable in this build.");
+    }
+  }
+
+  function renderLocalProfile() {
+    var card = element("form", "vsh-local-profile-card");
+    card.innerHTML =
+      '<h2>Local Profile</h2>' +
+      '<p>Your display name is stored only in this browser on this device. This is not a sign-in or cloud account.</p>' +
+      '<label for="vsh-local-profile-name">Display name</label>' +
+      '<input id="vsh-local-profile-name" name="displayName" maxlength="32" autocomplete="nickname" placeholder="Enter a display name">' +
+      '<button type="submit">Save local profile</button>' +
+      '<p class="vsh-local-profile-status" role="status" aria-live="polite"></p>';
+    var input = card.querySelector("input");
+    var status = card.querySelector(".vsh-local-profile-status");
+    var saved = safeRead(PROFILE_KEY);
+    if (input && saved) input.value = saved;
+    card.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = input.value.trim().slice(0, 32);
+      if (!name) {
+        status.textContent = "Enter a display name first.";
+        return;
+      }
+      if (!safeWrite(PROFILE_KEY, name)) {
+        status.textContent = "This browser could not save the profile on this device.";
+        return;
+      }
+      updateProfileLabel();
+      status.textContent = "Saved on this device.";
+    });
+    viewContent.appendChild(card);
+  }
+
+  function renderHelp() {
+    var card = element("div", "vsh-help-card");
+    card.appendChild(element("h2", "", "Using Vinit Simulation Hub"));
+    card.appendChild(element("p", "", "Choose Physics or Chemistry in the Activity Catalog, search for a concept, then filter by chapter or category. Open only labs marked Live."));
+    card.appendChild(element("h3", "", "Keyboard shortcuts"));
+    card.appendChild(element("p", "", "Press / or Ctrl + K to focus the global simulation search. Press Escape to close the navigation drawer or current workspace screen."));
+    card.appendChild(element("h3", "", "Progress and privacy"));
+    card.appendChild(element("p", "", "Learning progress, recent activity, saved labs, appearance preferences and the local display name are stored in this browser. They are not synced to an account."));
+    var link = element("a", "", "Open the VSH source repository ↗");
+    link.href = "https://github.com/vinitprajapat0822-coder/vinit-simulations";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    card.appendChild(link);
+    viewContent.appendChild(card);
+  }
+
+  function openView(key) {
+    if (!key) return;
+    if (sidebarIsOpen) closeSidebar(false);
+    if (viewIsOpen) {
+      restoreMovedNodes();
+      viewContent.textContent = "";
+      lastViewKey = key;
+      viewTitle.textContent = "";
+      var titlesReplace = {
+        dashboard: "Learning Dashboard", featured: "Featured Labs", quickstart: "Quick Start",
+        recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
+        appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
+        help: "Help & Documentation", profile: "Local Profile"
+      };
+      viewTitle.textContent = titlesReplace[key] || "VSH Workspace";
+      window.history.replaceState({ vshSubpage: key }, "", window.location.pathname + window.location.search + "#vsh-" + key);
+    } else {
+      var titles = {
+        dashboard: "Learning Dashboard", featured: "Featured Labs", quickstart: "Quick Start",
+        recent: "Recent Activity", saved: "Saved Labs", themes: "Interface Themes",
+        appearance: "Appearance", ambient: "Ambient Settings", about: "About VSH",
+        help: "Help & Documentation", profile: "Local Profile"
+      };
+      openViewFrame(key, titles[key] || "VSH Workspace");
+    }
+
+    if (key === "dashboard") {
+      moveNode(document.getElementById("learning-dashboard"));
+    } else if (key === "featured") {
+      moveNode(document.getElementById("experience-deck"));
+    } else if (key === "quickstart") {
+      moveNode(document.getElementById("quick-start"));
+    } else if (key === "recent") {
+      viewContent.appendChild(createIntro("Pick up where you left off", "Your three most recently opened live simulations."));
+      renderRecentActivity();
+    } else if (key === "saved") {
+      renderSavedLabs();
+    } else if (key === "themes") {
+      renderThemeSettings();
+    } else if (key === "appearance") {
+      renderAppearanceSettings();
+    } else if (key === "ambient") {
+      renderAmbientSettings();
+    } else if (key === "about") {
+      ["why-vsh", "about", "contact"].forEach(function (id) {
+        moveNode(document.getElementById(id));
+      });
+      if (!viewContent.children.length) addEmptyState(viewContent, "Project information is not available in this page build.");
+    } else if (key === "help") {
+      renderHelp();
+    } else if (key === "profile") {
+      renderLocalProfile();
+    }
+  }
+
+  function scrollToSection(id) {
+    closeSidebar(false);
+    var target = document.getElementById(id);
+    if (!target) return;
+    window.setTimeout(function () {
+      target.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (id === "simulations" && searchInput) {
+        window.setTimeout(function () { searchInput.focus({ preventScroll: true }); }, 320);
+      }
+    }, 50);
+  }
+
+  function newExploration() {
+    closeSidebar(false);
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    var allFilter = document.querySelector('#filters .filter[data-filter="all"]');
+    if (allFilter) allFilter.click();
+    scrollToSection("simulations");
+  }
+
+  function updateProfileLabel() {
+    var name = safeRead(PROFILE_KEY) || "Local Profile";
+    var avatarText = name.trim().charAt(0).toUpperCase() || "V";
+    sidebar.querySelector("[data-vsh-profile-name]").textContent = name;
+    sidebar.querySelector("[data-vsh-avatar]").textContent = avatarText;
+    if (profileButton) profileButton.textContent = avatarText;
+  }
+
+  function makeSearchTools() {
+    var slot = nav.querySelector("#vsh-header-search-slot");
+    if (!slot) {
+      slot = element("div", "vsh-header-search-slot");
+      slot.id = "vsh-header-search-slot";
+      nav.appendChild(slot);
+    }
+    slot.appendChild(searchRow);
+
+    searchClear = element("button", "vsh-search-clear", "×");
+    searchClear.type = "button";
+    searchClear.setAttribute("aria-label", "Clear simulation search");
+    var control = searchRow.querySelector(".catalog-search-control");
+    if (control) control.appendChild(searchClear);
+
+    searchSuggestions = element("div", "vsh-search-suggestions");
+    searchSuggestions.setAttribute("role", "listbox");
+    searchSuggestions.setAttribute("aria-label", "Suggested searches");
+    ["Projectile Motion", "Waves", "Electrostatics"].forEach(function (term) {
+      var button = element("button", "", term);
+      button.type = "button";
+      button.setAttribute("role", "option");
+      button.setAttribute("data-vsh-suggestion", term);
+      searchSuggestions.appendChild(button);
+    });
+    slot.appendChild(searchSuggestions);
+    profileButton = element("button", "vsh-profile-trigger", "V");
+    profileButton.type = "button";
+    profileButton.setAttribute("aria-label", "Open local profile");
+    profileButton.addEventListener("click", function () { openView("profile"); });
+    nav.appendChild(profileButton);
+
+    if (searchClear) {
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        searchInput.focus();
+        if (searchSuggestions) searchSuggestions.classList.add("is-open");
+      });
+    }
+    searchInput.addEventListener("input", function () {
+      if (searchClear) searchClear.classList.toggle("is-visible", !!searchInput.value);
+      if (searchSuggestions) searchSuggestions.classList.toggle("is-open", document.activeElement === searchInput && !searchInput.value.trim());
+    });
+    searchInput.addEventListener("focus", function () {
+      if (searchSuggestions && !searchInput.value.trim()) searchSuggestions.classList.add("is-open");
+    });
+    searchInput.addEventListener("blur", function () {
+      window.setTimeout(function () {
+        if (searchSuggestions && !searchSuggestions.contains(document.activeElement)) searchSuggestions.classList.remove("is-open");
+      }, 140);
+    });
+    searchSuggestions.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-vsh-suggestion]");
+      if (!button) return;
+      searchInput.value = button.getAttribute("data-vsh-suggestion");
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      searchSuggestions.classList.remove("is-open");
+      scrollToSection("simulations");
+    });
+  }
+
+  function arrangeHomepage() {
+    var why = document.getElementById("why-vsh");
+    var sections = [
+      document.getElementById("simulations"),
+      document.getElementById("experience-deck"),
+      document.getElementById("learning-dashboard"),
+      document.getElementById("quick-start")
+    ];
+    if (!why || !why.parentNode) return;
+    sections.forEach(function (section) {
+      if (section) why.parentNode.insertBefore(section, why);
+    });
+  }
+
+  function updateThemeChoices() {
+    if (!viewIsOpen || lastViewKey !== "themes") return;
+    var active = document.getElementById("theme-select");
+    var value = active ? active.value : "holographic";
+    viewContent.querySelectorAll("[data-vsh-theme-choice]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-vsh-theme-choice") === value ? "true" : "false");
+    });
+  }
+
+  function setupEvents() {
+    menuButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (sidebarIsOpen) closeSidebar();
+      else openSidebar();
+    });
+    sidebarBackdrop.addEventListener("click", function () { closeSidebar(); });
+    sidebar.addEventListener("click", function (event) {
+      if (event.target.closest("[data-vsh-sidebar-close]")) {
+        closeSidebar();
+        return;
+      }
+      var scrollButton = event.target.closest("[data-vsh-scroll]");
+      if (scrollButton) {
+        scrollToSection(scrollButton.getAttribute("data-vsh-scroll"));
+        return;
+      }
+      if (event.target.closest("[data-vsh-new-exploration]")) {
+        newExploration();
+        return;
+      }
+      var viewButton = event.target.closest("[data-vsh-view]");
+      if (viewButton) openView(viewButton.getAttribute("data-vsh-view"));
+    });
+    if (menuSearch) {
+      menuSearch.addEventListener("input", function () {
+        var query = menuSearch.value.trim().toLowerCase();
+        sidebar.querySelectorAll(".vsh-side-group").forEach(function (group) {
+          var visible = false;
+          group.querySelectorAll(".vsh-side-link").forEach(function (button) {
+            var matches = !query || button.textContent.toLowerCase().includes(query);
+            button.hidden = !matches;
+            if (matches) visible = true;
+          });
+          group.hidden = !visible;
+        });
+      });
+    }
+    viewRoot.addEventListener("click", function (event) {
+      if (event.target.closest("[data-vsh-view-back]")) closeView();
+      var themeButton = event.target.closest("[data-vsh-theme-choice]");
+      if (themeButton) {
+        var select = document.getElementById("theme-select");
+        if (select) {
+          select.value = themeButton.getAttribute("data-vsh-theme-choice");
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        updateThemeChoices();
+      }
+      var removeButton = event.target.closest("[data-vsh-remove-saved]");
+      if (removeButton) {
+        var id = removeButton.getAttribute("data-vsh-remove-saved");
+        toggleSaved(id);
+      }
+    });
+    document.addEventListener("click", function (event) {
+      var saveButton = event.target.closest("[data-vsh-save-lab]");
+      if (!saveButton) return;
+      event.preventDefault();
+      event.stopPropagation();
+      var id = saveButton.getAttribute("data-vsh-save-lab");
+      var saved = toggleSaved(id);
+      updateSaveButton(saveButton, saved);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        if (viewIsOpen) { event.preventDefault(); closeView(); }
+        else if (sidebarIsOpen) { event.preventDefault(); closeSidebar(); }
+        return;
+      }
+      var activeRoot = viewIsOpen ? viewRoot : sidebarIsOpen ? sidebar : null;
+      if (!activeRoot || event.key !== "Tab") return;
+      var focusable = Array.prototype.slice.call(activeRoot.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]'))
+        .filter(function (node) { return !node.hidden && node.getAttribute("aria-hidden") !== "true"; });
+      if (!focusable.length) { event.preventDefault(); return; }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (sidebarIsOpen && window.innerWidth > 760) {
+        body.style.paddingLeft = "";
+      }
+    }, { passive: true });
+    document.addEventListener("vsh-theme-change", updateThemeChoices);
+    document.addEventListener("vsh-subject-change", function () {
+      if (searchSuggestions) searchSuggestions.classList.remove("is-open");
+      if (viewIsOpen && lastViewKey === "themes") {
+        restoreMovedNodes();
+        viewContent.textContent = "";
+        renderThemeSettings();
+      }
+    });
+  }
+
+  function installCatalogSaveControls() {
+    if (!catalogGrid) return;
+    syncSaveButtons(catalogGrid);
+    if (window.MutationObserver) {
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) syncSaveButtons(node);
+          });
+        });
+      });
+      observer.observe(catalogGrid, { childList: true, subtree: true });
+    }
+  }
+
+  function init() {
+    var leading = nav.querySelector(".vsh-nav-leading");
+    if (!leading) {
+      leading = element("div", "vsh-nav-leading");
+      var brand = nav.querySelector(".brand");
+      leading.appendChild(menuButton);
+      if (brand) leading.appendChild(brand);
+      nav.insertBefore(leading, nav.firstChild);
+    }
+    makeSidebar();
+    makeViewRoot();
+    makeSearchTools();
+    arrangeHomepage();
+    installCatalogSaveControls();
+    setupEvents();
+    updateProfileLabel();
+
+    var hiddenNav = document.getElementById("primary-navigation");
+    if (hiddenNav) hiddenNav.hidden = true;
+    if (appearanceBar) appearanceBar.setAttribute("aria-hidden", "true");
+
+    window.VSHAppShell = {
+      openSidebar: openSidebar,
+      closeSidebar: closeSidebar,
+      openView: openView,
+      closeView: closeView,
+      newExploration: newExploration,
+      refreshSavedLabs: renderSavedLabs
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})(window, document);

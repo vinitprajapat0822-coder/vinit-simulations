@@ -96,6 +96,92 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
     await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 25000 });
 
+    // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
+    const headerSearch = page.locator('#vsh-header-search-slot .catalog-search-control');
+    await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
+    assert.ok(await headerSearch.isVisible(), 'global pill search is not visible in the header');
+    const searchBox = await headerSearch.boundingBox();
+    assert.ok(searchBox && searchBox.width >= 140, 'global search pill is too narrow');
+    if (mobile) {
+      assert.ok(searchBox.x >= viewport.width * 0.40,
+        'mobile search should begin around the centred camera region');
+      assert.ok(searchBox.x + searchBox.width <= viewport.width + 1,
+        'mobile search extends beyond the right display edge');
+    }
+
+    const catalogSearch = page.locator('#search');
+    await catalogSearch.fill('Projectile');
+    await page.waitForFunction(() => {
+      const cards = document.querySelectorAll('#project-grid .card');
+      return cards.length > 0 && [...cards].some(card => /projectile/i.test(card.textContent));
+    }, null, { timeout: 10000 });
+    await catalogSearch.fill('');
+    await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 10000 });
+
+    const firstCatalogCard = page.locator('#project-grid .card').first();
+    const savedTitle = await firstCatalogCard.locator('h3').innerText();
+    const saveButton = firstCatalogCard.locator('.vsh-card-save');
+    await saveButton.waitFor({ state: 'visible', timeout: 10000 });
+    await saveButton.click();
+    assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
+      'catalog Save Lab action did not update its pressed state');
+
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    assert.ok(await page.locator('#vsh-view-root #theme-select').isVisible(),
+      'theme settings did not open as a dedicated full-screen view');
+    assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
+      'background sidebar must be inert while a workspace page is open');
+    assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
+      'active workspace page must remain interactive');
+
+    const experienceLayout = await page.locator('#experience-stage').evaluate(node =>
+      node.firstElementChild ? node.firstElementChild.className : ''
+    );
+    for (const theme of ['holographic', 'control-room', 'constellation', 'terminal']) {
+      await page.locator('#vsh-view-root [data-vsh-theme-choice="' + theme + '"]').click();
+      await page.waitForFunction(value => document.body.dataset.theme === value, theme);
+      const currentLayout = await page.locator('#experience-stage').evaluate(node =>
+        node.firstElementChild ? node.firstElementChild.className : ''
+      );
+      assert.equal(currentLayout, experienceLayout,
+        'Featured Experiences structure changed when selecting theme ' + theme);
+    }
+
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
+      'Saved Labs screen did not list the saved simulation: ' + savedTitle);
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root #appearance-seg button[data-appearance="night"]').click();
+    await page.waitForFunction(() => document.body.dataset.appearance === 'night');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+
+    await page.locator('.nav-toggle').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+    await page.locator('#vsh-sidebar [data-vsh-view="ambient"]').click();
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').isVisible(),
+      'Ambient Settings did not show its dedicated settings panel');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+
+
     await page.waitForFunction(() => {
       const liveCount = CATALOG.filter(item => item && item.status === 'live').length;
       const counter = document.getElementById('stat-live');

@@ -240,5 +240,88 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
   assert.deepEqual(failures, [], failures.join('\n'));
 });
 
+
+check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
+  assert.ok(indexHtml.includes('viewport-fit=cover'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=1'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=1'));
+  assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
+  assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
+  assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js')));
+});
+
+check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  for (const destination of ['dashboard', 'featured', 'quickstart', 'recent', 'saved', 'themes', 'appearance', 'ambient', 'about', 'help', 'profile']) {
+    assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing sidebar destination: ' + destination);
+  }
+  assert.ok(shell.includes('aria-modal'));
+  assert.ok(shell.includes('setModalBackgroundInert(true, viewRoot)'));
+  assert.ok(shell.includes('setModalBackgroundInert(true, [sidebar, sidebarBackdrop])'));
+  assert.ok(shell.includes('vsh-view-open'));
+  assert.ok(shell.includes('history.pushState'));
+});
+
+check('VSH sidebar and subpages preserve the active interactive layer', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  assert.ok(shell.includes('Array.isArray(activeLayer)'));
+  assert.ok(shell.includes('activeLayer.indexOf(node) < 0'));
+  assert.ok(shell.includes('sidebarBackdrop.addEventListener("click"'));
+  assert.ok(shell.includes('focusable'));
+});
+
+check('global search remains in the header with liquid pill and mobile camera-safe layout', () => {
+  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  assert.ok(shell.includes('slot.appendChild(searchRow)'));
+  assert.ok(shellCss.includes('border-radius: 999px !important'));
+  assert.ok(shellCss.includes('vsh-liquid-search-flow'));
+  assert.ok(shellCss.includes('env(safe-area-inset-top'));
+  assert.ok(shellCss.includes('flex: 0 0 50%'));
+  assert.ok(shellCss.includes('is-scroll-hidden'));
+  assert.ok(shell.includes('data-vsh-suggestion'));
+});
+
+check('all four themes keep one Featured Experiences layout', () => {
+  const experience = fs.readFileSync(path.join(ROOT, 'hub-experiences.js'), 'utf8');
+  assert.ok(experience.includes('stage.innerHTML = holographic()'));
+  assert.ok(!experience.includes('if (theme === "holographic") stage.innerHTML'));
+  assert.ok(experience.includes('data-experience-skin'));
+  assert.ok(experience.includes('vsh-theme-change'));
+});
+
+check('Physics and Chemistry have four subject-aware visual palettes', () => {
+  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  for (const theme of ['holographic', 'control-room', 'constellation', 'terminal']) {
+    assert.ok(shellCss.includes('body[data-subject="physics"][data-theme="' + theme + '"]'));
+    assert.ok(shellCss.includes('body[data-subject="chemistry"][data-theme="' + theme + '"]'));
+  }
+  assert.ok(shellCss.includes('--lg-accent: #2dd4bf'));
+  assert.ok(shellCss.includes('--lg-accent: #0f9d8a'));
+  assert.ok(shellCss.includes('--lg-accent: #34d399'));
+  assert.ok(shellCss.includes('--lg-accent: #84cc16'));
+  assert.ok(shellCss.includes('prefers-reduced-motion'));
+});
+
+check('Saved Labs and Local Profile are explicitly device-local', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  assert.ok(shell.includes('vsh-saved-labs-v1'));
+  assert.ok(shell.includes('vsh-local-profile-v1'));
+  assert.ok(shell.includes('This is not a sign-in or cloud account'));
+  assert.ok(shell.includes('data-vsh-save-lab'));
+  assert.ok(shell.includes('renderSavedLabs'));
+});
+
+check('duplicate Hero mastery injection is removed while completion and streak storage remain', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'vsh-progress.js'), 'utf8');
+  assert.ok(!source.includes('ensureMasteryCard'));
+  assert.ok(source.includes('vsh-mastery-completed-v1'));
+  assert.ok(source.includes('vsh-daily-streak-v1'));
+  assert.ok(source.includes('updateDailyStreak()'));
+  assert.ok(indexHtml.includes('class="dashboard-card mastery-card"'));
+});
+
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
