@@ -106,10 +106,19 @@
       var subject = event && event.detail && event.detail.subject ? event.detail.subject : activeSubject();
       setSubject(subject, false);
     });
-    global.addEventListener("resize", function () {
-      target = measureTarget(activeSubject());
+    function refreshTarget() {
+      var measured = measureTarget(activeSubject());
+      if (Math.abs(measured - target) <= 0.5) return;
+      target = measured;
       startSpring();
-    }, { passive: true });
+    }
+    global.addEventListener("resize", refreshTarget, { passive: true });
+    // Layout can change without a window resize (scroll locking, workspace views,
+    // font loading or responsive container changes). Keep the spring target aligned.
+    if (typeof global.ResizeObserver === "function") {
+      var targetObserver = new global.ResizeObserver(refreshTarget);
+      targetObserver.observe(segment);
+    }
     target = measureTarget(activeSubject());
     position = target;
     writePosition();

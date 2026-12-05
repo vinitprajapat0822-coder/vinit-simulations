@@ -223,34 +223,22 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'subject switcher is missing its spring-damper liquid engine');
     await page.locator('#subject-seg button[data-subject="chemistry"]').click();
     await page.waitForFunction(() => document.body.dataset.subject === 'chemistry');
-    await page.waitForTimeout(950);
+    await page.waitForFunction(() => {
+      const node = document.querySelector('#subject-seg .subject-pill');
+      if (!node) return false;
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
+      if (!match) return false;
+      const values = match[1].split(',').map(Number);
+      const x = values.length === 6 ? values[4] : values[12];
+      return Math.abs(x - node.offsetWidth) < 2;
+    }, null, { timeout: 3000 });
     const chemistryPillX = await subjectPill.evaluate(node => {
-      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
       if (!match) return 0;
       const values = match[1].split(',').map(Number);
       return values.length === 6 ? values[4] : values[12];
     });
     const pillWidth = await subjectPill.evaluate(node => node.offsetWidth);
-    const pillDiagnostics = await subjectPill.evaluate(node => {
-      const segment = document.getElementById('subject-seg');
-      const chemistry = segment.querySelector('button[data-subject="chemistry"]');
-      const rect = node.getBoundingClientRect();
-      const chemistryRect = chemistry.getBoundingClientRect();
-      return {
-        transform: getComputedStyle(node).transform,
-        inlineTransform: node.style.transform,
-        pillWidth: node.offsetWidth,
-        pillOffsetLeft: node.offsetLeft,
-        pillRectLeft: rect.left,
-        chemistryOffsetLeft: chemistry.offsetLeft,
-        chemistryRectLeft: chemistryRect.left,
-        segmentWidth: segment.getBoundingClientRect().width,
-        activeSubject: segment.getAttribute('data-active-subject'),
-        chemistryPressed: chemistry.getAttribute('aria-pressed'),
-        liquidReady: node.getAttribute('data-liquid-physics')
-      };
-    });
-    console.log('DEBUG subject-pill chemistry:', JSON.stringify({ chemistryPillX, pillWidth, ...pillDiagnostics }));
     assert.ok(Math.abs(chemistryPillX - pillWidth) < 2,
       'subject pill did not settle in the Chemistry position');
 
@@ -271,9 +259,17 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await page.locator('#subject-seg button[data-subject="physics"]').click();
     await page.waitForFunction(() => document.body.dataset.subject === 'physics');
-    await page.waitForTimeout(950);
+    await page.waitForFunction(() => {
+      const node = document.querySelector('#subject-seg .subject-pill');
+      if (!node) return false;
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
+      if (!match) return false;
+      const values = match[1].split(',').map(Number);
+      const x = values.length === 6 ? values[4] : values[12];
+      return Math.abs(x) < 2;
+    }, null, { timeout: 3000 });
     const physicsPillX = await subjectPill.evaluate(node => {
-      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
       if (!match) return 0;
       const values = match[1].split(',').map(Number);
       return values.length === 6 ? values[4] : values[12];
