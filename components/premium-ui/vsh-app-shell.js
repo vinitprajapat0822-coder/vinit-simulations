@@ -970,7 +970,7 @@
       var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
       if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
-        var destinationSearch = sidebarIsOpen && menuSearch ? menuSearch : searchInput;
+        var destinationSearch = (sidebarIsOpen || isPinnedDesktop()) && menuSearch ? menuSearch : searchInput;
         if (destinationSearch) destinationSearch.focus({ preventScroll: true });
         return;
       }
