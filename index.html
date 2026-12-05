@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b16">
   <link rel="manifest" href="/manifest.json">
   <meta name="description" content="Explore advanced interactive science and physics simulations built for students. Vinit Simulation Hub offers modern learning tools and interactive labs.">
@@ -1452,6 +1452,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     .vsh-back-to-top { width: 44px; height: 44px; right: 14px; bottom: 14px; }
   }
 </style>
+<link rel="stylesheet" href="components/premium-ui/vsh-app-shell.css?v=1">
 <body data-theme="holographic" data-appearance="evening" data-ambient="on">
 <canvas id="homepage-fluid-canvas" aria-hidden="true"></canvas>
 <div id="vsh-scroll-progress" aria-hidden="true"><span></span></div>
@@ -1483,15 +1484,18 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
   <header class="nav-wrap">
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="#home" aria-label="Vinit Simulation Hub home">
-        <img class="brand-icon vinit-glass-logo" src="/assets/vsh-glass-mark.svg" alt="" width="48" height="48" decoding="async">
-        <span class="brand-wordmark">VINIT SIMULATION HUB<small>SCIENCE · VISUALIZED</small></span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false"
-        aria-controls="primary-navigation" aria-label="Open navigation menu">
-        <span class="nav-toggle-icon vsh-icon-slot" data-vsh-icon="menu" aria-hidden="true"></span>
-      </button>
-      <div class="nav-tools" id="primary-navigation">
+      <div class="vsh-nav-leading">
+        <button class="nav-toggle" type="button" aria-expanded="false"
+          aria-controls="vsh-sidebar" aria-label="Open navigation menu">
+          <span class="nav-toggle-icon vsh-icon-slot" data-vsh-icon="menu" aria-hidden="true"></span>
+        </button>
+        <a class="brand" href="#home" aria-label="Vinit Simulation Hub home">
+          <img class="brand-icon vinit-glass-logo" src="/assets/vsh-glass-mark.svg" alt="" width="48" height="48" decoding="async">
+          <span class="brand-wordmark">VINIT SIMULATION HUB<small>SCIENCE · VISUALIZED</small></span>
+        </a>
+      </div>
+      <div class="vsh-header-search-slot" id="vsh-header-search-slot"></div>
+      <div class="nav-tools" id="primary-navigation" hidden>
         <div class="nav-links" id="homepage-navigation">
           <span class="nav-pill" aria-hidden="true"></span>
           <a href="#home" class="is-active" aria-current="page"><span class="vsh-icon-slot" data-vsh-icon="compass" aria-hidden="true"></span><span>Explore</span></a>
@@ -1502,10 +1506,10 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         <div class="theme-picker">
           <label for="theme-select">Interface theme</label>
           <select id="theme-select" aria-label="Choose interface theme">
-            <option value="control-room">Control Room Bento</option>
-            <option value="constellation">Constellation Web</option>
-            <option value="holographic" selected>Holographic Core</option>
-            <option value="terminal">Hacker Terminal</option>
+            <option value="control-room">Control Room</option>
+            <option value="constellation">Constellation</option>
+            <option value="holographic" selected>Holographic</option>
+            <option value="terminal">Terminal</option>
           </select>
         </div>
       </div>
@@ -1804,7 +1808,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         </div>
       </div>
 
-      <div class="filters" id="filters" role="group" aria-label="Internal category filter engine" aria-hidden="true"></div>
+      <div class="filters" id="filters" role="group" aria-label="Activity category filters"></div>
 
       <div class="grid" id="project-grid"></div>
 
@@ -2313,48 +2317,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     </script>
   <script src="hub-experiences.js?v=44"></script>
   <script src="hub-features.js?v=9" defer></script>
-  <script id="vsh-mobile-menu-v2">
-    (function () {
-      "use strict";
-      const toggle = document.querySelector(".nav-toggle");
-      const menu = document.getElementById("primary-navigation");
-      if (!toggle || !menu) return;
-
-      function setOpen(open) {
-        menu.classList.toggle("is-open", open);
-        toggle.setAttribute("aria-expanded", String(open));
-        toggle.setAttribute(
-          "aria-label",
-          open ? "Close navigation menu" : "Open navigation menu"
-        );
-        const icon = toggle.querySelector(".nav-toggle-icon");
-        if (icon) {
-          icon.setAttribute("data-vsh-icon", open ? "close" : "menu");
-          if (window.VSHIconSystem) window.VSHIconSystem.render(icon, open ? "close" : "menu");
-        }
-      }
-
-      toggle.addEventListener("click", function () {
-        setOpen(toggle.getAttribute("aria-expanded") !== "true");
-      });
-      menu.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        link.addEventListener("click", function () { setOpen(false); });
-      });
-      document.addEventListener("keydown", function (event) {
-        if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
-        setOpen(false);
-        toggle.focus();
-      });
-      document.addEventListener("click", function (event) {
-        if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-          setOpen(false);
-        }
-      });
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > 760) setOpen(false);
-      });
-    })();
-  </script>
+  <!-- VSH V2.1 uses one unified sidebar controller. -->
 
 <script>
       (function(){
@@ -3321,5 +3284,6 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="components/premium-ui/hold-to-confirm-button.js?v=1"></script>
   <script src="components/premium-ui/index.js?v=1"></script>
   <script src="components/premium-ui/home-integration.js?v=2"></script>
+  <script src="components/premium-ui/vsh-app-shell.js?v=1"></script>
 </body>
 </html>
