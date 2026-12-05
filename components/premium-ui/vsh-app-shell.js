@@ -695,11 +695,6 @@
       overflowMenu.hidden = !open;
       profileButton.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    overflowProfile.addEventListener("click", function () {
-      overflowMenu.hidden = true;
-      profileButton.setAttribute("aria-expanded", "false");
-      openView("profile");
-    });
 
     if (searchClear) {
       searchClear.addEventListener("click", function () {
