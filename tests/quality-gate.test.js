@@ -390,6 +390,12 @@ check('homepage Explore is Hero plus Featured Experiences; catalog remains avail
   assert.ok(shell.includes('moveNode(document.getElementById("experience-deck"))'));
 });
 
+check('combined Appearance & Ambient keeps the panel expanded while other controls are used', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'vsh-ambient-engine.js'), 'utf8');
+  assert.ok(source.includes('panel.closest("#vsh-view-content")'));
+  assert.ok(source.includes('!inUnifiedWorkspace && !panel.contains(event.target)'));
+});
+
 check('low-power mode throttles the ambient canvas and removes unnecessary polling', () => {
   assert.ok(indexHtml.includes('time - lastDrawTime < 40'));
   assert.ok(indexHtml.includes('Math.min(window.devicePixelRatio || 1, .9)'));
