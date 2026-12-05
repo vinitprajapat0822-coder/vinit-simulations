@@ -1250,3 +1250,16 @@ body[data-performance="low"] .vsh-side-link { transition: none !important; }
   .vsh-overflow-wrap { flex-basis: 28px; width: 28px; }
   .vsh-overflow-trigger { width: 28px; }
 }
+
+#vsh-view-content > .vsh-header-search-slot {
+  width: min(100%, 620px);
+  max-width: 620px;
+  min-width: 0;
+  margin: 0 auto 16px;
+  flex: 0 1 auto;
+}
+#vsh-view-content > .vsh-header-search-slot .catalog-search-row { display: block !important; }
+@media (max-width: 760px) {
+  #vsh-view-content > .vsh-header-search-slot { width: 100%; margin-bottom: 12px; }
+  #vsh-view-content > .vsh-header-search-slot .catalog-search-control { min-height: 46px; }
+}
