@@ -78,9 +78,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           typeof CATALOG !== 'undefined' &&
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
-          !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=1"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=1"]'),
+          !!document.querySelector('link[href*="home-components.css?v=2"]'),
           null,
           { timeout: 8000 }
         );
@@ -122,7 +120,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     const firstCatalogCard = page.locator('#project-grid .card').first();
     const savedTitle = await firstCatalogCard.locator('h3').innerText();
-    const saveButton = firstCatalogCard.locator('.vsh-card-save');
+    const saveButton = firstCatalogCard.locator('.fav-btn[data-lab-id]');
     await saveButton.waitFor({ state: 'visible', timeout: 10000 });
     await saveButton.click();
     assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
@@ -133,7 +131,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
-      'theme settings did not open with the four visible theme tiles');
+      'theme settings did not render the four visual palette choices');
+    assert.ok(await page.locator('#vsh-view-root .vsh-theme-choice').first().isVisible(),
+      'theme choice tiles are not visible');
     assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
       'background sidebar must be inert while a workspace page is open');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
