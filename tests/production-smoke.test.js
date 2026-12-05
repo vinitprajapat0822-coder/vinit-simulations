@@ -130,7 +130,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(sideMetrics.innerOverflowY, 'visible', 'nested menu content must not create a smaller scroll-only strip');
 
     await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     await page.waitForSelector('#vsh-view-root #project-grid .card', { state: 'visible', timeout: 15000 });
     assert.ok(await page.locator('#vsh-view-content #vsh-header-search-slot').isVisible(),
       'the single global search pill must move into the Catalog workspace');
@@ -162,7 +162,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
       'unified settings page must show exactly four theme choices');
     assert.ok(await page.locator('#vsh-view-root #appearance-seg').isVisible(),
@@ -203,7 +203,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await page.locator('#vsh-sidebar [data-vsh-view="profile"]').count(), 0,
       'Local Profile should not be duplicated in sidebar navigation');
     await page.locator('.vsh-overflow-menu [data-vsh-overflow-profile]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.ok(await page.locator('#vsh-view-root #vsh-local-profile-name').isVisible(),
       'Local Profile page did not open from the three-dot menu');
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
@@ -213,7 +213,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
       'Saved Labs screen did not list the saved simulation: ' + savedTitle);
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
@@ -245,7 +245,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="catalog"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open') && document.getElementById('vsh-view-root') && document.getElementById('vsh-view-root').classList.contains('is-open'));
     const chemistryButton = page.locator('#vsh-view-content #subject-seg button[data-subject="chemistry"]');
     const physicsButton = page.locator('#vsh-view-content #subject-seg button[data-subject="physics"]');
     await chemistryButton.click();
