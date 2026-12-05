@@ -141,6 +141,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-sidebar [data-vsh-classic-view]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 25000 });
+    await page.locator('#subject-seg button[data-subject="physics"]').click();
+    await page.waitForFunction(() => document.body.dataset.subject === 'physics');
 
     // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
     const headerSearch = page.locator('#vsh-header-search-slot .catalog-search-control');
