@@ -223,8 +223,15 @@ body[data-theme] > .nav-wrap .nav {
   display: flex;
   flex-direction: column;
   width: min(var(--vsh-shell-width), calc(100vw - 24px));
+  height: auto;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
   padding: 16px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
   border: 1px solid var(--vsh-shell-border);
   border-radius: 27px;
   background:
@@ -290,12 +297,11 @@ body.vsh-sidebar-open #vsh-sidebar-backdrop { display: block; }
   font-size: 12px;
 }
 .vsh-side-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
   padding: 2px 3px 12px 0;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  touch-action: pan-y;
 }
 .vsh-side-group { margin: 11px 0 16px; }
 .vsh-side-group h2 {
@@ -1025,3 +1031,222 @@ body[data-subject="chemistry"][data-appearance="daylight"] {
 
 /* The four theme tiles are the user-facing selector; retain the native select for controller state. */
 #vsh-view-content .theme-picker { display: none !important; }
+
+
+/* VSH Home UX refinement — the homepage is the Hero + Featured Experiences. */
+body[data-theme] > main #learning-dashboard,
+body[data-theme] > main #quick-start,
+body[data-theme] > main #simulations,
+body[data-theme] > main #why-vsh,
+body[data-theme] > main #about,
+body[data-theme] > main #contact {
+  display: none !important;
+}
+#vsh-view-content #learning-dashboard,
+#vsh-view-content #quick-start,
+#vsh-view-content #simulations,
+#vsh-view-content #why-vsh,
+#vsh-view-content #about,
+#vsh-view-content #contact {
+  display: block !important;
+}
+#vsh-view-content #simulations { padding-top: 0 !important; }
+#vsh-view-content #simulations .catalog-search-row { display: none !important; }
+#vsh-view-content .theme-picker { display: none !important; }
+#vsh-view-content .ambient-settings {
+  display: block !important;
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+#vsh-view-content .ambient-settings > summary { display: none !important; }
+#vsh-view-content .ambient-settings[open] .ambient-settings-panel {
+  display: grid !important;
+}
+.vsh-settings-description {
+  margin: 5px 0 12px;
+  color: var(--lg-muted, #a9b6cf);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.vsh-settings-section {
+  width: min(100%, 760px);
+  margin: 0 auto 18px;
+}
+.vsh-settings-section > h2 {
+  margin: 0;
+  color: var(--lg-text, #fff);
+  font-size: 15px;
+}
+.vsh-settings-section > .vsh-theme-cards { width: 100%; margin: 12px auto 0; }
+.vsh-appearance-workspace {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+.vsh-appearance-workspace > .vsh-help-card {
+  width: 100%;
+  padding: 17px 19px;
+}
+.vsh-appearance-workspace .vsh-appearance-panel,
+.vsh-appearance-workspace .ambient-settings-panel {
+  width: 100% !important;
+  margin: 0 !important;
+}
+.vsh-appearance-panel > h2 { margin: 0; font-size: 15px; }
+.vsh-appearance-panel > .seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--lg-border, rgba(255,255,255,.12));
+  border-radius: 999px;
+  background: var(--lg-panel-strong, rgba(0,0,0,.12));
+}
+.vsh-appearance-panel > .seg button {
+  flex: 1 1 auto;
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg-muted, #a9b6cf);
+  font: 700 11px/1.2 Inter, "Segoe UI", system-ui, sans-serif;
+}
+.vsh-appearance-panel > .seg button[aria-pressed="true"] {
+  background: linear-gradient(105deg, var(--lg-accent, #67e8f9), var(--lg-accent-2, #a78bfa));
+  color: #07111b;
+}
+.vsh-overflow-wrap {
+  position: relative;
+  display: flex;
+  flex: 0 0 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+}
+.vsh-overflow-trigger {
+  display: grid;
+  width: 38px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--lg-border, rgba(255,255,255,.14));
+  border-radius: 13px;
+  background: var(--lg-panel-strong, rgba(15,23,42,.62));
+  color: var(--lg-text, #fff);
+  font: 800 23px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.vsh-overflow-trigger[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--lg-accent, #67e8f9) 65%, transparent);
+  background: color-mix(in srgb, var(--lg-accent, #67e8f9) 13%, var(--lg-panel-strong, #111827));
+}
+.vsh-overflow-menu {
+  position: absolute;
+  z-index: 1700;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(238px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--lg-border, rgba(255,255,255,.14));
+  border-radius: 18px;
+  background: var(--vsh-shell-surface, rgba(10,16,30,.97));
+  box-shadow: var(--vsh-shell-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+}
+.vsh-overflow-menu[hidden] { display: none !important; }
+.vsh-overflow-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--lg-text, #fff);
+  text-align: left;
+  cursor: pointer;
+}
+.vsh-overflow-profile:hover,
+.vsh-overflow-profile:focus-visible {
+  background: color-mix(in srgb, var(--lg-accent, #67e8f9) 11%, transparent);
+}
+.vsh-overflow-profile strong { display: block; font-size: 11px; }
+.vsh-overflow-profile small { display: block; color: var(--lg-muted, #a9b6cf); font-size: 9px; }
+.vsh-overflow-avatar {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--lg-border, rgba(255,255,255,.16));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lg-accent, #67e8f9) 20%, var(--lg-panel-strong, #111827));
+  font-size: 13px;
+  font-weight: 850;
+}
+#vsh-sidebar {
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+#vsh-sidebar,
+#vsh-sidebar * {
+  touch-action: pan-y;
+}
+#vsh-sidebar .vsh-side-brand {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+  padding: 3px 38px 8px 0;
+  background: var(--vsh-shell-surface, rgba(9,15,29,.97));
+}
+.vsh-side-search { flex-shrink: 0; }
+.vsh-side-group { flex-shrink: 0; }
+.vsh-side-footer { flex-shrink: 0; padding-bottom: 6px; }
+body[data-performance="low"] #homepage-fluid-canvas { opacity: .34 !important; }
+body[data-performance="low"] .vsh-scroll-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+body[data-performance="low"] .vsh-header-search-slot .catalog-search-control,
+body[data-performance="low"] #vsh-sidebar,
+body[data-performance="low"] #vsh-view-root,
+body[data-performance="low"] .vsh-overflow-menu {
+  -webkit-backdrop-filter: blur(11px) saturate(120%) !important;
+  backdrop-filter: blur(11px) saturate(120%) !important;
+}
+body[data-performance="low"] .vsh-header-search-slot .catalog-search-control::before {
+  animation: none !important;
+  opacity: .16;
+}
+body[data-performance="low"] .vsh-side-link { transition: none !important; }
+@media (max-width: 760px) {
+  .vsh-nav-leading { flex: 0 0 46%; width: 46%; gap: 7px; }
+  .vsh-header-search-slot { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; }
+  .vsh-overflow-wrap { flex: 0 0 31px; width: 31px; }
+  .vsh-overflow-trigger { width: 31px; height: 38px; border-radius: 11px; }
+  #vsh-sidebar {
+    top: env(safe-area-inset-top, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    left: 0;
+    width: min(360px, 88vw);
+    height: auto;
+    max-height: none;
+    padding: 15px;
+    border-radius: 0 25px 25px 0;
+  }
+  #vsh-sidebar .vsh-side-brand { top: -15px; }
+  .vsh-appearance-workspace { gap: 12px; }
+}
+@media (max-width: 360px) {
+  .vsh-nav-leading { flex-basis: 44%; width: 44%; gap: 5px; }
+  .vsh-overflow-wrap { flex-basis: 28px; width: 28px; }
+  .vsh-overflow-trigger { width: 28px; }
+}
