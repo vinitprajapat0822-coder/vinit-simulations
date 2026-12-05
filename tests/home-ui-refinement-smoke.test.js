@@ -69,12 +69,14 @@ async function testWorkspace(browser, label, viewport, mobile) {
 
     await page.locator('.nav-toggle').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.waitForFunction(() => {
-      const active = document.activeElement;
-      return active && active.matches('#vsh-sidebar [data-vsh-sidebar-close]');
-    }, null, { timeout: 3000 });
+    assert.ok(await page.locator('.nav-toggle').evaluate(node => node === document.activeElement),
+      'drawer opening should preserve the navigation toggle focus');
+    assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search');
+    assert.notEqual(await page.locator('#vsh-sidebar .vsh-side-search input').evaluate(node => node === document.activeElement), true,
+      'opening the drawer must not focus a text input');
+    await page.keyboard.press('Tab');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-sidebar-close]').evaluate(node => node === document.activeElement),
-      'sidebar opening must focus its close control, not a text input');
+      'the next keyboard Tab should enter the sidebar at its close control');
     assert.notEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'search');
     assert.notEqual(await page.locator('#vsh-sidebar .vsh-side-search input').evaluate(node => node === document.activeElement), true,
       'sidebar search must not autofocus or open the keyboard');
