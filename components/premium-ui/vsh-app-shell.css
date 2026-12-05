@@ -904,3 +904,89 @@ body[data-theme] #vsh-view-root select:focus-visible {
   body[data-theme] #project-grid { grid-template-columns: minmax(0,1fr); }
   body[data-theme] #project-grid .cat-grid { grid-template-columns: minmax(0,1fr) !important; }
 }
+
+
+/* Compact discovery-first homepage: detailed learning/information surfaces live in their own screens. */
+body > main #learning-dashboard,
+body > main #why-vsh,
+body > main #about,
+body > main #contact {
+  display: none !important;
+}
+#vsh-view-content #learning-dashboard,
+#vsh-view-content #why-vsh,
+#vsh-view-content #about,
+#vsh-view-content #contact {
+  display: block !important;
+}
+body[data-theme] .hero.container {
+  margin-top: 13px !important;
+  padding: clamp(21px, 3vw, 34px) clamp(18px, 4vw, 42px) !important;
+  border-radius: 24px !important;
+}
+body[data-theme] .hero-title {
+  margin-top: 12px !important;
+  margin-bottom: 10px !important;
+  font-size: clamp(27px, 4vw, 42px) !important;
+  line-height: 1.08 !important;
+}
+body[data-theme] .hero > p {
+  margin-bottom: 13px !important;
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+}
+body[data-theme] .hero .stats { margin-top: 16px !important; }
+.vsh-hero-catalog-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  margin-top: 5px;
+  padding: 0 17px;
+  border: 1px solid color-mix(in srgb, var(--lg-accent, #67e8f9) 44%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--lg-accent, #67e8f9) 19%, transparent), color-mix(in srgb, var(--lg-accent-2, #a78bfa) 13%, transparent));
+  color: var(--lg-text, #fff) !important;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--lg-accent, #67e8f9) 12%, transparent), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.vsh-hero-catalog-action:hover {
+  border-color: var(--lg-accent, #67e8f9);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--lg-accent, #67e8f9) 19%, transparent);
+}
+body[data-subject="physics"][data-theme="holographic"] {
+  --vsh-cyan-rgb: 103,232,249; --vsh-purple-rgb: 167,139,250; --vsh-green-rgb: 124,240,189;
+}
+body[data-subject="physics"][data-theme="control-room"] {
+  --vsh-cyan-rgb: 96,165,250; --vsh-purple-rgb: 129,140,248; --vsh-green-rgb: 124,240,189;
+}
+body[data-subject="physics"][data-theme="constellation"] {
+  --vsh-cyan-rgb: 56,189,248; --vsh-purple-rgb: 251,191,36; --vsh-green-rgb: 134,239,172;
+}
+body[data-subject="physics"][data-theme="terminal"] {
+  --vsh-cyan-rgb: 74,222,128; --vsh-purple-rgb: 251,113,133; --vsh-green-rgb: 163,230,53;
+}
+body[data-subject="chemistry"][data-theme="holographic"] {
+  --vsh-cyan-rgb: 45,212,191; --vsh-purple-rgb: 110,231,183; --vsh-green-rgb: 167,243,208;
+}
+body[data-subject="chemistry"][data-theme="control-room"] {
+  --vsh-cyan-rgb: 20,184,166; --vsh-purple-rgb: 134,239,172; --vsh-green-rgb: 167,243,208;
+}
+body[data-subject="chemistry"][data-theme="constellation"] {
+  --vsh-cyan-rgb: 52,211,153; --vsh-purple-rgb: 163,230,53; --vsh-green-rgb: 110,231,183;
+}
+body[data-subject="chemistry"][data-theme="terminal"] {
+  --vsh-cyan-rgb: 132,204,22; --vsh-purple-rgb: 16,185,129; --vsh-green-rgb: 190,242,100;
+}
+@media (max-width: 760px) {
+  body[data-theme] .hero.container {
+    margin-top: 10px !important;
+    padding: 22px 16px !important;
+  }
+  body[data-theme] .hero-title { font-size: clamp(26px, 7vw, 34px) !important; }
+  body[data-theme] .hero > p { font-size: 13px !important; }
+  body[data-theme] .hero .stats { gap: 7px !important; }
+  body[data-theme] .hero .stat { min-width: 0; padding: 9px 10px; }
+}
