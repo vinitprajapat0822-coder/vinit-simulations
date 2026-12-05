@@ -973,8 +973,14 @@
       var slashShortcut = event.key === "/" || event.code === "Slash";
       if (!slashShortcut || typing || event.ctrlKey || event.metaKey || event.altKey) return;
 
-      var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
-      var destinationSearch = sidebarVisible && menuSearch ? menuSearch : searchInput;
+      // The mobile drawer's CSS visibility transition can lag behind the
+      // synchronous open state. Prefer the controller state, while retaining
+      // support for the permanently pinned desktop sidebar.
+      var sidebarVisible = !!(menuSearch && (
+        sidebarIsOpen ||
+        (sidebar && window.getComputedStyle(sidebar).visibility === "visible")
+      ));
+      var destinationSearch = sidebarVisible ? menuSearch : searchInput;
       if (!destinationSearch || destinationSearch.disabled) return;
 
       event.preventDefault();
