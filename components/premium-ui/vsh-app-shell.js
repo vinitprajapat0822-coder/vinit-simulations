@@ -976,11 +976,11 @@
       // The mobile drawer's CSS visibility transition can lag behind the
       // synchronous open state. Prefer the controller state, while retaining
       // support for the permanently pinned desktop sidebar.
-      var sidebarVisible = !!(menuSearch && (
-        sidebarIsOpen ||
-        (sidebar && window.getComputedStyle(sidebar).visibility === "visible")
-      ));
-      var destinationSearch = sidebarVisible ? menuSearch : searchInput;
+      var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
+      // The mobile drawer's CSS transition can lag behind the synchronous
+      // controller state, so honor the open flag as soon as the user opens it.
+      sidebarVisible = sidebarVisible || sidebarIsOpen;
+      var destinationSearch = sidebarVisible && menuSearch ? menuSearch : searchInput;
       if (!destinationSearch || destinationSearch.disabled) return;
 
       event.preventDefault();
