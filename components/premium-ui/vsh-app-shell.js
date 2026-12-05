@@ -179,7 +179,7 @@
       sidebar,
       sidebarBackdrop,
       viewRoot
-    ].filter(function (node) { return node && node !== activeLayer; });
+    ].filter(function (node) { return node && (Array.isArray(activeLayer) ? activeLayer.indexOf(node) < 0 : node !== activeLayer); });
     inertSnapshots.forEach(function (entry) {
       if (entry.node) entry.node.inert = entry.wasInert;
     });
@@ -273,7 +273,7 @@
       icon.setAttribute("data-vsh-icon", "close");
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
     }
-    setModalBackgroundInert(true, sidebar);
+    setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
     window.setTimeout(function () {
       if (menuSearch) menuSearch.focus();
     }, 40);
