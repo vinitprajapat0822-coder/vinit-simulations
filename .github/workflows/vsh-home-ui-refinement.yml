@@ -1,0 +1,65 @@
+name: VSH Home UI Refinement Smoke
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "hub-home-themes.css"
+      - "hub-experiences.js"
+      - "hub-features.js"
+      - "components/premium-ui/vsh-app-shell.*"
+      - "tests/home-ui-refinement-smoke.test.js"
+      - "tests/static-server.js"
+      - ".github/workflows/vsh-home-ui-refinement.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vsh-home-ui-refinement-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    name: Desktop and mobile Home UI journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start local preview
+        run: |
+          node tests/static-server.js > /tmp/vsh-home-ui-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/vsh-home-ui-server.log
+          exit 1
+
+      - name: Test the branch build (not the deployed production site)
+        env:
+          VSH_BASE_URL: http://127.0.0.1:4173
+        run: node tests/home-ui-refinement-smoke.test.js
+
+      - name: Print preview server log on failure
+        if: failure()
+        run: cat /tmp/vsh-home-ui-server.log
