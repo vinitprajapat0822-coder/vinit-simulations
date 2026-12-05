@@ -269,24 +269,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
 
-    await page.locator('.nav-toggle').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-sidebar [data-vsh-view="appearance"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    await page.locator('#vsh-view-root #appearance-seg button[data-appearance="night"]').click();
-    await page.waitForFunction(() => document.body.dataset.appearance === 'night');
-    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
-
-    await page.locator('.nav-toggle').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
-    await page.locator('#vsh-sidebar [data-vsh-view="ambient"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').isVisible(),
-      'Ambient Settings did not show its dedicated settings panel');
-    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    // Appearance and Ambient are panels inside the unified Settings destination.
+    // Both panels are asserted above; neither has a standalone sidebar route.
 
 
     await page.waitForFunction(() => {

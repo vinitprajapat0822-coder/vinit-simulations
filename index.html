@@ -2437,26 +2437,11 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
   var seg = document.getElementById("subject-seg");
   if (!seg) return;
 
-  var pill = seg.querySelector(".subject-pill");
+  // vsh-liquid-physics.js exclusively owns the pill transform.
+  // This controller only owns subject state, persistence and change events.
   var buttons = Array.prototype.slice.call(seg.querySelectorAll("button[data-subject]"));
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function movePill(subject, animate) {
-    var index = VALID.indexOf(subject);
-    if (index < 0 || !pill) return;
-
-    if (!animate || reduceMotion) pill.style.transition = "none";
-    pill.style.transform = "translateX(" + (index * 100) + "%)";
-
-    if (!animate || reduceMotion) {
-      window.requestAnimationFrame(function () {
-        pill.style.removeProperty("transition");
-      });
-    }
-  }
-
-  function apply(subject, animate) {
+  function apply(subject) {
     if (VALID.indexOf(subject) < 0) subject = "physics";
 
     document.documentElement.dataset.subject = subject;
@@ -2473,7 +2458,6 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     });
 
     seg.setAttribute("data-active-subject", subject);
-    movePill(subject, !!animate);
     document.dispatchEvent(new CustomEvent("vsh-subject-change", {
       detail: { subject: subject }
     }));
@@ -2483,11 +2467,11 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
   try { saved = localStorage.getItem(KEY) || "physics"; } catch (error) {}
   if (VALID.indexOf(saved) < 0) saved = "physics";
 
-  apply(saved, false);
+  apply(saved);
 
   seg.addEventListener("click", function (event) {
     var button = event.target.closest("button[data-subject]");
-    if (button) apply(button.getAttribute("data-subject"), true);
+    if (button) apply(button.getAttribute("data-subject"));
   });
 })();
 </script>
