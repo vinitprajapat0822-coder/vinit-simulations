@@ -183,7 +183,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         const cardStyle = getComputedStyle(card);
         return {
           display: gridStyle.display,
-          columns: gridStyle.gridTemplateColumns,
+          columnCount: gridStyle.gridTemplateColumns.split(/\s+/).length,
           cardDisplay: cardStyle.display,
           cardDirection: cardStyle.flexDirection,
           cardAspectRatio: cardStyle.aspectRatio
