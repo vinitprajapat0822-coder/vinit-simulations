@@ -44,7 +44,7 @@ Framework-free UI controllers for Vinit Simulation Hub. This folder intentionall
 - The four theme choices use one shared Featured Experiences structure. Theme changes update the visual palette; they do not select a different layout.
 - Physics uses the established Holographic, Control Room and Constellation palettes; Terminal keeps its monospace identity with a restrained accent refinement.
 - Chemistry uses a distinct Emerald palette for each of the four themes.
-- Saved Labs (`vsh-saved-labs-v1`) and Local Profile (`vsh-local-profile-v1`) are stored in browser Local Storage. They are device-local and are not a cloud account.
+- Saved Labs reuses the existing Favorites key (`vsh-favorites-v1`); Recent Activity reads the existing `vsh-recent-v1` key. Local Profile (`vsh-local-profile-v1`) is stored in browser Local Storage. These are device-local and are not a cloud account.
 - Existing subject, theme, appearance, ambient, progress, recent-activity and completion storage keys are preserved.
 - The AI study tutor is intentionally outside this UI change.
 
