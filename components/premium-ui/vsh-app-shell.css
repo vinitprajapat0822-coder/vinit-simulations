@@ -351,9 +351,14 @@ body.vsh-sidebar-open #vsh-sidebar-backdrop { display: block; }
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   padding: 10px 9px 2px;
+  border: 0;
+  background: transparent;
   color: var(--lg-text, #fff);
+  font: inherit;
   text-align: left;
+  cursor: pointer;
 }
 .vsh-side-avatar {
   display: grid;
@@ -719,23 +724,23 @@ body[data-theme] #project-grid .card {
   text-align: left !important;
 }
 body[data-theme] #project-grid .card p { display: block !important; }
-body[data-theme="terminal"] { font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif !important; }
+body[data-theme="terminal"] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; }
 body[data-theme="terminal"] #project-grid .card,
 body[data-theme="terminal"] .dashboard-card,
 body[data-theme="terminal"] .hero { border-radius: 19px !important; }
 
 /* Physics keeps its four identities; the subject palette remains independent of layout. */
 body[data-subject="physics"][data-theme="holographic"] {
-  --lg-accent: #a78bfa; --lg-accent-2: #67e8f9; --lg-glow: rgba(167,139,250,.24);
-  --cyan: #67e8f9; --purple: #a78bfa; --green: #7cf0bd;
+  --lg-accent: #c084fc; --lg-accent-2: #67e8f9; --lg-glow: rgba(192,132,252,.28);
+  --cyan: #67e8f9; --purple: #c084fc; --green: #7cf0bd;
 }
 body[data-subject="physics"][data-theme="control-room"] {
-  --lg-accent: #60a5fa; --lg-accent-2: #818cf8; --lg-glow: rgba(96,165,250,.22);
-  --cyan: #60a5fa; --purple: #818cf8; --green: #7cf0bd;
+  --lg-accent: #38bdf8; --lg-accent-2: #818cf8; --lg-glow: rgba(56,189,248,.22);
+  --cyan: #38bdf8; --purple: #818cf8; --green: #7cf0bd;
 }
 body[data-subject="physics"][data-theme="constellation"] {
-  --lg-accent: #38bdf8; --lg-accent-2: #fbbf24; --lg-glow: rgba(56,189,248,.20);
-  --cyan: #38bdf8; --purple: #fbbf24; --green: #86efac;
+  --lg-accent: #7dd3fc; --lg-accent-2: #f0c674; --lg-glow: rgba(125,211,252,.20);
+  --cyan: #7dd3fc; --purple: #f0c674; --green: #86efac;
 }
 body[data-subject="physics"][data-theme="terminal"] {
   --lg-accent: #4ade80; --lg-accent-2: #fb7185; --lg-glow: rgba(74,222,128,.18);
