@@ -208,6 +208,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-pyq-hint-button').click();
     assert.ok(await page.locator('.vsh-pyq-hint').isVisible(), 'Practice Mode hint did not reveal');
     await page.locator('#vsh-pyq-mode-test').click();
+    assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
+      'switching to Test Mode must immediately clear any Practice hint');
     await page.locator('#vsh-pyq-start').click();
     assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
       'Test Mode must not render hints');

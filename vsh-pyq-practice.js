@@ -178,9 +178,10 @@
       return BANK.questions.filter(function (question) {
         if (question.subject !== subject.value) return false;
         if (difficulty.value !== "all" && question.difficulty !== difficulty.value) return false;
-        if (state.mode !== "test" || scope.value === "chapter") {
+        if (state.mode !== "test") {
           return chapter.value === "all" || question.chapter === chapter.value;
         }
+        if (scope.value === "chapter") return chapter.value !== "all" && question.chapter === chapter.value;
         if (scope.value === "selected") return selected.indexOf(question.chapter) >= 0;
         return true;
       });
@@ -190,12 +191,17 @@
       var pool = questionPool();
       poolText.textContent = pool.length ? pool.length + " question" + (pool.length === 1 ? "" : "s") + " in this filter" : "No questions in this filter";
       start.disabled = !pool.length;
+      card.textContent = "";
       if (!pool.length) {
-        card.textContent = "";
-        var text = subject.value === "Physics"
-          ? "No questions match this chapter and difficulty. Change the filters."
-          : subject.value + " bank is not loaded in this Physics-first release.";
+        var text = subject.value !== "Physics"
+          ? subject.value + " bank is not loaded in this Physics-first release."
+          : state.mode === "test" && scope.value === "chapter" && chapter.value === "all"
+            ? "Choose a specific chapter for this test, or select Entire subject."
+            : "No questions match this chapter and difficulty. Change the filters.";
         card.appendChild(el("div", "vsh-pyq-empty", text));
+      } else {
+        card.appendChild(el("div", "vsh-pyq-empty",
+          state.mode === "test" ? "Test filters ready. Start the test when you are set." : "Practice filters ready. Start a random question."));
       }
     }
 

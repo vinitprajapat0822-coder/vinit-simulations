@@ -807,7 +807,7 @@
   }
 
   function updateThemeChoices() {
-    if (!viewIsOpen || lastViewKey !== "themes") return;
+    if (!viewIsOpen || (lastViewKey !== "themes" && lastViewKey !== "settings")) return;
     var active = document.getElementById("theme-select");
     var value = active ? active.value : "holographic";
     viewContent.querySelectorAll("[data-vsh-theme-choice]").forEach(function (button) {
