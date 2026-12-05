@@ -370,7 +370,7 @@ check('Saved Labs and Local Profile are explicitly device-local', () => {
   assert.ok(shell.includes('vsh-local-profile-avatar-v1'));
   assert.ok(shell.includes('initialsFromName'));
   assert.ok(shell.includes('canvas.toDataURL("image/webp", 0.78)'));
-  assert.ok(shell.includes('data-vsh-settings'));
+  assert.ok(shell.includes('data-vsh-view="settings"'));
   assert.ok(shell.includes('renderUnifiedSettings'));
   assert.ok(shell.includes('This is not a sign-in or cloud account'));
   assert.ok(shell.includes('data-vsh-save-lab'));
