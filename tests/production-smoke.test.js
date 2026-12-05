@@ -120,7 +120,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     const firstCatalogCard = page.locator('#project-grid .card').first();
     const savedTitle = await firstCatalogCard.locator('h3').innerText();
-    const saveButton = firstCatalogCard.locator('.vsh-card-save');
+    const saveButton = firstCatalogCard.locator('.fav-btn[data-lab-id]');
     await saveButton.waitFor({ state: 'visible', timeout: 10000 });
     await saveButton.click();
     assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
@@ -130,8 +130,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     await page.locator('#vsh-sidebar [data-vsh-view="themes"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root #theme-select').isVisible(),
-      'theme settings did not open as a dedicated full-screen view');
+    assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
+      'theme settings did not render the four visual palette choices');
+    assert.ok(await page.locator('#vsh-view-root .vsh-theme-choice').first().isVisible(),
+      'theme choice tiles are not visible');
     assert.ok(await page.locator('#vsh-sidebar').evaluate(node => node.inert),
       'background sidebar must be inert while a workspace page is open');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
