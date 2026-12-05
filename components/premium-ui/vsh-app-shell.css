@@ -1279,3 +1279,18 @@ body[data-performance="low"] .vsh-side-link { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .vsh-header-search-slot .catalog-search-control::before { animation: none !important; }
 }
+
+
+/* Make overlays visible immediately on open while retaining their slide-out delay on close. */
+#vsh-sidebar {
+  transition: transform .38s var(--vsh-shell-ease), visibility 0s linear .38s;
+}
+body.vsh-sidebar-open #vsh-sidebar {
+  transition: transform .38s var(--vsh-shell-ease), visibility 0s;
+}
+#vsh-view-root {
+  transition: transform .38s var(--vsh-shell-ease), visibility 0s linear .38s;
+}
+#vsh-view-root.is-open {
+  transition: transform .38s var(--vsh-shell-ease), visibility 0s;
+}
