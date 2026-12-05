@@ -117,32 +117,79 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="physics"]').count(), 'Physics route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').count(), 'Chemistry route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="math"]').count(), 'Math route is missing');
-    assert.ok(await page.locator('#vsh-sidebar [data-vsh-classic-view]').count(), 'Classic View route is missing');
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="practice"]').count(), 'PYQ Practice route is missing');
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="profile"]').count(), 'Profile route is missing');
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="settings"]').count(), 'Settings route is missing');
+    assert.equal(await page.locator('#vsh-sidebar [data-vsh-view]').count(), 6,
+      'sidebar must contain exactly six workspace links');
+    assert.equal(await page.locator('#vsh-sidebar [data-vsh-classic-view]').count(), 0,
+      'Classic View must not exist');
+    assert.equal(await page.locator('body > main').evaluate(node => getComputedStyle(node).display), 'none',
+      'legacy Explore/Catalog main surface must be hidden');
     assert.equal(await page.locator('#vsh-sidebar').isVisible(), !mobile,
-      'desktop must show the persistent sidebar; mobile must keep the navigation drawer closed');
+      'desktop must show the persistent sidebar; mobile must keep the drawer closed');
 
     await openNavigation();
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')), false,
+      'opening navigation must not focus the sidebar search field');
+    await page.keyboard.press('/');
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')), true,
+      'slash should focus the sidebar search only when explicitly pressed');
+
     await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
     await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
-    await page.waitForFunction(() => document.body.dataset.subject === 'physics');
+    await page.waitForFunction(() => document.body.dataset.subject === 'physics' && document.body.dataset.vshWorkspace === 'physics');
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').click();
     await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
-    await page.waitForFunction(() => document.body.dataset.subject === 'chemistry');
+    await page.waitForFunction(() => document.body.dataset.subject === 'chemistry' && document.body.dataset.vshWorkspace === 'chemistry');
+    assert.equal(await page.locator('#vsh-view-root #simulations .section-head h2').innerText(), 'Chemistry Workspace');
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="math"]').click();
     await page.waitForSelector('#vsh-view-root .vsh-math-tool-grid', { state: 'visible', timeout: 10000 });
-    assert.equal(await page.locator('#vsh-view-root .vsh-math-tool-link').count(), 3,
-      'Math route did not show its three existing tools');
+    assert.equal(await page.locator('#vsh-view-root .vsh-math-tool-link').count(), 4,
+      'Math workspace must show all four available tools');
+    await page.waitForFunction(() => document.body.dataset.vshWorkspace === 'math');
 
     await openNavigation();
-    await page.locator('#vsh-sidebar [data-vsh-classic-view]').click();
+    await page.locator('#vsh-sidebar [data-vsh-view="settings"]').click();
+    await page.waitForSelector('#vsh-settings-search', { state: 'visible', timeout: 10000 });
+    await page.locator('#vsh-settings-search').fill('ambient');
+    await page.waitForFunction(() => {
+      const groups = [...document.querySelectorAll('[data-vsh-setting-group]')];
+      return groups.some(group => group.hidden) && groups.some(group => !group.hidden);
+    });
+
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
-    await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 25000 });
-    await page.locator('#subject-seg button[data-subject="physics"]').click();
-    await page.waitForFunction(() => document.body.dataset.subject === 'physics');
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="profile"]').click();
+    await page.waitForSelector('#vsh-local-profile-avatar-file', { state: 'visible', timeout: 10000 });
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-avatar]').count(), 'Profile avatar/initials element is missing');
+
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+
+    // Exercise repeated taps and verify sidebar scrolling remains independently available.
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
+    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').click();
+    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    assert.equal(await page.locator('#vsh-sidebar .vsh-side-scroll').evaluate(node => getComputedStyle(node).overflowY), 'auto',
+      'sidebar must remain independently scrollable');
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
+    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+
+    // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
 
     // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
     const headerSearch = page.locator('#vsh-header-search-slot .catalog-search-control');
@@ -195,10 +242,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'unified Settings did not expose the four existing theme tiles');
     assert.ok(await page.locator('#vsh-view-root .vsh-appearance-panel').count(),
       'unified Settings must include Appearance controls');
+    assert.ok(await page.locator('#vsh-view-root #vsh-settings-search').count(),
+      'Unified Settings search is missing');
     assert.ok(await page.locator('#vsh-view-root .ambient-settings-panel').count(),
       'unified Settings must include Ambient controls');
-    assert.equal(await page.locator('#vsh-sidebar').evaluate(node => node.inert), mobile,
-      'sidebar must remain interactive in the pinned desktop shell and inert behind mobile workspace pages');
+    assert.equal(await page.locator('#vsh-sidebar').evaluate(node => node.inert), false,
+      'sidebar must remain interactive so workspaces can be switched without closing the current view');
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
       'active workspace page must remain interactive');
 
@@ -260,6 +309,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
 
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
+    await page.waitForSelector('#vsh-view-root #simulations #subject-seg .subject-pill', { state: 'visible', timeout: 10000 });
+
     const subjectPill = page.locator('#subject-seg .subject-pill');
     assert.equal(await subjectPill.getAttribute('data-liquid-physics'), 'mass-spring-damper',
       'subject switcher is missing its spring-damper liquid engine');
@@ -318,13 +371,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     });
     assert.ok(Math.abs(physicsPillX) < 2, 'subject pill did not settle in the Physics position');
 
-    await openNavigation();
-    await page.locator('#vsh-sidebar [data-vsh-view="saved"]').click();
-    await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
-    assert.ok(await page.locator('#vsh-view-root').getByText(savedTitle, { exact: true }).count(),
-      'Saved Labs screen did not list the saved simulation: ' + savedTitle);
-    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+
 
     // Appearance and Ambient are panels inside the unified Settings destination.
     // Both panels are asserted above; neither has a standalone sidebar route.

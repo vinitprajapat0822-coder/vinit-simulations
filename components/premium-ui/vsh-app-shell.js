@@ -970,7 +970,8 @@
       var typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
       if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
-        if (searchInput) searchInput.focus({ preventScroll: true });
+        var destinationSearch = sidebarIsOpen && menuSearch ? menuSearch : searchInput;
+        if (destinationSearch) destinationSearch.focus({ preventScroll: true });
         return;
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
