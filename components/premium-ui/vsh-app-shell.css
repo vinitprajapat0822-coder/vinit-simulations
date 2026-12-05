@@ -748,23 +748,27 @@ body[data-subject="physics"][data-theme="terminal"] {
 }
 
 /* Emerald chemistry wheel: four distinct shades across the same components. */
+html[data-subject="chemistry"] body[data-theme="holographic"],
 body[data-subject="chemistry"][data-theme="holographic"] {
   --lg-accent: #2dd4bf; --lg-accent-2: #6ee7b7; --lg-glow: rgba(45,212,191,.24);
   --lg-panel: rgba(10,34,38,.48); --lg-panel-strong: rgba(7,25,33,.72);
   --lg-border: rgba(94,234,212,.21); --lg-border-dim: rgba(94,234,212,.10);
   --cyan: #2dd4bf; --purple: #6ee7b7; --green: #a7f3d0; --line: rgba(94,234,212,.16);
 }
+html[data-subject="chemistry"] body[data-theme="control-room"],
 body[data-subject="chemistry"][data-theme="control-room"] {
   --lg-accent: #0f9d8a; --lg-accent-2: #86efac; --lg-glow: rgba(15,157,138,.23);
   --lg-panel: rgba(5,32,33,.58); --lg-panel-strong: rgba(3,23,29,.78);
   --lg-border: rgba(45,212,191,.25); --lg-border-dim: rgba(45,212,191,.12);
   --cyan: #14b8a6; --purple: #86efac; --green: #a7f3d0; --line: rgba(45,212,191,.18);
 }
+html[data-subject="chemistry"] body[data-theme="constellation"],
 body[data-subject="chemistry"][data-theme="constellation"] {
   --lg-accent: #34d399; --lg-accent-2: #a3e635; --lg-glow: rgba(52,211,153,.20);
   --lg-border: rgba(110,231,183,.24); --lg-border-dim: rgba(110,231,183,.12);
   --cyan: #34d399; --purple: #a3e635; --green: #6ee7b7; --line: rgba(110,231,183,.18);
 }
+html[data-subject="chemistry"] body[data-theme="terminal"],
 body[data-subject="chemistry"][data-theme="terminal"] {
   --lg-accent: #84cc16; --lg-accent-2: #10b981; --lg-glow: rgba(132,204,22,.18);
   --lg-panel: rgba(8,24,12,.86); --lg-panel-strong: rgba(4,16,9,.95);
@@ -998,6 +1002,7 @@ body[data-subject="chemistry"][data-theme="terminal"] {
 
 
 /* Chemistry daylight keeps the emerald identity with light, readable surfaces. */
+html[data-subject="chemistry"] body[data-appearance="daylight"],
 body[data-subject="chemistry"][data-appearance="daylight"] {
   --lg-panel: rgba(249,255,252,.62);
   --lg-panel-strong: rgba(255,255,255,.82);
