@@ -245,7 +245,7 @@ function holographic() {
         "<span>" + (idx + 1) + " / " + stackItems.length + "</span></div></div>";
     }
     return '<div class="hg-wrap">' +
-      '<div class="hg-head"><h2>Holographic Deck</h2>' +
+      '<div class="hg-head"><h2>Featured Experiences</h2>' +
       "<p>Swipe left / right or use buttons · like app cards</p></div>" +
       sectorChips() +
       '<div class="hg-stack-zone" id="hg-stack">' + cards + "</div>" +
@@ -376,12 +376,11 @@ function holographic() {
       activeExperienceCleanup = null;
     }
     try {
-      if (theme === "holographic") stage.innerHTML = holographic();
-      else if (theme === "constellation") stage.innerHTML = constellation();
-      else if (theme === "terminal") stage.innerHTML = terminal();
-      else stage.innerHTML = controlRoom();
-      if (theme === "holographic") bindHolographicGestures();
-      if (theme === "constellation") activeExperienceCleanup = bindSolarDrag();
+      // Every visual theme uses the same Featured Experiences structure.
+      // Theme selection changes CSS tokens only; it never swaps the component layout.
+      stage.setAttribute("data-experience-skin", theme);
+      stage.innerHTML = holographic();
+      bindHolographicGestures();
     } catch (err) {
       stage.innerHTML = '<div style="padding:20px;color:#f88">Render error: ' +
         esc(String(err && err.message ? err.message : err)) + "</div>";
