@@ -226,14 +226,14 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => {
       const node = document.querySelector('#subject-seg .subject-pill');
       if (!node) return false;
-      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
       if (!match) return false;
       const values = match[1].split(',').map(Number);
       const x = values.length === 6 ? values[4] : values[12];
       return Math.abs(x - node.offsetWidth) < 2;
     }, null, { timeout: 3000 });
     const chemistryPillX = await subjectPill.evaluate(node => {
-      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
       if (!match) return 0;
       const values = match[1].split(',').map(Number);
       return values.length === 6 ? values[4] : values[12];
@@ -262,14 +262,14 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => {
       const node = document.querySelector('#subject-seg .subject-pill');
       if (!node) return false;
-      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
       if (!match) return false;
       const values = match[1].split(',').map(Number);
       const x = values.length === 6 ? values[4] : values[12];
       return Math.abs(x) < 2;
     }, null, { timeout: 3000 });
     const physicsPillX = await subjectPill.evaluate(node => {
-      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\\(([^)]+)\\)/);
+      const match = getComputedStyle(node).transform.match(/matrix(?:3d)?\(([^)]+)\)/);
       if (!match) return 0;
       const values = match[1].split(',').map(Number);
       return values.length === 6 ? values[4] : values[12];
