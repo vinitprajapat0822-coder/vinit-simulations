@@ -380,10 +380,12 @@
     }
     list.slice(0, 3).forEach(function (entry) {
       if (!entry || !entry.title || !entry.url) return;
+      var safePath = normalizePath(entry.url);
+      if (!safePath) return;
       var item = element("article", "vsh-library-item");
       var copy = element("div");
       var link = element("a", "", entry.title);
-      link.href = entry.url;
+      link.href = safePath;
       var meta = element("small", "", "Recently opened");
       copy.appendChild(link);
       copy.appendChild(meta);
