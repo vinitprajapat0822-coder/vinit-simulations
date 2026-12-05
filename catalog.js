@@ -212,3 +212,11 @@ const CATEGORIES = [
   { id: "tools", label: "Tools" },
   { id: "fun", label: "Fun" }
 ];
+
+
+// Explicit browser exports for modules/controllers that consume catalog data
+// through window.CATALOG while preserving the existing classic-script bindings.
+if (typeof window !== "undefined") {
+  window.CATALOG = CATALOG;
+  window.CATEGORIES = CATEGORIES;
+}
