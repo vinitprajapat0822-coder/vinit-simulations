@@ -1333,3 +1333,13 @@ body[data-vsh-workspace="math"] #vsh-view-content h2 { color:var(--lg-accent,#fb
 
 /* Keep the legacy landing surface behind active full-screen app-shell routes. */
 body.vsh-view-open > main { display: none !important; }
+
+
+/* Keep the floating mobile launcher above the workspace overlay while preserving drawer/backdrop layering. */
+@media (max-width: 760px) {
+  body[data-theme] > .vsh-sidebar-launcher {
+    position: fixed !important;
+    z-index: 1880 !important;
+    pointer-events: auto !important;
+  }
+}
