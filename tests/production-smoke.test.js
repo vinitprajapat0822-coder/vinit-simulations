@@ -269,8 +269,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     const catalogSearch = page.locator('#search');
     await catalogSearch.fill('Solar System');
     await page.waitForFunction(() => {
-      const links = document.querySelectorAll('#experience-stage a[href]');
-      return links.length > 0 && [...links].some(link => /solar system/i.test(link.textContent));
+      const cards = document.querySelectorAll('#experience-stage .hg-card');
+      return [...cards].some(card => /solar system/i.test(card.textContent));
     }, null, { timeout: 10000 });
     assert.equal(await page.locator('#experience-stage .hg-wrap').count(), 1,
       'Holographic theme did not render its card-stack catalogue');
