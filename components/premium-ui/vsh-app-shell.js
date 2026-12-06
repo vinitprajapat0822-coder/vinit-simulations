@@ -961,34 +961,31 @@
       var saved = toggleSaved(id);
       updateSaveButton(saveButton, saved);
     });
-    // Global slash shortcut: keep normal text entry intact while allowing
-    // the active workspace/sidebar search to be opened from anywhere else.
-    document.addEventListener("keydown", function (event) {
+    // Global slash shortcut: focus the visible VSH search without
+    // hijacking normal typing in form fields or editable content.
+    document.addEventListener("keydown", function (e) {
       var activeElement = document.activeElement;
-      var activeTagName = activeElement && activeElement.tagName;
-      var typing = !!activeElement && (
-        activeElement.isContentEditable ||
-        /^(INPUT|TEXTAREA|SELECT)$/.test(activeTagName)
-      );
-      var slashShortcut = event.key === "/" || event.code === "Slash";
-      if (!slashShortcut || typing || event.ctrlKey || event.metaKey || event.altKey) return;
+      var activeTag = activeElement ? activeElement.tagName.toLowerCase() : "";
+      var isTyping = ["input", "textarea", "select", "contenteditable"].includes(activeTag) ||
+        !!(activeElement && activeElement.isContentEditable);
 
-      // The mobile drawer's CSS visibility transition can lag behind the
-      // synchronous open state. Prefer the controller state, while retaining
-      // support for the permanently pinned desktop sidebar.
-      var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
-      // The mobile drawer's CSS transition can lag behind the synchronous
-      // controller state, so honor the open flag as soon as the user opens it.
-      sidebarVisible = sidebarVisible || sidebarIsOpen;
-      var destinationSearch = sidebarVisible && menuSearch ? menuSearch : searchInput;
-      if (!destinationSearch || destinationSearch.disabled) return;
+      if (e.key === "/" && !isTyping) {
+        e.preventDefault();
 
-      event.preventDefault();
-      // Another legacy document listener also handles "/"; stop it from
-      // overriding the selected V2.1 search destination.
-      event.stopImmediatePropagation();
-      try { destinationSearch.focus({ preventScroll: true }); }
-      catch (error) { destinationSearch.focus(); }
+        var sidebarSearch = document.querySelector(".vsh-side-search input");
+        var sidebarVisible = !!(sidebar && sidebarSearch && (
+          sidebarIsOpen || window.getComputedStyle(sidebar).visibility === "visible"
+        ));
+        var targetSearch = sidebarVisible ? sidebarSearch : document.querySelector("#search");
+
+        if (targetSearch && !targetSearch.disabled && !targetSearch.closest("[inert]")) {
+          try { targetSearch.focus({ preventScroll: true }); }
+          catch (error) { targetSearch.focus(); }
+        }
+
+        // Prevent another legacy shortcut listener from overriding this target.
+        e.stopImmediatePropagation();
+      }
     }, true);
 
     window.addEventListener("keydown", function (event) {
