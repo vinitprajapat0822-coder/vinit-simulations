@@ -969,8 +969,9 @@
       var isTyping = ["input", "textarea", "select", "contenteditable"].includes(activeTag) ||
         !!(activeElement && activeElement.isContentEditable);
 
-      if (e.key === "/" && !isTyping) {
-        e.preventDefault();
+      var event = e;
+      if (event.key === "/" && !isTyping) {
+        event.preventDefault();
 
         var sidebarSearch = document.querySelector(".vsh-side-search input");
         var sidebarVisible = !!(sidebar && sidebarSearch && (
@@ -984,7 +985,7 @@
         }
 
         // Prevent another legacy shortcut listener from overriding this target.
-        e.stopImmediatePropagation();
+        event.stopImmediatePropagation();
       }
     }, true);
 
