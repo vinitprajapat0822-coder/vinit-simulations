@@ -132,7 +132,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await page.locator('#vsh-sidebar .vsh-side-theme-choice').count(), 4,
       'sidebar theme catalogue must contain exactly the four existing themes');
     assert.deepEqual(
-      await page.locator('#vsh-sidebar .vsh-side-theme-choice strong').allInnerTexts(),
+      await page.locator('#vsh-sidebar .vsh-side-theme-choice strong').allTextContents(),
       ['Holographic', 'Control Room', 'Constellation', 'Terminal'],
       'sidebar theme catalogue order or names changed'
     );
