@@ -981,8 +981,20 @@
           : document.querySelector("#search");
 
         if (targetSearch && !targetSearch.disabled) {
-          try { targetSearch.focus({ preventScroll: true }); }
-          catch (error) { targetSearch.focus(); }
+          var focusAttempts = 0;
+          function focusSearchWhenVisible() {
+            var sidebarSearchTarget = !!targetSearch.closest("#vsh-sidebar");
+            var sidebarReady = !sidebarSearchTarget || !sidebar ||
+              window.getComputedStyle(sidebar).visibility === "visible";
+            if (!sidebarReady && focusAttempts < 30) {
+              focusAttempts += 1;
+              window.requestAnimationFrame(focusSearchWhenVisible);
+              return;
+            }
+            try { targetSearch.focus({ preventScroll: true }); }
+            catch (error) { targetSearch.focus(); }
+          }
+          window.requestAnimationFrame(focusSearchWhenVisible);
         }
 
         // Prevent another legacy shortcut listener from overriding this target.
