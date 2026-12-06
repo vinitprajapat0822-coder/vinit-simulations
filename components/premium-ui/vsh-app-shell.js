@@ -20,6 +20,8 @@
   var profileButton = null;
   var sidebar = null;
   var sidebarBackdrop = null;
+  var sidebarGrip = null;
+  var sidebarLauncher = null;
   var viewRoot = null;
   var viewContent = null;
   var viewTitle = null;
@@ -72,6 +74,67 @@
 
   function catalogItems() {
     return Array.isArray(window.CATALOG) ? window.CATALOG : [];
+  }
+
+  function themeChoicesForWorkspace() {
+    var workspace = body.getAttribute("data-vsh-workspace");
+    var chemistry = workspace === "chemistry" || body.getAttribute("data-subject") === "chemistry";
+    var math = workspace === "math";
+    if (chemistry) return [
+      { value: "holographic", title: "Holographic", subtitle: "Emerald aqua · soft mint", one: "#2dd4bf", two: "#6ee7b7" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep teal · fresh jade", one: "#0f9d8a", two: "#86efac" },
+      { value: "constellation", title: "Constellation", subtitle: "Emerald · lime starlight", one: "#34d399", two: "#a3e635" },
+      { value: "terminal", title: "Terminal", subtitle: "Electric lime · teal signal", one: "#84cc16", two: "#10b981" }
+    ];
+    if (math) return [
+      { value: "holographic", title: "Holographic", subtitle: "Amber glass · warm gold", one: "#fbbf24", two: "#f59e0b" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep amber · brass", one: "#d97706", two: "#fbbf24" },
+      { value: "constellation", title: "Constellation", subtitle: "Golden light · copper", one: "#f59e0b", two: "#fcd34d" },
+      { value: "terminal", title: "Terminal", subtitle: "Amber signal · gold", one: "#eab308", two: "#fb9232" }
+    ];
+    return [
+      { value: "holographic", title: "Holographic", subtitle: "Liquid glass · cyan and violet", one: "#a78bfa", two: "#67e8f9" },
+      { value: "control-room", title: "Control Room", subtitle: "Deep blue · focused panels", one: "#60a5fa", two: "#818cf8" },
+      { value: "constellation", title: "Constellation", subtitle: "Sky blue · starlight gold", one: "#38bdf8", two: "#fbbf24" },
+      { value: "terminal", title: "Terminal", subtitle: "Matrix green · signal rose", one: "#4ade80", two: "#fb7185" }
+    ];
+  }
+
+  function renderSidebarThemeCatalog() {
+    if (!sidebar) return;
+    var host = sidebar.querySelector(".vsh-side-scroll");
+    if (!host) return;
+    var previous = host.querySelector(".vsh-side-theme-group");
+    if (previous) previous.remove();
+    var group = element("section", "vsh-side-group vsh-side-theme-group");
+    group.appendChild(element("h2", "", "THEME CATALOG"));
+    var select = document.getElementById("theme-select");
+    var current = select ? select.value : "holographic";
+    themeChoicesForWorkspace().forEach(function (choice) {
+      var button = element("button", "vsh-theme-choice vsh-side-theme-choice");
+      button.type = "button";
+      button.setAttribute("data-vsh-theme-choice", choice.value);
+      button.setAttribute("aria-label", "Apply " + choice.title + " theme");
+      button.setAttribute("aria-pressed", choice.value === current ? "true" : "false");
+      button.style.setProperty("--swatch-one", choice.one);
+      button.style.setProperty("--swatch-two", choice.two);
+      button.appendChild(element("span", "vsh-theme-swatch"));
+      var labels = element("span", "vsh-side-theme-copy");
+      labels.appendChild(element("strong", "", choice.title));
+      labels.appendChild(element("small", "", choice.subtitle));
+      button.appendChild(labels);
+      group.appendChild(button);
+    });
+    host.insertBefore(group, host.firstChild);
+  }
+
+  function updateSidebarThemeChoices() {
+    if (!sidebar) return;
+    var select = document.getElementById("theme-select");
+    var current = select ? select.value : "holographic";
+    sidebar.querySelectorAll("[data-vsh-theme-choice]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-vsh-theme-choice") === current ? "true" : "false");
+    });
   }
 
   function itemById(id) {
@@ -183,6 +246,7 @@
       document.getElementById("vsh-back-to-top"),
       sidebar,
       sidebarBackdrop,
+      sidebarLauncher,
       viewRoot
     ].filter(function (node) { return node && (Array.isArray(activeLayer) ? activeLayer.indexOf(node) < 0 : node !== activeLayer); });
     inertSnapshots.forEach(function (entry) {
@@ -209,6 +273,9 @@
     sidebar.setAttribute("aria-modal", "true");
     sidebar.tabIndex = -1;
     sidebar.innerHTML =
+      '<button class="vsh-sidebar-grip" type="button" data-vsh-sidebar-grip aria-label="Expand navigation panel" aria-expanded="false">' +
+        '<span></span><span></span><span></span>' +
+      '</button>' +
       '<div class="vsh-side-brand">' +
         '<img src="/assets/vsh-glass-mark.svg" alt="" width="42" height="42">' +
         '<div><strong>VINIT SIMULATION HUB</strong><small>SCIENCE · VISUALIZED</small></div>' +
@@ -230,7 +297,16 @@
 
     document.body.appendChild(sidebarBackdrop);
     document.body.appendChild(sidebar);
+    sidebarGrip = sidebar.querySelector("[data-vsh-sidebar-grip]");
+    sidebarLauncher = element("button", "vsh-sidebar-launcher");
+    sidebarLauncher.type = "button";
+    sidebarLauncher.setAttribute("aria-label", "Open VSH menu");
+    sidebarLauncher.setAttribute("aria-controls", "vsh-sidebar");
+    sidebarLauncher.setAttribute("aria-expanded", "false");
+    sidebarLauncher.textContent = "•••";
+    document.body.appendChild(sidebarLauncher);
     menuSearch = sidebar.querySelector(".vsh-side-search input");
+    renderSidebarThemeCatalog();
   }
 
   function makeViewRoot() {
@@ -262,12 +338,24 @@
     setModalBackgroundInert(true, activeLayers);
   }
 
+  function setSidebarExpanded(expanded) {
+    if (!sidebar || !window.matchMedia || !window.matchMedia("(max-width: 760px)").matches) return;
+    var isExpanded = !!expanded;
+    sidebar.classList.toggle("is-expanded", isExpanded);
+    if (sidebarGrip) {
+      sidebarGrip.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+      sidebarGrip.setAttribute("aria-label", isExpanded ? "Collapse navigation panel" : "Expand navigation panel");
+    }
+  }
+
   function openSidebar() {
     if (sidebarIsOpen) return;
     sidebarIsOpen = true;
+    setSidebarExpanded(false);
     body.classList.add("vsh-sidebar-open");
     menuButton.setAttribute("aria-expanded", "true");
     menuButton.setAttribute("aria-label", "Close navigation menu");
+    if (sidebarLauncher) sidebarLauncher.setAttribute("aria-expanded", "true");
     var icon = menuButton.querySelector(".nav-toggle-icon");
     if (icon) {
       icon.setAttribute("data-vsh-icon", "close");
@@ -279,9 +367,11 @@
   function closeSidebar(restoreFocus) {
     if (!sidebarIsOpen) return;
     sidebarIsOpen = false;
+    setSidebarExpanded(false);
     body.classList.remove("vsh-sidebar-open");
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open navigation menu");
+    if (sidebarLauncher) sidebarLauncher.setAttribute("aria-expanded", "false");
     var icon = menuButton.querySelector(".nav-toggle-icon");
     if (icon) {
       icon.setAttribute("data-vsh-icon", "menu");
@@ -430,25 +520,7 @@
     var wrapper = element("div", "vsh-settings-panel-content");
     wrapper.appendChild(createIntro("Interface themes", "Choose one of the four skins. Layout and workspace positions remain consistent."));
     var options = element("div", "vsh-theme-cards");
-    var workspace = body.getAttribute("data-vsh-workspace");
-    var chemistry = workspace === "chemistry" || body.getAttribute("data-subject") === "chemistry";
-    var math = workspace === "math";
-    var choices = chemistry ? [
-      { value: "holographic", title: "Holographic", subtitle: "Emerald aqua · soft mint", one: "#2dd4bf", two: "#6ee7b7" },
-      { value: "control-room", title: "Control Room", subtitle: "Deep teal · fresh jade", one: "#0f9d8a", two: "#86efac" },
-      { value: "constellation", title: "Constellation", subtitle: "Emerald · lime starlight", one: "#34d399", two: "#a3e635" },
-      { value: "terminal", title: "Terminal", subtitle: "Electric lime · teal signal", one: "#84cc16", two: "#10b981" }
-    ] : math ? [
-      { value: "holographic", title: "Holographic", subtitle: "Amber glass · warm gold", one: "#fbbf24", two: "#f59e0b" },
-      { value: "control-room", title: "Control Room", subtitle: "Deep amber · brass", one: "#d97706", two: "#fbbf24" },
-      { value: "constellation", title: "Constellation", subtitle: "Golden light · copper", one: "#f59e0b", two: "#fcd34d" },
-      { value: "terminal", title: "Terminal", subtitle: "Amber signal · gold", one: "#eab308", two: "#fb923c" }
-    ] : [
-      { value: "holographic", title: "Holographic", subtitle: "Liquid glass · cyan and violet", one: "#a78bfa", two: "#67e8f9" },
-      { value: "control-room", title: "Control Room", subtitle: "Deep blue · focused panels", one: "#60a5fa", two: "#818cf8" },
-      { value: "constellation", title: "Constellation", subtitle: "Sky blue · starlight gold", one: "#38bdf8", two: "#fbbf24" },
-      { value: "terminal", title: "Terminal", subtitle: "Matrix green · signal rose", one: "#4ade80", two: "#fb7185" }
-    ];
+    var choices = themeChoicesForWorkspace();
     var select = themePicker ? themePicker.querySelector("#theme-select") : document.getElementById("theme-select");
     var current = select ? select.value : "holographic";
     choices.forEach(function (choice) {
@@ -697,6 +769,7 @@
     }
     if (key === "physics" || key === "chemistry" || key === "math") activeWorkspace = key;
     body.setAttribute("data-vsh-workspace", activeWorkspace);
+    renderSidebarThemeCatalog();
     updateSidebarActive(key);
 
     if (viewIsOpen) {
@@ -881,9 +954,10 @@
   }
 
   function updateThemeChoices() {
-    if (!viewIsOpen || (lastViewKey !== "themes" && lastViewKey !== "settings")) return;
     var active = document.getElementById("theme-select");
     var value = active ? active.value : "holographic";
+    updateSidebarThemeChoices();
+    if (!viewIsOpen || (lastViewKey !== "themes" && lastViewKey !== "settings") || !viewContent) return;
     viewContent.querySelectorAll("[data-vsh-theme-choice]").forEach(function (button) {
       button.setAttribute("aria-pressed", button.getAttribute("data-vsh-theme-choice") === value ? "true" : "false");
     });
@@ -895,6 +969,37 @@
       if (sidebarIsOpen) closeSidebar();
       else openSidebar();
     });
+    if (sidebarLauncher) sidebarLauncher.addEventListener("click", openSidebar);
+    if (sidebarGrip) {
+      var gripStartY = null;
+      var suppressGripClick = false;
+      sidebarGrip.addEventListener("pointerdown", function (event) {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        gripStartY = event.clientY;
+        if (sidebarGrip.setPointerCapture) {
+          try { sidebarGrip.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+      });
+      sidebarGrip.addEventListener("pointerup", function (event) {
+        if (gripStartY === null) return;
+        var delta = gripStartY - event.clientY;
+        gripStartY = null;
+        if (Math.abs(delta) < 22) return;
+        suppressGripClick = true;
+        if (delta > 0) setSidebarExpanded(true);
+        else if (sidebar.classList.contains("is-expanded")) setSidebarExpanded(false);
+        else closeSidebar();
+      });
+      sidebarGrip.addEventListener("pointercancel", function () { gripStartY = null; });
+      sidebarGrip.addEventListener("click", function (event) {
+        if (suppressGripClick) {
+          suppressGripClick = false;
+          event.preventDefault();
+          return;
+        }
+        setSidebarExpanded(!sidebar.classList.contains("is-expanded"));
+      });
+    }
     sidebarBackdrop.addEventListener("click", function () { closeSidebar(); });
     sidebar.addEventListener("click", function (event) {
       if (event.target.closest("[data-vsh-sidebar-close]")) {
@@ -908,6 +1013,17 @@
       }
       if (event.target.closest("[data-vsh-new-exploration]")) {
         newExploration();
+        return;
+      }
+      var themeButton = event.target.closest("[data-vsh-theme-choice]");
+      if (themeButton && sidebar.contains(themeButton)) {
+        event.preventDefault();
+        var themeSelect = document.getElementById("theme-select");
+        if (themeSelect) {
+          themeSelect.value = themeButton.getAttribute("data-vsh-theme-choice");
+          themeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        updateThemeChoices();
         return;
       }
       var viewButton = event.target.closest("[data-vsh-view]");
@@ -926,7 +1042,7 @@
         var query = menuSearch.value.trim().toLowerCase();
         sidebar.querySelectorAll(".vsh-side-group").forEach(function (group) {
           var visible = false;
-          group.querySelectorAll(".vsh-side-link").forEach(function (button) {
+          group.querySelectorAll(".vsh-side-link, .vsh-side-theme-choice").forEach(function (button) {
             var matches = !query || button.textContent.toLowerCase().includes(query);
             button.hidden = !matches;
             if (matches) visible = true;
@@ -1039,6 +1155,8 @@
     document.addEventListener("vsh-theme-change", updateThemeChoices);
     document.addEventListener("vsh-subject-change", function () {
       if (searchSuggestions) searchSuggestions.classList.remove("is-open");
+      renderSidebarThemeCatalog();
+      updateThemeChoices();
       if (lastViewKey === "physics" || lastViewKey === "chemistry") {
         activeWorkspace = body.getAttribute("data-subject") === "chemistry" ? "chemistry" : "physics";
         body.setAttribute("data-vsh-workspace", activeWorkspace);
@@ -1072,7 +1190,7 @@
   }
 
   function init() {
-    body.classList.add("vsh-shell-pinned");
+    body.classList.remove("vsh-shell-pinned");
     var leading = nav.querySelector(".vsh-nav-leading");
     if (!leading) {
       leading = element("div", "vsh-nav-leading");
