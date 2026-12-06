@@ -55,7 +55,7 @@
 
   function savedLabIds() {
     try {
-      var value = JSON.parse(localStorage.getItem("vsh-saved-labs-v1") || "[]");
+      var value = JSON.parse(localStorage.getItem("vsh-favorites-v1") || "[]");
       return Array.isArray(value) ? value : [];
     } catch (error) { return []; }
   }

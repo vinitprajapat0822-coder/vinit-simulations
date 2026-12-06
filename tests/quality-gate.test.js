@@ -357,6 +357,7 @@ check('all four visual themes power the primary lab catalogue and legacy browse 
     assert.ok(experienceJs.includes(renderer), 'missing theme renderer: ' + renderer);
   }
   assert.ok(experienceJs.includes('searchInput.addEventListener("input"'));
+  assert.ok(experienceJs.includes('localStorage.getItem("vsh-favorites-v1")'), 'Theme catalog must share the app-shell Favorites store');
   assert.ok(experienceCss.includes('#simulations > #filters'));
   assert.ok(experienceCss.includes('#simulations > #project-grid'));
   assert.ok(features.includes('allLiveCount'), 'Live Now counter must use the global catalog count');
