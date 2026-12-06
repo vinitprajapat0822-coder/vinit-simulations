@@ -968,18 +968,19 @@
       var activeTag = activeElement ? activeElement.tagName.toLowerCase() : "";
       var isTyping = ["input", "textarea", "select", "contenteditable"].includes(activeTag) ||
         !!(activeElement && activeElement.isContentEditable);
-
       var event = e;
-      if (event.key === "/" && !isTyping) {
+      var slashShortcut = event.key === "/" || event.code === "Slash";
+
+      if (slashShortcut && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
 
-        var sidebarSearch = document.querySelector(".vsh-side-search input");
-        var sidebarVisible = !!(sidebar && sidebarSearch && (
-          sidebarIsOpen || window.getComputedStyle(sidebar).visibility === "visible"
-        ));
-        var targetSearch = sidebarVisible ? sidebarSearch : document.querySelector("#search");
+        var sidebarVisible = !!(sidebar && window.getComputedStyle(sidebar).visibility === "visible");
+        sidebarVisible = sidebarVisible || sidebarIsOpen;
+        var targetSearch = sidebarVisible
+          ? document.querySelector(".vsh-side-search input")
+          : document.querySelector("#search");
 
-        if (targetSearch && !targetSearch.disabled && !targetSearch.closest("[inert]")) {
+        if (targetSearch && !targetSearch.disabled) {
           try { targetSearch.focus({ preventScroll: true }); }
           catch (error) { targetSearch.focus(); }
         }
