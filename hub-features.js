@@ -195,7 +195,10 @@
       button.title = active ? "Remove from favorites" : "Add to favorites";
     });
     var statLive = document.getElementById("stat-live");
-    if (statLive) statLive.textContent = String(live);
+    var allLiveCount = CATALOG.filter(function (item) {
+      return item && item.status === "live" && !!item.url;
+    }).length;
+    if (statLive) statLive.textContent = String(allLiveCount);
   }
 
   function enhanceCards() {

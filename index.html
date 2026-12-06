@@ -303,6 +303,7 @@
   </style>
   <link rel="stylesheet" href="hub-home-themes.css?v=24">
   <link rel="stylesheet" href="hub-features.css?v=2">
+  <link rel="stylesheet" href="hub-experiences.css?v=23">
   
   <link rel="stylesheet" href="sim-ui.css?v=3">
   <link rel="stylesheet" href="vsh-boot-experience.css?v=1">
@@ -1792,7 +1793,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       <div class="section-head">
         <div>
           <h2>Subject Workspace</h2>
-          <p>Choose a subject workspace to browse and open its interactive labs.</p>
+          <p>Choose Physics or Chemistry, then explore verified live labs through the selected visual theme.</p>
         </div>
       </div>
 
@@ -1805,8 +1806,16 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
         </div>
       </div>
 
-      <div class="filters" id="filters" role="group" aria-label="Activity category filters"></div>
+      <section id="experience-deck" class="vsh-four-theme-catalog" aria-label="Four-theme interactive simulation catalog">
+        <div class="exp-shell">
+          <div id="experience-stage" aria-live="polite"></div>
+          <div class="pui-thinking-state pui-thinking-state--overlay" id="experience-loading-state" hidden>
+            <span data-thinking-text>Updating interactive experience…</span>
+          </div>
+        </div>
+      </section>
 
+      <div class="filters" id="filters" role="group" aria-label="Legacy activity category filter engine"></div>
       <div class="grid" id="project-grid"></div>
 
       <!-- SEO_LIVE_LABS_START -->
@@ -2048,6 +2057,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       });
     }
   </script>
+  <script src="hub-experiences.js?v=45"></script>
   <script>
     (function () {
       const grid = document.getElementById("project-grid");

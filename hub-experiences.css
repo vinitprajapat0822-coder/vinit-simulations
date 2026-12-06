@@ -587,3 +587,29 @@
   position:absolute;left:0;top:0;
   transform: translate(-50%, -50%) translateY(-9999px);
 }
+
+
+/* The four visual skins are the user-facing catalogue.
+   Keep the legacy catalogue engine mounted, but hide its old category and card-grid block. */
+#simulations > #filters,
+#simulations > #project-grid,
+#simulations > .show-soon-toggle { display: none !important; }
+#simulations > #experience-deck { display: block; }
+#experience-deck .exp-save {
+  position: relative; z-index: 2; display: inline-grid; flex: 0 0 34px;
+  width: 34px; height: 34px; place-items: center;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 11px;
+  background: rgba(255,255,255,.07); color: inherit; font-size: 17px; line-height: 1;
+  cursor: pointer;
+}
+#experience-deck .exp-save[aria-pressed="true"] {
+  border-color: var(--lg-accent, #67e8f9); color: var(--lg-accent, #67e8f9);
+  background: color-mix(in srgb, var(--lg-accent, #67e8f9) 15%, transparent);
+}
+#experience-deck .cr-entry { display: grid; grid-template-columns: minmax(0,1fr) 34px; align-items: stretch; gap: 8px; }
+#experience-deck .cr-entry .cr-card { min-width: 0; }
+#experience-deck .st-entry { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; }
+#experience-deck .st-entry .st-item { min-width: 0; }
+#experience-deck .tm-lab-row { display: flex; align-items: center; gap: 7px; }
+#experience-deck .tm-lab-row .tm-lab { flex: 1 1 auto; min-width: 0; }
+#experience-deck .tm-lab-row .exp-save { flex: 0 0 34px; }

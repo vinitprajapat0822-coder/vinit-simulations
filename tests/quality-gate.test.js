@@ -139,7 +139,10 @@ check('all eight Premium UI components are integrated into the intended VSH surf
   assert.match(indexHtml, /components\/premium-ui\/hold-to-confirm-button\.js\?v=1/);
   assert.match(indexHtml, /components\/premium-ui\/index\.js\?v=1/);
   assert.match(indexHtml, /id="search"[^>]*type="search"/);
-  assert.doesNotMatch(indexHtml, /id="experience-deck"|id="experience-stage"|hub-experiences\.(?:js|css)/);
+  assert.match(indexHtml, /id="experience-deck"/);
+  assert.match(indexHtml, /id="experience-stage"/);
+  assert.match(indexHtml, /hub-experiences\.css\?v=23/);
+  assert.match(indexHtml, /hub-experiences\.js\?v=45/);
   assert.match(indexHtml, /id="ambient-reset-defaults"[^>]*aria-describedby="ambient-reset-help"/);
   assert.match(indexHtml, /class="dashboard-card mastery-card"/);
   assert.match(indexHtml, /id="daily-quiz-options"/);
@@ -344,12 +347,19 @@ check('global search remains in the header with liquid pill and mobile camera-sa
   assert.doesNotMatch(shell, /menuSearch\.focus\(/);
 });
 
-check('all four themes skin one default Activity Catalog without a second Explore catalogue', () => {
-  const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
-  assert.ok(indexHtml.includes('id="project-grid"'));
-  assert.doesNotMatch(indexHtml, /experience-deck|experience-stage|hub-experiences\.(?:js|css)/);
-  assert.match(shellCss, /body\[data-theme\] #project-grid \.cat-grid[\s\S]*?display: grid !important/);
-  assert.match(shellCss, /body\[data-theme\] #project-grid \.card p \{ display: block !important; \}/);
+check('all four visual themes power the primary lab catalogue and legacy browse block is hidden', () => {
+  const experienceCss = fs.readFileSync(path.join(ROOT, 'hub-experiences.css'), 'utf8');
+  const experienceJs = fs.readFileSync(path.join(ROOT, 'hub-experiences.js'), 'utf8');
+  const features = fs.readFileSync(path.join(ROOT, 'hub-features.js'), 'utf8');
+  assert.ok(indexHtml.includes('id="project-grid"'), 'legacy data engine must remain mounted');
+  assert.ok(indexHtml.includes('id="experience-deck"') && indexHtml.includes('id="experience-stage"'));
+  for (const renderer of ['controlRoom()', 'constellation()', 'terminal()', 'holographic()']) {
+    assert.ok(experienceJs.includes(renderer), 'missing theme renderer: ' + renderer);
+  }
+  assert.ok(experienceJs.includes('searchInput.addEventListener("input"'));
+  assert.ok(experienceCss.includes('#simulations > #filters'));
+  assert.ok(experienceCss.includes('#simulations > #project-grid'));
+  assert.ok(features.includes('allLiveCount'), 'Live Now counter must use the global catalog count');
 });
 
 check('liquid glass interactions use a damped spring model for touch and keyboard input', () => {

@@ -27,23 +27,57 @@
   function rebuildPool() {
     var sub = currentSubject();
     all = CATALOG.filter(function (x) { return subjectOf(x) === sub; });
-    live = all.filter(function (x) { return x.status === "live"; });
+    live = all.filter(function (x) { return x.status === "live" && !!x.url; });
     cats = [];
-    all.forEach(function (x) {
+    live.forEach(function (x) {
       if (cats.indexOf(x.category) === -1) cats.push(x.category);
     });
-    if (cats.indexOf(selected) < 0) {
+    if (searchInput && searchInput.value.trim()) {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      selected = "";
+    } else if (cats.indexOf(selected) < 0) {
       selected = cats[0] || "";
     }
     stackItems = live.slice();
     stackIndex = 0;
   }
-  var all = CATALOG;
-  var live = all.filter(function (x) { return x.status === "live"; });
+  var all = [];
+  var live = [];
   var cats = [];
-  all.forEach(function (x) {
-    if (cats.indexOf(x.category) === -1) cats.push(x.category);
-  });
+  var searchInput = document.getElementById("search");
+  var searchQuery = "";
+
+  function matchesSearch(item) {
+    if (!searchQuery) return true;
+    return [item.id, item.title, item.desc, item.category, item.tags]
+      .join(" ").toLowerCase().indexOf(searchQuery) >= 0;
+  }
+
+  function savedLabIds() {
+    try {
+      var value = JSON.parse(localStorage.getItem("vsh-saved-labs-v1") || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (error) { return []; }
+  }
+
+  function saveButton(item) {
+    var saved = savedLabIds().indexOf(item.id) >= 0;
+    return '<button type="button" class="exp-save vsh-card-save" data-vsh-save-lab="' +
+      esc(item.id) + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' +
+      (saved ? "Remove from Saved Labs" : "Save this lab") + '" title="' +
+      (saved ? "Saved to your library" : "Save lab") + '">' + (saved ? "★" : "☆") + '</button>';
+  }
+
+  function syncExperienceSaveButtons() {
+    var saved = savedLabIds();
+    deck.querySelectorAll("[data-vsh-save-lab]").forEach(function (button) {
+      var active = saved.indexOf(button.getAttribute("data-vsh-save-lab")) >= 0;
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.setAttribute("aria-label", active ? "Remove from Saved Labs" : "Save this lab");
+      button.title = active ? "Saved to your library" : "Save lab";
+      button.textContent = active ? "★" : "☆";
+    });
+  }
 
   function label(c) {
     return c.replace(/[-_]/g, " ").replace(/\b\w/g, function (m) { return m.toUpperCase(); });
@@ -57,7 +91,13 @@
   var activeExperienceCleanup = null;
 
   function liveList(cat) {
-    return live.filter(function (x) { return !cat || x.category === cat; });
+    return live.filter(function (x) {
+      return (!cat || x.category === cat) && matchesSearch(x);
+    });
+  }
+
+  function currentSectorLabel() {
+    return selected ? label(selected) : (searchQuery ? "Search results" : "All live labs");
   }
 
   function controlRoom() {
@@ -67,10 +107,10 @@
         " <em>" + liveList(c).length + "</em></button>";
     }).join("");
     var cards = liveList(selected).map(function (x) {
-      return '<a class="cr-card" href="' + esc(x.url) + '">' +
+      return '<div class="cr-entry"><a class="cr-card" href="' + esc(x.url) + '">' +
         '<span class="cr-badge">LIVE</span><strong>' + esc(x.title) +
-        "</strong><span>" + esc(x.desc) + "</span></a>";
-    }).join("") || '<p class="cr-empty">No live labs in this sector.</p>';
+        "</strong><span>" + esc(x.desc) + "</span></a>" + saveButton(x) + "</div>";
+    }).join("") || '<p class="cr-empty">No live labs match this sector or search.</p>';
     return '<div class="cr-wrap"><div class="cr-top"><div class="cr-title"><span class="cr-icon">◈</span><div>' +
       "<h2>Space Data Center</h2><p>Live labs only · mission control</p></div></div>" +
       '<div class="cr-status"><span class="cr-dot"></span> ONLINE</div></div>' +
@@ -80,7 +120,7 @@
       '<div class="cr-stat warn"><b>' + (all.length - live.length) + "</b><span>Hidden</span></div></div>" +
       '<div class="cr-body"><div class="cr-side"><div class="cr-panel"><h3>Sectors</h3><div class="cr-cats">' +
       catBtns + '</div></div></div><div class="cr-main"><div class="cr-panel"><h3>' +
-      esc(label(selected)) + ' · Live</h3><div class="cr-grid">' + cards +
+      esc(currentSectorLabel()) + ' · Live</h3><div class="cr-grid">' + cards +
       "</div></div></div></div></div>";
   }
 
@@ -100,16 +140,16 @@
     var items = liveList(selected)
       .map(function (x) {
         return (
-          '<a href="' +
+          '<span class="st-entry"><a href="' +
           esc(x.url) +
           '" class="st-item"><b>' +
           esc(x.icon || "●") +
           "</b> " +
           esc(x.title) +
-          "</a>"
+          "</a>" + saveButton(x) + "</span>"
         );
       })
-      .join("") || "<span>No live labs</span>";
+      .join("") || "<span>No live labs match this sector or search.</span>";
 
     return (
       '<div class="st-wrap solar">' +
@@ -149,7 +189,7 @@
         .join("") +
       "</div></div>" +
       '<div class="st-panel"><h3>' +
-      esc(label(selected)) +
+      esc(currentSectorLabel()) +
       ' · Live</h3><div class="st-items">' +
       items +
       "</div></div></div>"
@@ -242,6 +282,7 @@ function holographic() {
         "<p>" + esc(item.desc) + "</p>" +
         '<div class="hg-card-actions">' +
         '<a class="hg-open" href="' + esc(item.url) + '">Open lab →</a>' +
+        saveButton(item) +
         "<span>" + (idx + 1) + " / " + stackItems.length + "</span></div></div>";
     }
     return '<div class="hg-wrap">' +
@@ -273,15 +314,15 @@ function holographic() {
         '">./' + esc(c) + "/</button>";
     }).join("");
     var labs = liveList(selected).map(function (x) {
-      return '<a class="tm-lab" href="' + esc(x.url) + '"><span class="tm-id">' +
-        esc(x.id) + "</span> " + esc(x.title) + "</a>";
-    }).join("") || '<div class="tm-line"># no live labs</div>';
+      return '<div class="tm-lab-row"><a class="tm-lab" href="' + esc(x.url) + '"><span class="tm-id">' +
+        esc(x.id) + "</span> " + esc(x.title) + "</a>" + saveButton(x) + "</div>";
+    }).join("") || '<div class="tm-line"># no live labs match this sector or search</div>';
     return '<div class="tm-wrap"><div class="tm-bar"><span>root@vinit-sim:~#</span>' +
       '<span class="tm-online">● ONLINE</span></div><div class="tm-body">' +
       '<div class="tm-side"><div class="tm-file on">./hub.sh</div>' + side +
       '</div><div class="tm-main"><div class="tm-cards">' +
       '<div class="tm-card"><span>LIVE</span><b>' + live.length + "</b></div>" +
-      '<div class="tm-card"><span>SECTOR</span><b>' + esc(label(selected)) + "</b></div>" +
+      '<div class="tm-card"><span>SECTOR</span><b>' + esc(currentSectorLabel()) + "</b></div>" +
       '<div class="tm-card"><span>SHOWN</span><b>' + liveList(selected).length + "</b></div></div>" +
       '<div class="tm-log" id="exp-log">' + lines + "</div>" +
       '<div class="tm-labs"><div class="tm-labs-title">// live — ' + esc(label(selected)) +
@@ -376,11 +417,20 @@ function holographic() {
       activeExperienceCleanup = null;
     }
     try {
-      // Every visual theme uses the same Featured Experiences structure.
-      // Theme selection changes CSS tokens only; it never swaps the component layout.
       stage.setAttribute("data-experience-skin", theme);
-      stage.innerHTML = holographic();
-      bindHolographicGestures();
+      if (theme === "control-room") {
+        stage.innerHTML = controlRoom();
+      } else if (theme === "constellation") {
+        stage.innerHTML = constellation();
+        activeExperienceCleanup = bindSolarDrag();
+      } else if (theme === "terminal") {
+        stage.innerHTML = terminal();
+      } else {
+        stage.setAttribute("data-experience-skin", "holographic");
+        stage.innerHTML = holographic();
+        bindHolographicGestures();
+      }
+      syncExperienceSaveButtons();
     } catch (err) {
       stage.innerHTML = '<div style="padding:20px;color:#f88">Render error: ' +
         esc(String(err && err.message ? err.message : err)) + "</div>";
@@ -428,6 +478,16 @@ function holographic() {
     render();
   });
 
+  if (searchInput) {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    searchInput.addEventListener("input", function () {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      selected = searchQuery ? "" : (cats[0] || "");
+      stackIndex = 0;
+      render();
+    });
+  }
+  document.addEventListener("vsh-fav-change", syncExperienceSaveButtons);
   picker.addEventListener("change", function () {
     stackIndex = 0;
     render();

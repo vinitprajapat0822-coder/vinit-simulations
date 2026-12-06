@@ -81,6 +81,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
           !!document.querySelector('link[href*="vsh-app-shell.css?v=8"]') &&
           !!document.querySelector('script[src*="vsh-app-shell.js?v=12"]') &&
+          !!document.querySelector('link[href*="hub-experiences.css?v=23"]') &&
+          !!document.querySelector('script[src*="hub-experiences.js?v=45"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
@@ -186,12 +188,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'slash should focus the sidebar search only when explicitly pressed');
 
     await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
-    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('#vsh-view-root #simulations #experience-stage .hg-card', { state: 'visible', timeout: 15000 });
     await page.waitForFunction(() => document.body.dataset.subject === 'physics' && document.body.dataset.vshWorkspace === 'physics');
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').click();
-    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('#vsh-view-root #simulations #experience-stage .hg-card', { state: 'visible', timeout: 15000 });
     await page.waitForFunction(() => document.body.dataset.subject === 'chemistry' && document.body.dataset.vshWorkspace === 'chemistry');
     assert.equal(await page.locator('#vsh-view-root #simulations .section-head h2').innerText(), 'Chemistry Workspace');
 
@@ -227,16 +229,16 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     // Exercise repeated taps and verify sidebar scrolling remains independently available.
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
-    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('#vsh-view-root #simulations #experience-stage .hg-card', { state: 'visible', timeout: 15000 });
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').click();
-    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('#vsh-view-root #simulations #experience-stage .hg-card', { state: 'visible', timeout: 15000 });
     assert.equal(await page.locator('#vsh-sidebar .vsh-side-scroll').evaluate(node => getComputedStyle(node).overflowY), 'auto',
       'sidebar must remain independently scrollable');
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
-    await page.waitForSelector('#vsh-view-root #simulations #project-grid .card', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('#vsh-view-root #simulations #experience-stage .hg-card', { state: 'visible', timeout: 15000 });
 
     // VSH Main Interface V2.1: persistent camera-aligned search and app-shell journeys.
 
@@ -265,21 +267,27 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     }
 
     const catalogSearch = page.locator('#search');
-    await catalogSearch.fill('Projectile');
+    await catalogSearch.fill('Solar System');
     await page.waitForFunction(() => {
-      const cards = document.querySelectorAll('#project-grid .card');
-      return cards.length > 0 && [...cards].some(card => /projectile/i.test(card.textContent));
+      const links = document.querySelectorAll('#experience-stage a[href]');
+      return links.length > 0 && [...links].some(link => /solar system/i.test(link.textContent));
     }, null, { timeout: 10000 });
+    assert.equal(await page.locator('#experience-stage .hg-wrap').count(), 1,
+      'Holographic theme did not render its card-stack catalogue');
+    assert.equal(await page.locator('#vsh-view-root #simulations #filters').evaluate(node => getComputedStyle(node).display), 'none',
+      'legacy category-chip block must be hidden in the workspace');
+    assert.equal(await page.locator('#vsh-view-root #simulations #project-grid').evaluate(node => getComputedStyle(node).display), 'none',
+      'legacy project-card grid must be hidden in the workspace');
     await catalogSearch.fill('');
-    await page.waitForSelector('#project-grid .card', { state: 'visible', timeout: 10000 });
+    await page.waitForSelector('#experience-stage .hg-card', { state: 'visible', timeout: 10000 });
 
-    const firstCatalogCard = page.locator('#project-grid .card').first();
-    const savedTitle = await firstCatalogCard.locator('h3').innerText();
-    const saveButton = firstCatalogCard.locator('.vsh-card-save');
+    const firstExperienceCard = page.locator('#experience-stage .hg-card').first();
+    const savedTitle = await firstExperienceCard.locator('h3').innerText();
+    const saveButton = firstExperienceCard.locator('[data-vsh-save-lab]');
     await saveButton.waitFor({ state: 'visible', timeout: 10000 });
     await saveButton.click();
     assert.equal(await saveButton.getAttribute('aria-pressed'), 'true',
-      'catalog Save Lab action did not update its pressed state');
+      'theme catalogue Save Lab action did not update its pressed state');
 
     await openNavigation();
     if (mobile) await page.waitForTimeout(80);
@@ -300,37 +308,22 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await page.locator('#vsh-view-root').evaluate(node => node.inert), false,
       'active workspace page must remain interactive');
 
-    assert.equal(await page.locator('#experience-deck, #experience-stage').count(), 0,
-      'the extra Featured Experiences catalogue must not be present');
-    const catalogLayout = await page.locator('#project-grid .cat-grid').first().evaluate(node => {
-      const card = node.querySelector('.card');
-      const gridStyle = getComputedStyle(node);
-      const cardStyle = getComputedStyle(card);
-      return {
-        display: gridStyle.display,
-        columnCount: gridStyle.gridTemplateColumns.split(/\s+/).length,
-        cardDisplay: cardStyle.display,
-        cardDirection: cardStyle.flexDirection,
-        cardAspectRatio: cardStyle.aspectRatio
-      };
-    });
+    assert.equal(await page.locator('#experience-deck, #experience-stage').count(), 2,
+      'the four-theme catalogue mount must exist exactly once');
+    const rendererByTheme = {
+      holographic: '.hg-wrap',
+      'control-room': '.cr-wrap',
+      constellation: '.st-wrap',
+      terminal: '.tm-wrap'
+    };
     for (const theme of ['holographic', 'control-room', 'constellation', 'terminal']) {
       await page.locator('#vsh-view-root [data-vsh-theme-choice="' + theme + '"]').click();
       await page.waitForFunction(value => document.body.dataset.theme === value, theme);
-      const currentLayout = await page.locator('#project-grid .cat-grid').first().evaluate(node => {
-        const card = node.querySelector('.card');
-        const gridStyle = getComputedStyle(node);
-        const cardStyle = getComputedStyle(card);
-        return {
-          display: gridStyle.display,
-          columnCount: gridStyle.gridTemplateColumns.split(/\s+/).length,
-          cardDisplay: cardStyle.display,
-          cardDirection: cardStyle.flexDirection,
-          cardAspectRatio: cardStyle.aspectRatio
-        };
-      });
-      assert.deepEqual(currentLayout, catalogLayout,
-        'Activity Catalog geometry changed when selecting theme ' + theme);
+      await page.waitForSelector('#experience-stage ' + rendererByTheme[theme], { state: 'attached', timeout: 5000 });
+      assert.ok(await page.locator('#experience-stage ' + rendererByTheme[theme]).count(),
+        'missing primary catalogue renderer for ' + theme);
+      assert.ok(await page.locator('#experience-stage [data-vsh-save-lab]').count() > 0,
+        'Save Lab action missing in ' + theme + ' catalogue');
     }
 
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
@@ -427,17 +420,15 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
 
     await page.waitForFunction(() => {
-      const liveCount = CATALOG.filter(item => item && item.status === 'live').length;
+      const liveCount = CATALOG.filter(item => item && item.status === 'live' && item.url).length;
       const counter = document.getElementById('stat-live');
-      // The homepage may intentionally show "100+" as a compact fallback.
-      // The catalog itself is the authoritative count for this runtime smoke test.
-      return liveCount >= 100 && counter && counter.textContent.trim().length > 0;
+      return liveCount >= 100 && counter && Number(counter.textContent.trim()) === liveCount;
     }, null, { timeout: 20000 });
 
     const initial = await page.evaluate(() => ({
       total: CATALOG.length,
       live: CATALOG.filter(item => item && item.status === 'live').length,
-      cards: document.querySelectorAll('#project-grid .card').length,
+      cards: document.querySelectorAll('#experience-stage a[href]').length,
       title: document.title,
       subject: document.body.getAttribute('data-subject'),
       width: document.documentElement.scrollWidth,
@@ -463,7 +454,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await physicsButton.click();
     await page.waitForFunction(() => document.body.getAttribute('data-subject') === 'physics');
-    const physicsCards = await page.locator('#project-grid .card').count();
+    const physicsCards = await page.locator('#experience-stage a[href]').count();
     assert.ok(physicsCards > 0, 'Physics selection rendered no catalog cards');
 
     await assertRuntimeClean();
