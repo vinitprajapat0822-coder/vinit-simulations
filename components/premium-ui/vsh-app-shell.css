@@ -1329,3 +1329,7 @@ body[data-vsh-workspace="math"] #vsh-view-content h2 { color:var(--lg-accent,#fb
   #vsh-sidebar .vsh-side-theme-choice[aria-pressed="true"] { animation: none !important; }
   #vsh-sidebar, .vsh-sidebar-launcher { transition: none !important; }
 }
+
+
+/* Keep the legacy landing surface behind active full-screen app-shell routes. */
+body.vsh-view-open > main { display: none !important; }

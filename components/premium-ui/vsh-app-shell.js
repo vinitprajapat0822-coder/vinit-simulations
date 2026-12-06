@@ -334,7 +334,7 @@
 
   function setWorkspaceBackgroundInert() {
     viewRoot.setAttribute("aria-modal", "false");
-    var activeLayers = [nav.closest(".nav-wrap"), viewRoot, sidebar];
+    var activeLayers = [nav.closest(".nav-wrap"), viewRoot, sidebar, sidebarLauncher];
     setModalBackgroundInert(true, activeLayers);
   }
 

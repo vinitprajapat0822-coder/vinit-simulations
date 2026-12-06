@@ -79,8 +79,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=6"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=11"]') &&
+          !!document.querySelector('link[href*="vsh-app-shell.css?v=7"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=12"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
@@ -103,15 +103,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
 
     const openNavigation = async () => {
-      if (mobile) {
-        await page.locator('.nav-toggle').click();
-        await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
-      } else {
-        await page.waitForFunction(() => {
-          const sidebar = document.getElementById('vsh-sidebar');
-          return !!sidebar && getComputedStyle(sidebar).visibility === 'visible';
-        });
-      }
+      if (mobile) await page.locator('.vsh-sidebar-launcher').click();
+      else await page.locator('.nav-toggle').click();
+      await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
     };
 
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="physics"]').count(), 'Physics route is missing');
@@ -126,12 +120,66 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'Classic View must not exist');
     assert.equal(await page.locator('body > main').evaluate(node => getComputedStyle(node).display), 'none',
       'legacy Explore/Catalog main surface must be hidden');
-    assert.equal(await page.locator('#vsh-sidebar').isVisible(), !mobile,
-      'desktop must show the persistent sidebar; mobile must keep the drawer closed');
+    assert.equal(await page.locator('#vsh-sidebar').isVisible(), false,
+      'sidebar must start closed on desktop and mobile');
+    if (mobile) {
+      assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), true,
+        'mobile three-dot launcher must be visible');
+    } else {
+      assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), false,
+        'mobile-only launcher must stay hidden on desktop');
+    }
+    assert.equal(await page.locator('#vsh-sidebar .vsh-side-theme-choice').count(), 4,
+      'sidebar theme catalogue must contain exactly the four existing themes');
+    assert.deepEqual(
+      await page.locator('#vsh-sidebar .vsh-side-theme-choice strong').allInnerTexts(),
+      ['Holographic', 'Control Room', 'Constellation', 'Terminal'],
+      'sidebar theme catalogue order or names changed'
+    );
 
     await openNavigation();
     assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')), false,
       'opening navigation must not focus the sidebar search field');
+
+    if (mobile) {
+      const scrollMetrics = await page.locator('#vsh-sidebar .vsh-side-scroll').evaluate(node => ({
+        overflowY: getComputedStyle(node).overflowY,
+        scrollHeight: node.scrollHeight,
+        clientHeight: node.clientHeight
+      }));
+      assert.equal(scrollMetrics.overflowY, 'auto', 'mobile sidebar must use native vertical scrolling');
+      assert.ok(scrollMetrics.scrollHeight > scrollMetrics.clientHeight,
+        'mobile sidebar content must overflow its scroll viewport');
+      await page.locator('#vsh-sidebar .vsh-side-scroll').evaluate(node => { node.scrollTop = 120; });
+      assert.ok(await page.locator('#vsh-sidebar .vsh-side-scroll').evaluate(node => node.scrollTop > 0),
+        'mobile sidebar did not scroll independently');
+
+      await page.locator('#vsh-sidebar .vsh-sidebar-grip').evaluate(node => {
+        node.dispatchEvent(new PointerEvent('pointerdown', {
+          bubbles: true, pointerId: 61, pointerType: 'touch', clientY: 76
+        }));
+        node.dispatchEvent(new PointerEvent('pointerup', {
+          bubbles: true, pointerId: 61, pointerType: 'touch', clientY: 24
+        }));
+      });
+      await page.waitForFunction(() => document.getElementById('vsh-sidebar').classList.contains('is-expanded'));
+      await page.locator('#vsh-sidebar .vsh-sidebar-grip').evaluate(node => {
+        node.dispatchEvent(new PointerEvent('pointerdown', {
+          bubbles: true, pointerId: 62, pointerType: 'touch', clientY: 24
+        }));
+        node.dispatchEvent(new PointerEvent('pointerup', {
+          bubbles: true, pointerId: 62, pointerType: 'touch', clientY: 76
+        }));
+      });
+      await page.waitForFunction(() => !document.getElementById('vsh-sidebar').classList.contains('is-expanded'));
+    }
+
+    await page.locator('#vsh-sidebar [data-vsh-theme-choice="terminal"]').click();
+    await page.waitForFunction(() => document.body.dataset.theme === 'terminal');
+    assert.equal(await page.locator('#vsh-sidebar [data-vsh-theme-choice="terminal"]').getAttribute('aria-pressed'), 'true');
+    await page.locator('#vsh-sidebar [data-vsh-theme-choice="holographic"]').click();
+    await page.waitForFunction(() => document.body.dataset.theme === 'holographic');
+
     await page.keyboard.press('/');
     await page.waitForFunction(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input'), null, { timeout: 1200 });
     assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('#vsh-sidebar .vsh-side-search input')), true,
