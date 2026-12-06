@@ -256,8 +256,8 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=6'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=11'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=7'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=12'));
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -287,10 +287,16 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.doesNotMatch(shell, /showClassicView/);
   assert.ok(shell.includes('document.activeElement === active'), 'delayed view focus must not override user focus');
   assert.ok(shellCss.includes('body.vsh-shell-pinned > main'));
+  assert.ok(shell.includes('body.classList.remove("vsh-shell-pinned")'), 'sidebar must not start permanently docked');
+  assert.ok(shell.includes('vsh-sidebar-launcher'), 'mobile three-dot launcher is missing');
+  assert.ok(shell.includes('THEME CATALOG'), 'four-theme sidebar catalog is missing');
+  assert.ok(shell.includes('setSidebarExpanded(true)'), 'mobile swipe-up expansion is missing');
+  assert.ok(shellCss.includes('overflow-y: auto'), 'sidebar vertical scrolling is missing');
+  assert.ok(shellCss.includes('body.vsh-view-open > main'), 'legacy landing surface must be hidden beneath active workspaces');
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=6'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=11'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=7'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=12'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
 });
