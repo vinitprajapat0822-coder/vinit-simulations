@@ -188,9 +188,22 @@
       this.hovered = null;
       this.reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       this.planets = labs.map(function (lab, index) {
-        return { lab: lab, index: index, angle: index * 2.399963, radius: 0,
-          size: 5 + (index % 3) * 0.5, angularVelocity: 0, x: 0, y: 0,
-          color: ["#72ddff", "#a78bfa", "#7ee7c4", "#ffc878", "#ff8db7", "#9eafff"][index % 6] };
+        return {
+          lab: lab,
+          index: index,
+          angle: index * 2.399963,
+          radius: 0,
+          orbitY: 0,
+          orbitRotation: 0,
+          size: 5 + (index % 3) * 0.5,
+          angularVelocity: 0,
+          hoverScale: 1,
+          trail: [],
+          trailElapsed: 0,
+          x: 0,
+          y: 0,
+          color: ["#72ddff", "#a78bfa", "#7ee7c4", "#ffc878", "#ff8db7", "#9eafff"][index % 6]
+        };
       });
       this.stars = [];
       this.tickBound = this.tick.bind(this);
@@ -230,7 +243,13 @@
       var divisor = Math.max(1, this.planets.length - 1);
       this.planets.forEach(function (p) {
         p.radius = inner + span * p.index / divisor;
-        p.angularVelocity = 68 / p.radius;
+        p.orbitY = p.radius * (0.78 + (p.index % 3) * 0.04);
+        p.orbitRotation = ((p.index % 5) - 2) * 0.025;
+
+        /* Kepler-inspired angular speed: outer orbits move more slowly. */
+        p.angularVelocity = 0.30 * Math.pow(outer / Math.max(1, p.radius), 1.5);
+        p.trail = [];
+        p.trailElapsed = 0;
       });
       var seed = 82731;
       var random = function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; };
@@ -248,8 +267,18 @@
       if (!this.canvas.isConnected) { this.destroy(); return; }
       var dt = this.lastTime ? Math.min((time - this.lastTime) / 1000, 0.05) : 0;
       this.lastTime = time;
-      this.planets.forEach(function (p) { p.angle += p.angularVelocity * dt; });
+
+      this.planets.forEach(function (p) {
+        p.angle = (p.angle + p.angularVelocity * dt) % (Math.PI * 2);
+
+        /* Exponential easing is frame-rate independent and avoids hover snapping. */
+        var targetScale = this.hovered === p ? 1.34 : 1;
+        var blend = 1 - Math.exp(-dt * 14);
+        p.hoverScale += (targetScale - p.hoverScale) * blend;
+      }, this);
+
       this.draw(time);
+      this.recordTrails(dt);
       this.raf = requestAnimationFrame(this.tickBound);
     }
 
@@ -268,10 +297,24 @@
       c.save(); c.setLineDash([3, 7]); c.lineWidth = 0.8;
       this.planets.forEach(function (p, i) {
         c.strokeStyle = i % 3 === 0 ? "rgba(125,211,252,.24)" : "rgba(148,174,218,.14)";
-        c.beginPath(); c.arc(cx, cy, p.radius, 0, Math.PI * 2); c.stroke();
+        c.beginPath();
+        c.ellipse(cx, cy, p.radius, p.orbitY || p.radius * 0.82,
+          p.orbitRotation || 0, 0, Math.PI * 2);
+        c.stroke();
       });
       c.restore();
-      this.planets.forEach(function (p) { p.x = cx + Math.cos(p.angle) * p.radius; p.y = cy + Math.sin(p.angle) * p.radius; });
+
+      this.planets.forEach(function (p) {
+        var cosRotation = Math.cos(p.orbitRotation || 0);
+        var sinRotation = Math.sin(p.orbitRotation || 0);
+        var localX = Math.cos(p.angle) * p.radius;
+        var localY = Math.sin(p.angle) * (p.orbitY || p.radius * 0.82);
+        p.x = cx + localX * cosRotation - localY * sinRotation;
+        p.y = cy + localX * sinRotation + localY * cosRotation;
+      });
+
+      /* Draw stored tail segments before the moving planet itself. */
+      this.planets.forEach(function (p) { this.drawTrail(p); }, this);
       this.drawSun(cx, cy, time);
       this.planets.forEach(function (p) { this.drawPlanet(p); this.drawLabel(p, cx); }, this);
     }
@@ -290,8 +333,41 @@
       c.shadowBlur = 8; c.fillText(this.categoryName, cx, cy + r + 17, Math.min(148, this.width * 0.48)); c.restore();
     }
 
+    recordTrails(dt) {
+      if (!dt) return;
+      this.planets.forEach(function (p) {
+        p.trailElapsed += dt;
+        if (p.trailElapsed < 0.045) return;
+        p.trailElapsed %= 0.045;
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 22) p.trail.shift();
+      });
+    }
+
+    drawTrail(p) {
+      if (!p.trail || p.trail.length < 2) return;
+      var c = this.ctx;
+      c.save();
+      c.lineCap = "round";
+      c.lineJoin = "round";
+      c.shadowColor = p.color;
+      c.shadowBlur = 8;
+      for (var i = 1; i < p.trail.length; i++) {
+        var age = i / (p.trail.length - 1);
+        c.globalAlpha = 0.04 + age * 0.34;
+        c.strokeStyle = p.color;
+        c.lineWidth = 1 + age * 2.1;
+        c.beginPath();
+        c.moveTo(p.trail[i - 1].x, p.trail[i - 1].y);
+        c.lineTo(p.trail[i].x, p.trail[i].y);
+        c.stroke();
+      }
+      c.restore();
+    }
+
     drawPlanet(p) {
-      var c = this.ctx, hot = this.hovered === p, r = p.size + (hot ? 2.5 : 0);
+      var c = this.ctx, hot = this.hovered === p;
+      var r = p.size * (p.hoverScale || (hot ? 1.34 : 1));
       c.save(); c.shadowColor = p.color; c.shadowBlur = hot ? 24 : 10;
       var g = c.createRadialGradient(p.x - r * 0.4, p.y - r * 0.4, 0, p.x, p.y, r * 1.25);
       g.addColorStop(0, "#fff"); g.addColorStop(0.28, p.color); g.addColorStop(1, "#1b3a64");
@@ -337,6 +413,9 @@
       if (event.pointerType === "touch") return;
       var point = this.point(event), planet = this.hit(point);
       this.hovered = planet; this.canvas.style.cursor = planet ? "pointer" : "default";
+      if (this.reduced) {
+        this.planets.forEach(function (p) { p.hoverScale = p === planet ? 1.34 : 1; });
+      }
       if (!planet) { this.tooltip.hidden = true; }
       else {
         this.tipTitle.textContent = planet.lab.title || planet.lab.id || "Live lab";
@@ -351,7 +430,15 @@
       if (this.reduced) this.draw(0);
     }
 
-    onLeave() { this.hovered = null; this.canvas.style.cursor = "default"; this.tooltip.hidden = true; if (this.reduced) this.draw(0); }
+    onLeave() {
+      this.hovered = null;
+      this.canvas.style.cursor = "default";
+      this.tooltip.hidden = true;
+      if (this.reduced) {
+        this.planets.forEach(function (p) { p.hoverScale = 1; });
+        this.draw(0);
+      }
+    }
 
     onClick(event) {
       var planet = this.hit(this.point(event));
