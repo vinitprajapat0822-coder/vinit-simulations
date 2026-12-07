@@ -229,6 +229,7 @@
     let groundGrid = null;
     let blobShadow = null;
     let lowEndDevice = false;
+    let renderPixelRatioCap = 1.5;
     let frameCounter = 0;
     let fallbackScale = 58;
     let lastTrailSampleAt = 0;
@@ -291,7 +292,7 @@
       if (!effectCanvas || !effectContext || !realism || !realism.host) return;
       const width = Math.max(1, realism.host.clientWidth);
       const height = Math.max(1, realism.host.clientHeight);
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const ratio = Math.min(window.devicePixelRatio || 1, renderPixelRatioCap);
       const pixelWidth = Math.round(width * ratio);
       const pixelHeight = Math.round(height * ratio);
       if (effectCanvas.width !== pixelWidth || effectCanvas.height !== pixelHeight) {
@@ -328,8 +329,8 @@
       lowEndDevice = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency < 4;
       realism.renderer.shadowMap.enabled = !lowEndDevice;
       realism.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      const pixelRatioCap = lowEndDevice ? 1 : mobile ? 1.15 : 1.5;
-      realism.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
+      renderPixelRatioCap = lowEndDevice ? 1 : mobile ? 1.15 : 1.5;
+      realism.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, renderPixelRatioCap));
       realism.resize();
 
       realism.scene.traverse((object) => {
@@ -803,9 +804,14 @@
         physicsStatus.textContent = "Rapier3D READY";
         physicsStatus.style.color = "#83e6c2";
 
+        const mobileRender = window.matchMedia("(max-width: 700px)").matches ||
+          (navigator.deviceMemory && navigator.deviceMemory <= 4);
+        lowEndDevice = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency < 4;
+        renderPixelRatioCap = lowEndDevice ? 1 : mobileRender ? 1.15 : 1.5;
         realism = new RealismEngine({
           background: 0x071324,
           unitsToPixels: 58,
+          pixelRatioLimit: renderPixelRatioCap,
           cameraPosition: { x: 10, y: 8, z: 16 },
           cameraTarget: { x: 0, y: 2.4, z: 0 },
           onDiagnostics: updateRendererDiagnostics
