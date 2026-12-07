@@ -1,0 +1,437 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const AU_TO_SCENE = 14;
+const PLANETS = [
+  { id: "mercury", name: "Mercury", color: 0xa8a39d, radius: 0.72, inclination: 7.005, spin: 0.22 },
+  { id: "venus", name: "Venus", color: 0xd8b17b, radius: 1.12, inclination: 3.3946, spin: 0.12 },
+  { id: "earth", name: "Earth", color: 0x347fca, radius: 1.2, inclination: 0, spin: 1.0 },
+  { id: "mars", name: "Mars", color: 0xc86f52, radius: 0.9, inclination: 1.85, spin: 0.97 },
+  { id: "jupiter", name: "Jupiter", color: 0xd5b08b, radius: 4.0, inclination: 1.303, spin: 2.4 },
+  { id: "saturn", name: "Saturn", color: 0xd4c49b, radius: 3.3, inclination: 2.485, spin: 2.1 }
+];
+
+const canvasHost = document.getElementById("scene-root");
+const statusNode = document.getElementById("engine-status");
+const daysNode = document.getElementById("sim-days");
+const forceNode = document.getElementById("earth-force");
+const velocityNode = document.getElementById("earth-velocity");
+const scaleInput = document.getElementById("time-scale");
+const scaleValue = document.getElementById("time-scale-value");
+const orbitToggle = document.getElementById("toggle-orbits");
+const pauseButton = document.getElementById("pause-simulation");
+const resetButton = document.getElementById("reset-simulation");
+const workerStatus = document.getElementById("worker-status");
+
+let renderer;
+let scene;
+let camera;
+let controls;
+let animationFrame = 0;
+let resizeObserver = null;
+let worker = null;
+let isPaused = false;
+let disposed = false;
+let lastState = null;
+const planetMeshes = new Map();
+const planetLabels = new Map();
+const orbitLines = [];
+const spinMaterials = [];
+
+function setStatus(text, state) {
+  statusNode.textContent = text;
+  statusNode.dataset.state = state || "neutral";
+}
+
+function formatForce(value) {
+  if (!Number.isFinite(value) || value <= 0) return "—";
+  return value.toExponential(3) + " N";
+}
+
+function makeGlowTexture() {
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = 256;
+  glowCanvas.height = 256;
+  const context = glowCanvas.getContext("2d");
+  const gradient = context.createRadialGradient(128, 128, 4, 128, 128, 126);
+  gradient.addColorStop(0, "rgba(255,250,220,0.9)");
+  gradient.addColorStop(0.13, "rgba(255,181,89,0.55)");
+  gradient.addColorStop(0.38, "rgba(255,125,50,0.2)");
+  gradient.addColorStop(1, "rgba(255,93,24,0)");
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(glowCanvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makeLabelTexture(name) {
+  const labelCanvas = document.createElement("canvas");
+  labelCanvas.width = 256;
+  labelCanvas.height = 64;
+  const context = labelCanvas.getContext("2d");
+  context.clearRect(0, 0, 256, 64);
+  context.font = "600 26px Inter, system-ui, sans-serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.shadowColor = "rgba(70,160,255,.65)";
+  context.shadowBlur = 10;
+  context.fillStyle = "#eaf4ff";
+  context.fillText(name, 128, 32);
+  const texture = new THREE.CanvasTexture(labelCanvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function createStarfield() {
+  const count = 4200;
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 1) {
+    const radius = 220 + Math.random() * 580;
+    const theta = Math.random() * Math.PI * 2;
+    const vertical = Math.random() * 2 - 1;
+    const horizontal = Math.sqrt(1 - vertical * vertical);
+    positions[i * 3] = Math.cos(theta) * horizontal * radius;
+    positions[i * 3 + 1] = vertical * radius;
+    positions[i * 3 + 2] = Math.sin(theta) * horizontal * radius;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const material = new THREE.PointsMaterial({
+    color: 0xd9e9ff,
+    size: 0.8,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.84,
+    depthWrite: false
+  });
+  const stars = new THREE.Points(geometry, material);
+  stars.name = "Deep-space starfield";
+  scene.add(stars);
+}
+
+function createSun() {
+  const sunGroup = new THREE.Group();
+  sunGroup.name = "Sun";
+
+  const core = new THREE.Mesh(
+    new THREE.SphereGeometry(5.4, 64, 48),
+    new THREE.MeshBasicMaterial({ color: 0xffb34d, toneMapped: false })
+  );
+  core.name = "Solar photosphere";
+  sunGroup.add(core);
+
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeGlowTexture(),
+    color: 0xffbb72,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  }));
+  glow.scale.set(34, 34, 1);
+  glow.name = "Solar corona glow";
+  sunGroup.add(glow);
+
+  const corona = new THREE.Mesh(
+    new THREE.SphereGeometry(5.65, 48, 36),
+    new THREE.MeshBasicMaterial({
+      color: 0xffd18a,
+      transparent: true,
+      opacity: 0.12,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  sunGroup.add(corona);
+
+  scene.add(sunGroup);
+  scene.add(new THREE.PointLight(0xffd29b, 2500, 0, 1.35));
+}
+
+function makeOrbitLine(planet) {
+  const points = [];
+  const inclination = planet.inclination * Math.PI / 180;
+  const radius = planet.orbitAU * AU_TO_SCENE;
+  const steps = 384;
+
+  for (let i = 0; i < steps; i += 1) {
+    const angle = (i / steps) * Math.PI * 2;
+    points.push(new THREE.Vector3(
+      Math.cos(angle) * radius,
+      Math.sin(angle) * Math.sin(inclination) * radius,
+      Math.sin(angle) * Math.cos(inclination) * radius
+    ));
+  }
+
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  const material = new THREE.LineBasicMaterial({
+    color: 0x4777a8,
+    transparent: true,
+    opacity: 0.37,
+    depthWrite: false
+  });
+  const line = new THREE.LineLoop(geometry, material);
+  line.name = planet.name + " orbital path";
+  orbitLines.push(line);
+  scene.add(line);
+}
+
+function createPlanet(planet) {
+  const geometry = new THREE.SphereGeometry(planet.radius, 48, 32);
+  const material = new THREE.MeshStandardMaterial({
+    color: planet.color,
+    roughness: 0.78,
+    metalness: 0.02
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = planet.name;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  planetMeshes.set(planet.id, mesh);
+  spinMaterials.push({ mesh: mesh, speed: planet.spin });
+  scene.add(mesh);
+
+  const labelMaterial = new THREE.SpriteMaterial({
+    map: makeLabelTexture(planet.name),
+    transparent: true,
+    depthWrite: false,
+    sizeAttenuation: true
+  });
+  const label = new THREE.Sprite(labelMaterial);
+  label.scale.set(10, 2.5, 1);
+  label.position.set(0, planet.radius + 1.5, 0);
+  planetLabels.set(planet.id, label);
+  mesh.add(label);
+
+  if (planet.id === "saturn") {
+    const ringGeometry = new THREE.RingGeometry(planet.radius * 1.42, planet.radius * 2.18, 96);
+    const ringMaterial = new THREE.MeshStandardMaterial({
+      color: 0xb9a782,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.76,
+      roughness: 0.9
+    });
+    const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+    ring.rotation.x = -Math.PI / 2;
+    ring.rotation.z = 0.12;
+    ring.name = "Saturn rings";
+    mesh.add(ring);
+  }
+}
+
+function applyPhysicsState(message) {
+  if (!message.positions || message.positions.length !== PLANETS.length * 3) return;
+  lastState = message;
+  PLANETS.forEach(function (planet, index) {
+    const offset = index * 3;
+    const mesh = planetMeshes.get(planet.id);
+    if (!mesh) return;
+
+    mesh.position.set(
+      message.positions[offset] * AU_TO_SCENE,
+      message.positions[offset + 1] * AU_TO_SCENE,
+      message.positions[offset + 2] * AU_TO_SCENE
+    );
+  });
+
+  daysNode.textContent = Number(message.simulationDays).toFixed(2);
+  forceNode.textContent = formatForce(message.solarForceNewtons);
+  velocityNode.textContent = Number.isFinite(message.earthVelocityKmS)
+    ? message.earthVelocityKmS.toFixed(2) + " km/s"
+    : "—";
+}
+
+function createWorker() {
+  worker = new Worker(new URL("./physics-worker.js", import.meta.url), {
+    type: "module",
+    name: "vsh-rapier-solar-physics"
+  });
+
+  worker.addEventListener("message", function (event) {
+    const message = event.data || {};
+
+    if (message.type === "ready") {
+      workerStatus.textContent = "RAPIER3D READY · " + message.planets.length + " BODIES";
+      workerStatus.dataset.state = "ready";
+      setStatus("Physics engine online", "ready");
+      return;
+    }
+
+    if (message.type === "state") {
+      applyPhysicsState(message);
+      return;
+    }
+
+    if (message.type === "paused") {
+      setStatus("Simulation paused", "paused");
+      return;
+    }
+
+    if (message.type === "resumed") {
+      setStatus("Physics simulation running", "ready");
+      return;
+    }
+
+    if (message.type === "error") {
+      workerStatus.textContent = "PHYSICS WORKER ERROR";
+      workerStatus.dataset.state = "error";
+      setStatus(message.message || "Physics worker failed", "error");
+      console.error("[VSH Solar System] Physics worker:", message.message);
+    }
+  });
+
+  worker.addEventListener("error", function (event) {
+    workerStatus.textContent = "WORKER FAILED";
+    workerStatus.dataset.state = "error";
+    setStatus(event.message || "Unable to load the Rapier worker", "error");
+  });
+
+  worker.postMessage({ type: "init", timeScale: Number(scaleInput.value) || 1 });
+}
+
+function resizeRenderer() {
+  if (!renderer || !camera || !canvasHost) return;
+  const width = Math.max(1, canvasHost.clientWidth);
+  const height = Math.max(1, canvasHost.clientHeight);
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+
+function animate() {
+  if (disposed) return;
+  animationFrame = requestAnimationFrame(animate);
+
+  const delta = Math.min(clock.getDelta(), 0.05);
+  spinMaterials.forEach(function (entry) {
+    entry.mesh.rotation.y += entry.speed * delta * 0.12;
+  });
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+const clock = new THREE.Clock();
+
+function initializeScene() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x020611);
+  scene.fog = new THREE.FogExp2(0x020611, 0.00032);
+
+  camera = new THREE.PerspectiveCamera(48, 1, 0.1, 1600);
+  camera.position.set(0, 88, 205);
+
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false,
+    powerPreference: "high-performance"
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.id = "solar-system-canvas";
+  renderer.domElement.setAttribute("aria-label", "Interactive 3D solar system");
+  canvasHost.appendChild(renderer.domElement);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.055;
+  controls.minDistance = 18;
+  controls.maxDistance = 560;
+  controls.target.set(0, 0, 0);
+  controls.update();
+
+  scene.add(new THREE.AmbientLight(0x9db8db, 0.32));
+  createStarfield();
+  createSun();
+
+  PLANETS.forEach(function (planet) {
+    makeOrbitLine(planet);
+    createPlanet(planet);
+  });
+
+  resizeRenderer();
+  if (typeof ResizeObserver === "function") {
+    resizeObserver = new ResizeObserver(resizeRenderer);
+    resizeObserver.observe(canvasHost);
+  } else {
+    window.addEventListener("resize", resizeRenderer, { passive: true });
+  }
+
+  renderer.domElement.addEventListener("webglcontextlost", function (event) {
+    event.preventDefault();
+    setStatus("WebGL context lost — reload this page to restore the scene", "error");
+  });
+
+  renderer.domElement.addEventListener("webglcontextrestored", function () {
+    setStatus("WebGL context restored", "ready");
+  });
+
+  animate();
+}
+
+function bindControls() {
+  scaleInput.addEventListener("input", function () {
+    const value = Math.max(1, Math.min(1000, Number(scaleInput.value) || 1));
+    scaleValue.textContent = value.toLocaleString("en-US") + "×";
+    if (worker) worker.postMessage({ type: "time-scale", value: value });
+  });
+
+  orbitToggle.addEventListener("change", function () {
+    orbitLines.forEach(function (line) {
+      line.visible = orbitToggle.checked;
+    });
+  });
+
+  pauseButton.addEventListener("click", function () {
+    isPaused = !isPaused;
+    pauseButton.textContent = isPaused ? "Resume" : "Pause";
+    pauseButton.setAttribute("aria-pressed", isPaused ? "true" : "false");
+    if (worker) worker.postMessage({ type: isPaused ? "pause" : "resume" });
+  });
+
+  resetButton.addEventListener("click", function () {
+    if (worker) worker.postMessage({ type: "reset" });
+    setStatus("Resetting orbital state…", "neutral");
+  });
+}
+
+function dispose() {
+  if (disposed) return;
+  disposed = true;
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  if (resizeObserver) resizeObserver.disconnect();
+  window.removeEventListener("resize", resizeRenderer);
+  if (worker) {
+    worker.postMessage({ type: "dispose" });
+    worker.terminate();
+    worker = null;
+  }
+  if (controls) controls.dispose();
+  if (renderer) {
+    renderer.renderLists.dispose();
+    renderer.dispose();
+    if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+  }
+  scene = null;
+  camera = null;
+  controls = null;
+  renderer = null;
+}
+
+try {
+  initializeScene();
+  bindControls();
+  createWorker();
+  setStatus("Loading Rapier3D physics engine…", "loading");
+} catch (error) {
+  console.error("[VSH Solar System] Initialization failed:", error);
+  setStatus("3D initialization failed: " + error.message, "error");
+}
+
+window.addEventListener("pagehide", dispose, { once: true });
