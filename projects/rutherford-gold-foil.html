@@ -433,6 +433,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     const speed = CONSTANTS.beamSpeed;
     for (let i=state.active.length-1;i>=0;i--) {
       const p = state.active[i];
+      if (state.demoOnlyRun && !p.demo) continue;
       p.age += dt;
       if (p.phase === 0) {
         p.x += speed * dt;
