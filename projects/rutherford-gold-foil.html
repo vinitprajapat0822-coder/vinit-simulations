@@ -296,7 +296,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
   const COLORS = ["#6ba9d8", "#39e7c4", "#f0a33c", "#fb7185"];
   const RGB = [[0.42,0.66,0.85],[0.22,0.90,0.77],[0.94,0.64,0.24],[1.0,0.30,0.48]];
   const state = {
-    running:false, elapsed:0, emitted:0, detected:0,
+    running:false, demoOnlyRun:false, elapsed:0, emitted:0, detected:0,
     bins:[0,0,0,0], active:[], flashes:[],
     emitAccumulator:0, lastFrame:0, lastReadout:0,
     rate:600, thickness:400, physics:null,
@@ -374,6 +374,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     state.active.length = 0;
     state.flashes.length = 0;
     state.emitAccumulator = 0;
+    state.demoOnlyRun = false;
     $("start-btn").textContent = "▶ Start experiment";
     if (message) setStatus(message,"good");
     updateReadouts();
@@ -421,11 +422,13 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
   function updateSimulation(dt) {
     if (!state.running) return;
     state.elapsed += dt;
-    state.emitAccumulator += state.rate * dt;
-    let emitCount = Math.floor(state.emitAccumulator);
-    state.emitAccumulator -= emitCount;
-    emitCount = Math.min(emitCount,Math.ceil(state.rate * 0.05));
-    for (let i=0;i<emitCount;i++) createParticle(false);
+    if (!state.demoOnlyRun) {
+      state.emitAccumulator += state.rate * dt;
+      let emitCount = Math.floor(state.emitAccumulator);
+      state.emitAccumulator -= emitCount;
+      emitCount = Math.min(emitCount,Math.ceil(state.rate * 0.05));
+      for (let i=0;i<emitCount;i++) createParticle(false);
+    }
 
     const speed = CONSTANTS.beamSpeed;
     for (let i=state.active.length-1;i>=0;i--) {
@@ -457,6 +460,12 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     for (let i=state.flashes.length-1;i>=0;i--) {
       state.flashes[i].life -= dt;
       if (state.flashes[i].life <= 0) state.flashes.splice(i,1);
+    }
+    if (state.demoOnlyRun && !state.active.some(p => p.demo)) {
+      state.running = false;
+      state.demoOnlyRun = false;
+      $("start-btn").textContent = "▶ Start experiment";
+      setStatus("Demonstration complete. Its detection was excluded from the experimental counters.","warn");
     }
   }
 
@@ -829,6 +838,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     });
     $("start-btn").addEventListener("click",()=>{
       state.running=!state.running;
+      if (state.running) state.demoOnlyRun = false;
       $("start-btn").textContent=state.running?"Ⅱ Pause experiment":"▶ Resume experiment";
       setStatus(state.running?"Source active. Alpha particles are being emitted.":"Experiment paused. All particles and counters are frozen.",state.running?"good":"");
     });
