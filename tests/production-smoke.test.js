@@ -8,6 +8,65 @@ const BASE_ORIGIN = new URL(BASE_URL).origin;
 const failures = [];
 const summaries = [];
 
+async function fetchWith503Retry(
+  url,
+  options = {},
+  fetchImpl = fetch,
+  waitImpl = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)),
+  warnImpl = message => console.warn(message)
+) {
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const response = await fetchImpl(url, options);
+    if (response.status !== 503) return response;
+    if (attempt === maxAttempts) {
+      throw new Error(url + ' — HTTP 503 after ' + maxAttempts + ' attempts');
+    }
+    const filename = new URL(url).pathname.split('/').pop() || url;
+    warnImpl('503 on ' + filename + ' - retrying (' + attempt + '/' + maxAttempts + ')...');
+    await waitImpl(2000);
+  }
+  throw new Error(url + ' — HTTP 503 after retries');
+}
+
+async function verify503RetryLogic() {
+  let calls = 0;
+  const delays = [];
+  const warnings = [];
+  const mockedFetch = async () => {
+    calls += 1;
+    return { status: calls < 3 ? 503 : 200 };
+  };
+  const response = await fetchWith503Retry(
+    'https://vinit-simulation.is-a.dev/projects/capacitors.html',
+    {},
+    mockedFetch,
+    async milliseconds => delays.push(milliseconds),
+    message => warnings.push(message)
+  );
+  assert.equal(response.status, 200, '503 retry self-test did not recover');
+  assert.equal(calls, 3, '503 retry self-test used an unexpected attempt count');
+  assert.deepEqual(delays, [2000, 2000], '503 retry self-test used incorrect delays');
+  assert.deepEqual(warnings, [
+    '503 on capacitors.html - retrying (1/3)...',
+    '503 on capacitors.html - retrying (2/3)...'
+  ]);
+
+  calls = 0;
+  await assert.rejects(
+    fetchWith503Retry(
+      'https://vinit-simulation.is-a.dev/projects/unit-converter.html',
+      {},
+      async () => { calls += 1; return { status: 503 }; },
+      async () => {},
+      () => {}
+    ),
+    /HTTP 503 after 3 attempts/
+  );
+  assert.equal(calls, 3, '503 retry failure path exceeded three attempts');
+  console.log('PASS: 503-retry-self-test', JSON.stringify({ recoveredAfter: 3, retryDelayMs: 2000, maxAttempts: 3 }));
+}
+
 function recordFailure(scope, error) {
   const message = scope + ': ' + (error && error.message ? error.message : String(error));
   failures.push(message);
@@ -505,7 +564,7 @@ async function auditAllProductionLinks(browser) {
         if (index >= urls.length) return;
         const url = urls[index];
         try {
-          const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000) });
+          const response = await fetchWith503Retry(url, { redirect: 'follow', signal: AbortSignal.timeout(25000) });
           const contentType = response.headers.get('content-type') || '';
           const body = await response.text();
           if (!response.ok || !contentType.toLowerCase().includes('text/html') ||
@@ -650,6 +709,7 @@ async function checkOrganicChemistry(browser) {
 (async () => {
   let browser;
   try {
+    await verify503RetryLogic();
     browser = await chromium.launch({ headless: true });
     await checkHomeViewport(browser, 'homepage-desktop', { width: 1365, height: 900 }, false);
     await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>3D Simple Pendulum | Vinit Simulation Hub</title>
+<meta name="description" content="Interactive 3D simple pendulum with a metallic bob, adjustable length, amplitude and gravity, and live angular displacement and period.">
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:rgba(13,27,48,.84);--line:rgba(147,190,234,.18);--text:#edf6ff;--muted:#9ab0ca;--cyan:#79defb;--green:#82e6c0;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#16365a 0,transparent 48%),var(--bg);color:var(--text)}
+a{color:#b7eafe;text-decoration:none}.page{width:min(1320px,calc(100% - 28px));margin:auto;padding:18px 0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-size:11px;font-weight:850;letter-spacing:.14em}.back,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(12,27,47,.8);color:var(--text);font-size:11px;font-weight:800;cursor:pointer}
+h1{margin:8px 0 5px;font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}.lead{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.65;max-width:72ch}.eyebrow{color:var(--cyan);font:10px ui-monospace,monospace;letter-spacing:.16em}
+.layout{display:grid;grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:14px;align-items:start}.panel,.stage{border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 18px 45px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.panel{padding:15px;margin-bottom:12px}.panel h2{margin:0 0 12px;font-size:13px}.control{margin:14px 0}.control label{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;color:#c5d7ea;font-size:11px;font-weight:700}.control output{color:var(--cyan);font:11px ui-monospace,monospace}input[type=range]{width:100%;accent-color:#79defb}
+.actions{display:flex;gap:8px;margin-top:16px}.btn.primary{background:linear-gradient(120deg,#75e1fb,#a9baff);color:#071426;border:0}.note{color:#849db8;font-size:10px;line-height:1.6}
+.stage{position:relative;isolation:isolate;min-height:520px;height:min(68vh,690px);overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#122e4c,#071426 68%,#030914)}
+#pendulum-view{position:absolute;inset:0}#pendulum-view canvas{display:block;width:100%;height:100%}
+#fallback-scene{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:none;pointer-events:none}
+.status-pill{position:absolute;z-index:5;top:14px;left:14px;padding:7px 10px;border:1px solid rgba(128,204,245,.2);border-radius:999px;background:rgba(3,12,25,.72);color:var(--green);font:9px ui-monospace,monospace}
+.hud{position:absolute;z-index:5;top:14px;right:14px;display:grid;grid-template-columns:repeat(2,minmax(90px,1fr));gap:7px;width:min(250px,calc(100% - 28px));padding:9px;border:1px solid rgba(146,202,245,.22);border-radius:14px;background:rgba(4,15,29,.72);backdrop-filter:blur(14px);pointer-events:none}
+.hud div{padding:6px;border-radius:8px;background:rgba(117,179,226,.08)}.hud span{display:block;color:#93abc3;font:8px ui-monospace,monospace;text-transform:uppercase}.hud strong{display:block;margin-top:5px;font:12px ui-monospace,monospace}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:56vh;min-height:390px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.side .panel{margin:0}}
+@media(max-width:560px){.page{width:calc(100% - 18px);padding-top:12px}.side{display:block}.side .panel{margin-bottom:10px}.stage{height:48vh;min-height:340px}.hud{top:auto;bottom:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<header><div class="brand">VINIT SIMULATION HUB · REALISM LABS</div><a class="back" href="../index.html">← Back to Hub</a></header>
+<div class="eyebrow">WAVES / OSCILLATIONS / 3D</div>
+<h1>3D Simple Pendulum</h1>
+<p class="lead">A metallic bob swings from a light string. Adjust length, initial amplitude and gravitational acceleration; the live HUD reports angular displacement and the small-angle period.</p>
+<div class="layout">
+<aside class="side">
+<section class="panel"><h2>Experiment controls</h2>
+<div class="control"><label for="length">Length L <output id="length-value">1.20 m</output></label><input id="length" type="range" min="0.5" max="2" step="0.05" value="1.2"></div>
+<div class="control"><label for="amplitude">Initial amplitude <output id="amplitude-value">18°</output></label><input id="amplitude" type="range" min="5" max="35" step="1" value="18"></div>
+<div class="control"><label for="gravity">Gravity g <output id="gravity-value">9.80 m/s²</output></label><input id="gravity" type="range" min="1.6" max="20" step="0.1" value="9.8"></div>
+<div class="actions"><button class="btn primary" id="play" type="button">Play</button><button class="btn" id="reset" type="button">Reset</button></div>
+<p class="note">Model: θ(t) = θ₀ cos(√(g/L)t). The period readout uses T = 2π√(L/g), the standard small-angle approximation.</p></section>
+<section class="panel"><h2>Model diagnostics</h2><p class="note" id="physics-status">Analytical SHM model ready.</p><p class="note" id="renderer-status">Initializing renderer…</p><p class="note" id="fps">FPS —</p></section>
+</aside>
+<section class="stage" aria-label="3D pendulum scene">
+<div id="pendulum-view"></div><canvas id="fallback-scene" aria-label="2D fallback pendulum visualisation"></canvas>
+<span class="status-pill" id="render-mode">INITIALIZING</span>
+<div class="hud" aria-label="Live pendulum data">
+<div><span>Angle now</span><strong id="angle-now">18.0°</strong></div>
+<div><span>Period</span><strong id="period-now">2.20 s</strong></div>
+<div><span>Angular speed</span><strong id="omega-now">0.00 rad/s</strong></div>
+<div><span>Simulation time</span><strong id="time-now">0.00 s</strong></div>
+</div>
+</section>
+</div>
+</main>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+import RealismEngine from "../core/RealismEngine.js";
+
+const $ = id => document.getElementById(id);
+const host = $("pendulum-view");
+const fallbackCanvas = $("fallback-scene");
+const fallbackContext = fallbackCanvas.getContext("2d");
+const controls = { length: $("length"), amplitude: $("amplitude"), gravity: $("gravity") };
+const labels = { length: $("length-value"), amplitude: $("amplitude-value"), gravity: $("gravity-value") };
+let realism = null;
+let stringMesh = null;
+let bobRecord = null;
+let simulationTime = 0;
+let running = false;
+let disposed = false;
+let raf = 0;
+let lastFrame = 0;
+let fpsFrames = 0;
+let fpsStarted = 0;
+const PIVOT_Y = 2.25;
+
+function parameters() {
+  return {
+    length: Number(controls.length.value),
+    theta0: Number(controls.amplitude.value) * Math.PI / 180,
+    g: Number(controls.gravity.value)
+  };
+}
+function updateLabels() {
+  labels.length.textContent = parameters().length.toFixed(2) + " m";
+  labels.amplitude.textContent = controls.amplitude.value + "°";
+  labels.gravity.textContent = parameters().g.toFixed(1) + " m/s²";
+}
+function currentState() {
+  const p = parameters();
+  const omega = Math.sqrt(p.g / p.length);
+  const angle = p.theta0 * Math.cos(omega * simulationTime);
+  const angularVelocity = -p.theta0 * omega * Math.sin(omega * simulationTime);
+  const x = p.length * Math.sin(angle);
+  const y = PIVOT_Y - p.length * Math.cos(angle);
+  return { p, omega, angle, angularVelocity, position: { x, y, z: 0 } };
+}
+function resizeFallback() {
+  const rect = fallbackCanvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  fallbackCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+  fallbackCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+  fallbackContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function drawFallback(state) {
+  const context = fallbackContext;
+  const width = fallbackCanvas.clientWidth;
+  const height = fallbackCanvas.clientHeight;
+  if (!width || !height) return;
+  const p = state.p;
+  const scale = Math.min(width * 0.34, height * 0.58) / p.length;
+  const pivotX = width * 0.5;
+  const pivotY = height * 0.2;
+  const angle = state.angle;
+  const bobX = pivotX + p.length * Math.sin(angle) * scale;
+  const bobY = pivotY + p.length * Math.cos(angle) * scale;
+  context.clearRect(0, 0, width, height);
+  const bg = context.createLinearGradient(0, 0, 0, height);
+  bg.addColorStop(0, "#112c49"); bg.addColorStop(1, "#030914");
+  context.fillStyle = bg; context.fillRect(0, 0, width, height);
+  context.strokeStyle = "rgba(150,205,240,.13)"; context.lineWidth = 1;
+  for (let y = 28; y < height; y += 34) { context.beginPath(); context.moveTo(0,y); context.lineTo(width,y); context.stroke(); }
+  context.fillStyle = "#718ba5"; context.fillRect(pivotX - 100, pivotY - 18, 200, 13);
+  context.strokeStyle = "rgba(224,239,250,.9)"; context.lineWidth = 3;
+  context.beginPath(); context.moveTo(pivotX, pivotY - 5); context.lineTo(bobX,bobY); context.stroke();
+  context.fillStyle = "#b9d1e6"; context.beginPath(); context.arc(pivotX,pivotY - 5,7,0,Math.PI*2); context.fill();
+  const glow = context.createRadialGradient(bobX - 5,bobY - 6,2,bobX,bobY,26);
+  glow.addColorStop(0,"#ffffff"); glow.addColorStop(.22,"#a9eaff"); glow.addColorStop(.58,"#3a91c6"); glow.addColorStop(1,"#12304c");
+  context.fillStyle = glow; context.beginPath(); context.arc(bobX,bobY,20,0,Math.PI*2); context.fill();
+  context.strokeStyle = "rgba(125,220,255,.35)"; context.lineWidth = 1.5;
+  context.beginPath(); context.arc(pivotX,pivotY - 5,p.length*scale,-state.p.theta0, state.p.theta0); context.stroke();
+}
+function renderState() {
+  if (!realism) return;
+  const state = currentState();
+  const bob = state.position;
+  const bobVelocity = {
+    x: pVelocityX(state),
+    y: pVelocityY(state),
+    z: 0
+  };
+  if (bobRecord) realism.updateFromPhysics([{ id: "bob", position: bob, velocity: bobVelocity }]);
+  if (stringMesh) {
+    const direction = new THREE.Vector3(bob.x, bob.y - PIVOT_Y, 0);
+    stringMesh.position.set(bob.x * 0.5, PIVOT_Y + (bob.y - PIVOT_Y) * 0.5, 0);
+    stringMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), direction.clone().normalize());
+    stringMesh.scale.y = state.p.length;
+  }
+  $("angle-now").textContent = (state.angle * 180 / Math.PI).toFixed(1) + "°";
+  $("period-now").textContent = (2 * Math.PI / state.omega).toFixed(2) + " s";
+  $("omega-now").textContent = Math.abs(state.angularVelocity).toFixed(2) + " rad/s";
+  $("time-now").textContent = simulationTime.toFixed(2) + " s";
+  if (realism.mode === "fallback") drawFallback(state);
+}
+function pVelocityX(state) {
+  return state.p.length * Math.cos(state.angle) * state.angularVelocity;
+}
+function pVelocityY(state) {
+  return state.p.length * Math.sin(state.angle) * state.angularVelocity;
+}
+function frame(timestamp) {
+  if (disposed) return;
+  raf = requestAnimationFrame(frame);
+  const dt = lastFrame ? Math.min(0.05, (timestamp - lastFrame) / 1000) : 0;
+  lastFrame = timestamp;
+  if (running) simulationTime += dt;
+  renderState();
+  fpsFrames += 1;
+  if (!fpsStarted) fpsStarted = timestamp;
+  if (timestamp - fpsStarted >= 600) {
+    $("fps").textContent = "Render loop " + Math.round(fpsFrames * 1000 / (timestamp - fpsStarted)) + " FPS";
+    fpsFrames = 0; fpsStarted = timestamp;
+  }
+}
+async function initialize() {
+  try {
+    realism = new RealismEngine({
+      background: 0x071426,
+      cameraPosition: { x: 2.8, y: 1.8, z: 8.8 },
+      cameraTarget: { x: 0, y: 1.0, z: 0 },
+      pixelRatioLimit: 1.5
+    });
+    const status = await realism.init(host);
+    realism.addBody({ id: "support", shape: "box", width: 2.8, depth: .24, radius: .08, position: { x: 0, y: PIVOT_Y + .12, z: 0 }, color: 0x344d68, roughness: .46, metalness: .52 });
+    realism.addBody({ id: "pivot", shape: "sphere", radius: .095, position: { x: 0, y: PIVOT_Y, z: 0 }, color: 0xc5d5e4, roughness: .26, metalness: .74 });
+    bobRecord = realism.addBody({ id: "bob", shape: "sphere", radius: .21, position: { x: 0, y: PIVOT_Y - 1.2, z: 0 }, color: 0x9bdcf3, roughness: .16, metalness: .9, emissive: 0x12384b, emissiveIntensity: .12 });
+    if (bobRecord.mesh) {
+      bobRecord.mesh.material.metalness = .92;
+      bobRecord.mesh.material.roughness = .15;
+      bobRecord.mesh.material.envMapIntensity = 1.35;
+    }
+    if (realism.mode === "webgl2") {
+      const geometry = new THREE.CylinderGeometry(.014, .014, 1, 8, 1, true);
+      const material = new THREE.MeshStandardMaterial({ color: 0xb6c9dc, metalness: .48, roughness: .32 });
+      stringMesh = new THREE.Mesh(geometry, material);
+      stringMesh.castShadow = true;
+      realism.scene.add(stringMesh);
+      const floor = realism.addBody({ id: "floor", shape: "plane", width: 12, depth: 9, position: { x: 0, y: -.12, z: 0 }, color: 0x17283b, roughness: .74, metalness: .12 });
+    } else {
+      fallbackCanvas.style.display = "block";
+      resizeFallback();
+    }
+    $("render-mode").textContent = status.mode === "webgl2" ? "THREE.JS · WEBGL 2" : "2D CANVAS FALLBACK";
+    $("renderer-status").textContent = status.renderer || "Canvas 2D renderer";
+    $("physics-status").textContent = "Analytical SHM · θ(t) = θ₀ cos(√(g/L)t)";
+    renderState();
+    raf = requestAnimationFrame(frame);
+  } catch (error) {
+    $("physics-status").textContent = "Initialization error: " + (error.message || String(error));
+    $("render-mode").textContent = "RENDERER ERROR";
+  }
+}
+$("play").addEventListener("click", () => {
+  running = !running;
+  $("play").textContent = running ? "Pause" : "Play";
+  lastFrame = 0;
+});
+$("reset").addEventListener("click", () => {
+  simulationTime = 0;
+  renderState();
+});
+Object.values(controls).forEach(input => input.addEventListener("input", () => {
+  updateLabels(); simulationTime = 0; renderState();
+}));
+window.addEventListener("resize", () => { if (realism && realism.mode === "fallback") resizeFallback(); }, { passive: true });
+window.addEventListener("pagehide", () => {
+  disposed = true;
+  if (raf) cancelAnimationFrame(raf);
+  if (realism) realism.dispose();
+}, { once: true });
+updateLabels();
+initialize();
+</script>
+</body>
+</html>

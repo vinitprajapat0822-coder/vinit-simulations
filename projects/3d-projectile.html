@@ -227,12 +227,14 @@
     let dustTexture = null;
     let keyDirectionalLight = null;
     let groundGrid = null;
+    let blobShadow = null;
+    let lowEndDevice = false;
+    let frameCounter = 0;
     let fallbackScale = 58;
     let lastTrailSampleAt = 0;
-    let lastHudUpdateAt = 0;
     let lastEffectDrawAt = 0;
     const BALL_RADIUS = 0.42;
-    const MAX_TRAIL_POINTS = 48;
+    const MAX_TRAIL_POINTS = 50;
     const MAX_PARTICLES = 32;
 
     function updateRendererDiagnostics(status) {
@@ -323,7 +325,8 @@
 
       const mobile = window.matchMedia("(max-width: 700px)").matches ||
         (navigator.deviceMemory && navigator.deviceMemory <= 4);
-      realism.renderer.shadowMap.enabled = true;
+      lowEndDevice = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency < 4;
+      realism.renderer.shadowMap.enabled = !lowEndDevice;
       realism.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       realism.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75));
       realism.resize();
@@ -332,11 +335,11 @@
         if (object.isDirectionalLight && !keyDirectionalLight) keyDirectionalLight = object;
       });
       if (keyDirectionalLight) {
-        keyDirectionalLight.castShadow = true;
+        keyDirectionalLight.castShadow = !lowEndDevice;
         keyDirectionalLight.position.set(-8, 20, 12);
         keyDirectionalLight.target.position.set(0, 0, 0);
         realism.scene.add(keyDirectionalLight.target);
-        keyDirectionalLight.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024);
+        keyDirectionalLight.shadow.mapSize.set(512, 512);
         keyDirectionalLight.shadow.camera.near = 0.5;
         keyDirectionalLight.shadow.camera.far = 100;
         keyDirectionalLight.shadow.camera.left = -22;
@@ -345,7 +348,7 @@
         keyDirectionalLight.shadow.camera.bottom = -8;
         keyDirectionalLight.shadow.bias = -0.00015;
         keyDirectionalLight.shadow.normalBias = 0.025;
-        keyDirectionalLight.shadow.radius = mobile ? 2 : 3;
+        keyDirectionalLight.shadow.radius = mobile ? 1 : 1.5;
         keyDirectionalLight.shadow.camera.updateProjectionMatrix();
       }
 
@@ -358,8 +361,25 @@
         ground.mesh.material.metalness = 0.16;
       }
       if (ball && ball.mesh) {
-        ball.mesh.castShadow = true;
-        ball.mesh.receiveShadow = true;
+        ball.mesh.castShadow = !lowEndDevice;
+        ball.mesh.receiveShadow = !lowEndDevice;
+      }
+      if (ground && ground.mesh) ground.mesh.receiveShadow = !lowEndDevice;
+
+      if (lowEndDevice && ball) {
+        const blobGeometry = new THREE.CircleGeometry(0.56, 16);
+        const blobMaterial = new THREE.MeshBasicMaterial({
+          color: 0x020711,
+          transparent: true,
+          opacity: 0.28,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        blobShadow = new THREE.Mesh(blobGeometry, blobMaterial);
+        blobShadow.rotation.x = -Math.PI / 2;
+        blobShadow.position.set(ball.position.x, 0.008, ball.position.z);
+        blobShadow.renderOrder = 1;
+        realism.scene.add(blobShadow);
       }
 
       groundGrid = new THREE.GridHelper(80, 40, 0x4b7f9c, 0x24445e);
@@ -426,7 +446,7 @@
     }
 
     function createImpactParticles(position, impactSpeed) {
-      const count = Math.max(8, Math.min(16, Math.round(impactSpeed * 0.45)));
+      const count = Math.max(8, Math.min(20, Math.round(impactSpeed * 0.45)));
       for (let i = 0; i < count; i += 1) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.28;
         const spread = 0.45 + Math.random() * 1.1;
@@ -504,6 +524,13 @@
       if (!realism || !ballBody) return;
       const position = ballBody.translation();
       const blend = 1 - Math.exp(-Math.max(0, deltaTime) * 4.2);
+
+      if (blobShadow) {
+        const shadowScale = 1 / (1 + Math.max(0, position.y) * 0.28);
+        blobShadow.position.set(position.x, 0.008, position.z);
+        blobShadow.scale.set(shadowScale, shadowScale, 1);
+        blobShadow.material.opacity = 0.3 * shadowScale;
+      }
 
       if (realism.mode === "webgl2" && realism.camera) {
         const target = followCamera
@@ -660,11 +687,6 @@
       const kineticEnergy = 0.5 * mass * speed * speed;
       const height = Math.max(0, position.y);
 
-      // Keep the rendered body in sync every frame; throttle text layout to 20 Hz.
-      realism.updateFromPhysics([{ id: "ball", position, velocity }]);
-      const now = performance.now();
-      if (now - lastHudUpdateAt < 50) return;
-      lastHudUpdateAt = now;
       heightNode.textContent = height.toFixed(2) + " m";
       speedNode.textContent = speed.toFixed(2) + " m/s";
       timeNode.textContent = simulationTime.toFixed(2) + " s";
@@ -692,8 +714,12 @@
       }
 
       if (ballBody) {
-        updateReadouts();
-        sampleTrail(ballBody.translation(), timestamp);
+        const position = ballBody.translation();
+        const velocity = ballBody.linvel();
+        realism.updateFromPhysics([{ id: "ball", position, velocity }]);
+        sampleTrail(position, timestamp);
+        frameCounter += 1;
+        if (frameCounter % 3 === 0) updateReadouts();
       }
       updateVisualEffects(elapsed);
       updateCameraFollow(elapsed);

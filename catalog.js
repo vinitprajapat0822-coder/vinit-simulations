@@ -1,5 +1,5 @@
 /* Vinit Simulation Hub — Activity Catalog */
-/* cache-bust v18 - 100+ live labs */
+/* cache-bust v19 - 100+ live labs + 3D companion labs */
 const CATALOG = [
   // KINEMATICS (14)
   { id: "projectile", title: "Projectile Motion Lab", desc: "Trajectories, range, max height, flight time, target angles & minimum launch speed.", category: "kinematics", tags: "projectile trajectory launch angle gravity range", status: "live", url: "projects/projectile.html", icon: "🚀" },
@@ -11,6 +11,7 @@ const CATALOG = [
   { id: "uniform-accel", title: "Uniform Acceleration", desc: "SUVAT equations with real-time graphs, particle animation and instant results.", category: "kinematics", tags: "suvat equations acceleration", status: "live", url: "projects/uniform-accel.html", icon: "🏎️" },
   { id: "projectile-3d", title: "3D Projectile View", desc: "Simple 3D visualization of projectile path (lightweight).", category: "kinematics", tags: "3d projectile trajectory", status: "live", icon: "🌐" , url: "projects/projectile-3d.html" },
   { id: "motion-on-incline", title: "Motion on Incline", desc: "Acceleration, friction, time and forces on an inclined plane.", category: "kinematics", tags: "incline plane acceleration friction", status: "live", url: "projects/motion-on-incline.html", icon: "📐" },
+  { id: "motion-on-incline-3d", title: "3D Inclined Plane", desc: "Rapier3D block motion on a rough ramp with adjustable friction.", category: "kinematics", tags: "3d inclined plane ramp block friction rapier", status: "live", icon: "🧱", url: "projects/3d-incline.html" },
   { id: "circular-motion-intro", title: "Uniform Circular Motion", desc: "Centripetal acceleration, period and frequency visualizer.", category: "kinematics", tags: "circular motion centripetal", status: "live", icon: "🔄" , url: "projects/circular-motion-intro.html" },
   { id: "position-time", title: "Position-Time Graph Builder", desc: "Draw motion from graphs and interpret slopes.", category: "kinematics", tags: "position time graph slope", status: "live", icon: "📊" , url: "projects/position-time.html" },
   { id: "velocity-time", title: "Velocity-Time Graph Lab", desc: "Area under curve = displacement, interactive analysis.", category: "kinematics", tags: "velocity time area displacement", status: "live", icon: "📉" , url: "projects/velocity-time.html" },
@@ -41,6 +42,7 @@ const CATALOG = [
   // WAVES (selected core 20 for now)
   { id: "shm-basic", title: "Simple Harmonic Motion", desc: "Mass-spring and pendulum SHM with phase and energy.", category: "waves", tags: "shm simple harmonic motion spring", status: "live", icon: "〰️" , url: "projects/shm.html" },
   { id: "pendulum", title: "Simple Pendulum", desc: "Period, length and g measurement simulator.", category: "waves", tags: "pendulum period length gravity", status: "live", icon: "🕰️" , url: "projects/pendulum.html" },
+  { id: "pendulum-3d", title: "3D Simple Pendulum", desc: "Metallic bob, 3D string, live angular displacement and period.", category: "waves", tags: "3d pendulum metallic bob angle period oscillation", status: "live", icon: "🪀", url: "projects/3d-pendulum.html" },
   { id: "wave-on-string", title: "Wave on a String", desc: "Transverse wave speed, frequency and wavelength.", category: "waves", tags: "wave string transverse speed", status: "live", icon: "🎸" , url: "projects/wave-on-string.html" },
   { id: "superposition", title: "Wave Superposition", desc: "Constructive and destructive interference of waves.", category: "waves", tags: "superposition interference phase", status: "live", icon: "🌊" , url: "projects/superposition.html" },
   { id: "standing-waves", title: "Standing Waves", desc: "Nodes, antinodes and harmonics on string & pipe.", category: "waves", tags: "standing wave nodes harmonics", status: "live", icon: "🎻" , url: "projects/standing-waves.html" },
