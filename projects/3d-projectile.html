@@ -285,6 +285,10 @@
 
     function startOrResume() {
       if (!ballBody) return;
+      if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioContext = new AudioContextClass();
+      }
       if (audioContext && audioContext.state === "suspended") audioContext.resume().catch(() => {});
       running = true;
       lastFrameAt = 0;
