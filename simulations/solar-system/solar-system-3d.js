@@ -256,7 +256,8 @@ function createWorker() {
     if (message.type === "ready") {
       workerStatus.textContent = "RAPIER3D READY · " + message.planets.length + " BODIES";
       workerStatus.dataset.state = "ready";
-      setStatus("Physics engine online", "ready");
+      if (renderer) setStatus("Rapier physics online", "ready");
+      else setStatus("Rapier physics online · WebGL rendering unavailable", "warning");
       return;
     }
 
@@ -424,14 +425,29 @@ function dispose() {
   renderer = null;
 }
 
+/* Start the UI controls, WebGL renderer and physics worker independently.
+ * A browser without WebGL can still initialize and test the Rapier worker. */
+try {
+  bindControls();
+} catch (error) {
+  console.error("[VSH Solar System] Control binding failed:", error);
+}
+
 try {
   initializeScene();
-  bindControls();
-  createWorker();
-  setStatus("Loading Rapier3D physics engine…", "loading");
 } catch (error) {
-  console.error("[VSH Solar System] Initialization failed:", error);
-  setStatus("3D initialization failed: " + error.message, "error");
+  console.error("[VSH Solar System] 3D renderer initialization failed:", error);
+  setStatus("3D renderer unavailable: " + error.message, "error");
+}
+
+try {
+  createWorker();
+  if (renderer) setStatus("Loading Rapier3D physics engine…", "loading");
+} catch (error) {
+  console.error("[VSH Solar System] Physics worker startup failed:", error);
+  workerStatus.textContent = "PHYSICS WORKER FAILED";
+  workerStatus.dataset.state = "error";
+  setStatus("Physics worker startup failed: " + error.message, "error");
 }
 
 window.addEventListener("pagehide", dispose, { once: true });
