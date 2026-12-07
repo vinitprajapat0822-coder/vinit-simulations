@@ -514,9 +514,9 @@
           : new THREE.Vector3(10, 8, 16);
         realism.camera.position.lerp(desiredPosition, blend);
         realism.camera.lookAt(target);
-        if (groundGrid && followCamera) {
-          groundGrid.position.x = position.x;
-          groundGrid.position.z = position.z;
+        if (groundGrid) {
+          groundGrid.position.x = followCamera ? position.x : 0;
+          groundGrid.position.z = followCamera ? position.z : 0;
         }
         if (keyDirectionalLight) {
           keyDirectionalLight.position.set(position.x - 8, position.y + 20, position.z + 12);
