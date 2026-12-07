@@ -231,9 +231,10 @@
     let lowEndDevice = false;
     let renderPixelRatioCap = 1.5;
     let frameCounter = 0;
+    let fallbackFrameCount = 0;
+    let fallbackFrameWindow = 0;
     let fallbackScale = 58;
     let lastTrailSampleAt = 0;
-    let lastEffectDrawAt = 0;
     const BALL_RADIUS = 0.42;
     const MAX_TRAIL_POINTS = 50;
     const MAX_PARTICLES = 20;
@@ -565,10 +566,8 @@
       }
     }
 
-    function drawFallbackEffects(timestamp) {
+    function drawFallbackEffects() {
       if (!effectCanvas || !effectContext || !realism || realism.mode !== "fallback") return;
-      if (timestamp - lastEffectDrawAt < 1000 / 30) return;
-      lastEffectDrawAt = timestamp;
       resizeEffectCanvas();
       const context = effectContext;
       const width = realism.host.clientWidth;
@@ -576,28 +575,60 @@
       const scale = fallbackScale;
       const centerX = width * 0.5;
       const groundY = height * 0.82;
-      const screenPoint = (point) => ({
+      const screenPoint = point => ({
         x: centerX + point.x * scale,
         y: groundY - point.y * scale
       });
 
+      // One canvas owns the complete fallback frame; the engine's duplicate
+      // background/particle frame loop is stopped after initialization.
       context.clearRect(0, 0, width, height);
-      if (ballBody) {
-        const ballPosition = ballBody.translation();
-        const shadowPoint = screenPoint({ x: ballPosition.x, y: 0, z: ballPosition.z });
-        const heightFade = 1 / (1 + Math.max(0, ballPosition.y) * 0.28);
-        const shadowRadius = Math.max(7, 22 * heightFade);
-        const shadowGradient = context.createRadialGradient(
-          shadowPoint.x, shadowPoint.y + 2, 1,
-          shadowPoint.x, shadowPoint.y + 2, shadowRadius
-        );
-        shadowGradient.addColorStop(0, "rgba(0,4,12," + (0.34 * heightFade).toFixed(3) + ")");
-        shadowGradient.addColorStop(1, "rgba(0,4,12,0)");
-        context.fillStyle = shadowGradient;
+      const background = context.createLinearGradient(0, 0, 0, height);
+      background.addColorStop(0, "#09182b");
+      background.addColorStop(1, "#030914");
+      context.fillStyle = background;
+      context.fillRect(0, 0, width, height);
+
+      context.strokeStyle = "rgba(100,153,195,.12)";
+      context.lineWidth = 1;
+      for (let i = 1; i <= 12; i += 1) {
+        const x = (width * i) / 13;
         context.beginPath();
-        context.ellipse(shadowPoint.x, shadowPoint.y + 2, shadowRadius, shadowRadius * 0.3, 0, 0, Math.PI * 2);
-        context.fill();
+        context.moveTo(x, groundY);
+        context.lineTo(x, height);
+        context.stroke();
       }
+      for (let i = 1; i <= 4; i += 1) {
+        const y = groundY + ((height - groundY) * i) / 5;
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(width, y);
+        context.stroke();
+      }
+      context.fillStyle = "rgba(22,47,72,.72)";
+      context.fillRect(0, groundY, width, Math.max(0, height - groundY));
+      context.strokeStyle = "rgba(150,207,243,.72)";
+      context.beginPath();
+      context.moveTo(0, groundY);
+      context.lineTo(width, groundY);
+      context.stroke();
+
+      const ballPosition = ballBody ? ballBody.translation() : { x: -6.4, y: 0.42, z: 0 };
+      const ballPoint = screenPoint(ballPosition);
+      const shadowPoint = screenPoint({ x: ballPosition.x, y: 0, z: ballPosition.z });
+      const heightFade = 1 / (1 + Math.max(0, ballPosition.y) * 0.28);
+      const shadowRadius = Math.max(7, 22 * heightFade);
+      const shadowGradient = context.createRadialGradient(
+        shadowPoint.x, shadowPoint.y + 2, 1,
+        shadowPoint.x, shadowPoint.y + 2, shadowRadius
+      );
+      shadowGradient.addColorStop(0, "rgba(0,4,12," + (0.34 * heightFade).toFixed(3) + ")");
+      shadowGradient.addColorStop(1, "rgba(0,4,12,0)");
+      context.fillStyle = shadowGradient;
+      context.beginPath();
+      context.ellipse(shadowPoint.x, shadowPoint.y + 2, shadowRadius, shadowRadius * 0.3, 0, 0, Math.PI * 2);
+      context.fill();
+
       if (trailPoints.length > 1) {
         context.lineCap = "round";
         context.lineJoin = "round";
@@ -610,13 +641,14 @@
           context.lineTo(b.x, b.y);
           context.strokeStyle = "rgba(117,225,255," + alpha.toFixed(3) + ")";
           context.lineWidth = 1.4 + 1.8 * (i / (trailPoints.length - 1));
-          context.shadowColor = "rgba(83,205,255,.55)";
-          context.shadowBlur = 8;
+          context.shadowColor = "rgba(83,205,255,.28)";
+          context.shadowBlur = 3;
           context.stroke();
         }
       }
       context.shadowBlur = 0;
-      particleRecords.forEach((particle) => {
+
+      particleRecords.forEach(particle => {
         const point = screenPoint(particle.position);
         const alpha = Math.max(0, particle.life / particle.maxLife) * 0.62;
         const radius = Math.max(1.3, particle.size * scale * 0.52);
@@ -625,6 +657,23 @@
         context.arc(point.x, point.y, radius, 0, Math.PI * 2);
         context.fill();
       });
+
+      const radius = Math.max(3, BALL_RADIUS * scale);
+      const ballGradient = context.createRadialGradient(
+        ballPoint.x - radius * 0.34, ballPoint.y - radius * 0.38, radius * 0.08,
+        ballPoint.x, ballPoint.y, radius
+      );
+      ballGradient.addColorStop(0, "#f0fcff");
+      ballGradient.addColorStop(0.22, "#9beaff");
+      ballGradient.addColorStop(0.66, "#2799ca");
+      ballGradient.addColorStop(1, "#0c4163");
+      context.fillStyle = ballGradient;
+      context.beginPath();
+      context.arc(ballPoint.x, ballPoint.y, radius, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = "rgba(210,247,255,.6)";
+      context.lineWidth = 1;
+      context.stroke();
     }
 
     function clearVisualEffects() {
@@ -741,7 +790,17 @@
       }
       updateVisualEffects(elapsed);
       updateCameraFollow(elapsed);
-      drawFallbackEffects(timestamp);
+      drawFallbackEffects();
+      if (realism && realism.mode === "fallback") {
+        fallbackFrameCount += 1;
+        if (!fallbackFrameWindow) fallbackFrameWindow = timestamp;
+        const fpsElapsed = timestamp - fallbackFrameWindow;
+        if (fpsElapsed >= 500) {
+          fpsLabel.textContent = "FPS " + Math.round(fallbackFrameCount * 1000 / fpsElapsed);
+          fallbackFrameCount = 0;
+          fallbackFrameWindow = timestamp;
+        }
+      }
     }
 
     function startOrResume() {
@@ -843,6 +902,11 @@
 
         initializeThreeEnhancements();
         initializeEffectCanvas();
+        if (visualStatus.mode === "fallback") {
+          if (realism.raf) cancelAnimationFrame(realism.raf);
+          realism.raf = 0;
+          if (realism.fallbackCanvas) realism.fallbackCanvas.style.display = "none";
+        }
         realism.updateFromPhysics([{ id: "ball", position: ballBody.translation(), velocity: ballBody.linvel() }]);
         updateRendererDiagnostics(visualStatus);
 
