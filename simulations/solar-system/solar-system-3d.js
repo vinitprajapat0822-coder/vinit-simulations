@@ -3,12 +3,12 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const AU_TO_SCENE = 14;
 const PLANETS = [
-  { id: "mercury", name: "Mercury", color: 0xa8a39d, radius: 0.72, inclination: 7.005, spin: 0.22 },
-  { id: "venus", name: "Venus", color: 0xd8b17b, radius: 1.12, inclination: 3.3946, spin: 0.12 },
-  { id: "earth", name: "Earth", color: 0x347fca, radius: 1.2, inclination: 0, spin: 1.0 },
-  { id: "mars", name: "Mars", color: 0xc86f52, radius: 0.9, inclination: 1.85, spin: 0.97 },
-  { id: "jupiter", name: "Jupiter", color: 0xd5b08b, radius: 4.0, inclination: 1.303, spin: 2.4 },
-  { id: "saturn", name: "Saturn", color: 0xd4c49b, radius: 3.3, inclination: 2.485, spin: 2.1 }
+  { id: "mercury", name: "Mercury", color: 0xa8a39d, radius: 0.72, orbitAU: 0.3871, inclination: 7.005, spin: 0.22 },
+  { id: "venus", name: "Venus", color: 0xd8b17b, radius: 1.12, orbitAU: 0.7233, inclination: 3.3946, spin: 0.12 },
+  { id: "earth", name: "Earth", color: 0x347fca, radius: 1.2, orbitAU: 1.0, inclination: 0, spin: 1.0 },
+  { id: "mars", name: "Mars", color: 0xc86f52, radius: 0.9, orbitAU: 1.5237, inclination: 1.85, spin: 0.97 },
+  { id: "jupiter", name: "Jupiter", color: 0xd5b08b, radius: 4.0, orbitAU: 5.2028, inclination: 1.303, spin: 2.4 },
+  { id: "saturn", name: "Saturn", color: 0xd4c49b, radius: 3.3, orbitAU: 9.5388, inclination: 2.485, spin: 2.1 }
 ];
 
 const canvasHost = document.getElementById("scene-root");
@@ -30,6 +30,14 @@ let controls;
 let animationFrame = 0;
 let resizeObserver = null;
 let worker = null;
+let fallbackCanvas = null;
+let fallbackContext = null;
+let fallbackWidth = 0;
+let fallbackHeight = 0;
+let fallbackStars = [];
+let webglCanvas = null;
+let renderMode = "initializing";
+let usingWindowResize = false;
 let isPaused = false;
 let disposed = false;
 let lastState = null;
@@ -242,6 +250,8 @@ function applyPhysicsState(message) {
   velocityNode.textContent = Number.isFinite(message.earthVelocityKmS)
     ? message.earthVelocityKmS.toFixed(2) + " km/s"
     : "—";
+
+  if (fallbackCanvas) drawFallback(message);
 }
 
 function createWorker() {
@@ -256,8 +266,9 @@ function createWorker() {
     if (message.type === "ready") {
       workerStatus.textContent = "RAPIER3D READY · " + message.planets.length + " BODIES";
       workerStatus.dataset.state = "ready";
-      if (renderer) setStatus("Rapier physics online", "ready");
-      else setStatus("Rapier physics online · WebGL rendering unavailable", "warning");
+      if (renderMode === "webgl") setStatus("Rapier physics online", "ready");
+      else if (renderMode === "2d") setStatus("Rapier physics online · 2D Canvas fallback", "warning");
+      else setStatus("Rapier physics online · renderer unavailable", "warning");
       return;
     }
 
@@ -294,16 +305,40 @@ function createWorker() {
 }
 
 function resizeRenderer() {
-  if (!renderer || !camera || !canvasHost) return;
+  if (!canvasHost) return;
   const width = Math.max(1, canvasHost.clientWidth);
   const height = Math.max(1, canvasHost.clientHeight);
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+
+  if (renderer && camera) {
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  if (fallbackCanvas && fallbackContext) {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    fallbackWidth = width;
+    fallbackHeight = height;
+    fallbackCanvas.width = Math.max(1, Math.round(width * ratio));
+    fallbackCanvas.height = Math.max(1, Math.round(height * ratio));
+    fallbackContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    drawFallback(lastState);
+  }
+}
+
+function watchCanvasHost() {
+  if (!canvasHost || resizeObserver || usingWindowResize) return;
+  if (typeof ResizeObserver === "function") {
+    resizeObserver = new ResizeObserver(resizeRenderer);
+    resizeObserver.observe(canvasHost);
+  } else {
+    usingWindowResize = true;
+    window.addEventListener("resize", resizeRenderer, { passive: true });
+  }
 }
 
 function animate() {
-  if (disposed) return;
+  if (disposed || !renderer || !controls || !scene || !camera) return;
   animationFrame = requestAnimationFrame(animate);
 
   const delta = Math.min(clock.getDelta(), 0.05);
@@ -316,8 +351,295 @@ function animate() {
 
 const clock = new THREE.Clock();
 
+function detectWebGLSupport() {
+  const canvas = document.createElement("canvas");
+  const attributes = { alpha: false, antialias: true, powerPreference: "high-performance" };
+
+  try {
+    const context = canvas.getContext("webgl2", attributes);
+    if (context) return { canvas: canvas, context: context, version: 2 };
+  } catch (error) {
+    console.warn("[VSH Solar System] WebGL 2 probe failed:", error);
+  }
+
+  try {
+    const context = canvas.getContext("webgl", attributes) ||
+      canvas.getContext("experimental-webgl", attributes);
+    if (context) return { canvas: canvas, context: context, version: 1 };
+  } catch (error) {
+    console.warn("[VSH Solar System] WebGL 1 probe failed:", error);
+  }
+
+  return { canvas: null, context: null, version: 0 };
+}
+
+function drawFallback(message) {
+  if (!fallbackContext || !fallbackWidth || !fallbackHeight) return;
+
+  const context = fallbackContext;
+  const width = fallbackWidth;
+  const height = fallbackHeight;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const maxOrbit = Math.max.apply(null, PLANETS.map(function (planet) { return planet.orbitAU; }));
+  const scale = Math.max(2, Math.min(width, height) * 0.45 / maxOrbit);
+
+  const background = context.createRadialGradient(
+    centerX, centerY, 12, centerX, centerY, Math.max(width, height) * 0.72
+  );
+  background.addColorStop(0, "#0c1a34");
+  background.addColorStop(0.58, "#071022");
+  background.addColorStop(1, "#020611");
+  context.fillStyle = background;
+  context.fillRect(0, 0, width, height);
+
+  context.save();
+  fallbackStars.forEach(function (star) {
+    context.globalAlpha = star.alpha;
+    context.fillStyle = "#d5eaff";
+    context.beginPath();
+    context.arc(star.x * width, star.y * height, star.radius, 0, Math.PI * 2);
+    context.fill();
+  });
+  context.restore();
+
+  const showOrbits = !orbitToggle || orbitToggle.checked;
+  if (showOrbits) {
+    context.save();
+    context.setLineDash([3, 6]);
+    context.lineWidth = 1;
+    PLANETS.forEach(function (planet, index) {
+      const orbitRadius = planet.orbitAU * scale;
+      const inclination = planet.inclination * Math.PI / 180;
+      context.strokeStyle = index % 2 === 0 ? "rgba(125,190,238,.34)" : "rgba(154,177,216,.22)";
+      context.beginPath();
+      context.ellipse(
+        centerX, centerY, orbitRadius,
+        Math.max(2, orbitRadius * Math.max(0.35, Math.cos(inclination))),
+        0, 0, Math.PI * 2
+      );
+      context.stroke();
+    });
+    context.restore();
+  }
+
+  const sunRadius = Math.max(8, Math.min(14, Math.min(width, height) * 0.022));
+  const sunGlow = context.createRadialGradient(centerX, centerY, sunRadius * 0.25, centerX, centerY, sunRadius * 4.4);
+  sunGlow.addColorStop(0, "rgba(255,228,164,.72)");
+  sunGlow.addColorStop(0.28, "rgba(255,176,83,.3)");
+  sunGlow.addColorStop(1, "rgba(255,133,54,0)");
+  context.fillStyle = sunGlow;
+  context.beginPath();
+  context.arc(centerX, centerY, sunRadius * 4.4, 0, Math.PI * 2);
+  context.fill();
+
+  const sun = context.createRadialGradient(
+    centerX - sunRadius * 0.35, centerY - sunRadius * 0.4, 1,
+    centerX, centerY, sunRadius
+  );
+  sun.addColorStop(0, "#fff8d6");
+  sun.addColorStop(0.42, "#ffd17a");
+  sun.addColorStop(1, "#e87926");
+  context.fillStyle = sun;
+  context.beginPath();
+  context.arc(centerX, centerY, sunRadius, 0, Math.PI * 2);
+  context.fill();
+
+  const positions = message && message.positions ? message.positions : null;
+  PLANETS.forEach(function (planet, index) {
+    const offset = index * 3;
+    const fallbackAngle = index * 0.86;
+    const rawX = positions ? Number(positions[offset]) : NaN;
+    const rawZ = positions ? Number(positions[offset + 2]) : NaN;
+    const xAU = Number.isFinite(rawX) ? rawX : planet.orbitAU * Math.cos(fallbackAngle);
+    const zAU = Number.isFinite(rawZ) ? rawZ : planet.orbitAU * Math.sin(fallbackAngle);
+    const x = centerX + xAU * scale;
+    const y = centerY + zAU * scale;
+    const radius = Math.max(3, Math.min(7.5, 2.7 + Math.log2(planet.radius + 1) * 1.4));
+
+    context.save();
+    context.shadowColor = "#" + planet.color.toString(16).padStart(6, "0");
+    context.shadowBlur = 11;
+    context.fillStyle = context.shadowColor;
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+
+    if (planet.id === "saturn") {
+      context.save();
+      context.strokeStyle = "rgba(224,204,158,.82)";
+      context.lineWidth = 2;
+      context.beginPath();
+      context.ellipse(x, y, radius * 1.9, radius * 0.62, -0.18, 0, Math.PI * 2);
+      context.stroke();
+      context.restore();
+    }
+
+    if (width >= 430) {
+      context.save();
+      context.font = "10px Inter,system-ui,sans-serif";
+      context.textAlign = "left";
+      context.textBaseline = "middle";
+      context.fillStyle = "rgba(220,237,255,.88)";
+      context.fillText(planet.name, x + radius + 4, y - radius - 2);
+      context.restore();
+    }
+  });
+
+  context.save();
+  context.textAlign = "center";
+  context.textBaseline = "bottom";
+  context.font = "600 9px ui-monospace,monospace";
+  context.fillStyle = "rgba(156,193,228,.7)";
+  context.fillText("RAPIER PHYSICS · 2D CANVAS FALLBACK", centerX, height - 14);
+  context.restore();
+}
+
+function activateCanvasFallback(reason) {
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+
+  if (controls) controls.dispose();
+  controls = null;
+  if (renderer) {
+    try {
+      renderer.renderLists.dispose();
+      renderer.dispose();
+    } catch (error) {
+      console.warn("[VSH Solar System] Renderer cleanup:", error);
+    }
+    if (renderer.domElement && renderer.domElement.parentNode) {
+      renderer.domElement.parentNode.removeChild(renderer.domElement);
+    }
+  }
+  renderer = null;
+  scene = null;
+  camera = null;
+  planetMeshes.clear();
+  planetLabels.clear();
+  orbitLines.length = 0;
+  spinMaterials.length = 0;
+
+  if (fallbackCanvas && fallbackCanvas.parentNode) {
+    fallbackCanvas.parentNode.removeChild(fallbackCanvas);
+  }
+  fallbackCanvas = document.createElement("canvas");
+  fallbackCanvas.id = "solar-system-fallback-canvas";
+  fallbackCanvas.setAttribute("role", "img");
+  fallbackCanvas.setAttribute("aria-label", "Two-dimensional solar system fallback showing planets moving on orbital ellipses");
+  fallbackCanvas.style.display = "block";
+  fallbackCanvas.style.width = "100%";
+  fallbackCanvas.style.height = "100%";
+  fallbackCanvas.style.position = "absolute";
+  fallbackCanvas.style.inset = "0";
+  fallbackCanvas.style.zIndex = "1";
+  canvasHost.appendChild(fallbackCanvas);
+
+  fallbackContext = fallbackCanvas.getContext("2d", { alpha: false });
+  if (!fallbackContext) {
+    renderMode = "unavailable";
+    setStatus("2D Canvas fallback is unavailable", "error");
+    return;
+  }
+
+  renderMode = "2d";
+  fallbackStars = Array.from({ length: 150 }, function () {
+    return {
+      x: Math.random(),
+      y: Math.random(),
+      radius: 0.35 + Math.random() * 0.9,
+      alpha: 0.18 + Math.random() * 0.5
+    };
+  });
+
+  watchCanvasHost();
+  resizeRenderer();
+  setStatus("2D Canvas fallback · " + reason, "warning");
+}
+
 function initializeScene() {
-  scene = new THREE.Scene();
+  const support = detectWebGLSupport();
+  if (!support.context) {
+    activateCanvasFallback("WebGL 2 and WebGL 1 are unavailable");
+    return;
+  }
+
+  webglCanvas = support.canvas;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: webglCanvas,
+      context: support.context,
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance"
+    });
+  } catch (error) {
+    const reason = support.version === 1
+      ? "WebGL 1 detected; this Three.js build requires WebGL 2"
+      : "WebGL renderer initialization failed";
+    console.warn("[VSH Solar System] Switching to 2D fallback:", error);
+    activateCanvasFallback(reason);
+    return;
+  }
+
+  webglCanvas.id = "solar-system-canvas";
+  webglCanvas.setAttribute("aria-label", "Interactive 3D solar system");
+  canvasHost.appendChild(renderer.domElement);
+  renderMode = "webgl";
+
+  try {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020611);
+    scene.fog = new THREE.FogExp2(0x020611, 0.00032);
+
+    camera = new THREE.PerspectiveCamera(48, 1, 0.1, 1600);
+    camera.position.set(0, 88, 205);
+
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.minDistance = 18;
+    controls.maxDistance = 560;
+    controls.target.set(0, 0, 0);
+    controls.update();
+
+    scene.add(new THREE.AmbientLight(0x9db8db, 0.32));
+    createStarfield();
+    createSun();
+
+    PLANETS.forEach(function (planet) {
+      makeOrbitLine(planet);
+      createPlanet(planet);
+    });
+
+    watchCanvasHost();
+    resizeRenderer();
+
+    renderer.domElement.addEventListener("webglcontextlost", function (event) {
+      event.preventDefault();
+      activateCanvasFallback("WebGL context was lost");
+    });
+
+    renderer.domElement.addEventListener("webglcontextrestored", function () {
+      if (renderMode === "webgl") setStatus("WebGL context restored", "ready");
+    });
+
+    animate();
+  } catch (error) {
+    console.error("[VSH Solar System] 3D scene setup failed; using 2D fallback:", error);
+    activateCanvasFallback("3D scene setup failed");
+  }
+}
+
+
   scene.background = new THREE.Color(0x020611);
   scene.fog = new THREE.FogExp2(0x020611, 0.00032);
 
@@ -387,6 +709,7 @@ function bindControls() {
     orbitLines.forEach(function (line) {
       line.visible = orbitToggle.checked;
     });
+    if (fallbackCanvas) drawFallback(lastState);
   });
 
   pauseButton.addEventListener("click", function () {
@@ -407,13 +730,16 @@ function dispose() {
   disposed = true;
   if (animationFrame) cancelAnimationFrame(animationFrame);
   if (resizeObserver) resizeObserver.disconnect();
-  window.removeEventListener("resize", resizeRenderer);
+  if (usingWindowResize) window.removeEventListener("resize", resizeRenderer);
   if (worker) {
     worker.postMessage({ type: "dispose" });
     worker.terminate();
     worker = null;
   }
   if (controls) controls.dispose();
+  if (fallbackCanvas && fallbackCanvas.parentNode) fallbackCanvas.parentNode.removeChild(fallbackCanvas);
+  fallbackCanvas = null;
+  fallbackContext = null;
   if (renderer) {
     renderer.renderLists.dispose();
     renderer.dispose();
