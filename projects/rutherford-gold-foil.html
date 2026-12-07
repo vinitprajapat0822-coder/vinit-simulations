@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en" data-subject="chemistry">
+<head>
+<!-- STATIC_LAB_SEO_START -->
+<title>Rutherford Gold Foil Experiment | Vinit Simulation Hub</title>
+<meta name="description" content="Explore Rutherford alpha-particle scattering in an interactive 3D experiment. Adjust gold foil thickness, count scattering events and compare observations with theory.">
+<meta property="og:title" content="Rutherford Gold Foil Experiment | Vinit Simulation Hub">
+<meta property="og:description" content="Explore Rutherford alpha-particle scattering in an interactive 3D experiment.">
+<meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
+<meta property="og:image:alt" content="Rutherford Gold Foil Experiment | Vinit Simulation Hub">
+<meta name="twitter:card" content="summary_large_image">
+<!-- STATIC_LAB_SEO_END -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="Interactive Rutherford gold foil scattering experiment.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b16;--surface:#101629;--surface2:#151e34;--text:#f2f5ff;--muted:#9ba8c5;--cyan:#62e7ff;--purple:#a78bfa;--green:#7cf0bd;--amber:#fbbf24;--pink:#fb7185;--line:rgba(163,184,230,.17);--mono:"DM Mono",ui-monospace,monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}
+body{min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,rgba(98,231,255,.10),transparent 45%),var(--bg)}
+button,input{font:inherit}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1500px,calc(100% - 28px));margin:0 auto;padding:14px 0 36px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(98,231,255,.34);border-radius:12px;color:var(--cyan);background:linear-gradient(145deg,rgba(98,231,255,.16),rgba(167,139,250,.16));font-size:19px}
+.brand strong{display:block;font-size:11px;letter-spacing:.12em}
+.brand small{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:.13em}
+.back{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:rgba(16,22,41,.8);font-size:11px;font-weight:750}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 16px}
+.eyebrow{color:var(--cyan);font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+h1{margin:7px 0 5px;font-size:clamp(25px,4vw,38px);letter-spacing:-.045em;line-height:1.1}
+.sub{max-width:800px;margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.lab-badge{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(124,240,189,.24);border-radius:10px;color:var(--green);background:rgba(124,240,189,.055);font:9px var(--mono);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.card{min-width:0;border:1px solid var(--line);border-radius:17px;background:rgba(16,22,41,.88);box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.card-head h2{margin:0;font-size:12px;font-weight:800;letter-spacing:.035em}
+.card-head small{color:var(--muted);font:9px var(--mono)}
+.stage{position:relative;height:clamp(420px,62vh,710px);min-height:360px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#142642 0,#091528 58%,#060b15 100%)}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#fallback-canvas{z-index:1;touch-action:none}
+.webgl-canvas{z-index:2}
+.scene-top{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:6px 8px;border:1px solid rgba(157,190,226,.2);border-radius:999px;background:rgba(4,12,25,.75);color:#bed2e8;font:8px var(--mono);backdrop-filter:blur(10px)}
+.pill.good{color:var(--green);border-color:rgba(124,240,189,.25)}
+.pill.warn{color:var(--amber);border-color:rgba(251,191,36,.28)}
+.scene-note{max-width:175px;padding:7px 9px;border:1px solid rgba(157,190,226,.16);border-radius:10px;background:rgba(4,12,25,.68);color:var(--muted);font-size:9px;line-height:1.45;text-align:right;backdrop-filter:blur(10px)}
+.scene-legend{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:7px;pointer-events:none}
+.legend-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(157,190,226,.15);border-radius:9px;background:rgba(4,12,25,.72);color:#c3d0df;font-size:8px}
+.legend-dot{width:7px;height:7px;border-radius:50%;background:var(--dot);box-shadow:0 0 9px var(--dot)}
+.stage-caption{padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.5}
+.side{display:grid;gap:12px}
+.panel-body{padding:14px}
+.control{margin-bottom:16px}
+.control:last-child{margin-bottom:0}
+.control-label{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:7px;color:#c5d1e4;font-size:10px;font-weight:750}
+.control-label output{color:var(--cyan);font:11px var(--mono);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:34px;margin:0;accent-color:var(--cyan);cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(98,231,255,.45),rgba(163,184,230,.2))}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;border:2px solid #07111e;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(98,231,255,.14);-webkit-appearance:none}
+.range-scale{display:flex;justify-content:space-between;color:#71829e;font:8px var(--mono)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btn{min-height:42px;padding:9px 11px;border:1px solid rgba(163,184,230,.2);border-radius:11px;background:#151f35;color:var(--text);font-size:10px;font-weight:800;cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.btn:hover{border-color:rgba(98,231,255,.48)}
+.btn:active{transform:scale(.975)}
+.btn.primary{border-color:transparent;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#07111b}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{min-height:34px;margin-top:12px;padding:9px 10px;border:1px solid rgba(98,231,255,.16);border-radius:10px;background:rgba(98,231,255,.045);color:#bcefff;font:9px/1.5 var(--mono)}
+.mini-note{margin:12px 0 0;color:#8192ad;font-size:9px;line-height:1.55}
+.telemetry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.metric{padding:10px;border:1px solid rgba(163,184,230,.12);border-radius:11px;background:rgba(4,12,25,.44)}
+.metric span{display:block;color:var(--muted);font-size:8px;letter-spacing:.05em;text-transform:uppercase}
+.metric strong{display:block;margin-top:5px;color:#edf6ff;font:500 15px var(--mono);font-variant-numeric:tabular-nums}
+.bin-list{display:grid;gap:7px}
+.bin{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 10px;border:1px solid rgba(163,184,230,.12);border-radius:10px;background:rgba(4,12,25,.4)}
+.bin-dot{width:8px;height:8px;border-radius:50%;background:var(--bin)}
+.bin-name{min-width:0;color:#cbd8e9;font-size:9px;line-height:1.3}
+.bin-name small{display:block;margin-top:2px;color:#71829e;font:8px var(--mono)}
+.bin-count{color:var(--bin);font:700 12px var(--mono);font-variant-numeric:tabular-nums}
+.bin-pct{min-width:46px;color:var(--muted);font:8px var(--mono);text-align:right}
+.total-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px 11px;border:1px solid rgba(98,231,255,.2);border-radius:11px;background:rgba(98,231,255,.055)}
+.total-row span{color:var(--muted);font-size:9px}
+.total-row strong{color:var(--cyan);font:600 18px var(--mono)}
+.analysis{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:14px;margin-top:14px}
+.chart-wrap{padding:12px 14px}
+.chart-wrap canvas{display:block;width:100%;height:230px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 5px;color:var(--muted);font-size:9px}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.chart-key{width:8px;height:8px;border-radius:2px;background:var(--key)}
+.model-cards{display:grid;gap:9px;padding:12px}
+.model-card{padding:12px;border:1px solid rgba(163,184,230,.13);border-radius:12px;background:rgba(4,12,25,.42)}
+.model-card h3{margin:0 0 5px;font-size:10px}
+.model-card p{margin:0;color:var(--muted);font-size:9px;line-height:1.55}
+.model-card.active{border-color:rgba(98,231,255,.3);background:rgba(98,231,255,.045)}
+.model-card.active h3{color:var(--cyan)}
+.model-tag{display:inline-block;margin-top:7px;color:var(--green);font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.explain{margin-top:14px}
+.explain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:13px}
+.explain-item{padding:12px;border:1px solid rgba(163,184,230,.12);border-radius:11px;background:rgba(4,12,25,.35)}
+.explain-item b{display:block;margin-bottom:5px;color:#e8f3ff;font-size:10px}
+.explain-item p{margin:0;color:var(--muted);font-size:9px;line-height:1.55}
+.formula{margin:0 13px 13px;padding:11px 13px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(98,231,255,.045);color:#cceeff;font:11px/1.8 var(--mono);overflow-wrap:anywhere}
+.quiz-body{padding:13px}
+.quiz-question{margin:0 0 10px;font-size:10px;font-weight:750}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.quiz-option{min-height:38px;padding:7px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:#cbd7e8;font-size:9px;cursor:pointer}
+.quiz-option:disabled{opacity:.65;cursor:default}
+.quiz-feedback{min-height:20px;margin-top:8px;color:var(--muted);font-size:9px;line-height:1.5}
+@media(max-width:1040px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .controls-card{grid-row:span 2}.analysis{grid-template-columns:1fr 280px}}
+@media(max-width:700px){.shell{width:calc(100% - 18px);padding-top:9px}.topbar{margin-bottom:15px}.heading{display:block}.lab-badge{display:inline-block;margin-top:10px}.stage{height:52vh;min-height:320px;max-height:510px}.side{grid-template-columns:1fr}.analysis{grid-template-columns:1fr}.explain-grid{grid-template-columns:1fr}.chart-wrap canvas{height:215px}}
+@media(max-width:380px){.brand strong{font-size:9px}.back{font-size:9px;padding:0 9px}.scene-note{max-width:125px;font-size:8px}.bin{gap:6px;padding:8px}.bin-pct{min-width:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Vinit Simulation Hub home">
+      <span class="brand-mark" aria-hidden="true">⚛</span>
+      <span><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · ATOMIC STRUCTURE</small></span>
+    </a>
+    <a class="back" href="/">← Back to Hub</a>
+  </header>
+
+  <section class="heading">
+    <div>
+      <span class="eyebrow">VSH / MODERN PHYSICS / NUCLEAR MODEL</span>
+      <h1>Rutherford Gold Foil Experiment</h1>
+      <p class="sub">Fire alpha particles at a thin gold foil, observe the scattering pattern on a zinc sulfide screen, and compare your measured detections with the Rutherford prediction.</p>
+    </div>
+    <span class="lab-badge">INTERACTIVE EXPERIMENT · 3D / 2D</span>
+  </section>
+
+  <section class="layout" aria-label="Rutherford experiment">
+    <section class="card">
+      <div class="card-head">
+        <h2>GEIGER–MARSDEN EXPERIMENTAL APPARATUS</h2>
+        <small id="render-status">INITIALIZING</small>
+      </div>
+      <div class="stage" id="scene-host">
+        <canvas id="fallback-canvas" aria-label="2D view of the Rutherford gold foil apparatus and alpha particle trajectories"></canvas>
+        <div class="scene-top">
+          <div class="pills">
+            <span class="pill good" id="engine-pill">2D FALLBACK</span>
+            <span class="pill" id="time-pill">0.00 s</span>
+            <span class="pill" id="foil-pill">GOLD · 400 nm</span>
+          </div>
+          <div class="scene-note">Drag to rotate · scroll or pinch to zoom<br>Particles are counted at the screen</div>
+        </div>
+        <div class="scene-legend">
+          <span class="legend-item"><i class="legend-dot" style="--dot:#6ba9d8"></i>Source</span>
+          <span class="legend-item"><i class="legend-dot" style="--dot:#f7c948"></i>Gold foil</span>
+          <span class="legend-item"><i class="legend-dot" style="--dot:#39e7c4"></i>ZnS screen</span>
+          <span class="legend-item"><i class="legend-dot" style="--dot:#fb7185"></i>Backscatter</span>
+        </div>
+      </div>
+      <div class="stage-caption">Simplified apparatus geometry. The foil is shown enlarged for visibility; the scattering calculation uses the entered physical thickness and the gold material constants.</div>
+    </section>
+
+    <aside class="side">
+      <section class="card controls-card">
+        <div class="card-head"><h2>EXPERIMENT CONTROLS</h2><small>LIVE PARAMETERS</small></div>
+        <div class="panel-body">
+          <div class="control">
+            <label class="control-label" for="emission-rate"><span>Alpha emission rate</span><output id="emission-value">600 particles/s</output></label>
+            <input id="emission-rate" type="range" min="100" max="1800" step="50" value="600">
+            <div class="range-scale"><span>100 / s</span><span>1800 / s</span></div>
+          </div>
+          <div class="control">
+            <label class="control-label" for="foil-thickness"><span>Gold foil thickness</span><output id="thickness-value">400 nm</output></label>
+            <input id="foil-thickness" type="range" min="50" max="1200" step="10" value="400">
+            <div class="range-scale"><span>50 nm</span><span>1200 nm</span></div>
+          </div>
+          <div class="control">
+            <label class="control-label"><span>Alpha particle energy</span><output>5.5 MeV</output></label>
+            <div class="range-scale"><span>Am-241 teaching reference</span><span>Fixed model input</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="start-btn" type="button">▶ Start experiment</button>
+            <button class="btn" id="reset-btn" type="button">↺ Reset data</button>
+            <button class="btn" id="demo-btn" type="button">✦ Show rare event</button>
+            <button class="btn" id="camera-btn" type="button">◎ Reset view</button>
+          </div>
+          <div class="status" id="lab-status" role="status" aria-live="polite">Ready. Start the source to begin counting alpha-particle detections.</div>
+          <p class="mini-note">Changing foil thickness resets the current run so one dataset never mixes results from different foil settings. The emission rate can be adjusted during a run.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>LIVE EXPERIMENT TELEMETRY</h2><small>MEASURED VALUES</small></div>
+        <div class="panel-body">
+          <div class="telemetry-grid">
+            <div class="metric"><span>Elapsed time</span><strong id="elapsed">0.00 s</strong></div>
+            <div class="metric"><span>Particles emitted</span><strong id="emitted">0</strong></div>
+            <div class="metric"><span>Particles detected</span><strong id="detected">0</strong></div>
+            <div class="metric"><span>Expected backscatter</span><strong id="expected-back">1 / —</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>DETECTION COUNTER</h2><small>OBSERVED AT ZnS SCREEN</small></div>
+        <div class="panel-body">
+          <div class="total-row"><span>Total detected particles</span><strong id="total-count">0</strong></div>
+          <div class="bin-list">
+            <div class="bin" style="--bin:#6ba9d8"><i class="bin-dot"></i><span class="bin-name">Passed straight through<small>0°–1°</small></span><b class="bin-count" id="count-straight">0</b><span class="bin-pct" id="pct-straight">0%</span></div>
+            <div class="bin" style="--bin:#39e7c4"><i class="bin-dot"></i><span class="bin-name">Slightly deflected<small>1°–10°</small></span><b class="bin-count" id="count-slight">0</b><span class="bin-pct" id="pct-slight">0%</span></div>
+            <div class="bin" style="--bin:#f0a33c"><i class="bin-dot"></i><span class="bin-name">Strongly deflected<small>10°–90°</small></span><b class="bin-count" id="count-strong">0</b><span class="bin-pct" id="pct-strong">0%</span></div>
+            <div class="bin" style="--bin:#fb7185"><i class="bin-dot"></i><span class="bin-name">Backscattered<small>90°–180°</small></span><b class="bin-count" id="count-back">0</b><span class="bin-pct" id="pct-back">0%</span></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </section>
+
+  <section class="analysis" aria-label="Experimental analysis">
+    <section class="card">
+      <div class="card-head"><h2>OBSERVED COUNTS vs RUTHERFORD PREDICTION</h2><small>EXPECTED VALUES ARE STATISTICAL</small></div>
+      <div class="chart-wrap">
+        <div class="chart-legend">
+          <span><i class="chart-key" style="--key:#39e7c4"></i>Observed detections</span>
+          <span><i class="chart-key" style="--key:#a78bfa"></i>Rutherford expected</span>
+        </div>
+        <canvas id="comparison-chart" aria-label="Bar chart comparing observed detections with Rutherford model expected counts"></canvas>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>MODEL COMPARISON</h2><small>WHY THE NUCLEUS MATTERS</small></div>
+      <div class="model-cards">
+        <article class="model-card active">
+          <h3>Rutherford nuclear model</h3>
+          <p>A small, dense, positively charged nucleus produces a strong Coulomb field. Rare close encounters can create large-angle scattering.</p>
+          <span class="model-tag">Explains large-angle events</span>
+        </article>
+        <article class="model-card">
+          <h3>Thomson plum-pudding model</h3>
+          <p>Positive charge is spread throughout the atom. It does not predict the observed rare, very large deflections from a concentrated nucleus.</p>
+          <span class="model-tag">Fails the backscattering evidence</span>
+        </article>
+      </div>
+    </section>
+  </section>
+
+  <section class="card explain">
+    <div class="card-head"><h2>HOW THE EXPERIMENT WORKS</h2><small>GUIDED CONCEPTS</small></div>
+    <div class="explain-grid">
+      <article class="explain-item"><b>1 · Aim the alpha beam</b><p>A collimator produces a narrow beam from the radioactive source. The alpha particles carry positive charge and approach the thin gold foil.</p></article>
+      <article class="explain-item"><b>2 · Scatter at the nucleus</b><p>Electrostatic repulsion changes the direction of an alpha particle. The angle depends on its impact parameter: closer approaches produce larger deflections.</p></article>
+      <article class="explain-item"><b>3 · Count the flashes</b><p>The zinc sulfide screen represents a detector. Each arriving particle creates one flash and is assigned to exactly one angular category.</p></article>
+    </div>
+    <div class="formula">θ = 2 tan⁻¹(d / 2b) &nbsp; · &nbsp; d = 2 Z (1.43996 MeV·fm) / E<br>Rutherford: dσ/dΩ ∝ 1 / sin⁴(θ/2)</div>
+  </section>
+
+  <section class="card explain">
+    <div class="card-head"><h2>QUICK CHECK</h2><small>TEST YOUR OBSERVATION</small></div>
+    <div class="quiz-body">
+      <p class="quiz-question">What observation most strongly supports the existence of a small, dense nucleus?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" type="button" data-answer="a">All particles stop</button>
+        <button class="quiz-option" type="button" data-answer="b">A few return at large angles</button>
+        <button class="quiz-option" type="button" data-answer="c">Every particle bends equally</button>
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Choose an answer to check your understanding.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const CONSTANTS = Object.freeze({
+    goldZ: 79,
+    goldA: 197,
+    goldDensity: 19.30,
+    goldMolarMass: 196.97,
+    avogadro: 6.02214076e23,
+    alphaEnergyMeV: 5.5,
+    coulombMeVFm: 1.43996,
+    goldAtomDiameterFm: 288000,
+    detectorRadius: 3.72,
+    beamSpeed: 14,
+    maxActive: 2400,
+    maxFlashes: 180
+  });
+
+  const COLORS = ["#6ba9d8", "#39e7c4", "#f0a33c", "#fb7185"];
+  const RGB = [[0.42,0.66,0.85],[0.22,0.90,0.77],[0.94,0.64,0.24],[1.0,0.30,0.48]];
+  const state = {
+    running:false, elapsed:0, emitted:0, detected:0,
+    bins:[0,0,0,0], active:[], flashes:[],
+    emitAccumulator:0, lastFrame:0, lastReadout:0,
+    rate:600, thickness:400, physics:null,
+    renderer:"2D Canvas", three:null, scene:null, camera:null,
+    controls:null, renderer3d:null, particles:null, particleGeometry:null,
+    flashPoints:null, flashGeometry:null, resizeObserver:null,
+    fallbackCanvas:null, fallbackContext:null,
+    fallbackYaw:-0.35, fallbackPitch:0.18, fallbackZoom:1,
+    fallbackPointer:null, disposed:false
+  };
+
+  const $ = id => document.getElementById(id);
+  const fmt = value => Math.max(0, Math.floor(value)).toLocaleString("en-IN");
+  const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+
+  function buildPhysics(thicknessNm) {
+    const d = 2 * CONSTANTS.goldZ * CONSTANTS.coulombMeVFm / CONSTANTS.alphaEnergyMeV;
+    const atomsPerCm3 = CONSTANTS.goldDensity / CONSTANTS.goldMolarMass * CONSTANTS.avogadro;
+    const atomsPerCm2 = atomsPerCm3 * thicknessNm * 1e-7;
+    const bMax = Math.sqrt(1 / (Math.PI * atomsPerCm2)) * 1e13;
+    const layerCount = Math.round(thicknessNm * 1e-9 / (CONSTANTS.goldAtomDiameterFm * 1e-15));
+    const bAt = angleDeg => {
+      if (angleDeg <= 0) return Infinity;
+      if (angleDeg >= 180) return 0;
+      return (d / 2) / Math.tan(angleDeg * Math.PI / 360);
+    };
+    const squareRatio = b => Number.isFinite(b) ? Math.min(1,(b / bMax) ** 2) : 1;
+    const b1 = bAt(1), b10 = bAt(10), b90 = bAt(90);
+    const probabilities = [
+      clamp(1 - squareRatio(b1),0,1),
+      clamp(squareRatio(b1) - squareRatio(b10),0,1),
+      clamp(squareRatio(b10) - squareRatio(b90),0,1),
+      clamp(squareRatio(b90),0,1)
+    ];
+    const sum = probabilities.reduce((a,b)=>a+b,0);
+    return {
+      d, atomsPerCm2, bMax, layerCount,
+      probabilities: probabilities.map(p=>p/sum),
+      bAt
+    };
+  }
+
+  function categoryFor(degrees) {
+    if (degrees < 1) return 0;
+    if (degrees < 10) return 1;
+    if (degrees < 90) return 2;
+    return 3;
+  }
+
+  function sampleImpact(physics) {
+    const u = Math.max(1e-14,Math.random());
+    const b = physics.bMax * Math.sqrt(u);
+    const theta = 2 * Math.atan(physics.d / (2 * b));
+    return {b,theta};
+  }
+
+  function sampleBackscatter(physics) {
+    const upper = physics.bAt(90) * 0.98;
+    const b = Math.max(1e-4,upper * Math.sqrt(Math.random()));
+    return {b,theta:2 * Math.atan(physics.d / (2 * b))};
+  }
+
+  function setStatus(message, kind) {
+    const node = $("lab-status");
+    node.textContent = message;
+    node.style.color = kind === "warn" ? "#fbbf24" : kind === "good" ? "#7cf0bd" : "#bcefff";
+  }
+
+  function resetExperiment(message) {
+    state.running = false;
+    state.elapsed = 0;
+    state.emitted = 0;
+    state.detected = 0;
+    state.bins = [0,0,0,0];
+    state.active.length = 0;
+    state.flashes.length = 0;
+    state.emitAccumulator = 0;
+    $("start-btn").textContent = "▶ Start experiment";
+    if (message) setStatus(message,"good");
+    updateReadouts();
+    drawChart();
+  }
+
+  function createParticle(isDemo) {
+    if (state.active.length >= CONSTANTS.maxActive) return;
+    const jy = (Math.random() - 0.5) * 0.10;
+    const jz = (Math.random() - 0.5) * 0.10;
+    const sampled = isDemo ? sampleBackscatter(state.physics) : sampleImpact(state.physics);
+    const angle = sampled.theta;
+    const degrees = angle * 180 / Math.PI;
+    const azimuth = Math.random() * Math.PI * 2;
+    const direction = [
+      Math.cos(angle),
+      Math.sin(angle) * Math.cos(azimuth),
+      Math.sin(angle) * Math.sin(azimuth)
+    ];
+    const particle = {
+      x:-5.4, y:jy, z:jz,
+      direction, theta:degrees, impact:sampled.b,
+      category:categoryFor(degrees),
+      phase:0, demo:!!isDemo, age:0,
+      path:[[ -5.4,jy,jz ],[ -3.8,jy,jz ]]
+    };
+    state.active.push(particle);
+    if (!isDemo) state.emitted += 1;
+  }
+
+  function detectParticle(particle) {
+    if (!particle.demo) {
+      state.detected += 1;
+      state.bins[particle.category] += 1;
+    }
+    state.flashes.push({
+      x:particle.x,y:particle.y,z:particle.z,
+      category:particle.category,life:0.72,demo:particle.demo
+    });
+    if (state.flashes.length > CONSTANTS.maxFlashes) {
+      state.flashes.splice(0,state.flashes.length-CONSTANTS.maxFlashes);
+    }
+  }
+
+  function updateSimulation(dt) {
+    if (!state.running) return;
+    state.elapsed += dt;
+    state.emitAccumulator += state.rate * dt;
+    let emitCount = Math.floor(state.emitAccumulator);
+    state.emitAccumulator -= emitCount;
+    emitCount = Math.min(emitCount,Math.ceil(state.rate * 0.05));
+    for (let i=0;i<emitCount;i++) createParticle(false);
+
+    const speed = CONSTANTS.beamSpeed;
+    for (let i=state.active.length-1;i>=0;i--) {
+      const p = state.active[i];
+      p.age += dt;
+      if (p.phase === 0) {
+        p.x += speed * dt;
+        if (p.x >= 0) {
+          p.x = 0;
+          p.phase = 1;
+          p.path.push([p.x,p.y,p.z]);
+        }
+      } else {
+        p.x += p.direction[0] * speed * dt;
+        p.y += p.direction[1] * speed * dt;
+        p.z += p.direction[2] * speed * dt;
+        if (p.age % 0.045 < dt) p.path.push([p.x,p.y,p.z]);
+        const radius = Math.hypot(p.x,p.y,p.z);
+        if (radius >= CONSTANTS.detectorRadius) {
+          const scale = CONSTANTS.detectorRadius / radius;
+          p.x *= scale; p.y *= scale; p.z *= scale;
+          detectParticle(p);
+          state.active.splice(i,1);
+        }
+      }
+      if (p.age > 2.0) state.active.splice(i,1);
+    }
+
+    for (let i=state.flashes.length-1;i>=0;i--) {
+      state.flashes[i].life -= dt;
+      if (state.flashes[i].life <= 0) state.flashes.splice(i,1);
+    }
+  }
+
+  function expectedCounts() {
+    return state.physics.probabilities.map(p=>p*state.detected);
+  }
+
+  function updateReadouts() {
+    const p = state.physics;
+    $("elapsed").textContent = state.elapsed.toFixed(2) + " s";
+    $("time-pill").textContent = state.elapsed.toFixed(2) + " s";
+    $("emitted").textContent = fmt(state.emitted);
+    $("detected").textContent = fmt(state.detected);
+    $("total-count").textContent = fmt(state.detected);
+    $("expected-back").textContent = "1 / " + fmt(1 / Math.max(p.probabilities[3],1e-12));
+    const ids = ["straight","slight","strong","back"];
+    for (let i=0;i<4;i++) {
+      $("count-"+ids[i]).textContent = fmt(state.bins[i]);
+      const percentage = state.detected ? state.bins[i]/state.detected*100 : 0;
+      $("pct-"+ids[i]).textContent = state.detected ? (percentage < 0.1 && percentage > 0 ? percentage.toPrecision(2) : percentage.toFixed(1)) + "%" : "0%";
+    }
+    $("thickness-value").textContent = state.thickness + " nm";
+    $("foil-pill").textContent = "GOLD · " + state.thickness + " nm";
+    $("emission-value").textContent = fmt(state.rate) + " particles/s";
+    $("time-pill").textContent = state.elapsed.toFixed(2) + " s";
+    drawChart();
+  }
+
+  function drawChart() {
+    const canvas = $("comparison-chart");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1,1.7);
+    canvas.width = Math.round(rect.width*dpr);
+    canvas.height = Math.round(rect.height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w=rect.width,h=rect.height;
+    ctx.clearRect(0,0,w,h);
+    const labels=["Straight","Slight","Strong","Back"];
+    const expected=expectedCounts();
+    const observed=state.bins;
+    const max=Math.max(1,...expected,...observed);
+    const top=24,bottom=43,left=12,right=10;
+    const chartH=h-top-bottom;
+    ctx.font="9px Inter,system-ui,sans-serif";
+    ctx.fillStyle="#8192ad";
+    ctx.strokeStyle="rgba(163,184,230,.13)";
+    ctx.lineWidth=1;
+    for(let i=0;i<4;i++){
+      const y=top+chartH*i/3;
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+    }
+    const groupW=(w-left-right)/4;
+    const barW=Math.min(21,groupW*0.27);
+    for(let i=0;i<4;i++){
+      const cx=left+groupW*(i+0.5);
+      const oh=chartH*observed[i]/max;
+      const eh=chartH*expected[i]/max;
+      ctx.fillStyle="#39e7c4";
+      ctx.globalAlpha=.86;
+      ctx.fillRect(cx-barW-2,top+chartH-oh,barW,oh);
+      ctx.fillStyle="#a78bfa";
+      ctx.globalAlpha=.82;
+      ctx.fillRect(cx+2,top+chartH-eh,barW,eh);
+      ctx.globalAlpha=1;
+      ctx.textAlign="center";
+      ctx.fillStyle="#aab9cf";
+      ctx.fillText(labels[i],cx,h-20);
+      if(expected[i] < 0.01 && observed[i]===0){
+        ctx.fillStyle="#71829e";
+        ctx.fillText("≈0",cx+barW+5,top+chartH-5);
+      }
+    }
+    ctx.textAlign="left";
+    ctx.fillStyle="#7f90a8";
+    ctx.fillText("count",left,12);
+    ctx.textAlign="right";
+    ctx.fillText("Scale maximum: "+fmt(max),w-right,12);
+  }
+
+  function projectFallback(x,y,z,w,h,scale) {
+    const cy=Math.cos(state.fallbackYaw),sy=Math.sin(state.fallbackYaw);
+    const cp=Math.cos(state.fallbackPitch),sp=Math.sin(state.fallbackPitch);
+    const rx=x*cy-z*sy;
+    const rz=x*sy+z*cy;
+    const ry=y*cp-rz*sp;
+    const depth=y*sp+rz*cp;
+    const s=scale/(1+Math.max(-0.5,depth)*0.012);
+    return [w*0.51+rx*s,h*0.52-ry*s+depth*s*0.12];
+  }
+
+  function drawFallback() {
+    const canvas=state.fallbackCanvas,ctx=state.fallbackContext;
+    if (!canvas || !ctx) return;
+    const w=canvas.clientWidth||canvas.width,h=canvas.clientHeight||canvas.height;
+    if (!w||!h) return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.6);
+    const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const bg=ctx.createLinearGradient(0,0,0,h);
+    bg.addColorStop(0,"#10213b");bg.addColorStop(1,"#060c17");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+    const scale=Math.min(w/13,h/9)*state.fallbackZoom;
+    const point=(x,y,z)=>projectFallback(x,y,z,w,h,scale);
+    const ellipse=(x,y,z,rx,ry,color,alpha)=>{
+      const c=point(x,y,z);
+      ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.ellipse(c[0],c[1],rx*scale,ry*scale,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+    };
+    // Chamber and zinc-sulfide detector are drawn as projected spherical shells.
+    ellipse(0,0,0,3.8,3.8,"#39e7c4",.48);
+    ellipse(0,0,0,4.25,4.25,"#85a4c5",.15);
+    const left=point(-5.95,0,0),right=point(-4.85,0,0);
+    ctx.fillStyle="#66758b";ctx.strokeStyle="#b2c2d6";ctx.lineWidth=1;
+    ctx.fillRect(left[0]-scale*.45,left[1]-scale*.48,scale*.9,scale*.96);ctx.strokeRect(left[0]-scale*.45,left[1]-scale*.48,scale*.9,scale*.96);
+    ctx.fillStyle="#ffbd75";ctx.beginPath();ctx.arc(right[0],right[1],Math.max(3,scale*.10),0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#a8bbd3";ctx.lineWidth=Math.max(3,scale*.12);ctx.beginPath();ctx.moveTo(point(-4.8,0,0)[0],point(-4.8,0,0)[1]);ctx.lineTo(point(-.35,0,0)[0],point(-.35,0,0)[1]);ctx.stroke();
+    ctx.strokeStyle="#f7c948";ctx.lineWidth=Math.max(3,scale*.10);const foilA=point(0,-1.3,-1.2),foilB=point(0,1.3,1.2);
+    ctx.beginPath();ctx.moveTo(foilA[0],foilA[1]);ctx.lineTo(foilB[0],foilB[1]);ctx.stroke();
+    const nucleus=point(0,0,0);ctx.fillStyle="#f7d46b";ctx.beginPath();ctx.arc(nucleus[0],nucleus[1],Math.max(4,scale*.11),0,Math.PI*2);ctx.fill();
+    // Gold lattice marks.
+    ctx.fillStyle="rgba(255,226,139,.55)";
+    for(let yy=-1.05;yy<=1.05;yy+=.3)for(let zz=-.9;zz<=.9;zz+=.3){const q=point(.04,yy,zz);ctx.beginPath();ctx.arc(q[0],q[1],Math.max(1.2,scale*.018),0,Math.PI*2);ctx.fill();}
+    // Active alpha particles and recent detector flashes.
+    state.active.forEach(p=>{
+      const q=point(p.x,p.y,p.z);ctx.fillStyle=p.demo?"#ff4d91":"#e7f8ff";ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=p.demo?12:7;
+      ctx.beginPath();ctx.arc(q[0],q[1],p.demo?3.7:2.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      if(p.demo){ctx.fillStyle="#ff8db2";ctx.font="9px Inter";ctx.fillText("DEMO · NOT COUNTED",q[0]+7,q[1]-7);}
+    });
+    state.flashes.forEach(f=>{
+      const q=point(f.x,f.y,f.z);ctx.globalAlpha=clamp(f.life/.72,0,1);ctx.fillStyle=COLORS[f.category];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=17;
+      ctx.beginPath();ctx.arc(q[0],q[1],f.demo?7:5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;
+    });
+    // Labels remain legible in Canvas fallback.
+    ctx.font="10px Inter,system-ui";ctx.fillStyle="#b7c8dc";ctx.textAlign="center";
+    ctx.fillText("LEAD SOURCE",left[0],left[1]+scale*.75);
+    ctx.fillText("GOLD FOIL",nucleus[0],nucleus[1]-scale*.47);
+    const screen=point(0,0,3.8);ctx.fillStyle="#7cebd4";ctx.fillText("ZnS SCREEN",screen[0]+scale*.22,screen[1]+scale*.2);
+    ctx.textAlign="left";ctx.fillStyle="rgba(190,211,235,.72)";ctx.font="8px DM Mono,monospace";ctx.fillText("2D CANVAS · SAME SCATTERING MODEL",12,h-13);
+  }
+
+  function setupFallback() {
+    state.fallbackCanvas=$("fallback-canvas");
+    state.fallbackContext=state.fallbackCanvas.getContext("2d");
+    if(!state.fallbackContext){setStatus("Canvas 2D is unavailable in this browser.","warn");return false;}
+    state.renderer="2D Canvas";
+    $("engine-pill").textContent="2D CANVAS FALLBACK";
+    $("render-status").textContent="2D CANVAS";
+    drawFallback();
+    const canvas=state.fallbackCanvas;
+    canvas.addEventListener("pointerdown",event=>{
+      state.fallbackPointer={x:event.clientX,y:event.clientY,id:event.pointerId};
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener("pointermove",event=>{
+      if(!state.fallbackPointer)return;
+      const dx=event.clientX-state.fallbackPointer.x,dy=event.clientY-state.fallbackPointer.y;
+      state.fallbackYaw+=dx*.008;
+      state.fallbackPitch=clamp(state.fallbackPitch+dy*.006,-.8,.8);
+      state.fallbackPointer.x=event.clientX;state.fallbackPointer.y=event.clientY;
+    });
+    const release=()=>{state.fallbackPointer=null;};
+    canvas.addEventListener("pointerup",release);
+    canvas.addEventListener("pointercancel",release);
+    canvas.addEventListener("wheel",event=>{event.preventDefault();state.fallbackZoom=clamp(state.fallbackZoom*(event.deltaY>0?.92:1.08),.65,1.7);},{passive:false});
+    return true;
+  }
+
+  function vector3(THREE,x,y,z){return new THREE.Vector3(x,y,z);}
+
+  function createApparatus(THREE) {
+    const scene=new THREE.Scene();
+    scene.background=new THREE.Color(0x07111f);
+    scene.fog=new THREE.FogExp2(0x07111f,.018);
+    const camera=new THREE.PerspectiveCamera(43,1,.1,100);
+    camera.position.set(9,6.4,10.6);
+    camera.lookAt(0,0,0);
+    scene.add(new THREE.HemisphereLight(0xc9e5ff,0x142033,1.55));
+    const key=new THREE.DirectionalLight(0xffffff,2.3);key.position.set(-5,9,7);scene.add(key);
+    const rim=new THREE.PointLight(0x39e7c4,32,18);rim.position.set(2,2,2);scene.add(rim);
+    const warm=new THREE.PointLight(0xffbd75,18,10);warm.position.set(-5,1,0);scene.add(warm);
+    const group=new THREE.Group();scene.add(group);
+
+    const mat=(color,roughness,metalness,extra)=>new THREE.MeshStandardMaterial(Object.assign({color,roughness,metalness},extra||{}));
+    const floor=new THREE.Mesh(new THREE.BoxGeometry(13,.12,8),mat(0x17263a,.82,.12));
+    floor.position.set(-.2,-2.35,0);group.add(floor);
+    const grid=new THREE.GridHelper(13,26,0x34516c,0x20364d);grid.position.set(-.2,-2.27,0);group.add(grid);
+
+    const shell=new THREE.Mesh(new THREE.SphereGeometry(4.28,42,26),new THREE.MeshBasicMaterial({color:0x76c6e7,transparent:true,opacity:.035,side:THREE.BackSide,depthWrite:false}));
+    group.add(shell);
+    const screen=new THREE.Mesh(new THREE.SphereGeometry(CONSTANTS.detectorRadius,44,28),new THREE.MeshBasicMaterial({color:0x39e7c4,wireframe:true,transparent:true,opacity:.11,depthWrite:false}));
+    group.add(screen);
+    const screenEquator=new THREE.Mesh(new THREE.TorusGeometry(CONSTANTS.detectorRadius,.025,5,100),new THREE.MeshBasicMaterial({color:0x39e7c4,transparent:true,opacity:.42}));
+    screenEquator.rotation.x=Math.PI/2;group.add(screenEquator);
+
+    const foil=new THREE.Mesh(new THREE.BoxGeometry(.075,2.6,2.4),mat(0xdcae38,.25,.86,{emissive:0x5f3b05,emissiveIntensity:.16}));
+    foil.name="gold-foil";group.add(foil);
+    const latticeGeo=new THREE.BufferGeometry(),lattice=[];
+    for(let y=-1.15;y<=1.16;y+=.22)for(let z=-1.05;z<=1.06;z+=.22)lattice.push(.055,y,z);
+    latticeGeo.setAttribute("position",new THREE.Float32BufferAttribute(lattice,3));
+    const latticePoints=new THREE.Points(latticeGeo,new THREE.PointsMaterial({color:0xffdf85,size:4,sizeAttenuation:false}));
+    group.add(latticePoints);
+
+    const lead=mat(0x59677a,.42,.48);
+    const housing=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.12,1.18),lead);housing.position.set(-6,0,0);group.add(housing);
+    const front=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.12,32),mat(0x263b52,.34,.35));front.rotation.z=Math.PI/2;front.position.set(-5.34,0,0);group.add(front);
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),new THREE.MeshBasicMaterial({color:0xffbd75}));core.position.set(-5.18,0,0);group.add(core);
+    const coreGlow=new THREE.PointLight(0xffa55d,22,4);coreGlow.position.set(-5.0,0,0);group.add(coreGlow);
+    const collarMat=mat(0x60758f,.33,.62);
+    const tube1=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,1.1,28,1,true),collarMat);tube1.rotation.z=Math.PI/2;tube1.position.set(-4.68,0,0);group.add(tube1);
+    const tube2=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.75,28,1,true),collarMat);tube2.rotation.z=Math.PI/2;tube2.position.set(-3.55,0,0);group.add(tube2);
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,5.2,12),new THREE.MeshBasicMaterial({color:0x9deaff,transparent:true,opacity:.22}));beam.rotation.z=Math.PI/2;beam.position.set(-2.85,0,0);group.add(beam);
+
+    // Equipment label markers.
+    const markers=[[-5.9,-1.05,0],[-.05,-1.65,0],[2.8,-1.85,0]];
+    markers.forEach((p,i)=>{
+      const m=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:i===1?0xf7c948:0x39e7c4}));
+      m.position.set(p[0],p[1],p[2]);group.add(m);
+    });
+
+    const pPositions=new Float32Array(CONSTANTS.maxActive*3);
+    const pColors=new Float32Array(CONSTANTS.maxActive*3);
+    const particleGeometry=new THREE.BufferGeometry();
+    particleGeometry.setAttribute("position",new THREE.BufferAttribute(pPositions,3).setUsage(THREE.DynamicDrawUsage));
+    particleGeometry.setAttribute("color",new THREE.BufferAttribute(pColors,3).setUsage(THREE.DynamicDrawUsage));
+    const particles=new THREE.Points(particleGeometry,new THREE.PointsMaterial({size:8,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.96,depthWrite:false,blending:THREE.AdditiveBlending}));
+    group.add(particles);
+
+    const flashPositions=new Float32Array(CONSTANTS.maxFlashes*3);
+    const flashColors=new Float32Array(CONSTANTS.maxFlashes*3);
+    const flashGeometry=new THREE.BufferGeometry();
+    flashGeometry.setAttribute("position",new THREE.BufferAttribute(flashPositions,3).setUsage(THREE.DynamicDrawUsage));
+    flashGeometry.setAttribute("color",new THREE.BufferAttribute(flashColors,3).setUsage(THREE.DynamicDrawUsage));
+    const flashPoints=new THREE.Points(flashGeometry,new THREE.PointsMaterial({size:17,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+    group.add(flashPoints);
+
+    return {scene,camera,group,particleGeometry,pPositions,pColors,particles,flashGeometry,flashPositions,flashColors,flashPoints};
+  }
+
+  function updateThreeBuffers() {
+    const app=state.three;
+    if(!app)return;
+    const max=CONSTANTS.maxActive;
+    let n=0;
+    state.active.forEach(p=>{
+      if(n>=max)return;
+      const j=n*3;app.pPositions[j]=p.x;app.pPositions[j+1]=p.y;app.pPositions[j+2]=p.z;
+      const color=p.demo?[1,.25,.52]:[.72,.91,1];
+      app.pColors[j]=color[0];app.pColors[j+1]=color[1];app.pColors[j+2]=color[2];n++;
+    });
+    app.particleGeometry.attributes.position.needsUpdate=true;
+    app.particleGeometry.attributes.color.needsUpdate=true;
+    app.particleGeometry.setDrawRange(0,n);
+    let f=0;
+    state.flashes.forEach(item=>{
+      if(f>=CONSTANTS.maxFlashes)return;
+      const j=f*3;app.flashPositions[j]=item.x;app.flashPositions[j+1]=item.y;app.flashPositions[j+2]=item.z;
+      const c=RGB[item.category],alpha=clamp(item.life/.72,0,1);
+      app.flashColors[j]=c[0]*alpha;app.flashColors[j+1]=c[1]*alpha;app.flashColors[j+2]=c[2]*alpha;f++;
+    });
+    app.flashGeometry.attributes.position.needsUpdate=true;
+    app.flashGeometry.attributes.color.needsUpdate=true;
+    app.flashGeometry.setDrawRange(0,f);
+  }
+
+  async function tryThree() {
+    const threeUrl="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+    const controlsUrl="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js";
+    try {
+      const loaded=await Promise.all([import(threeUrl),import(controlsUrl)]);
+      const THREE=loaded[0],OrbitControls=loaded[1].OrbitControls;
+      const host=$("scene-host");
+      const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.3:1.7));
+      renderer.setSize(host.clientWidth,host.clientHeight,false);
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.05;
+      renderer.domElement.className="webgl-canvas";
+      renderer.domElement.setAttribute("aria-label","Interactive three-dimensional Rutherford gold foil apparatus");
+      host.appendChild(renderer.domElement);
+      const app=createApparatus(THREE);
+      state.three=Object.assign({THREE,renderer},app);
+      const controls=new OrbitControls(app.camera,renderer.domElement);
+      controls.enableDamping=true;controls.dampingFactor=.055;
+      controls.target.set(-.15,0,0);controls.minDistance=7;controls.maxDistance=22;
+      controls.maxPolarAngle=Math.PI*.88;controls.minPolarAngle=.18;
+      state.controls=controls;
+      state.renderer3d=renderer;state.scene=app.scene;state.camera=app.camera;
+      state.renderer="Three.js WebGL";
+      $("fallback-canvas").style.display="none";
+      $("engine-pill").textContent="THREE.JS · WEBGL";
+      $("render-status").textContent="THREE.JS · WEBGL";
+      $("engine-pill").classList.add("good");
+      renderer.domElement.addEventListener("webglcontextlost",event=>{
+        event.preventDefault();
+        state.renderer="2D Canvas";
+        renderer.domElement.style.display="none";
+        $("fallback-canvas").style.display="block";
+        $("engine-pill").textContent="2D FALLBACK · CONTEXT LOST";
+        $("engine-pill").classList.add("warn");
+        $("render-status").textContent="2D FALLBACK";
+        setStatus("WebGL context was lost. Continuing with the Canvas 2D renderer.","warn");
+      });
+      if(typeof ResizeObserver==="function"){
+        state.resizeObserver=new ResizeObserver(()=>resizeThree());
+        state.resizeObserver.observe(host);
+      }else window.addEventListener("resize",resizeThree,{passive:true});
+      setStatus("Three.js renderer ready. Start the alpha source when you are ready.","good");
+    } catch(error) {
+      console.warn("[Rutherford Lab] Three.js unavailable; Canvas fallback remains active.",error);
+      state.renderer="2D Canvas";
+      $("engine-pill").textContent="2D CANVAS FALLBACK";
+      $("render-status").textContent="2D CANVAS";
+      setStatus("WebGL could not be initialized. The complete 2D experiment is ready.","warn");
+    }
+  }
+
+  function resizeThree() {
+    if(!state.renderer3d||!state.camera)return;
+    const host=$("scene-host"),w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
+    state.renderer3d.setSize(w,h,false);
+    state.camera.aspect=w/h;state.camera.updateProjectionMatrix();
+    state.renderer3d.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.3:1.7));
+  }
+
+  function renderThree() {
+    if(!state.renderer3d||!state.three||state.renderer==="2D Canvas")return;
+    updateThreeBuffers();
+    if(state.controls)state.controls.update();
+    state.renderer3d.render(state.scene,state.camera);
+  }
+
+  function resetCamera() {
+    if(state.controls&&state.camera){
+      state.camera.position.set(9,6.4,10.6);
+      state.controls.target.set(-.15,0,0);
+      state.controls.update();
+    }
+    state.fallbackYaw=-.35;state.fallbackPitch=.18;state.fallbackZoom=1;
+  }
+
+  function animationFrame(now) {
+    if(state.disposed)return;
+    if(!state.lastFrame)state.lastFrame=now;
+    const dt=Math.min(.05,Math.max(0,(now-state.lastFrame)/1000));
+    state.lastFrame=now;
+    if(state.running)updateSimulation(dt);
+    if(state.renderer==="2D Canvas")drawFallback();else renderThree();
+    if(now-state.lastReadout>120){updateReadouts();state.lastReadout=now;}
+    requestAnimationFrame(animationFrame);
+  }
+
+  function setupControls() {
+    $("emission-rate").addEventListener("input",event=>{
+      state.rate=Number(event.target.value);
+      $("emission-value").textContent=fmt(state.rate)+" particles/s";
+    });
+    $("foil-thickness").addEventListener("input",event=>{
+      $("thickness-value").textContent=event.target.value+" nm";
+    });
+    $("foil-thickness").addEventListener("change",event=>{
+      state.thickness=Number(event.target.value);
+      state.physics=buildPhysics(state.thickness);
+      resetExperiment("Foil thickness changed. A fresh dataset has been started.");
+    });
+    $("start-btn").addEventListener("click",()=>{
+      state.running=!state.running;
+      $("start-btn").textContent=state.running?"Ⅱ Pause experiment":"▶ Resume experiment";
+      setStatus(state.running?"Source active. Alpha particles are being emitted.":"Experiment paused. All particles and counters are frozen.",state.running?"good":"");
+    });
+    $("reset-btn").addEventListener("click",()=>resetExperiment("Experiment reset. Counters and particle paths cleared."));
+    $("demo-btn").addEventListener("click",()=>{
+      createParticle(true);
+      setStatus("A rare backscattering demonstration is in flight. It is intentionally excluded from all experimental counts.","warn");
+      if(!state.running){
+        // Advance the demonstration particle without starting the real source.
+        state.running=true;
+        state.demoOnlyRun=true;
+        $("start-btn").textContent="Ⅱ Pause experiment";
+      }
+    });
+    $("camera-btn").addEventListener("click",resetCamera);
+    document.querySelectorAll(".quiz-option").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const correct=button.dataset.answer==="b";
+        $("quiz-feedback").textContent=correct
+          ?"Correct. A small number of alpha particles returned through large angles, requiring a concentrated, positively charged nucleus."
+          :"Not quite. The decisive observation was that a very small number of alpha particles were deflected through large angles or backwards.";
+        $("quiz-feedback").style.color=correct?"#7cf0bd":"#fbbf24";
+        document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
+      });
+    });
+  }
+
+  function init() {
+    state.physics=buildPhysics(state.thickness);
+    setupFallback();
+    setupControls();
+    updateReadouts();
+    drawChart();
+    tryThree();
+    requestAnimationFrame(animationFrame);
+  }
+
+  window.addEventListener("pagehide",()=>{
+    state.disposed=true;
+    if(state.resizeObserver)state.resizeObserver.disconnect();
+    if(state.renderer3d){
+      state.renderer3d.dispose();
+      if(state.renderer3d.domElement.parentNode)state.renderer3d.domElement.remove();
+    }
+  },{once:true});
+
+  init();
+})();
+</script>
+</body>
+</html>
