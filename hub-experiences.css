@@ -733,10 +733,26 @@
   isolation: isolate;
   border: 1px solid rgba(117, 179, 235, .18);
   border-radius: 19px;
-  background: #030711;
-  box-shadow: inset 0 0 70px rgba(32, 75, 132, .11);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(36, 84, 139, .13), transparent 57%),
+    #030711;
+  box-shadow:
+    inset 0 0 70px rgba(32, 75, 132, .11),
+    0 0 34px rgba(56, 134, 204, .055);
+}
+.topic-solar-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 192, 105, .055), transparent 15%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(2, 7, 18, .38) 100%);
+  pointer-events: none;
 }
 .topic-solar-canvas {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -758,6 +774,13 @@
   -webkit-backdrop-filter: blur(14px);
 }
 .topic-solar-tooltip[hidden] { display: none !important; }
+.topic-solar-tooltip:not([hidden]) {
+  animation: topic-solar-tooltip-in .16s ease-out both;
+}
+@keyframes topic-solar-tooltip-in {
+  from { opacity: 0; transform: translateY(4px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .topic-solar-tooltip strong {
   display: block;
   color: #eff8ff;
@@ -877,5 +900,6 @@ body[data-theme="constellation"] #experience-stage .topic-solar-wrap .st-items {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topic-solar-category { transition: none; }
+  .topic-solar-category,
+  .topic-solar-tooltip:not([hidden]) { transition: none; animation: none; }
 }
