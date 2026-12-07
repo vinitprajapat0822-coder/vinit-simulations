@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Solar Physics Diagnostics | VSH</title>
+  <style>
+    body { margin: 0; padding: 32px; background: #07101f; color: #eaf3ff; font: 14px/1.6 Inter, system-ui, sans-serif; }
+    main { max-width: 850px; margin: 0 auto; }
+    h1 { margin: 0 0 5px; font-size: 26px; }
+    p { color: #94aac6; }
+    #status { margin: 22px 0; padding: 15px; border: 1px solid #29435f; border-radius: 12px; background: #0b1b2e; }
+    #status[data-state="pass"] { border-color: #267e65; color: #a4f0d3; }
+    #status[data-state="fail"] { border-color: #8d4141; color: #ffb4b4; }
+    pre { overflow: auto; padding: 18px; border: 1px solid #203a56; border-radius: 12px; background: #030914; color: #cce3ff; font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rapier3D Physics Diagnostics</h1>
+    <p>Isolated worker verification. Tests the live time-scale controls and a 120-day Newtonian orbit integration without requiring WebGL.</p>
+    <div id="status" data-state="running" role="status">Running physics checks…</div>
+    <pre id="results">Waiting for Rapier3D…</pre>
+  </main>
+  <script type="module">
+    const statusNode = document.getElementById("status");
+    const resultsNode = document.getElementById("results");
+    const results = [];
+    function record(name, passed, details) {
+      results.push({ test: name, result: passed ? "PASS" : "FAIL", details: details || null });
+      resultsNode.textContent = JSON.stringify(results, null, 2);
+    }
+    function waitForMessage(worker, acceptedTypes, timeoutMs) {
+      return new Promise(function (resolve, reject) {
+        const timeout = setTimeout(function () {
+          cleanup();
+          reject(new Error("Timed out waiting for " + acceptedTypes.join("/")));
+        }, timeoutMs);
+        function cleanup() {
+          clearTimeout(timeout);
+          worker.removeEventListener("message", onMessage);
+          worker.removeEventListener("error", onError);
+        }
+        function onMessage(event) {
+          if (acceptedTypes.indexOf(event.data && event.data.type) < 0) return;
+          cleanup();
+          resolve(event.data);
+        }
+        function onError(event) {
+          cleanup();
+          reject(new Error(event.message || "Worker error"));
+        }
+        worker.addEventListener("message", onMessage);
+        worker.addEventListener("error", onError);
+      });
+    }
+    async function runLiveControlsTest() {
+      const worker = new Worker("./physics-worker.js", { type: "module", name: "vsh-rapier-live-controls-test" });
+      try {
+        const readyPromise = waitForMessage(worker, ["ready", "error"], 30000);
+        worker.postMessage({ type: "init", timeScale: 1 });
+        const ready = await readyPromise;
+        if (ready.type === "error") throw new Error(ready.message);
+        const firstState = await waitForMessage(worker, ["state", "error"], 10000);
+        if (firstState.type === "error") throw new Error(firstState.message);
+        const initialDays = firstState.simulationDays;
+        const initialForce = firstState.solarForceNewtons;
+        const initialVelocity = firstState.earthVelocityKmS;
+
+        worker.postMessage({ type: "time-scale", value: 1000 });
+        await new Promise(function (resolve) { setTimeout(resolve, 1200); });
+        const fastState = await waitForMessage(worker, ["state", "error"], 5000);
+        if (fastState.type === "error") throw new Error(fastState.message);
+        const fastDeltaDays = fastState.simulationDays - initialDays;
+        record("1000x time scale advances simulation", fastDeltaDays > 5, {
+          initialDays: initialDays,
+          finalDays: fastState.simulationDays,
+          simulatedDaysAdvanced: fastDeltaDays,
+          requestedScale: 1000
+        });
+        if (fastDeltaDays <= 5) throw new Error("1000x time scale did not advance enough simulated time.");
+
+        worker.postMessage({ type: "pause" });
+        const pausedState = await waitForMessage(worker, ["state"], 3000);
+        await new Promise(function (resolve) { setTimeout(resolve, 450); });
+        const pausedCheck = await waitForMessage(worker, ["state"], 3000).catch(function () { return pausedState; });
+        const pausedDelta = pausedCheck.simulationDays - pausedState.simulationDays;
+        record("Pause freezes physics time", Math.abs(pausedDelta) < 1e-9, {
+          pausedDays: pausedState.simulationDays,
+          laterDays: pausedCheck.simulationDays,
+          deltaDays: pausedDelta
+        });
+        if (Math.abs(pausedDelta) >= 1e-9) throw new Error("Simulation time advanced while paused.");
+
+        worker.postMessage({ type: "resume" });
+        await new Promise(function (resolve) { setTimeout(resolve, 500); });
+        const resumedState = await waitForMessage(worker, ["state"], 3000);
+        const resumedDelta = resumedState.simulationDays - pausedCheck.simulationDays;
+        record("Resume restarts physics time", resumedDelta > 0, {
+          beforeResumeDays: pausedCheck.simulationDays,
+          afterResumeDays: resumedState.simulationDays,
+          deltaDays: resumedDelta
+        });
+        if (resumedDelta <= 0) throw new Error("Simulation did not advance after resume.");
+
+        worker.postMessage({ type: "reset" });
+        const resetState = await waitForMessage(worker, ["state"], 3000);
+        record("Reset returns to initial state", resetState.simulationDays < 1e-9, {
+          resetDays: resetState.simulationDays
+        });
+        if (resetState.simulationDays >= 1e-9) throw new Error("Reset did not clear simulation time.");
+
+        const metricsPass = initialForce > 1e22 && initialVelocity > 25 && initialVelocity < 35;
+        record("Earth gravity and velocity telemetry", metricsPass, {
+          sunEarthForceNewtons: initialForce,
+          earthVelocityKmS: initialVelocity
+        });
+        if (!metricsPass) throw new Error("Earth telemetry is outside expected solar-orbit scale.");
+      } finally {
+        worker.terminate();
+      }
+    }
+
+    async function runOrbitStabilityTest() {
+      const worker = new Worker("./physics-worker.js", { type: "module", name: "vsh-rapier-orbit-self-test" });
+      try {
+        const resultPromise = waitForMessage(worker, ["self-test-result", "error"], 45000);
+        worker.postMessage({ type: "self-test" });
+        const result = await resultPromise;
+        if (result.type === "error") throw new Error(result.message);
+        record("120-day Rapier Newtonian orbit integration", result.passed, result);
+        if (!result.passed) throw new Error("Orbit stability test exceeded the allowed radius drift.");
+      } finally {
+        worker.terminate();
+      }
+    }
+
+    try {
+      await runLiveControlsTest();
+      await runOrbitStabilityTest();
+      const failed = results.filter(function (result) { return result.result !== "PASS"; });
+      statusNode.dataset.state = failed.length ? "fail" : "pass";
+      statusNode.textContent = failed.length ? failed.length + " physics checks failed." :
+        "PASS — worker, time scaling, pause/resume, reset, telemetry and orbital integration verified.";
+    } catch (error) {
+      record("Diagnostics", false, { message: error.message });
+      statusNode.dataset.state = "fail";
+      statusNode.textContent = "FAIL — " + error.message;
+    }
+  </script>
+</body>
+</html>
