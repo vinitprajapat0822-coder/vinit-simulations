@@ -639,65 +639,6 @@ function initializeScene() {
   }
 }
 
-
-  scene.background = new THREE.Color(0x020611);
-  scene.fog = new THREE.FogExp2(0x020611, 0.00032);
-
-  camera = new THREE.PerspectiveCamera(48, 1, 0.1, 1600);
-  camera.position.set(0, 88, 205);
-
-  renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: false,
-    powerPreference: "high-performance"
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.domElement.id = "solar-system-canvas";
-  renderer.domElement.setAttribute("aria-label", "Interactive 3D solar system");
-  canvasHost.appendChild(renderer.domElement);
-
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.055;
-  controls.minDistance = 18;
-  controls.maxDistance = 560;
-  controls.target.set(0, 0, 0);
-  controls.update();
-
-  scene.add(new THREE.AmbientLight(0x9db8db, 0.32));
-  createStarfield();
-  createSun();
-
-  PLANETS.forEach(function (planet) {
-    makeOrbitLine(planet);
-    createPlanet(planet);
-  });
-
-  resizeRenderer();
-  if (typeof ResizeObserver === "function") {
-    resizeObserver = new ResizeObserver(resizeRenderer);
-    resizeObserver.observe(canvasHost);
-  } else {
-    window.addEventListener("resize", resizeRenderer, { passive: true });
-  }
-
-  renderer.domElement.addEventListener("webglcontextlost", function (event) {
-    event.preventDefault();
-    setStatus("WebGL context lost — reload this page to restore the scene", "error");
-  });
-
-  renderer.domElement.addEventListener("webglcontextrestored", function () {
-    setStatus("WebGL context restored", "ready");
-  });
-
-  animate();
-}
-
 function bindControls() {
   scaleInput.addEventListener("input", function () {
     const value = Math.max(1, Math.min(1000, Number(scaleInput.value) || 1));
