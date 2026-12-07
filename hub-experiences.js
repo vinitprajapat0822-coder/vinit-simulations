@@ -125,141 +125,275 @@
   }
 
   
-  function constellation() {
-    var nodes = cats.map(function (c, i) {
-      var angle = (i / Math.max(cats.length, 1)) * Math.PI * 2 - Math.PI / 2;
-      var orbit = 22 + (i % 4) * 10;
-      return {
-        c: c,
-        orbit: orbit,
-        angle: angle,
-        live: liveList(c).length,
-        label: label(c)
-      };
+  function topicCategoryLabel(categoryId) {
+    var definitions = Array.isArray(window.CATEGORIES) ? window.CATEGORIES : [];
+    var found = definitions.filter(function (item) { return item && item.id === categoryId; })[0];
+    return found && found.label ? found.label : label(categoryId || "Topics");
+  }
+
+  function topicLabsFor(categoryId) {
+    var records = Array.isArray(window.CATALOG) ? window.CATALOG : CATALOG;
+    return records.filter(function (item) {
+      return item && subjectOf(item) === currentSubject() && item.category === categoryId &&
+        item.status === "live" && !!item.url && matchesSearch(item);
     });
-    var items = liveList(selected)
-      .map(function (x) {
-        return (
-          '<span class="st-entry"><a href="' +
-          esc(x.url) +
-          '" class="st-item"><b>' +
-          esc(x.icon || "●") +
-          "</b> " +
-          esc(x.title) +
-          "</a>" + saveButton(x) + "</span>"
-        );
-      })
-      .join("") || "<span>No live labs match this sector or search.</span>";
-
-    return (
-      '<div class="st-wrap solar">' +
-      '<div class="st-head"><h2>✦ Solar Topic Map</h2>' +
-      "<p>Drag to rotate · each orbit is a subject · tap a planet for live labs</p></div>" +
-      '<div class="solar-stage" id="solar-stage">' +
-      '<div class="solar-scene" id="solar-scene">' +
-      '<div class="solar-sun">∑</div>' +
-      nodes
-        .map(function (n, i) {
-          var on = n.c === selected ? " on" : "";
-          return (
-            '<div class="solar-orbit" style="width:' +
-            n.orbit * 2 +
-            "%;height:" +
-            n.orbit * 2 +
-            '%;margin-left:-' +
-            n.orbit +
-            "%;margin-top:-" +
-            n.orbit +
-            '%">' +
-            '<button type="button" class="solar-planet' +
-            on +
-            '" data-category="' +
-            esc(n.c) +
-            '" style="--a:' +
-            n.angle +
-            'rad" title="' +
-            esc(n.label) +
-            '"><span class="sp-inner"><span class="sp-dot"></span><span class="sp-name">' +
-            esc(n.label) +
-            "</span><small>" +
-            n.live +
-            "</small></span></button></div>"
-          );
-        })
-        .join("") +
-      "</div></div>" +
-      '<div class="st-panel"><h3>' +
-      esc(currentSectorLabel()) +
-      ' · Live</h3><div class="st-items">' +
-      items +
-      "</div></div></div>"
-    );
   }
 
-  function bindSolarDrag() {
-    var stage = document.getElementById("solar-stage");
-    var scene = document.getElementById("solar-scene");
-    if (!stage || !scene) return null;
-
-    var rotX = -18, rotY = 12;
-    var dragging = false, lx = 0, ly = 0;
-
-    function apply() {
-      scene.style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
-    }
-    function down(x, y) {
-      dragging = true;
-      lx = x;
-      ly = y;
-    }
-    function move(x, y) {
-      if (!dragging) return;
-      rotY += (x - lx) * 0.35;
-      rotX -= (y - ly) * 0.35;
-      rotX = Math.max(-55, Math.min(55, rotX));
-      lx = x;
-      ly = y;
-      apply();
-    }
-    function up() { dragging = false; }
-    function onMouseDown(e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      down(e.clientX, e.clientY);
-    }
-    function onMouseMove(e) { move(e.clientX, e.clientY); }
-    function onTouchStart(e) {
-      if (!e.changedTouches || !e.changedTouches.length) return;
-      var t = e.changedTouches[0];
-      down(t.clientX, t.clientY);
-    }
-    function onTouchMove(e) {
-      if (!e.changedTouches || !e.changedTouches.length) return;
-      var t = e.changedTouches[0];
-      move(t.clientX, t.clientY);
-    }
-
-    apply();
-    stage.addEventListener("mousedown", onMouseDown);
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseup", up);
-    stage.addEventListener("touchstart", onTouchStart, { passive: true });
-    stage.addEventListener("touchmove", onTouchMove, { passive: true });
-    stage.addEventListener("touchend", up);
-    stage.addEventListener("touchcancel", up);
-
-    return function cleanupSolarDrag() {
-      up();
-      stage.removeEventListener("mousedown", onMouseDown);
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", up);
-      stage.removeEventListener("touchstart", onTouchStart);
-      stage.removeEventListener("touchmove", onTouchMove);
-      stage.removeEventListener("touchend", up);
-      stage.removeEventListener("touchcancel", up);
-    };
+  function constellation() {
+    var categoryId = cats.indexOf(selected) >= 0 ? selected : (cats[0] || "");
+    if (categoryId) selected = categoryId;
+    var categoryName = topicCategoryLabel(categoryId);
+    var labs = categoryId ? topicLabsFor(categoryId) : [];
+    var tabs = cats.map(function (id) {
+      return '<button type="button" class="topic-solar-category' + (id === categoryId ? " is-active" : "") +
+        '" data-category="' + esc(id) + '" aria-pressed="' + (id === categoryId ? "true" : "false") + '">' +
+        esc(topicCategoryLabel(id)) + '<span>' + topicLabsFor(id).length + '</span></button>';
+    }).join("");
+    var accessible = labs.map(function (item) {
+      return '<div class="topic-solar-a11y-item"><a href="' + esc(item.url) + '">' +
+        esc(item.title) + '</a>' + saveButton(item) + '</div>';
+    }).join("");
+    return '<div class="st-wrap topic-solar-wrap">' +
+      '<div class="topic-solar-head"><div><span class="topic-solar-eyebrow">VSH / CATEGORY ORBITAL MAP</span>' +
+      '<h2>Topic Solar System</h2><p>The category is the Sun. Every live lab is an orbiting planet.</p></div>' +
+      '<span class="topic-solar-live"><i></i> LIVE SYSTEM</span></div>' +
+      '<div class="topic-solar-categories" role="group" aria-label="Choose a topic category">' + tabs + '</div>' +
+      '<div class="topic-solar-frame" id="topic-solar-frame">' +
+      '<canvas class="topic-solar-canvas" id="topic-solar-canvas" role="img" aria-label="' +
+      esc(categoryName + " solar system with " + labs.length + " live labs. Select a planet to open its lab.") + '">' +
+      '</canvas><div class="topic-solar-tooltip" id="topic-solar-tooltip" role="tooltip" hidden><strong></strong><p></p></div>' +
+      '<div class="topic-solar-hint">HOVER A PLANET TO INSPECT / CLICK TO OPEN</div></div>' +
+      '<div class="topic-solar-meta"><span><b>' + labs.length + '</b> live labs / ' + esc(categoryName) +
+      '</span><span>Inner planets orbit faster / outer planets slower</span></div>' +
+      '<div class="topic-solar-a11y" aria-label="Keyboard-accessible live labs">' + accessible + '</div>' +
+      (labs.length ? "" : '<p class="topic-solar-empty">No live labs match this category and search.</p>') +
+      '</div>';
   }
 
-function holographic() {
+  class TopicSolarSystem {
+    constructor(canvas, frame, tooltip, categoryName, labs) {
+      this.canvas = canvas;
+      this.frame = frame;
+      this.tooltip = tooltip;
+      this.tipTitle = tooltip.querySelector("strong");
+      this.tipText = tooltip.querySelector("p");
+      this.categoryName = categoryName;
+      this.ctx = canvas.getContext("2d", { alpha: false });
+      this.width = 0;
+      this.height = 0;
+      this.dpr = 1;
+      this.lastTime = 0;
+      this.raf = 0;
+      this.dead = false;
+      this.hovered = null;
+      this.reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      this.planets = labs.map(function (lab, index) {
+        return { lab: lab, index: index, angle: index * 2.399963, radius: 0,
+          size: 5 + (index % 3) * 0.5, angularVelocity: 0, x: 0, y: 0,
+          color: ["#72ddff", "#a78bfa", "#7ee7c4", "#ffc878", "#ff8db7", "#9eafff"][index % 6] };
+      });
+      this.stars = [];
+      this.tickBound = this.tick.bind(this);
+      this.resizeBound = this.resize.bind(this);
+      this.moveBound = this.onMove.bind(this);
+      this.leaveBound = this.onLeave.bind(this);
+      this.clickBound = this.onClick.bind(this);
+      this.visibilityBound = this.onVisibility.bind(this);
+      this.resizeObserver = null;
+      this.canvas.addEventListener("pointermove", this.moveBound);
+      this.canvas.addEventListener("pointerleave", this.leaveBound);
+      this.canvas.addEventListener("click", this.clickBound);
+      window.addEventListener("resize", this.resizeBound, { passive: true });
+      document.addEventListener("visibilitychange", this.visibilityBound);
+      if (typeof window.ResizeObserver === "function") {
+        this.resizeObserver = new window.ResizeObserver(this.resizeBound);
+        this.resizeObserver.observe(frame);
+      }
+      this.resize();
+      this.draw(0);
+      if (!this.reduced && !document.hidden) this.raf = requestAnimationFrame(this.tickBound);
+    }
+
+    resize() {
+      if (this.dead || !this.ctx) return;
+      var rect = this.frame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      this.width = rect.width;
+      this.height = rect.height;
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      this.canvas.width = Math.max(1, Math.round(this.width * this.dpr));
+      this.canvas.height = Math.max(1, Math.round(this.height * this.dpr));
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      var outer = Math.max(64, Math.min(this.width * 0.43, this.height * 0.405) - 12);
+      var inner = Math.min(78, Math.max(48, outer * 0.43));
+      var span = Math.max(12, outer - inner);
+      var divisor = Math.max(1, this.planets.length - 1);
+      this.planets.forEach(function (p) {
+        p.radius = inner + span * p.index / divisor;
+        p.angularVelocity = 68 / p.radius;
+      });
+      var seed = 82731;
+      var random = function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; };
+      var count = Math.max(55, Math.min(190, Math.round(this.width * this.height / 4200)));
+      this.stars = [];
+      for (var i = 0; i < count; i++) {
+        this.stars.push({ x: random() * this.width, y: random() * this.height,
+          r: 0.35 + random(), a: 0.16 + random() * 0.3, phase: random() * 6.283, speed: 0.35 + random() });
+      }
+      this.draw(0);
+    }
+
+    tick(time) {
+      if (this.dead) return;
+      if (!this.canvas.isConnected) { this.destroy(); return; }
+      var dt = this.lastTime ? Math.min((time - this.lastTime) / 1000, 0.05) : 0;
+      this.lastTime = time;
+      this.planets.forEach(function (p) { p.angle += p.angularVelocity * dt; });
+      this.draw(time);
+      this.raf = requestAnimationFrame(this.tickBound);
+    }
+
+    draw(time) {
+      if (!this.ctx || !this.width || !this.height) return;
+      var c = this.ctx, w = this.width, h = this.height, cx = w / 2, cy = h / 2;
+      c.clearRect(0, 0, w, h);
+      var bg = c.createRadialGradient(cx, cy, 8, cx, cy, Math.max(w, h) * 0.72);
+      bg.addColorStop(0, "#0c1830"); bg.addColorStop(0.58, "#070e20"); bg.addColorStop(1, "#030711");
+      c.fillStyle = bg; c.fillRect(0, 0, w, h);
+      this.stars.forEach(function (s) {
+        c.globalAlpha = s.a * (0.66 + 0.34 * Math.sin(time * 0.001 * s.speed + s.phase));
+        c.fillStyle = "#ccecff"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, Math.PI * 2); c.fill();
+      });
+      c.globalAlpha = 1;
+      c.save(); c.setLineDash([3, 7]); c.lineWidth = 0.8;
+      this.planets.forEach(function (p, i) {
+        c.strokeStyle = i % 3 === 0 ? "rgba(125,211,252,.24)" : "rgba(148,174,218,.14)";
+        c.beginPath(); c.arc(cx, cy, p.radius, 0, Math.PI * 2); c.stroke();
+      });
+      c.restore();
+      this.planets.forEach(function (p) { p.x = cx + Math.cos(p.angle) * p.radius; p.y = cy + Math.sin(p.angle) * p.radius; });
+      this.drawSun(cx, cy, time);
+      this.planets.forEach(function (p) { this.drawPlanet(p); this.drawLabel(p, cx); }, this);
+    }
+
+    drawSun(cx, cy, time) {
+      var c = this.ctx, pulse = 0.5 + 0.5 * Math.sin(time * 0.0011), r = 30 + pulse * 2;
+      var aura = c.createRadialGradient(cx, cy, r * 0.3, cx, cy, r * (3 + pulse * 0.4));
+      aura.addColorStop(0, "rgba(255,219,142,.34)"); aura.addColorStop(0.4, "rgba(255,165,74,.14)"); aura.addColorStop(1, "rgba(255,125,48,0)");
+      c.fillStyle = aura; c.beginPath(); c.arc(cx, cy, r * 3.4, 0, Math.PI * 2); c.fill();
+      c.save(); c.shadowColor = "rgba(255,176,80,.9)"; c.shadowBlur = 20 + pulse * 13;
+      var sun = c.createRadialGradient(cx - 10, cy - 12, 2, cx, cy, r);
+      sun.addColorStop(0, "#fffbe0"); sun.addColorStop(0.3, "#ffe6a2"); sun.addColorStop(0.7, "#ffb84f"); sun.addColorStop(1, "#e87924");
+      c.fillStyle = sun; c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fill(); c.restore();
+      c.save(); c.fillStyle = "#ffe2b1"; c.font = "700 10px Inter,system-ui,sans-serif";
+      c.textAlign = "center"; c.textBaseline = "middle"; c.shadowColor = "rgba(255,188,100,.6)";
+      c.shadowBlur = 8; c.fillText(this.categoryName, cx, cy + r + 17, Math.min(148, this.width * 0.48)); c.restore();
+    }
+
+    drawPlanet(p) {
+      var c = this.ctx, hot = this.hovered === p, r = p.size + (hot ? 2.5 : 0);
+      c.save(); c.shadowColor = p.color; c.shadowBlur = hot ? 24 : 10;
+      var g = c.createRadialGradient(p.x - r * 0.4, p.y - r * 0.4, 0, p.x, p.y, r * 1.25);
+      g.addColorStop(0, "#fff"); g.addColorStop(0.28, p.color); g.addColorStop(1, "#1b3a64");
+      c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, r, 0, Math.PI * 2); c.fill();
+      if (hot) { c.strokeStyle = "rgba(226,248,255,.9)"; c.lineWidth = 1; c.beginPath(); c.arc(p.x, p.y, r + 5, 0, Math.PI * 2); c.stroke(); }
+      c.restore();
+    }
+
+    drawLabel(p, cx) {
+      var c = this.ctx, size = this.width < 440 ? 8.5 : 10, max = this.width < 440 ? 76 : 124;
+      c.save(); c.font = "600 " + size + "px Inter,system-ui,sans-serif";
+      var full = String(p.lab.title || p.lab.id || "Live lab"), text = full;
+      while (text.length > 5 && c.measureText(text).width > max - 10) text = text.slice(0, -2);
+      if (text !== full) text = text.replace(/[ .,:;-]+$/, "") + "...";
+      var pw = Math.min(max, c.measureText(text).width) + 12, ph = size + 9;
+      var dir = p.x >= cx ? 1 : -1, x = p.x + dir * (p.size + 9);
+      if (dir > 0 && x + pw > this.width - 7) { dir = -1; x = p.x - p.size - 9 - pw; }
+      else if (dir < 0 && x - pw < 7) { dir = 1; x = p.x + p.size + 9; }
+      var y = Math.max(6, Math.min(this.height - ph - 6, p.y - ph / 2 - 5));
+      c.strokeStyle = "rgba(125,211,252,.28)"; c.lineWidth = 0.7;
+      c.beginPath(); c.moveTo(p.x + dir * (p.size + 2), p.y); c.lineTo(dir > 0 ? x : x + pw, y + ph / 2); c.stroke();
+      c.fillStyle = this.hovered === p ? "rgba(21,43,69,.98)" : "rgba(7,16,31,.86)";
+      c.fillRect(x, y, pw, ph); c.strokeStyle = "rgba(125,211,252,.24)"; c.strokeRect(x, y, pw, ph);
+      c.fillStyle = this.hovered === p ? "#fff" : "rgba(218,237,255,.9)";
+      c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(text, x + 6, y + ph / 2, max - 8); c.restore();
+    }
+
+    point(event) {
+      var rect = this.canvas.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+
+    hit(point) {
+      var found = null, nearest = Infinity;
+      this.planets.forEach(function (p) {
+        var d = Math.hypot(point.x - p.x, point.y - p.y);
+        if (d <= Math.max(17, p.size + 9) && d < nearest) { found = p; nearest = d; }
+      });
+      return found;
+    }
+
+    onMove(event) {
+      if (event.pointerType === "touch") return;
+      var point = this.point(event), planet = this.hit(point);
+      this.hovered = planet; this.canvas.style.cursor = planet ? "pointer" : "default";
+      if (!planet) { this.tooltip.hidden = true; }
+      else {
+        this.tipTitle.textContent = planet.lab.title || planet.lab.id || "Live lab";
+        this.tipText.textContent = planet.lab.desc || "Open this live simulation.";
+        var left = point.x + 14, top = point.y + 14, tw = Math.min(236, this.width - 20), th = 104;
+        if (left + tw > this.width - 8) left = point.x - tw - 14;
+        if (left < 8) left = 8;
+        if (top + th > this.height - 8) top = point.y - th - 12;
+        if (top < 8) top = 8;
+        this.tooltip.style.left = left + "px"; this.tooltip.style.top = top + "px"; this.tooltip.hidden = false;
+      }
+      if (this.reduced) this.draw(0);
+    }
+
+    onLeave() { this.hovered = null; this.canvas.style.cursor = "default"; this.tooltip.hidden = true; if (this.reduced) this.draw(0); }
+
+    onClick(event) {
+      var planet = this.hit(this.point(event));
+      if (planet && planet.lab.url) window.location.href = planet.lab.url;
+    }
+
+    onVisibility() {
+      if (this.dead || this.reduced) return;
+      if (document.hidden) {
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = 0; this.lastTime = 0;
+      } else if (!this.raf) {
+        this.lastTime = 0; this.raf = requestAnimationFrame(this.tickBound);
+      }
+    }
+
+    destroy() {
+      if (this.dead) return;
+      this.dead = true;
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      if (this.resizeObserver) this.resizeObserver.disconnect();
+      this.canvas.removeEventListener("pointermove", this.moveBound);
+      this.canvas.removeEventListener("pointerleave", this.leaveBound);
+      this.canvas.removeEventListener("click", this.clickBound);
+      window.removeEventListener("resize", this.resizeBound);
+      document.removeEventListener("visibilitychange", this.visibilityBound);
+      this.tooltip.hidden = true;
+    }
+  }
+
+  function bindTopicSolarSystem() {
+    var frame = document.getElementById("topic-solar-frame");
+    var canvas = document.getElementById("topic-solar-canvas");
+    var tooltip = document.getElementById("topic-solar-tooltip");
+    if (!frame || !canvas || !tooltip) return null;
+    var categoryId = cats.indexOf(selected) >= 0 ? selected : (cats[0] || "");
+    var system = new TopicSolarSystem(canvas, frame, tooltip, topicCategoryLabel(categoryId), categoryId ? topicLabsFor(categoryId) : []);
+    return function cleanupTopicSolarSystem() { system.destroy(); };
+  }
+
+  function holographic() {
     stackItems = liveList(selected);
     if (stackIndex >= stackItems.length) stackIndex = 0;
     if (!stackItems.length) {
@@ -422,7 +556,7 @@ function holographic() {
         stage.innerHTML = controlRoom();
       } else if (theme === "constellation") {
         stage.innerHTML = constellation();
-        activeExperienceCleanup = bindSolarDrag();
+        activeExperienceCleanup = bindTopicSolarSystem();
       } else if (theme === "terminal") {
         stage.innerHTML = terminal();
       } else {
