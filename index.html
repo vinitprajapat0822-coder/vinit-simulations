@@ -3262,6 +3262,110 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
 })();
 </script>
 
+  <style id="constellation-3d-launch-style">
+    .topic-solar-frame { position: relative; }
+    .topic-solar-3d-launch {
+      position: absolute;
+      z-index: 12;
+      left: 50%;
+      top: calc(50% + 62px);
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: calc(100% - 22px);
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(125, 220, 255, .72);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(20, 76, 112, .94), rgba(67, 53, 124, .92));
+      box-shadow: 0 0 10px rgba(89, 205, 255, .38), 0 0 28px rgba(112, 143, 255, .24), inset 0 1px 0 rgba(255,255,255,.2);
+      color: #f2fbff;
+      font: 800 10px/1 Inter, system-ui, sans-serif;
+      letter-spacing: .11em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow .18s ease, border-color .18s ease, filter .18s ease;
+    }
+    .topic-solar-3d-launch:hover {
+      border-color: rgba(181, 239, 255, .98);
+      box-shadow: 0 0 14px rgba(89, 205, 255, .62), 0 0 34px rgba(112, 143, 255, .36), inset 0 1px 0 rgba(255,255,255,.28);
+      filter: brightness(1.12);
+    }
+    .topic-solar-3d-launch:focus-visible {
+      outline: 2px solid #d9f7ff;
+      outline-offset: 4px;
+    }
+    .topic-solar-3d-launch-icon {
+      color: #baf2ff;
+      font-size: 13px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(129, 227, 255, .9);
+    }
+    @media (max-width: 480px) {
+      .topic-solar-3d-launch {
+        top: calc(50% + 58px);
+        min-height: 32px;
+        padding: 0 11px;
+        font-size: 9px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .topic-solar-3d-launch { transition: none; }
+    }
+  </style>
+
+  <script id="constellation-3d-launch-integration">
+    (function () {
+      "use strict";
+
+      var solarSystemUrl = "/simulations/solar-system/";
+
+      function attachLaunchButton() {
+        var frame = document.getElementById("topic-solar-frame");
+        if (!frame || frame.querySelector(".topic-solar-3d-launch")) return;
+
+        if (window.getComputedStyle(frame).position === "static") {
+          frame.style.position = "relative";
+        }
+
+        var link = document.createElement("a");
+        link.className = "topic-solar-3d-launch";
+        link.href = solarSystemUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = "Launch 3D Solar System";
+        link.setAttribute("aria-label", "Launch 3D Solar System in a new tab");
+
+        var icon = document.createElement("span");
+        icon.className = "topic-solar-3d-launch-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "✦";
+
+        var label = document.createElement("span");
+        label.textContent = "Enter 3D";
+
+        link.appendChild(icon);
+        link.appendChild(label);
+        frame.appendChild(link);
+      }
+
+      var observer = new MutationObserver(attachLaunchButton);
+      observer.observe(document.body, { childList: true, subtree: true });
+      document.addEventListener("vsh-experience-render-end", attachLaunchButton);
+      attachLaunchButton();
+
+      window.addEventListener("pagehide", function () {
+        observer.disconnect();
+        document.removeEventListener("vsh-experience-render-end", attachLaunchButton);
+      }, { once: true });
+    })();
+  </script>
+
   <script src="vsh-boot-experience.js?v=4"></script>
   <script src="vsh-navigation-controller.js?v=1"></script>
   <script src="vsh-icon-system.js?v=1"></script>
