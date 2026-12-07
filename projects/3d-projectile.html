@@ -58,6 +58,14 @@
     .metric { padding: 11px; border: 1px solid rgba(126,180,230,.12); border-radius: 12px; background: rgba(3,12,24,.45); }
     .metric span { display: block; color: var(--muted); font-size: 9px; line-height: 1.4; }
     .metric strong { display: block; margin-top: 6px; font: 500 16px var(--mono); }
+    .scene-hud { position: absolute; top: 14px; right: 14px; z-index: 4; display: grid; grid-template-columns: repeat(2, minmax(88px, 1fr)); gap: 7px; width: min(250px, calc(100% - 28px)); padding: 10px; border: 1px solid rgba(147,210,255,.23); border-radius: 14px; background: rgba(4,15,30,.72); box-shadow: 0 12px 35px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; }
+    .scene-hud div { min-width: 0; padding: 5px 7px; border-radius: 8px; background: rgba(92,150,197,.08); }
+    .scene-hud span { display: block; color: #92abc5; font: 8px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .scene-hud strong { display: block; margin-top: 5px; color: #e8f8ff; font: 500 12px var(--mono); white-space: nowrap; }
+    .fx-overlay { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; }
+    .control output { min-width: 58px; text-align: right; }
+    .btn[aria-pressed="true"] { border-color: rgba(131,230,194,.5); background: rgba(38,119,104,.3); color: #aef4d8; }
+    .view-overlay { z-index: 3; }
     .control { margin-top: 15px; }
     .control label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #b7cbe1; font-size: 10px; font-weight: 700; }
     .control output { color: var(--cyan); font: 10px var(--mono); }
@@ -111,6 +119,12 @@
             <span class="pill ready" id="render-mode">INITIALIZING RENDERER</span>
             <span class="pill" id="fps-label">FPS —</span>
           </div>
+          <section class="scene-hud" aria-label="Live projectile data">
+            <div><span>Current time</span><strong id="hud-time">0.00 s</strong></div>
+            <div><span>Height</span><strong id="hud-height">0.00 m</strong></div>
+            <div><span>Velocity</span><strong id="hud-velocity">0.00 m/s</strong></div>
+            <div><span>Kinetic energy</span><strong id="hud-energy">0.00 J</strong></div>
+          </section>
         </div>
         <div class="view-caption">Drag is not required. Press Drop Ball to launch the rigid body; watch its position, velocity and bounce count update from Rapier.</div>
       </section>
@@ -132,15 +146,24 @@
         <section class="panel">
           <h2>Experiment controls</h2>
           <div class="control">
+            <label for="initial-speed">Initial velocity <output id="initial-speed-value">18.0 m/s</output></label>
+            <input id="initial-speed" type="range" min="0" max="50" step="0.5" value="18">
+          </div>
+          <div class="control">
+            <label for="launch-angle">Launch angle <output id="launch-angle-value">45°</output></label>
+            <input id="launch-angle" type="range" min="0" max="90" step="1" value="45">
+          </div>
+          <div class="control">
             <label for="restitution">Restitution <output id="restitution-value">0.82</output></label>
             <input id="restitution" type="range" min="0.1" max="0.95" step="0.01" value="0.82">
           </div>
           <div class="actions">
-            <button class="btn primary" id="drop-ball" type="button" disabled>Drop Ball</button>
+            <button class="btn" id="follow-camera" type="button" aria-pressed="true">Follow Camera: On</button>
+            <button class="btn primary" id="drop-ball" type="button" disabled>Launch Projectile</button>
             <button class="btn" id="pause-ball" type="button" disabled>Pause</button>
             <button class="btn" id="reset-ball" type="button" disabled>Reset</button>
           </div>
-          <p class="note">The audio cue is synthesized locally with the Web Audio API and begins only after your first interaction. No audio file is downloaded.</p>
+          <p class="note">Changing any slider resets the projectile. Rapier uses a 1/120 s fixed step with continuous collision detection and light linear damping. Impact audio is generated locally after interaction.</p>
           <div id="lab-status" role="status" aria-live="polite">Preparing physics and renderer…</div>
         </section>
       </aside>
@@ -149,6 +172,7 @@
 
   <script type="module">
     import RAPIER from "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/+esm";
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
     import RealismEngine from "../core/RealismEngine.js";
 
     const FIXED_DT = 1 / 120;
@@ -163,6 +187,15 @@
     const timeNode = document.getElementById("time-value");
     const restitutionInput = document.getElementById("restitution");
     const restitutionValue = document.getElementById("restitution-value");
+    const initialSpeedInput = document.getElementById("initial-speed");
+    const initialSpeedValue = document.getElementById("initial-speed-value");
+    const launchAngleInput = document.getElementById("launch-angle");
+    const launchAngleValue = document.getElementById("launch-angle-value");
+    const followCameraButton = document.getElementById("follow-camera");
+    const hudTimeNode = document.getElementById("hud-time");
+    const hudHeightNode = document.getElementById("hud-height");
+    const hudVelocityNode = document.getElementById("hud-velocity");
+    const hudEnergyNode = document.getElementById("hud-energy");
     const dropButton = document.getElementById("drop-ball");
     const pauseButton = document.getElementById("pause-ball");
     const resetButton = document.getElementById("reset-ball");
@@ -183,6 +216,21 @@
     let running = false;
     let disposed = false;
     let preStepVerticalVelocity = 0;
+    let followCamera = true;
+    let effectCanvas = null;
+    let effectContext = null;
+    let trailPoints = [];
+    let particleRecords = [];
+    let trailGeometry = null;
+    let trailLine = null;
+    let trailPositionBuffer = null;
+    let dustTexture = null;
+    let keyDirectionalLight = null;
+    let fallbackScale = 58;
+    let lastTrailSampleAt = 0;
+    const BALL_RADIUS = 0.42;
+    const MAX_TRAIL_POINTS = 64;
+    const MAX_PARTICLES = 48;
 
     function updateRendererDiagnostics(status) {
       const fallback = status.mode === "fallback";
@@ -224,19 +272,354 @@
       oscillator.stop(now + 0.16);
     }
 
+
+    function initializeEffectCanvas() {
+      effectCanvas = document.createElement("canvas");
+      effectCanvas.className = "fx-overlay";
+      effectCanvas.setAttribute("aria-hidden", "true");
+      document.getElementById("realism-view").appendChild(effectCanvas);
+      effectContext = effectCanvas.getContext("2d", { alpha: true });
+      resizeEffectCanvas();
+    }
+
+    function resizeEffectCanvas() {
+      if (!effectCanvas || !effectContext || !realism || !realism.host) return;
+      const width = Math.max(1, realism.host.clientWidth);
+      const height = Math.max(1, realism.host.clientHeight);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const pixelWidth = Math.round(width * ratio);
+      const pixelHeight = Math.round(height * ratio);
+      if (effectCanvas.width !== pixelWidth || effectCanvas.height !== pixelHeight) {
+        effectCanvas.width = pixelWidth;
+        effectCanvas.height = pixelHeight;
+        effectCanvas.style.width = width + "px";
+        effectCanvas.style.height = height + "px";
+      }
+      effectContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function createDustTexture() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 64;
+      canvas.height = 64;
+      const context = canvas.getContext("2d");
+      const gradient = context.createRadialGradient(32, 32, 2, 32, 32, 31);
+      gradient.addColorStop(0, "rgba(221,238,247,.9)");
+      gradient.addColorStop(.28, "rgba(160,190,207,.55)");
+      gradient.addColorStop(1, "rgba(125,158,180,0)");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, 64, 64);
+      dustTexture = new THREE.CanvasTexture(canvas);
+      dustTexture.colorSpace = THREE.SRGBColorSpace;
+      dustTexture.minFilter = THREE.LinearFilter;
+      dustTexture.magFilter = THREE.LinearFilter;
+    }
+
+    function initializeThreeEnhancements() {
+      if (!realism || realism.mode !== "webgl2" || !realism.scene || !realism.renderer) return;
+
+      const mobile = window.matchMedia("(max-width: 700px)").matches ||
+        (navigator.deviceMemory && navigator.deviceMemory <= 4);
+      realism.renderer.shadowMap.enabled = true;
+      realism.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      realism.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75));
+      realism.resize();
+
+      realism.scene.traverse((object) => {
+        if (object.isDirectionalLight && !keyDirectionalLight) keyDirectionalLight = object;
+      });
+      if (keyDirectionalLight) {
+        keyDirectionalLight.castShadow = true;
+        keyDirectionalLight.position.set(-8, 20, 12);
+        keyDirectionalLight.target.position.set(0, 0, 0);
+        realism.scene.add(keyDirectionalLight.target);
+        keyDirectionalLight.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024);
+        keyDirectionalLight.shadow.camera.near = 0.5;
+        keyDirectionalLight.shadow.camera.far = 100;
+        keyDirectionalLight.shadow.camera.left = -22;
+        keyDirectionalLight.shadow.camera.right = 22;
+        keyDirectionalLight.shadow.camera.top = 42;
+        keyDirectionalLight.shadow.camera.bottom = -8;
+        keyDirectionalLight.shadow.bias = -0.00015;
+        keyDirectionalLight.shadow.normalBias = 0.025;
+        keyDirectionalLight.shadow.radius = mobile ? 2 : 3;
+        keyDirectionalLight.shadow.camera.updateProjectionMatrix();
+      }
+
+      const ground = realism.bodies.get("ground");
+      const ball = realism.bodies.get("ball");
+      if (ground && ground.mesh) {
+        ground.mesh.castShadow = true;
+        ground.mesh.receiveShadow = true;
+        ground.mesh.material.roughness = 0.72;
+        ground.mesh.material.metalness = 0.16;
+      }
+      if (ball && ball.mesh) {
+        ball.mesh.castShadow = true;
+        ball.mesh.receiveShadow = true;
+      }
+
+      const grid = new THREE.GridHelper(80, 40, 0x4b7f9c, 0x24445e);
+      grid.position.y = 0.008;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.28;
+      grid.material.depthWrite = false;
+      grid.renderOrder = 2;
+      realism.scene.add(grid);
+
+      trailPositionBuffer = new Float32Array(MAX_TRAIL_POINTS * 3);
+      trailGeometry = new THREE.BufferGeometry();
+      trailGeometry.setAttribute("position", new THREE.BufferAttribute(trailPositionBuffer, 3));
+      const colors = new Float32Array(MAX_TRAIL_POINTS * 3);
+      const dimColor = new THREE.Color(0x164d70);
+      const brightColor = new THREE.Color(0x9beaff);
+      for (let i = 0; i < MAX_TRAIL_POINTS; i += 1) {
+        const color = dimColor.clone().lerp(brightColor, i / (MAX_TRAIL_POINTS - 1));
+        colors[i * 3] = color.r;
+        colors[i * 3 + 1] = color.g;
+        colors[i * 3 + 2] = color.b;
+      }
+      trailGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      trailGeometry.setDrawRange(0, 0);
+      const trailMaterial = new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.84,
+        depthWrite: false
+      });
+      trailLine = new THREE.Line(trailGeometry, trailMaterial);
+      trailLine.frustumCulled = false;
+      trailLine.renderOrder = 3;
+      realism.scene.add(trailLine);
+      createDustTexture();
+    }
+
+    function refreshThreeTrail() {
+      if (!trailGeometry || !trailPositionBuffer) return;
+      const offset = (MAX_TRAIL_POINTS - trailPoints.length) * 3;
+      trailPositionBuffer.fill(0);
+      trailPoints.forEach((point, index) => {
+        const at = offset + index * 3;
+        trailPositionBuffer[at] = point.x;
+        trailPositionBuffer[at + 1] = point.y;
+        trailPositionBuffer[at + 2] = point.z;
+      });
+      trailGeometry.attributes.position.needsUpdate = true;
+      trailGeometry.setDrawRange(offset / 3, trailPoints.length);
+    }
+
+    function sampleTrail(position, timestamp) {
+      const last = trailPoints[trailPoints.length - 1];
+      const moved = !last || Math.hypot(
+        position.x - last.x,
+        position.y - last.y,
+        position.z - last.z
+      ) >= 0.055;
+      if (!moved && timestamp - lastTrailSampleAt < 45) return;
+      trailPoints.push({ x: position.x, y: position.y, z: position.z });
+      if (trailPoints.length > MAX_TRAIL_POINTS) trailPoints.shift();
+      lastTrailSampleAt = timestamp;
+      refreshThreeTrail();
+    }
+
+    function createImpactParticles(position, impactSpeed) {
+      const count = Math.max(8, Math.min(16, Math.round(impactSpeed * 0.45)));
+      for (let i = 0; i < count; i += 1) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.28;
+        const spread = 0.45 + Math.random() * 1.1;
+        const record = {
+          position: {
+            x: position.x + Math.cos(angle) * 0.12,
+            y: 0.035 + Math.random() * 0.07,
+            z: position.z + Math.sin(angle) * 0.12
+          },
+          velocity: {
+            x: Math.cos(angle) * spread,
+            y: 0.55 + Math.random() * 1.25,
+            z: Math.sin(angle) * spread
+          },
+          life: 0.5 + Math.random() * 0.38,
+          maxLife: 0.88,
+          size: 0.13 + Math.random() * 0.22,
+          sprite: null
+        };
+        if (realism && realism.mode === "webgl2" && dustTexture) {
+          const material = new THREE.SpriteMaterial({
+            map: dustTexture,
+            color: 0xb7d0dd,
+            transparent: true,
+            opacity: 0.72,
+            depthWrite: false
+          });
+          record.sprite = new THREE.Sprite(material);
+          record.sprite.position.set(record.position.x, record.position.y, record.position.z);
+          record.sprite.scale.setScalar(record.size);
+          realism.scene.add(record.sprite);
+        }
+        particleRecords.push(record);
+      }
+
+      while (particleRecords.length > MAX_PARTICLES) {
+        const old = particleRecords.shift();
+        if (old.sprite && realism && realism.scene) {
+          realism.scene.remove(old.sprite);
+          old.sprite.material.dispose();
+        }
+      }
+    }
+
+    function updateVisualEffects(deltaTime) {
+      const dt = Math.min(0.05, Math.max(0, deltaTime));
+      for (let i = particleRecords.length - 1; i >= 0; i -= 1) {
+        const particle = particleRecords[i];
+        particle.life -= dt;
+        particle.velocity.y -= 1.8 * dt;
+        particle.position.x += particle.velocity.x * dt;
+        particle.position.y += particle.velocity.y * dt;
+        particle.position.z += particle.velocity.z * dt;
+        const fade = Math.max(0, particle.life / particle.maxLife);
+        if (particle.sprite) {
+          particle.sprite.position.set(
+            particle.position.x,
+            particle.position.y,
+            particle.position.z
+          );
+          particle.sprite.material.opacity = 0.72 * fade;
+          particle.sprite.scale.setScalar(particle.size * (1.1 + (1 - fade) * 1.6));
+        }
+        if (particle.life <= 0) {
+          if (particle.sprite && realism && realism.scene) {
+            realism.scene.remove(particle.sprite);
+            particle.sprite.material.dispose();
+          }
+          particleRecords.splice(i, 1);
+        }
+      }
+    }
+
+    function updateCameraFollow(deltaTime) {
+      if (!realism || !ballBody) return;
+      const position = ballBody.translation();
+      const blend = 1 - Math.exp(-Math.max(0, deltaTime) * 4.2);
+
+      if (realism.mode === "webgl2" && realism.camera) {
+        if (followCamera) {
+          const target = new THREE.Vector3(position.x, position.y + 0.6, position.z);
+          const desiredPosition = new THREE.Vector3(position.x + 8, position.y + 6.5, position.z + 13);
+          realism.camera.position.lerp(desiredPosition, blend);
+          realism.camera.lookAt(target);
+        }
+        if (keyDirectionalLight) {
+          keyDirectionalLight.position.set(position.x - 8, position.y + 20, position.z + 12);
+          keyDirectionalLight.target.position.set(position.x, 0, position.z);
+        }
+      } else if (realism.mode === "fallback" && realism.host) {
+        const width = Math.max(1, realism.host.clientWidth);
+        const height = Math.max(1, realism.host.clientHeight);
+        const followScale = Math.min(
+          58,
+          width * (followCamera ? 0.39 : 0.32) / (Math.abs(position.x) + 4),
+          height * (followCamera ? 0.66 : 0.55) / (Math.max(0, position.y) + 2)
+        );
+        const targetScale = Math.max(7, followScale);
+        fallbackScale += (targetScale - fallbackScale) * blend;
+        realism.options.unitsToPixels = fallbackScale;
+      }
+    }
+
+    function drawFallbackEffects() {
+      if (!effectCanvas || !effectContext || !realism || realism.mode !== "fallback") return;
+      resizeEffectCanvas();
+      const context = effectContext;
+      const width = realism.host.clientWidth;
+      const height = realism.host.clientHeight;
+      const scale = fallbackScale;
+      const centerX = width * 0.5;
+      const groundY = height * 0.82;
+      const screenPoint = (point) => ({
+        x: centerX + point.x * scale,
+        y: groundY - point.y * scale
+      });
+
+      context.clearRect(0, 0, width, height);
+      if (trailPoints.length > 1) {
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        for (let i = 1; i < trailPoints.length; i += 1) {
+          const a = screenPoint(trailPoints[i - 1]);
+          const b = screenPoint(trailPoints[i]);
+          const alpha = 0.08 + 0.66 * (i / (trailPoints.length - 1));
+          context.beginPath();
+          context.moveTo(a.x, a.y);
+          context.lineTo(b.x, b.y);
+          context.strokeStyle = "rgba(117,225,255," + alpha.toFixed(3) + ")";
+          context.lineWidth = 1.4 + 1.8 * (i / (trailPoints.length - 1));
+          context.shadowColor = "rgba(83,205,255,.55)";
+          context.shadowBlur = 8;
+          context.stroke();
+        }
+      }
+      context.shadowBlur = 0;
+      particleRecords.forEach((particle) => {
+        const point = screenPoint(particle.position);
+        const alpha = Math.max(0, particle.life / particle.maxLife) * 0.62;
+        const radius = Math.max(1.3, particle.size * scale * 0.52);
+        context.beginPath();
+        context.fillStyle = "rgba(190,213,226," + alpha.toFixed(3) + ")";
+        context.arc(point.x, point.y, radius, 0, Math.PI * 2);
+        context.fill();
+      });
+    }
+
+    function clearVisualEffects() {
+      if (realism && realism.scene) {
+        particleRecords.forEach((particle) => {
+          if (particle.sprite) {
+            realism.scene.remove(particle.sprite);
+            particle.sprite.material.dispose();
+          }
+        });
+      }
+      particleRecords = [];
+      trailPoints = [];
+      lastTrailSampleAt = 0;
+      if (trailPositionBuffer) trailPositionBuffer.fill(0);
+      if (trailGeometry) {
+        trailGeometry.attributes.position.needsUpdate = true;
+        trailGeometry.setDrawRange(0, 0);
+      }
+      if (effectContext && effectCanvas) {
+        effectContext.clearRect(0, 0, effectCanvas.width, effectCanvas.height);
+      }
+    }
+
+    function getLaunchVelocity() {
+      const speed = Number(initialSpeedInput.value);
+      const angle = Number(launchAngleInput.value) * Math.PI / 180;
+      return {
+        x: speed * Math.cos(angle),
+        y: speed * Math.sin(angle),
+        z: 0
+      };
+    }
+
     function resetBody() {
       if (!ballBody) return;
-      ballBody.setTranslation({ x: -3.0, y: 6.2, z: 0 }, true);
-      ballBody.setLinvel({ x: 1.3, y: 0, z: 0 }, true);
+      running = false;
+      ballBody.setTranslation({ x: -6.4, y: BALL_RADIUS + 0.035, z: 0 }, true);
+      ballBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
       ballBody.setAngvel({ x: 0, y: 0, z: 0 }, true);
       bounceCount = 0;
       simulationTime = 0;
       accumulator = 0;
+      lastFrameAt = 0;
       bounceNode.textContent = "0";
       timeNode.textContent = "0.00 s";
+      clearVisualEffects();
       if (realism) {
         realism.updateFromPhysics([{ id: "ball", position: ballBody.translation(), velocity: ballBody.linvel() }]);
       }
+      updateReadouts();
     }
 
     function stepPhysics() {
@@ -251,6 +634,8 @@
         bounceCount += 1;
         bounceNode.textContent = String(bounceCount);
         createThud(Math.abs(preStepVerticalVelocity));
+        const impact = ballBody.translation();
+        createImpactParticles({ x: impact.x, y: 0.035, z: impact.z }, Math.abs(preStepVerticalVelocity));
       });
       simulationTime += FIXED_DT;
     }
@@ -259,28 +644,45 @@
       if (!ballBody) return;
       const position = ballBody.translation();
       const velocity = ballBody.linvel();
-      heightNode.textContent = Math.max(0, position.y).toFixed(2) + " m";
-      speedNode.textContent = Math.hypot(velocity.x, velocity.y, velocity.z).toFixed(2) + " m/s";
+      const speed = Math.hypot(velocity.x, velocity.y, velocity.z);
+      const mass = typeof ballBody.mass === "function" ? ballBody.mass() : 1;
+      const kineticEnergy = 0.5 * mass * speed * speed;
+      const height = Math.max(0, position.y);
+
+      heightNode.textContent = height.toFixed(2) + " m";
+      speedNode.textContent = speed.toFixed(2) + " m/s";
       timeNode.textContent = simulationTime.toFixed(2) + " s";
+      hudTimeNode.textContent = simulationTime.toFixed(2) + " s";
+      hudHeightNode.textContent = height.toFixed(2) + " m";
+      hudVelocityNode.textContent = speed.toFixed(2) + " m/s";
+      hudEnergyNode.textContent = kineticEnergy.toFixed(2) + " J";
       realism.updateFromPhysics([{ id: "ball", position, velocity }]);
     }
 
     function physicsLoop(timestamp) {
       if (disposed) return;
       physicsRaf = requestAnimationFrame(physicsLoop);
-      if (!running || !world || !ballBody) return;
 
       const elapsed = lastFrameAt ? Math.min((timestamp - lastFrameAt) / 1000, 0.05) : 0;
       lastFrameAt = timestamp;
-      accumulator = Math.min(accumulator + elapsed, FIXED_DT * 8);
 
-      let steps = 0;
-      while (accumulator >= FIXED_DT && steps < 8) {
-        stepPhysics();
-        accumulator -= FIXED_DT;
-        steps += 1;
+      if (running && world && ballBody) {
+        accumulator = Math.min(accumulator + elapsed, FIXED_DT * 8);
+        let steps = 0;
+        while (accumulator >= FIXED_DT && steps < 8) {
+          stepPhysics();
+          accumulator -= FIXED_DT;
+          steps += 1;
+        }
       }
-      updateReadouts();
+
+      if (ballBody) {
+        updateReadouts();
+        sampleTrail(ballBody.translation(), timestamp);
+      }
+      updateVisualEffects(elapsed);
+      updateCameraFollow(elapsed);
+      drawFallbackEffects();
     }
 
     function startOrResume() {
@@ -299,8 +701,9 @@
     function resetAndDrop() {
       if (!ballBody) return;
       resetBody();
+      ballBody.setLinvel(getLaunchVelocity(), true);
       startOrResume();
-      labStatus.textContent = "Ball released · awaiting ground contact";
+      labStatus.textContent = "Projectile launched · Rapier rigid body active";
     }
 
     async function initialize() {
@@ -314,7 +717,7 @@
           RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.25, 0)
         );
         groundCollider = world.createCollider(
-          RAPIER.ColliderDesc.cuboid(14, 0.25, 6)
+          RAPIER.ColliderDesc.cuboid(280, 0.25, 18)
             .setRestitution(0.82)
             .setFriction(0.72)
             .setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS),
@@ -323,8 +726,8 @@
 
         ballBody = world.createRigidBody(
           RAPIER.RigidBodyDesc.dynamic()
-            .setTranslation(-3, 6.2, 0)
-            .setLinvel(1.3, 0, 0)
+            .setTranslation(-6.4, BALL_RADIUS + 0.035, 0)
+            .setLinvel(0, 0, 0)
             .setLinearDamping(0.025)
             .setAngularDamping(0.06)
             .setCcdEnabled(true)
@@ -354,12 +757,13 @@
         realism.addBody({
           id: "ground",
           shape: "plane",
-          position: { x: 0, y: -0.26, z: 0 },
-          width: 28,
-          depth: 12,
+          position: { x: 0, y: -0.005, z: 0 },
+          width: 560,
+          depth: 36,
           radius: 0.05,
           color: 0x253b55,
-          roughness: 0.9
+          roughness: 0.72,
+          metalness: 0.16
         });
         realism.addBody({
           id: "ball",
@@ -373,13 +777,40 @@
           emissiveIntensity: 0.32
         });
 
+        initializeThreeEnhancements();
+        initializeEffectCanvas();
         realism.updateFromPhysics([{ id: "ball", position: ballBody.translation(), velocity: ballBody.linvel() }]);
         updateRendererDiagnostics(visualStatus);
 
+        function applyControlChange() {
+          resetBody();
+          pauseButton.textContent = "Pause";
+          labStatus.textContent = "Parameters updated · projectile reset";
+        }
+
+        initialSpeedInput.addEventListener("input", () => {
+          initialSpeedValue.textContent = Number(initialSpeedInput.value).toFixed(1) + " m/s";
+          applyControlChange();
+        });
+        launchAngleInput.addEventListener("input", () => {
+          launchAngleValue.textContent = Number(launchAngleInput.value).toFixed(0) + "°";
+          applyControlChange();
+        });
         restitutionInput.addEventListener("input", () => {
           const value = Number(restitutionInput.value);
           restitutionValue.textContent = value.toFixed(2);
           if (ballCollider) ballCollider.setRestitution(value);
+          if (groundCollider) groundCollider.setRestitution(value);
+          applyControlChange();
+        });
+
+        followCameraButton.addEventListener("click", () => {
+          followCamera = !followCamera;
+          followCameraButton.setAttribute("aria-pressed", String(followCamera));
+          followCameraButton.textContent = "Follow Camera: " + (followCamera ? "On" : "Off");
+          labStatus.textContent = followCamera
+            ? "Camera follow enabled · smooth target tracking"
+            : "Camera follow disabled · fixed viewing angle";
         });
 
         dropButton.disabled = false;
@@ -398,15 +829,18 @@
           running = false;
           resetBody();
           pauseButton.textContent = "Pause";
-          labStatus.textContent = "Reset complete · press Drop Ball to run again";
+          labStatus.textContent = "Reset complete · press Launch Projectile to run again";
           updateReadouts();
         });
 
         updateReadouts();
         physicsRaf = requestAnimationFrame(physicsLoop);
+        resetBody();
+        followCameraButton.setAttribute("aria-pressed", String(followCamera));
+        followCameraButton.textContent = "Follow Camera: " + (followCamera ? "On" : "Off");
         labStatus.textContent = visualStatus.mode === "fallback"
-          ? "Ready · 2D fallback active; Rapier physics is unchanged"
-          : "Ready · Three.js WebGL 2 renderer active";
+          ? "Ready · 2D fallback active; Rapier physics, trail and HUD remain enabled"
+          : "Ready · Three.js shadows, grid and impact effects active";
         window.dispatchEvent(new CustomEvent("vsh-realism-lab-ready", {
           detail: { renderer: visualStatus.mode, physics: "rapier3d" }
         }));
