@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
+const THREE_VERSION = "0.187.0";
 const AU_TO_SCENE = 14;
 const PLANETS = [
   { id: "mercury", name: "Mercury", color: 0xa8a39d, radius: 0.72, orbitAU: 0.3871, inclination: 7.005, spin: 0.22 },
@@ -22,12 +23,19 @@ const orbitToggle = document.getElementById("toggle-orbits");
 const pauseButton = document.getElementById("pause-simulation");
 const resetButton = document.getElementById("reset-simulation");
 const workerStatus = document.getElementById("worker-status");
+const webglDiagnostic = document.getElementById("diagnostic-webgl");
+const rendererDiagnostic = document.getElementById("diagnostic-renderer");
+const fpsDiagnostic = document.getElementById("diagnostic-fps");
+const drawCallsDiagnostic = document.getElementById("diagnostic-draw-calls");
 
 let renderer;
 let scene;
 let camera;
 let controls;
 let animationFrame = 0;
+let fallbackAnimationFrame = 0;
+let diagnosticFrameCount = 0;
+let diagnosticWindowStart = 0;
 let resizeObserver = null;
 let worker = null;
 let fallbackCanvas = null;
@@ -49,6 +57,47 @@ const spinMaterials = [];
 function setStatus(text, state) {
   statusNode.textContent = text;
   statusNode.dataset.state = state || "neutral";
+}
+
+function updateRendererDiagnostics() {
+  if (webglDiagnostic) {
+    webglDiagnostic.textContent = renderMode === "webgl"
+      ? "Active (WebGL 2)"
+      : renderMode === "2d"
+        ? "Fallback (2D Canvas)"
+        : "Detecting…";
+  }
+  if (rendererDiagnostic) {
+    rendererDiagnostic.textContent = renderer
+      ? "Three.js v" + THREE_VERSION
+      : "N/A";
+  }
+  if (drawCallsDiagnostic) {
+    drawCallsDiagnostic.textContent = renderer && renderer.info
+      ? String(renderer.info.render.calls)
+      : renderMode === "2d"
+        ? "N/A (2D)"
+        : "—";
+  }
+}
+
+function recordDiagnosticFrame(timestamp) {
+  if (!diagnosticWindowStart) diagnosticWindowStart = timestamp;
+  diagnosticFrameCount += 1;
+  const elapsed = timestamp - diagnosticWindowStart;
+  if (elapsed >= 500) {
+    const fps = Math.round((diagnosticFrameCount * 1000) / Math.max(1, elapsed));
+    if (fpsDiagnostic) fpsDiagnostic.textContent = String(fps);
+    diagnosticFrameCount = 0;
+    diagnosticWindowStart = timestamp;
+  }
+  if (drawCallsDiagnostic) {
+    drawCallsDiagnostic.textContent = renderer && renderer.info
+      ? String(renderer.info.render.calls)
+      : renderMode === "2d"
+        ? "N/A (2D)"
+        : "—";
+  }
 }
 
 function formatForce(value) {
@@ -251,7 +300,6 @@ function applyPhysicsState(message) {
     ? message.earthVelocityKmS.toFixed(2) + " km/s"
     : "—";
 
-  if (fallbackCanvas) drawFallback(message);
 }
 
 function createWorker() {
@@ -347,6 +395,14 @@ function animate() {
   });
   controls.update();
   renderer.render(scene, camera);
+  recordDiagnosticFrame(performance.now());
+}
+
+function animateFallback(timestamp) {
+  if (disposed || renderMode !== "2d") return;
+  fallbackAnimationFrame = requestAnimationFrame(animateFallback);
+  drawFallback(lastState);
+  recordDiagnosticFrame(timestamp);
 }
 
 const clock = new THREE.Clock();
@@ -499,6 +555,8 @@ function drawFallback(message) {
 function activateCanvasFallback(reason) {
   if (animationFrame) cancelAnimationFrame(animationFrame);
   animationFrame = 0;
+  if (fallbackAnimationFrame) cancelAnimationFrame(fallbackAnimationFrame);
+  fallbackAnimationFrame = 0;
 
   if (controls) controls.dispose();
   controls = null;
@@ -555,7 +613,9 @@ function activateCanvasFallback(reason) {
 
   watchCanvasHost();
   resizeRenderer();
+  updateRendererDiagnostics();
   setStatus("2D Canvas fallback · " + reason, "warning");
+  fallbackAnimationFrame = requestAnimationFrame(animateFallback);
 }
 
 function initializeScene() {
@@ -587,6 +647,7 @@ function initializeScene() {
   webglCanvas.setAttribute("aria-label", "Interactive 3D solar system");
   canvasHost.appendChild(renderer.domElement);
   renderMode = "webgl";
+  updateRendererDiagnostics();
 
   try {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -632,6 +693,7 @@ function initializeScene() {
       if (renderMode === "webgl") setStatus("WebGL context restored", "ready");
     });
 
+    updateRendererDiagnostics();
     animate();
   } catch (error) {
     console.error("[VSH Solar System] 3D scene setup failed; using 2D fallback:", error);
@@ -670,6 +732,7 @@ function dispose() {
   if (disposed) return;
   disposed = true;
   if (animationFrame) cancelAnimationFrame(animationFrame);
+  if (fallbackAnimationFrame) cancelAnimationFrame(fallbackAnimationFrame);
   if (resizeObserver) resizeObserver.disconnect();
   if (usingWindowResize) window.removeEventListener("resize", resizeRenderer);
   if (worker) {
