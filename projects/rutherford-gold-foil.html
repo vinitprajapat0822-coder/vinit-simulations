@@ -700,6 +700,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     particleGeometry.setAttribute("position",new THREE.BufferAttribute(pPositions,3).setUsage(THREE.DynamicDrawUsage));
     particleGeometry.setAttribute("color",new THREE.BufferAttribute(pColors,3).setUsage(THREE.DynamicDrawUsage));
     const particles=new THREE.Points(particleGeometry,new THREE.PointsMaterial({size:8,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.96,depthWrite:false,blending:THREE.AdditiveBlending}));
+    particles.frustumCulled=false;
     group.add(particles);
 
     const flashPositions=new Float32Array(CONSTANTS.maxFlashes*3);
@@ -708,6 +709,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     flashGeometry.setAttribute("position",new THREE.BufferAttribute(flashPositions,3).setUsage(THREE.DynamicDrawUsage));
     flashGeometry.setAttribute("color",new THREE.BufferAttribute(flashColors,3).setUsage(THREE.DynamicDrawUsage));
     const flashPoints=new THREE.Points(flashGeometry,new THREE.PointsMaterial({size:17,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+    flashPoints.frustumCulled=false;
     group.add(flashPoints);
 
     return {scene,camera,group,particleGeometry,pPositions,pColors,particles,flashGeometry,flashPositions,flashColors,flashPoints};
