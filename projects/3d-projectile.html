@@ -235,7 +235,7 @@
     let lastEffectDrawAt = 0;
     const BALL_RADIUS = 0.42;
     const MAX_TRAIL_POINTS = 50;
-    const MAX_PARTICLES = 32;
+    const MAX_PARTICLES = 20;
 
     function updateRendererDiagnostics(status) {
       const fallback = status.mode === "fallback";
@@ -328,7 +328,8 @@
       lowEndDevice = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency < 4;
       realism.renderer.shadowMap.enabled = !lowEndDevice;
       realism.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      realism.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75));
+      const pixelRatioCap = lowEndDevice ? 1 : mobile ? 1.15 : 1.5;
+      realism.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
       realism.resize();
 
       realism.scene.traverse((object) => {
@@ -580,6 +581,22 @@
       });
 
       context.clearRect(0, 0, width, height);
+      if (ballBody) {
+        const ballPosition = ballBody.translation();
+        const shadowPoint = screenPoint({ x: ballPosition.x, y: 0, z: ballPosition.z });
+        const heightFade = 1 / (1 + Math.max(0, ballPosition.y) * 0.28);
+        const shadowRadius = Math.max(7, 22 * heightFade);
+        const shadowGradient = context.createRadialGradient(
+          shadowPoint.x, shadowPoint.y + 2, 1,
+          shadowPoint.x, shadowPoint.y + 2, shadowRadius
+        );
+        shadowGradient.addColorStop(0, "rgba(0,4,12," + (0.34 * heightFade).toFixed(3) + ")");
+        shadowGradient.addColorStop(1, "rgba(0,4,12,0)");
+        context.fillStyle = shadowGradient;
+        context.beginPath();
+        context.ellipse(shadowPoint.x, shadowPoint.y + 2, shadowRadius, shadowRadius * 0.3, 0, 0, Math.PI * 2);
+        context.fill();
+      }
       if (trailPoints.length > 1) {
         context.lineCap = "round";
         context.lineJoin = "round";
