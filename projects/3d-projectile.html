@@ -126,7 +126,7 @@
             <div><span>Kinetic energy</span><strong id="hud-energy">0.00 J</strong></div>
           </section>
         </div>
-        <div class="view-caption">Drag is not required. Press Drop Ball to launch the rigid body; watch its position, velocity and bounce count update from Rapier.</div>
+        <div class="view-caption">Adjust initial speed and launch angle, then press Launch Projectile. Rapier supplies the live rigid-body state, including each ground impact.</div>
       </section>
 
       <aside class="side">
@@ -226,6 +226,7 @@
     let trailPositionBuffer = null;
     let dustTexture = null;
     let keyDirectionalLight = null;
+    let groundGrid = null;
     let fallbackScale = 58;
     let lastTrailSampleAt = 0;
     const BALL_RADIUS = 0.42;
@@ -359,13 +360,13 @@
         ball.mesh.receiveShadow = true;
       }
 
-      const grid = new THREE.GridHelper(80, 40, 0x4b7f9c, 0x24445e);
-      grid.position.y = 0.008;
-      grid.material.transparent = true;
-      grid.material.opacity = 0.28;
-      grid.material.depthWrite = false;
-      grid.renderOrder = 2;
-      realism.scene.add(grid);
+      groundGrid = new THREE.GridHelper(80, 40, 0x4b7f9c, 0x24445e);
+      groundGrid.position.y = 0.008;
+      groundGrid.material.transparent = true;
+      groundGrid.material.opacity = 0.28;
+      groundGrid.material.depthWrite = false;
+      groundGrid.renderOrder = 2;
+      realism.scene.add(groundGrid);
 
       trailPositionBuffer = new Float32Array(MAX_TRAIL_POINTS * 3);
       trailGeometry = new THREE.BufferGeometry();
@@ -503,11 +504,17 @@
       const blend = 1 - Math.exp(-Math.max(0, deltaTime) * 4.2);
 
       if (realism.mode === "webgl2" && realism.camera) {
-        if (followCamera) {
-          const target = new THREE.Vector3(position.x, position.y + 0.6, position.z);
-          const desiredPosition = new THREE.Vector3(position.x + 8, position.y + 6.5, position.z + 13);
-          realism.camera.position.lerp(desiredPosition, blend);
-          realism.camera.lookAt(target);
+        const target = followCamera
+          ? new THREE.Vector3(position.x, position.y + 0.6, position.z)
+          : new THREE.Vector3(0, 2.4, 0);
+        const desiredPosition = followCamera
+          ? new THREE.Vector3(position.x + 8, position.y + 6.5, position.z + 13)
+          : new THREE.Vector3(10, 8, 16);
+        realism.camera.position.lerp(desiredPosition, blend);
+        realism.camera.lookAt(target);
+        if (groundGrid && followCamera) {
+          groundGrid.position.x = position.x;
+          groundGrid.position.z = position.z;
         }
         if (keyDirectionalLight) {
           keyDirectionalLight.position.set(position.x - 8, position.y + 20, position.z + 12);
@@ -862,6 +869,8 @@
       if (world) world.free();
       if (realism) realism.dispose();
       if (audioContext && audioContext.state !== "closed") audioContext.close().catch(() => {});
+      if (dustTexture) dustTexture.dispose();
+      if (effectCanvas && effectCanvas.parentNode) effectCanvas.remove();
     }
 
     window.addEventListener("pagehide", dispose, { once: true });
