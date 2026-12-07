@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b17">
+  <meta name="description" content="Explore a 3D solar system with Three.js rendering and Rapier3D Newtonian orbital physics.">
+  <title>3D Solar System Physics Lab | Vinit Simulation Hub</title>
+  <link rel="icon" href="/assets/vsh-glass-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050b17;
+      --panel: rgba(9, 19, 37, .78);
+      --panel-border: rgba(127, 174, 225, .18);
+      --text: #edf5ff;
+      --muted: #8fa7c7;
+      --cyan: #76d8fa;
+      --green: #74e1bd;
+      --mono: "DM Mono", ui-monospace, monospace;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    #scene-root { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 45%, #0b1730 0%, #050b17 68%, #02050d 100%); }
+    #scene-root canvas { display: block; width: 100%; height: 100%; }
+    .topbar {
+      position: fixed; z-index: 4; top: max(14px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none;
+    }
+    .brand, .top-actions { pointer-events: auto; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(123,211,255,.28); border-radius: 13px; background: rgba(10,26,48,.72); color: #a5e9ff; box-shadow: 0 0 24px rgba(57,177,235,.12), inset 0 1px 0 rgba(255,255,255,.08); font-size: 18px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display: block; font-size: 12px; letter-spacing: .13em; font-weight: 800; }
+    .brand-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: .15em; }
+    .top-actions { display: flex; gap: 8px; }
+    .top-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--panel-border); border-radius: 11px; background: rgba(8,18,34,.72); color: #c5d8ef; text-decoration: none; font-size: 10px; font-weight: 700; backdrop-filter: blur(14px); }
+    .top-link:hover { border-color: rgba(118,216,250,.48); color: #fff; }
+    .telemetry {
+      position: fixed; z-index: 3; top: 82px; left: max(16px, env(safe-area-inset-left)); width: min(300px, calc(100vw - 32px));
+      padding: 15px; border: 1px solid var(--panel-border); border-radius: 17px; background: var(--panel);
+      box-shadow: 0 18px 52px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.045);
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+    }
+    .eyebrow { color: #83b5df; font: 500 9px var(--mono); letter-spacing: .16em; }
+    .telemetry h1 { margin: 8px 0 4px; font-size: 18px; line-height: 1.2; letter-spacing: -.035em; }
+    .telemetry-copy { margin: 0 0 13px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .engine-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border: 1px solid rgba(116,225,189,.16); border-radius: 10px; background: rgba(54,155,124,.08); }
+    .engine-row span:first-child { color: #9fb6d0; font: 9px var(--mono); }
+    #engine-status { color: #9cebd1; font: 9px var(--mono); text-align: right; }
+    #engine-status[data-state="error"] { color: #ff9c9c; }
+    #engine-status[data-state="loading"] { color: #ffd18c; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .metric { min-width: 0; padding: 10px; border: 1px solid rgba(132,169,212,.13); border-radius: 11px; background: rgba(4,12,25,.52); }
+    .metric-label { color: #91a8c6; font-size: 9px; line-height: 1.35; }
+    .metric-value { display: block; margin-top: 7px; color: #f0f7ff; font: 500 15px var(--mono); white-space: nowrap; }
+    .metric-unit { display: block; margin-top: 3px; color: #718aa8; font-size: 8px; }
+    .physics-note { margin: 11px 1px 0; color: #7188a5; font-size: 9px; line-height: 1.5; }
+    .worker-badge { position: fixed; z-index: 3; top: 85px; right: max(17px, env(safe-area-inset-right)); padding: 8px 10px; border: 1px solid var(--panel-border); border-radius: 999px; background: rgba(6,16,31,.72); color: #a9c2df; font: 9px var(--mono); letter-spacing: .07em; backdrop-filter: blur(14px); }
+    .worker-badge[data-state="ready"] { border-color: rgba(116,225,189,.24); color: #9cebd1; }
+    .worker-badge[data-state="error"] { border-color: rgba(255,130,130,.3); color: #ffaaaa; }
+    .controls {
+      position: fixed; z-index: 4; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 15px; width: min(820px, calc(100vw - 32px)); padding: 13px 15px;
+      border: 1px solid var(--panel-border); border-radius: 17px; background: rgba(7,17,34,.84);
+      box-shadow: 0 20px 62px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.055);
+      backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+    }
+    .time-control { flex: 1 1 auto; min-width: 160px; }
+    .control-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+    .control-heading label { color: #afc3dc; font-size: 10px; font-weight: 700; }
+    #time-scale-value { color: #a6e8ff; font: 500 11px var(--mono); }
+    input[type="range"] { width: 100%; height: 4px; margin: 0; accent-color: #77d7f7; cursor: pointer; }
+    .scale-ends { display: flex; justify-content: space-between; margin-top: 5px; color: #6f86a4; font: 8px var(--mono); }
+    .divider { width: 1px; align-self: stretch; background: rgba(129,166,208,.18); }
+    .check-control { display: flex; align-items: center; gap: 7px; color: #adc1da; font-size: 10px; white-space: nowrap; cursor: pointer; }
+    .check-control input { accent-color: #77d7f7; width: 14px; height: 14px; }
+    .action-button { min-height: 36px; padding: 0 13px; border: 1px solid rgba(121,175,222,.23); border-radius: 10px; background: rgba(33,63,95,.35); color: #dcecff; font-size: 10px; font-weight: 750; cursor: pointer; }
+    .action-button.primary { border-color: rgba(111,211,246,.4); background: linear-gradient(135deg, rgba(42,139,180,.32), rgba(55,97,157,.25)); color: #e8faff; }
+    .action-button:hover { border-color: rgba(130,218,255,.65); }
+    .hint { position: fixed; z-index: 2; right: 20px; bottom: 94px; color: rgba(169,195,225,.64); font-size: 9px; text-align: right; pointer-events: none; }
+    .hint strong { color: rgba(209,232,255,.85); font-weight: 700; }
+    @media (max-width: 760px) {
+      .topbar { top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+      .brand-copy strong { font-size: 10px; }
+      .brand-copy span { font-size: 8px; }
+      .top-link { min-height: 33px; padding: 0 9px; font-size: 9px; }
+      .telemetry { top: 62px; left: 12px; width: min(245px, calc(100vw - 24px)); padding: 11px; border-radius: 14px; }
+      .telemetry h1 { font-size: 15px; }
+      .telemetry-copy { margin-bottom: 9px; font-size: 9px; }
+      .engine-row { padding: 6px 7px; }
+      .metrics { gap: 6px; margin-top: 6px; }
+      .metric { padding: 7px; }
+      .metric-label { font-size: 8px; }
+      .metric-value { margin-top: 5px; font-size: 12px; }
+      .metric-unit { font-size: 7px; }
+      .physics-note { margin-top: 7px; font-size: 8px; }
+      .worker-badge { top: auto; right: 12px; bottom: 158px; font-size: 8px; }
+      .controls { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); gap: 9px; padding: 10px; flex-wrap: wrap; border-radius: 15px; }
+      .time-control { flex: 1 1 calc(100% - 4px); }
+      .divider { display: none; }
+      .check-control { flex: 1 1 auto; font-size: 9px; }
+      .action-button { flex: 0 0 auto; min-height: 32px; padding: 0 10px; font-size: 9px; }
+      .hint { display: none; }
+    }
+    @media (max-width: 390px) {
+      .telemetry { width: 218px; }
+      .worker-badge { bottom: 160px; }
+      .metric-value { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scene-root" aria-label="Three-dimensional solar system render area"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div class="brand-copy">
+        <strong>VINIT SIMULATION HUB</strong>
+        <span>ORBITAL PHYSICS LAB</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="top-link" href="/">← Back to Hub</a>
+    </div>
+  </header>
+
+  <section class="telemetry" aria-label="Solar system simulation telemetry">
+    <span class="eyebrow">VSH / CELESTIAL MECHANICS</span>
+    <h1>3D Solar System</h1>
+    <p class="telemetry-copy">Newtonian gravity · Rapier3D integration · Three.js rendering</p>
+    <div class="engine-row">
+      <span>PHYSICS ENGINE</span>
+      <span id="engine-status" data-state="loading" role="status">CONNECTING…</span>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <span class="metric-label">SIMULATION TIME</span>
+        <strong class="metric-value"><span id="sim-days">0.00</span></strong>
+        <span class="metric-unit">DAYS ELAPSED</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">SUN → EARTH FORCE</span>
+        <strong class="metric-value" id="earth-force">—</strong>
+        <span class="metric-unit">NEWTONS</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">EARTH ORBITAL SPEED</span>
+        <strong class="metric-value" id="earth-velocity">—</strong>
+        <span class="metric-unit">KILOMETRES / SECOND</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">PLANET BODIES</span>
+        <strong class="metric-value">06</strong>
+        <span class="metric-unit">DYNAMIC RIGID BODIES</span>
+      </div>
+    </div>
+    <p class="physics-note">Distance is measured in AU and mass in solar masses. Planet sizes are visually enlarged. The Sun is fixed; mutual planet-to-planet gravity is not included in this model.</p>
+  </section>
+
+  <div class="worker-badge" id="worker-status" data-state="loading">PHYSICS WORKER CONNECTING</div>
+
+  <div class="hint"><strong>Drag</strong> to orbit the camera · <strong>Scroll</strong> to zoom · <strong>Right-drag</strong> to pan</div>
+
+  <section class="controls" aria-label="Simulation controls">
+    <div class="time-control">
+      <div class="control-heading">
+        <label for="time-scale">TIME SCALE</label>
+        <output id="time-scale-value" for="time-scale">1×</output>
+      </div>
+      <input id="time-scale" type="range" min="1" max="1000" step="1" value="1" aria-label="Simulation time scale">
+      <div class="scale-ends"><span>1×</span><span>500×</span><span>1000×</span></div>
+    </div>
+    <div class="divider" aria-hidden="true"></div>
+    <label class="check-control" for="toggle-orbits">
+      <input id="toggle-orbits" type="checkbox" checked>
+      Show orbits
+    </label>
+    <button class="action-button primary" id="pause-simulation" type="button" aria-pressed="false">Pause</button>
+    <button class="action-button" id="reset-simulation" type="button">Reset</button>
+  </section>
+
+  <script type="module" src="./solar-system-3d.js"></script>
+</body>
+</html>
