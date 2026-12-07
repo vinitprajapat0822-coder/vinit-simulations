@@ -613,3 +613,269 @@
 #experience-deck .tm-lab-row { display: flex; align-items: center; gap: 7px; }
 #experience-deck .tm-lab-row .tm-lab { flex: 1 1 auto; min-width: 0; }
 #experience-deck .tm-lab-row .exp-save { flex: 0 0 34px; }
+
+
+/* Constellation / Topic Solar System — isolated Canvas interface */
+#experience-stage .topic-solar-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid rgba(117, 179, 235, .2);
+  border-radius: 24px;
+  color: #e8f3ff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(42, 76, 126, .22), transparent 58%),
+    linear-gradient(155deg, rgba(7, 16, 34, .96), rgba(3, 8, 19, .98));
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .27), inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+.topic-solar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.topic-solar-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #8bc7f4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.topic-solar-head h2 {
+  margin: 0;
+  color: #f2f8ff;
+  font-size: clamp(19px, 2.4vw, 25px);
+  letter-spacing: -.035em;
+}
+.topic-solar-head p {
+  margin: 6px 0 0;
+  color: #9eb4d0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.topic-solar-live {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(91, 226, 186, .24);
+  border-radius: 999px;
+  background: rgba(30, 132, 111, .12);
+  color: #93f0d1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.topic-solar-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #55e6b5;
+  box-shadow: 0 0 11px rgba(85, 230, 181, .9);
+}
+
+.topic-solar-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+}
+.topic-solar-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  padding: 6px 10px;
+  border: 1px solid rgba(135, 170, 213, .2);
+  border-radius: 999px;
+  background: rgba(20, 37, 62, .64);
+  color: #a9bdd7;
+  font: 650 10px/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.topic-solar-category span {
+  display: inline-grid;
+  min-width: 17px;
+  height: 17px;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: rgba(124, 183, 235, .12);
+  color: #c4dcf5;
+  font-size: 9px;
+}
+.topic-solar-category:hover,
+.topic-solar-category.is-active {
+  border-color: rgba(117, 207, 255, .58);
+  background: rgba(43, 105, 151, .24);
+  color: #eff9ff;
+  box-shadow: 0 0 18px rgba(61, 166, 226, .1);
+}
+.topic-solar-category.is-active span {
+  background: rgba(123, 218, 255, .2);
+  color: #e6faff;
+}
+
+.topic-solar-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(450px, 62vw, 650px);
+  min-height: 450px;
+  max-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(117, 179, 235, .18);
+  border-radius: 19px;
+  background: #030711;
+  box-shadow: inset 0 0 70px rgba(32, 75, 132, .11);
+}
+.topic-solar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  touch-action: manipulation;
+  cursor: default;
+}
+.topic-solar-tooltip {
+  position: absolute;
+  z-index: 3;
+  width: min(236px, calc(100% - 20px));
+  padding: 11px 13px;
+  border: 1px solid rgba(139, 211, 255, .42);
+  border-radius: 12px;
+  background: rgba(7, 17, 34, .96);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .42), 0 0 20px rgba(75, 166, 224, .13);
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.topic-solar-tooltip[hidden] { display: none !important; }
+.topic-solar-tooltip strong {
+  display: block;
+  color: #eff8ff;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.topic-solar-tooltip p {
+  margin: 5px 0 0;
+  color: #a9c1dd;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.topic-solar-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  z-index: 1;
+  color: rgba(170, 199, 230, .55);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-align: center;
+  pointer-events: none;
+}
+.topic-solar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding: 12px 3px 1px;
+  color: #91a9c6;
+  font-size: 10px;
+}
+.topic-solar-meta b { color: #d4efff; font-size: 13px; }
+.topic-solar-empty {
+  margin: 10px 0 0;
+  color: #a9bdd7;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Screen-reader and keyboard route to each canvas planet and its Save action. */
+.topic-solar-a11y {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.topic-solar-a11y:focus-within {
+  position: relative !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 12px 0 0 !important;
+  padding: 10px !important;
+  overflow: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  border: 1px solid rgba(117, 179, 235, .2) !important;
+  border-radius: 12px;
+  background: rgba(6, 15, 31, .92);
+}
+.topic-solar-a11y-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 0;
+}
+.topic-solar-a11y-item a {
+  overflow: hidden;
+  color: #c6e7ff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The Constellation workspace is the Canvas system, not a text/card catalogue. */
+body[data-theme="constellation"] #experience-stage .topic-solar-wrap .st-panel,
+body[data-theme="constellation"] #experience-stage .topic-solar-wrap .st-items {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  #experience-stage .topic-solar-wrap {
+    padding: 13px;
+    border-radius: 19px;
+  }
+  .topic-solar-head {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .topic-solar-head p { max-width: 245px; font-size: 10px; }
+  .topic-solar-live { margin-top: 3px; padding: 6px 8px; font-size: 8px; }
+  .topic-solar-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 1px 1px 7px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .topic-solar-category { flex: 0 0 auto; }
+  .topic-solar-frame {
+    height: min(590px, 142vw);
+    min-height: 450px;
+    border-radius: 15px;
+  }
+  .topic-solar-hint { font-size: 7px; letter-spacing: .08em; }
+  .topic-solar-meta { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topic-solar-category { transition: none; }
+}
