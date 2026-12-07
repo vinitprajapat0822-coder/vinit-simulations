@@ -25,6 +25,8 @@ export default class RealismEngine {
     this.mode = "uninitialized";
     this.webglVersion = 0;
     this.host = null;
+    this.originalCanvas = null;
+    this.originalCanvasDisplay = null;
     this.canvas = null;
     this.fallbackCanvas = null;
     this.context2d = null;
@@ -58,6 +60,8 @@ export default class RealismEngine {
       throw new Error("RealismEngine.init requires an existing canvas/container element.");
     }
 
+    this.originalCanvas = target.tagName === "CANVAS" ? target : null;
+    this.originalCanvasDisplay = this.originalCanvas ? this.originalCanvas.style.display : null;
     this.host = target.tagName === "CANVAS" ? target.parentElement : target;
     if (!this.host) throw new Error("The canvas needs a parent container.");
 
@@ -450,7 +454,7 @@ export default class RealismEngine {
     return {
       mode: this.mode,
       webglVersion: this.webglVersion,
-      renderer: this.mode === "webgl2" ? "Three.js r" + THREE.REVISION : "N/A",
+      renderer: this.mode === "webgl2" ? "Three.js v" + THREE_VERSION : "N/A",
       fps: this.fps,
       drawCalls: this.mode === "webgl2" ? this.drawCalls : null
     };
@@ -522,6 +526,11 @@ export default class RealismEngine {
 
     this._releaseRenderer();
     if (this.fallbackCanvas && this.fallbackCanvas.parentNode) this.fallbackCanvas.remove();
+    if (this.originalCanvas && this.originalCanvasDisplay !== null) {
+      this.originalCanvas.style.display = this.originalCanvasDisplay;
+    }
+    this.originalCanvas = null;
+    this.originalCanvasDisplay = null;
     this.fallbackCanvas = null;
     this.context2d = null;
     this.bodies.clear();
