@@ -97,12 +97,12 @@ const canvas=document.getElementById("c"),w0=document.getElementById("w0"),wd=do
 const playBtn=document.getElementById("playBtn"),resetBtn=document.getElementById("resetBtn"),res=document.getElementById("res");
 let t=0,engine=null,hasStarted=false;const canvasManager=new CanvasManager(canvas,{maxDpr:2,onResize(){if(engine)engine.renderNow();}}),ctx=canvasManager.context;
 function sync(){w0Value.textContent=(+w0.value).toFixed(1);wdValue.textContent=(+wd.value).toFixed(1);if(engine)engine.renderNow();}
-function draw(){const W=canvasManager.width,H=canvasManager.height,o=+w0.value,d=+wd.value;const det=Math.abs(o*o-d*d)+0.5,A=80/det;ctx.fillStyle="#0a1220";ctx.fillRect(0,0,W,H);
+function draw(){const W=canvasManager.width,H=canvasManager.height,o=+w0.value,d=+wd.value;const z=Number(document.getElementById("rs-z")?.value||0.10),r0=d/o,A=1/Math.sqrt((1-r0*r0)**2+(2*z*r0)**2);ctx.fillStyle="#0a1220";ctx.fillRect(0,0,W,H);
 ctx.strokeStyle="#334155";ctx.beginPath();ctx.moveTo(40,H-40);ctx.lineTo(W-40,H-40);ctx.stroke();ctx.strokeStyle="#63e6ff";ctx.lineWidth=2;ctx.beginPath();
-for(let i=0;i<=80;i++){const w=1+i/80*12;const den=Math.abs(o*o-w*w)+0.5;const Am=80/den;const X=40+i/80*(W-80);const Y=H-40-Am*2;if(i===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);}ctx.stroke();
-const den2=Math.abs(o*o-d*d)+0.5,Am2=80/den2,Xx=40+((d-1)/12)*(W-80);ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(Xx,H-40-Am2*2,5,0,6.28);ctx.fill();
+for(let i=0;i<=80;i++){const w=1+i/80*12;const rr=w/o;const Am=1/Math.sqrt((1-rr*rr)**2+(2*z*rr)**2);const X=40+i/80*(W-80);const Y=H-40-Math.min(4,Am)*28;if(i===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);}ctx.stroke();
+const rr2=d/o,Am2=1/Math.sqrt((1-rr2*rr2)**2+(2*z*rr2)**2),Xx=40+((d-1)/12)*(W-80);ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(Xx,H-40-Math.min(4,Am2)*28,5,0,6.28);ctx.fill();
 ctx.fillStyle="#a78bfa";ctx.beginPath();ctx.arc(W/2+A*Math.sin(t*d*0.3),80,12,0,6.28);ctx.fill();
-res.innerHTML='<div class="result"><span>relative amplitude</span><strong>'+(1/den2).toFixed(2)+'</strong></div>'+'<div class="result"><span>ω₀</span><strong>'+o.toFixed(1)+'</strong></div>'+'<div class="result"><span>ω_drive</span><strong>'+d.toFixed(1)+'</strong></div>';}
+res.innerHTML='<div class="result"><span>relative amplitude</span><strong>'+(Am2).toFixed(2)+'</strong></div>'+'<div class="result"><span>ω₀</span><strong>'+o.toFixed(1)+'</strong></div>'+'<div class="result"><span>ω_drive</span><strong>'+d.toFixed(1)+'</strong></div>';}
 engine=new SimulationEngine({maxDelta:0.05,update(dt){t+=dt*2.4;},render:draw,onReset(){t=0;},onStateChange({running}){playBtn.textContent=running?"Pause":"Play";}});
 playBtn.disabled=true;w0.addEventListener("input",sync);wd.addEventListener("input",sync);playBtn.addEventListener("click",function(){if(!hasStarted)return;if(engine.isRunning)engine.pause();else engine.start();});resetBtn.addEventListener("click",function(){engine.reset();});
 document.getElementById("startSimulationBtn").addEventListener("click",function(){if(hasStarted)return;hasStarted=true;playBtn.disabled=false;document.getElementById("startOverlay").hidden=true;engine.start();});
