@@ -215,8 +215,8 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
       </div>
       <label class="row" for="th"><span>Launch angle θ</span><b id="thV">40°</b></label>
       <div class="paired-control">
-        <div class="pui-slider-shell" data-pui-slider><input type="range" id="th" min="0" max="90" step="1" value="40" data-value-output="#thV"></div>
-        <input class="number-control" id="thNumber" type="number" min="0" max="90" step="1" value="40" aria-label="Launch angle in degrees">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="th" min="0" max="90" step="0.1" value="40" data-value-output="#thV"></div>
+        <input class="number-control" id="thNumber" type="number" min="0" max="90" step="0.1" value="40" aria-label="Launch angle in degrees">
       </div>
       <label class="row" for="height"><span>Launch height h₀</span><b id="heightV">0 m</b></label>
       <div class="paired-control">
@@ -485,7 +485,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   const speedNode=$("speed-live"),positionNode=$("position-live"),velocityNode=$("velocity-live"),accelerationNode=$("acceleration-live");
   const inputPairs=[
     ["u","uNumber",0,1000,.5],
-    ["th","thNumber",0,90,1],
+    ["th","thNumber",0,90,.1],
     ["height","heightNumber",0,2000,1],
     ["g","gNumber",1.6,30,.01],
     ["azimuth","azimuthNumber",0,360,1],
