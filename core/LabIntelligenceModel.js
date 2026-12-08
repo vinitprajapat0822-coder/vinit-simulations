@@ -14,22 +14,60 @@
 
   const definitions = {
     relative: {
-      title: "Relative velocity",
-      formulas: ["v(A relative to B) = vA − vB", "|v(relative)| = |vA − vB|"],
-      concept: "Relative velocity is signed. A positive value means A moves in the chosen positive direction relative to B; a negative value means the opposite.",
-      caution: "Do not add speeds automatically. Subtract signed velocities; add magnitudes only for objects moving directly towards one another.",
+      title: "Relative velocity & encounter geometry",
+      formulas: [
+        "vAB = vA − vB",
+        "tCPA = max(0, −rAB·vAB / |vAB|²)",
+        "dCPA = |rAB + vAB tCPA|",
+        "|rAB + vAB t| ≤ Rcombined  ⇒  contact"
+      ],
+      concept: "Relative motion is governed by the relative-position and relative-velocity vectors. The radial component of relative velocity controls whether separation is closing or increasing; the tangential component determines the miss distance.",
+      caution: "Do not add speed magnitudes in a 2D encounter. Resolve both velocities into components first. The contact prediction assumes constant velocities and a circular combined contact radius.",
       calculate: p => {
-        const rel = p.va - p.vb;
+        const vax = Number(p.vax ?? p.va ?? 0);
+        const vay = Number(p.vay ?? 0);
+        const vbx = Number(p.vbx ?? p.vb ?? 0);
+        const vby = Number(p.vby ?? 0);
+        const rx = Number(p.ax ?? 0) - Number(p.bx ?? 0);
+        const ry = Number(p.ay ?? 0) - Number(p.by ?? 0);
+        const vx = vax - vbx, vy = vay - vby;
+        const speedSquared = vx * vx + vy * vy;
+        const relativeSpeed = Math.hypot(vx, vy);
+        const separation = Math.hypot(rx, ry);
+        const dot = rx * vx + ry * vy;
+        const radial = separation > EPS ? dot / separation : 0;
+        const radius = Math.max(0, Number(p.radius ?? 0));
+        const timeCPA = speedSquared > EPS ? Math.max(0, -dot / speedSquared) : null;
+        const cpaX = rx + (timeCPA || 0) * vx;
+        const cpaY = ry + (timeCPA || 0) * vy;
+        const cpaDistance = Math.hypot(cpaX, cpaY);
+        const constant = separation * separation - radius * radius;
+        const discriminant = dot * dot - speedSquared * constant;
+        let contactTime = null;
+        if (separation <= radius + EPS) contactTime = 0;
+        else if (speedSquared > EPS && discriminant >= -EPS) {
+          const candidate = (-dot - Math.sqrt(Math.max(0, discriminant))) / speedSquared;
+          if (candidate >= -EPS) contactTime = Math.max(0, candidate);
+        }
+        const status = contactTime === 0 ? "Already within contact radius" :
+          contactTime !== null ? "Future contact predicted" :
+          speedSquared <= EPS ? "Constant separation" :
+          radial >= -EPS ? "Objects are separating" : "Approaching near miss";
         return {
-          summary: Math.abs(rel) < EPS ? "Both objects keep a constant separation." :
-            rel > 0 ? "A moves in the positive direction relative to B." : "A moves in the negative direction relative to B.",
-          metrics: [["Velocity of A", fmt(p.va, 2, "m/s")],
-            ["Velocity of B", fmt(p.vb, 2, "m/s")],
-            ["Relative velocity A/B", fmt(rel, 2, "m/s")],
-            ["Relative speed magnitude", fmt(Math.abs(rel), 2, "m/s")],
-            ["Direction relation", p.va === 0 && p.vb === 0 ? "Both at rest" :
-              p.va === 0 || p.vb === 0 ? "One object at rest" :
-              p.va * p.vb < 0 ? "Opposite directions" : "Same direction"]]
+          summary: status + ". Relative speed is " + fmt(relativeSpeed, 2, "m/s") +
+            " and the predicted minimum separation is " + fmt(cpaDistance, 2, "m") + ".",
+          metrics: [
+            ["Relative velocity x", fmt(vx, 2, "m/s")],
+            ["Relative velocity y", fmt(vy, 2, "m/s")],
+            ["Relative speed magnitude", fmt(relativeSpeed, 2, "m/s")],
+            ["Current separation", fmt(separation, 2, "m")],
+            ["Radial separation rate", fmt(radial, 2, "m/s")],
+            ["Closing speed", fmt(Math.max(0, -radial), 2, "m/s")],
+            ["Time to closest approach", timeCPA === null ? "No finite CPA" : fmt(timeCPA, 2, "s")],
+            ["Minimum separation", fmt(cpaDistance, 2, "m")],
+            ["Time to contact", contactTime === null ? "No contact" : fmt(contactTime, 2, "s")],
+            ["Encounter result", status]
+          ]
         };
       }
     },
