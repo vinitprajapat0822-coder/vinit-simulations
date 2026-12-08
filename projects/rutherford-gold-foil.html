@@ -218,6 +218,36 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
 @media(max-width:700px){.shell{width:calc(100% - 18px);padding-top:9px}.layout{gap:10px}.lab-toolbar{align-items:flex-start;flex-direction:column}.toolbar-primary,.toolbar-secondary{width:100%}.toolbar-primary .btn,.toolbar-secondary .btn{flex:1}.stage{height:53vh;min-height:340px;max-height:530px}.scene-note{max-width:145px}.scene-label{font-size:7px;padding:4px 5px}.view-controls{grid-template-columns:1fr 1fr}.analysis-tabs{margin-top:11px}.analysis-tab{min-width:108px}.model-comparison-grid,.findings-grid{grid-template-columns:1fr}.science-callout{grid-template-columns:1fr;gap:5px}.chart-wrap canvas{height:255px}}
 @media(max-width:380px){.shell{width:calc(100% - 12px)}.scene-note{max-width:120px;font-size:7px}.lab-toolbar .btn{font-size:8px;padding:7px 8px}.view-controls{gap:8px}.view-controls label{font-size:8px}}
 
+
+.reference-notes{margin-top:15px}
+.numbers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px}
+.number-cell{padding:13px;border:1px solid rgba(180,198,214,.13);border-radius:7px;background:#0d151f}
+.number-cell span,.number-cell small{display:block;color:#9eacb9;font-size:9px}
+.number-cell strong{display:block;margin:7px 0;color:#d7e6e9;font:600 19px var(--mono)}
+.number-cell small{font-size:8px;line-height:1.5}
+.formula-note{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 14px 12px;padding:12px;border-left:2px solid #76d0ce;background:rgba(113,216,220,.045);color:#b7cbd0;font-size:10px;line-height:1.7}
+.formula-note strong{color:#8fe0dd}
+.formula-note span{font:10px/1.8 var(--mono)}
+.apparatus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px}
+.apparatus-item{padding:13px;border:1px solid rgba(180,198,214,.13);border-radius:7px;background:#0d151f}
+.apparatus-item b{font-size:10px;color:#d7e4e7}
+.apparatus-item p{margin:7px 0 0;color:#aab7c2;font-size:9px;line-height:1.65}
+.observation-list{display:grid;gap:0;padding:3px 15px}
+.observation-list article{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(180,198,214,.1)}
+.observation-list article:last-child{border-bottom:0}
+.observation-list article>span{color:#79d2d0;font:11px var(--mono)}
+.observation-list b{font-size:10px;color:#d8e5e8}
+.observation-list p{margin:5px 0 0;color:#9daeba;font-size:9px;line-height:1.6}
+.mistakes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:14px}
+.mistakes-grid article{padding:12px;border:1px solid rgba(180,198,214,.12);border-radius:7px;background:#0d151f}
+.mistakes-grid b{font-size:10px;color:#e0cfad}
+.mistakes-grid p{margin:6px 0 0;color:#aab7c2;font-size:9px;line-height:1.65}
+.faq-list{padding:4px 15px 12px}
+.faq-list details{border-bottom:1px solid rgba(180,198,214,.1);padding:12px 0}
+.faq-list summary{color:#d4e0e4;font-size:10px;font-weight:750;cursor:pointer}
+.faq-list p{margin:9px 0 2px;color:#aab7c2;font-size:9px;line-height:1.7;max-width:1000px}
+@media(max-width:700px){.numbers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.apparatus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mistakes-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -426,6 +456,64 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
         <div class="quiz-footer"><button class="btn" id="quiz-restart" type="button">Restart quiz</button><button class="btn primary" id="quiz-next" type="button" disabled>Next question →</button></div>
       </div>
     </section>
+  </section>
+
+  <section class="card reference-notes">
+    <div class="card-head"><div><h2>THE NUMBERS BEHIND THE MODEL</h2><small>REFERENCE VALUES · GOLD TARGET</small></div><small>5.5 MeV TEACHING CASE</small></div>
+    <div class="numbers-grid">
+      <article class="number-cell"><span>Alpha particle charge</span><strong>+2e</strong><small>Two positive elementary charges</small></article>
+      <article class="number-cell"><span>Gold nuclear charge</span><strong>+79e</strong><small>Atomic number Z = 79</small></article>
+      <article class="number-cell"><span>Alpha energy</span><strong>5.5 MeV</strong><small>Fixed reference-model input</small></article>
+      <article class="number-cell"><span>Head-on closest approach</span><strong>≈ 41 fm</strong><small>Classical Coulomb turning point</small></article>
+      <article class="number-cell"><span>Gold nucleus diameter</span><strong>≈ 7 fm</strong><small>Approximate scale</small></article>
+      <article class="number-cell"><span>Atom / nucleus width ratio</span><strong>≈ 20,000 : 1</strong><small>Order-of-magnitude comparison</small></article>
+    </div>
+    <div class="formula-note"><strong>Scattering relation</strong><span>θ = 2 tan⁻¹(d / 2b) &nbsp; · &nbsp; d = 2Zke² / E &nbsp; · &nbsp; dσ/dΩ ∝ 1 / sin⁴(θ/2)</span></div>
+    <p class="analysis-note">These are reference-scale values for the conceptual model, not measurements from a new experiment. The nucleus is enlarged on screen so its effect can be seen.</p>
+  </section>
+
+  <section class="card reference-notes">
+    <div class="card-head"><div><h2>THE APPARATUS IN THE SIMULATION</h2><small>WHAT EACH VISUAL REPRESENTS</small></div><small>VIRTUAL MODEL</small></div>
+    <div class="apparatus-grid">
+      <article class="apparatus-item"><b>Emitter housing</b><p>Represents the enclosed origin of the alpha-particle beam in the historical apparatus.</p></article>
+      <article class="apparatus-item"><b>Collimator</b><p>Represents the narrow beam direction used in the conceptual scattering model.</p></article>
+      <article class="apparatus-item"><b>Gold target</b><p>The thin target region where the model calculates deflection from a concentrated positive charge.</p></article>
+      <article class="apparatus-item"><b>Curved ZnS detector</b><p>Represents the fluorescent surface on which particle arrivals are recorded as flashes.</p></article>
+      <article class="apparatus-item"><b>Viewing scope</b><p>Represents the viewing instrument used historically to inspect detector flashes at different directions.</p></article>
+      <article class="apparatus-item"><b>Chamber</b><p>Represents the enclosed experimental region; the rendered model is not a build guide or operating plan.</p></article>
+    </div>
+  </section>
+
+  <section class="card reference-notes">
+    <div class="card-head"><div><h2>WHAT TO NOTICE IN A RUN</h2><small>READ THE PATTERN, NOT JUST THE PARTICLE COUNT</small></div></div>
+    <div class="observation-list">
+      <article><span>01</span><div><b>Near-forward arrivals dominate</b><p>Most trajectories finish close to the incident direction. The target is mostly empty at the nuclear scale.</p></div></article>
+      <article><span>02</span><div><b>Small deflections are less common</b><p>As the impact parameter decreases, the Coulomb repulsion becomes stronger and the deflection angle increases.</p></div></article>
+      <article><span>03</span><div><b>Large-angle events are rare</b><p>Only close approaches to the concentrated positive charge produce strong turns; a backscattered path is an extreme event.</p></div></article>
+      <article><span>04</span><div><b>Model choice changes the prediction</b><p>Thomson’s diffuse-charge picture predicts tiny deflections, while the nuclear model predicts a small but important large-angle tail.</p></div></article>
+    </div>
+  </section>
+
+  <section class="card reference-notes">
+    <div class="card-head"><div><h2>COMMON EXAM MISTAKES</h2><small>POINTS THAT CHANGE THE MEANING OF THE RESULT</small></div></div>
+    <div class="mistakes-grid">
+      <article><b>“The alpha particle hits the nucleus.”</b><p>Incorrect. In the classical model it turns because of electrostatic repulsion before physical contact.</p></article>
+      <article><b>“Most alpha particles are deflected.”</b><p>Incorrect. Most continue almost straight ahead; that is key evidence that atoms are mostly empty space.</p></article>
+      <article><b>“Electrons cause the large deflections.”</b><p>Incorrect. The nucleus carries the concentrated positive charge and almost all the atomic mass.</p></article>
+      <article><b>“Backscattering is common.”</b><p>Incorrect. Large-angle returns are rare, but their existence is incompatible with the diffuse-charge picture.</p></article>
+      <article><b>“The experiment discovered neutrons.”</b><p>Incorrect. It supported a compact nucleus; the neutron was identified later by James Chadwick.</p></article>
+    </div>
+  </section>
+
+  <section class="card reference-notes faq-card">
+    <div class="card-head"><div><h2>QUESTIONS STUDENTS ASK</h2><small>CONCEPT CHECKS</small></div></div>
+    <div class="faq-list">
+      <details><summary>Why do almost all alpha particles go straight ahead?</summary><p>The nucleus occupies a tiny fraction of an atom’s volume. Most trajectories pass far from a nucleus, so the repulsive force changes their direction very little.</p></details>
+      <details><summary>Why can a few particles turn through a large angle?</summary><p>A close approach to a positively charged nucleus creates a strong Coulomb repulsion. The particle can turn sharply without touching the nucleus.</p></details>
+      <details><summary>Why did the Thomson model fail?</summary><p>Its positive charge was spread through the atom. That diffuse charge could not account for the rare, very large deflections implied by the scattering evidence.</p></details>
+      <details><summary>What did the experiment establish—and what did it not establish?</summary><p>It supported a small, positively charged nucleus containing nearly all the atom’s mass. It did not establish neutrons or the later shell model of electrons.</p></details>
+      <details><summary>Why is the nucleus drawn much larger than its real scale?</summary><p>The real atom-to-nucleus size difference is enormous. The display exaggerates the target and nucleus so that the relevant geometry and model behaviour remain visible.</p></details>
+    </div>
   </section>
 </main>
 
@@ -797,10 +885,10 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     ctx.restore();
     // Emitter enclosure and machined aperture.
     const src=point(-5.65,.06,0),boxW=1.08*s,boxH=.96*s;
-    rounded(src[0]-boxW/2,src[1]-boxH/2,boxW,boxH,Math.max(5,s*.08),gradient(src[0]-boxW/2,src[1]-boxH/2,boxW,boxH,[[0,"#c1cbd0"],[.35,"#667784"],[.7,"#354754"],[1,"#192733"]]),"#aebbc2");
-    ctx.save();ctx.strokeStyle="rgba(227,237,238,.5)";ctx.lineWidth=1;
+    if(!state.view.cutaway) rounded(src[0]-boxW/2,src[1]-boxH/2,boxW,boxH,Math.max(5,s*.08),gradient(src[0]-boxW/2,src[1]-boxH/2,boxW,boxH,[[0,"#c1cbd0"],[.35,"#667784"],[.7,"#354754"],[1,"#192733"]]),"#aebbc2");
+    if(!state.view.cutaway){ctx.save();ctx.strokeStyle="rgba(227,237,238,.5)";ctx.lineWidth=1;
     for(const dx of [-.38,.38])for(const dy of [-.34,.34]){ctx.beginPath();ctx.arc(src[0]+dx*s,src[1]+dy*s,Math.max(1.4,s*.022),0,Math.PI*2);ctx.stroke();}
-    ctx.restore();
+    ctx.restore();}
     const aperture=point(-4.98,.06,0);
     ctx.fillStyle="#121e29";ctx.beginPath();ctx.ellipse(aperture[0],aperture[1],s*.22,s*.27,0,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle="#9fb1b9";ctx.lineWidth=Math.max(2,s*.09);ctx.beginPath();ctx.ellipse(aperture[0],aperture[1],s*.22,s*.27,0,0,Math.PI*2);ctx.stroke();
@@ -1007,13 +1095,17 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     flashGeometry.setAttribute("color",new THREE.BufferAttribute(flashColors,3).setUsage(THREE.DynamicDrawUsage));
     const flashPoints=new THREE.Points(flashGeometry,new THREE.PointsMaterial({size:12,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.88,depthWrite:false,blending:THREE.AdditiveBlending}));
     flashPoints.frustumCulled=false;group.add(flashPoints);
+    const anglePoints=[];for(let a=0;a<=Math.PI/3;a+=Math.PI/90)anglePoints.push(new THREE.Vector3(1.05*Math.cos(a),.08+1.05*Math.sin(a),.05));
+    const angleGeometry=new THREE.BufferGeometry().setFromPoints(anglePoints);
+    const angleArc=new THREE.Line(angleGeometry,new THREE.LineBasicMaterial({color:0xe6bd75,transparent:true,opacity:.9}));
+    angleArc.visible=false;group.add(angleArc);
     const pathCapacity=CONSTANTS.maxActive*36;
     const pathPositions=new Float32Array(pathCapacity*3);
     const pathGeometry=new THREE.BufferGeometry();
     pathGeometry.setAttribute("position",new THREE.BufferAttribute(pathPositions,3).setUsage(THREE.DynamicDrawUsage));
     const pathLines=new THREE.LineSegments(pathGeometry,new THREE.LineBasicMaterial({color:0x9bdbe5,transparent:true,opacity:.27}));
     pathLines.frustumCulled=false;group.add(pathLines);
-    return {scene,camera,group,particleGeometry,pPositions,pColors,particles,flashGeometry,flashPositions,flashColors,flashPoints,pathGeometry,pathPositions,pathLines,refs:{cloud,nucleus,housing,housingEdges,foil,detectorShell,detectorWire,channel}};
+    return {scene,camera,group,particleGeometry,pPositions,pColors,particles,flashGeometry,flashPositions,flashColors,flashPoints,pathGeometry,pathPositions,pathLines,refs:{cloud,nucleus,housing,housingEdges,foil,detectorShell,detectorWire,channel,angleArc}};
   }
 
   function updateThreeBuffers() {
@@ -1054,6 +1146,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
       app.refs.housing.visible=!state.view.cutaway;
       app.refs.housingEdges.visible=!state.view.cutaway;
       app.refs.detectorWire.visible=state.view.labels;
+      app.refs.angleArc.visible=state.view.angle;
     }
   }
 
@@ -1169,6 +1262,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     $("model-thomson").setAttribute("aria-pressed",String(model==="thomson"));
     $("model-rutherford-card").classList.toggle("is-active",model==="rutherford");
     $("model-thomson-card").classList.toggle("is-active",model==="thomson");
+    $("demo-btn").disabled=model!=="rutherford";
     resetExperiment(model==="rutherford"
       ?"Rutherford model selected. The angular distribution includes rare large deflections."
       :"Thomson model selected. The diffuse-charge prediction keeps trajectories close to the forward direction.");
@@ -1238,6 +1332,10 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     });
     $("reset-btn").addEventListener("click",()=>resetExperiment("Experiment reset. Counters and particle paths cleared."));
     $("demo-btn").addEventListener("click",()=>{
+      if(state.model!=="rutherford"){
+        setStatus("The Thomson model does not predict a large-angle return. Switch to Rutherford to view the rare backscattering case.","warn");
+        return;
+      }
       createParticle(true);
       setStatus("A rare backscattering demonstration is in flight. It is intentionally excluded from all experimental counts.","warn");
       if(!state.running){
@@ -1260,6 +1358,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     $("model-thomson").addEventListener("click",()=>setModel("thomson"));
     $("model-rutherford-card").addEventListener("click",()=>setModel("rutherford"));
     $("model-thomson-card").addEventListener("click",()=>setModel("thomson"));
+    $("demo-btn").disabled=state.model!=="rutherford";
     const viewBindings=[["show-paths","paths"],["show-labels","labels"],["show-nucleus","nucleus"],["show-cloud","electronCloud"],["show-angle","angle"],["cutaway-lead","cutaway"]];
     viewBindings.forEach(([id,key])=>{
       $(id).addEventListener("change",event=>{
