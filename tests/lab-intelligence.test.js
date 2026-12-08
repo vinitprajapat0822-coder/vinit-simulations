@@ -35,6 +35,18 @@ test("relative velocity retains signed direction and relative speed", () => {
   assert.equal(metric(opposite, "Direction relation"), "Opposite directions");
 });
 
+test("relative-motion JEE profile derives 2D vector encounter and finite-radius contact", () => {
+  const r = run("relative", {
+    mode: "2d", ax: -6, ay: 0, vax: 2, vay: 0,
+    bx: 0, by: -6, vbx: 0, vby: 2, radius: .2
+  });
+  assert.equal(metric(r, "Relative velocity x"), "2.00 m/s");
+  assert.equal(metric(r, "Relative velocity y"), "-2.00 m/s");
+  assert.equal(metric(r, "Time to closest approach"), "3.00 s");
+  assert.equal(metric(r, "Minimum separation"), "0.00 m");
+  assert.equal(metric(r, "Time to contact"), "2.93 s");
+});
+
 test("2D vector resultant resolves components and direction", () => {
   const r = run("vectors", { A: 8, B: 6, ang: 50 });
   near(Number(metric(r, "Resultant Rx")), 11.86, .001);
