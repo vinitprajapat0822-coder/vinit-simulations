@@ -450,5 +450,26 @@ check('PYQ bank and mobile-first practice module are integrated as text-only Phy
   assert.match(styles, /@media\(max-width:680px\)/);
 });
 
+check('Minimum Speed to Hit a Target lab uses its dedicated stable model and responsive interface', () => {
+  const targetPage = fs.readFileSync(path.join(ROOT, 'projects/min-speed-target.html'), 'utf8');
+  const targetScript = fs.readFileSync(path.join(ROOT, 'projects/min-speed-target.js'), 'utf8');
+  const targetCss = fs.readFileSync(path.join(ROOT, 'projects/min-speed-target.css'), 'utf8');
+  const targetModel = fs.readFileSync(path.join(ROOT, 'core/TargetMotionModel.js'), 'utf8');
+  assert.ok(targetPage.includes('core/TargetMotionModel.js'));
+  assert.ok(targetPage.includes('min-speed-target.js?v=1'));
+  assert.ok(targetPage.includes('min-speed-target.css?v=1'));
+  assert.ok(targetPage.includes('id="target-canvas"'));
+  assert.ok(targetPage.includes('id="target-y-number"'));
+  assert.ok(targetPage.includes('id="gravity-preset"'));
+  assert.ok(targetPage.includes('data-chart-mode="height-time"'));
+  assert.ok(targetScript.includes('window.VSHMinSpeedTarget'));
+  assert.ok(targetScript.includes('data-chart-mode'));
+  assert.ok(targetScript.includes('prefers-reduced-motion') === false || targetCss.includes('prefers-reduced-motion'));
+  assert.ok(targetCss.includes('@media (max-width: 680px)'));
+  assert.ok(targetModel.includes('const q = (x + root) / 2'));
+  assert.ok(targetModel.includes('const heightTerm = y >= 0'));
+  assert.ok(targetModel.includes('solutionCount'));
+});
+
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
