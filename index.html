@@ -1159,6 +1159,27 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
   </style>
 
+<link rel="stylesheet" href="vsh-responsive-system.css?v=1">
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var entries = window.performance && performance.getEntriesByType
+      ? performance.getEntriesByType("navigation") : [];
+    var hardReload = !!(entries.length && entries[0].type === "reload");
+    var key = "vshHubSplashSeen";
+    var seen = sessionStorage.getItem(key) === "1";
+    if (hardReload || !seen) {
+      sessionStorage.setItem(key, "1");
+      root.classList.add("vsh-booting");
+    } else {
+      root.classList.add("vsh-boot-skip");
+    }
+  } catch (error) {
+    root.classList.add("vsh-booting");
+  }
+})();
+</script>
 </head>
 
 <style id="homepage-theme-integration">
@@ -3387,5 +3408,6 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="vsh-pyq-practice.js?v=1"></script>
   <script src="components/premium-ui/vsh-app-shell.js?v=12"></script>
   <script src="components/premium-ui/vsh-liquid-physics.js?v=1"></script>
+<script src="vsh-desktop-guide.js?v=1"></script>
 </body>
 </html>
