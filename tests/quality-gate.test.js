@@ -492,7 +492,7 @@ check('1D Motion Graphs lab loads shared engines before its application and expo
   }
   assert.ok(script.includes('window.VSHKinematics1D'));
   assert.ok(script.includes('Motion.timesAtPosition'));
-  assert.ok(script.includes('Motion.distanceTravelled'));
+  assert.ok(script.includes('state.distance'));
   assert.ok(script.includes('new CanvasManager'));
   assert.ok(script.includes('new SimulationEngine'));
   assert.ok(model.includes('function distanceTravelled'));
