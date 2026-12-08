@@ -262,6 +262,14 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
         <option value="custom">Custom sphere</option>
       </select>
       <p class="mini-note">Mass, diameter and drag coefficient are approximate teaching profiles for this virtual model.</p>
+      <div class="custom-object-controls" id="custom-object-controls" hidden>
+        <label class="row" for="custom-mass"><span>Custom mass (kg)</span></label>
+        <input class="number-control" id="custom-mass" type="number" min="0.001" max="10000" step="0.01" value="1">
+        <label class="row" for="custom-diameter"><span>Custom diameter (m)</span></label>
+        <input class="number-control" id="custom-diameter" type="number" min="0.001" max="10" step="0.01" value="0.2">
+        <label class="row" for="custom-cd"><span>Custom drag coefficient</span></label>
+        <input class="number-control" id="custom-cd" type="number" min="0" max="5" step="0.01" value="0.47">
+      </div>
       <div class="object-specs" id="object-specs">
         <span><small>Mass</small><b id="object-mass">0.43 kg</b></span>
         <span><small>Diameter</small><b id="object-diameter">0.22 m</b></span>
@@ -374,14 +382,15 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
   <canvas id="graph-canvas" class="graph-canvas" aria-label="Live projectile motion graph"></canvas>
   <p class="mini-note" id="graph-caption">The live cursor follows the current simulation time. Drag and ideal trajectories are distinguished in the graph.</p>
 </div></div>
-<div class="panel"><div class="ph">Step-by-step physics insight</div><div class="pb">
-  <div class="motion-insight" id="motionInsight" data-phase="ascending" role="status" aria-live="polite">
-    <span class="insight-indicator" aria-hidden="true"></span>
-    <div><strong class="motion-insight-title" id="motionInsightTitle">Ascending</strong>
-    <p class="motion-insight-text" id="motionInsightText">Kinetic energy is converting to Potential energy.</p></div>
-  </div>
+<div class="panel"><div class="ph">What to observe during flight</div><div class="pb explain">
+  <div class="tip">Pause, scrub or step through time to inspect the exact coordinates and velocity at any instant.</div>
+  <ul>
+    <li>At the apex, vertical velocity crosses zero; gravitational acceleration remains downward.</li>
+    <li>Without drag, horizontal velocity is constant.</li>
+    <li>With air resistance, the drag force opposes the velocity relative to the surrounding air.</li>
+    <li>Per-second markers are sampled from the calculated trajectory.</li>
+  </ul>
 </div></div>
-<div class="panel"><div class="ph">Calculated flight characteristics</div><div class="pb"><div class="results" id="res"></div></div></div>
 <div class="panel"><div class="ph">Theory · problem links</div><div class="pb explain"><h3>Components</h3>
 <code>u_x = u cosθ</code> · <code>u_y = u sinθ</code>
 <h3>Key results (same launch and landing level, no drag)</h3>
@@ -430,6 +439,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   let shadowMesh=null,groundMesh=null,rendererResizeObserver=null;
   let sceneScale=1,sceneExtent=60,sceneReady=false,threeDisposed=false;
   let idealTrajectoryLine=null,idealTrajectoryGeometry=null;
+  let trajectoryLineTimes=[];
   const canvasManager=new CanvasManager(canvas,{maxDpr:1.8,onResize:()=>{if(engine)engine.renderNow();drawGraph();}});
   const graphCanvas=$("graph-canvas");
   const graphType=$("graph-type");
@@ -457,7 +467,9 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       azimuthDeg:readNumber("azimuth"),
       height:readNumber("height"),
       gravity:readNumber("g"),
-      object:$("object-type").value,
+      object:$("object-type").value==="custom"
+        ? Object.assign({},MODEL.OBJECTS.custom,{mass:readNumber("custom-mass"),diameter:readNumber("custom-diameter"),cd:readNumber("custom-cd")})
+        : $("object-type").value,
       airResistance:$("air-resistance").checked,
       wind:readNumber("wind"),
       airDensity:readNumber("air-density")
@@ -482,10 +494,12 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     $("airDensityV").textContent=readNumber("air-density").toFixed(3)+" kg/m³";
   }
   function profile(){
+    if($("object-type").value==="custom")return Object.assign({},MODEL.OBJECTS.custom,{mass:readNumber("custom-mass"),diameter:readNumber("custom-diameter"),cd:readNumber("custom-cd")});
     return MODEL.OBJECTS[$("object-type").value]||MODEL.OBJECTS.soccer;
   }
   function updateObjectSpecs(){
     const p=profile();
+    $("custom-object-controls").hidden=$("object-type").value!=="custom";
     $("object-mass").textContent=p.mass+" kg";
     $("object-diameter").textContent=p.diameter+" m";
     $("object-cd").textContent=p.cd.toFixed(2);
@@ -501,7 +515,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   function world(physics,width,height){
     const paddingLeft=58,paddingRight=34,paddingTop=40,paddingBottom=56;
     const vertical=physics.maxHeight;
-    const range=physics.range;
+    const range=Math.max(physics.range,challengeActive?TARGET_RANGE:0);
     const scaleX=(width-paddingLeft-paddingRight)/Math.max(1,range*1.13);
     const scaleY=(height-paddingTop-paddingBottom)/Math.max(1,vertical*1.2);
     const scale=Math.max(.00001,Math.min(scaleX,scaleY));
@@ -737,7 +751,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       const distance=Math.hypot(p.x,p.z);
       if(type==="trajectory")return {x:distance,y:p.y};
       if(type==="position")return {x:p.t,y:p.y};
-      if(type==="horizontal")return {x:p.t,y:p.x};
+      if(type==="horizontal")return {x:p.t,y:Math.hypot(p.x,p.z)};
       if(type==="speed")return {x:p.t,y:p.speed};
       return {x:p.t,y:p.vy};
     };
@@ -770,7 +784,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     ctx.textAlign="left";ctx.fillStyle="#dfeef4";
     const unit=type==="trajectory"||type==="horizontal"?"m":type==="velocity"||type==="speed"?"m/s":"m";
     $("graph-unit").textContent=unit;
-    ctx.fillText(type==="trajectory"?"y (m)":type==="velocity"?"vᵧ (m/s)":type==="speed"?"|v| (m/s)":type==="horizontal"?"x (m)":"y (m)",6,12);
+    ctx.fillText(type==="trajectory"?"y (m)":type==="velocity"?"vᵧ (m/s)":type==="speed"?"|v| (m/s)":type==="horizontal"?"sₕ (m)":"y (m)",6,12);
     const drawSeries=(key,color,dash)=>{
       ctx.beginPath();let count=0;
       graphSamples.forEach((sample,i)=>{
@@ -882,15 +896,16 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   function clearTrajectory3D(){
     if(trajectoryLine&&worldGroup){worldGroup.remove(trajectoryLine);trajectoryLine.geometry.dispose();trajectoryLine.material.dispose();}
     if(idealTrajectoryLine&&worldGroup){worldGroup.remove(idealTrajectoryLine);idealTrajectoryLine.geometry.dispose();idealTrajectoryLine.material.dispose();}
-    trajectoryLine=null;trajectoryGeometry=null;idealTrajectoryLine=null;idealTrajectoryGeometry=null;clearTimeMarkers();
+    trajectoryLine=null;trajectoryGeometry=null;idealTrajectoryLine=null;idealTrajectoryGeometry=null;trajectoryLineTimes=[];clearTimeMarkers();
   }
   function createTrajectory3D(){
     if(!sceneReady||!trajectory||!THREE||realism.mode!=="webgl2")return;
     clearTrajectory3D();
-    const samples=trajectory.samples,stride=Math.max(1,Math.ceil(samples.length/720)),points=[],times=[];
-    for(let i=0;i<samples.length;i+=stride){const p=samples[i];points.push(new THREE.Vector3(p.x*sceneScale,p.y*sceneScale,p.z*sceneScale));times.push(p.t);}
+    const samples=trajectory.samples,stride=Math.max(1,Math.ceil(samples.length/720)),points=[];
+    trajectoryLineTimes=[];
+    for(let i=0;i<samples.length;i+=stride){const p=samples[i];points.push(new THREE.Vector3(p.x*sceneScale,p.y*sceneScale,p.z*sceneScale));trajectoryLineTimes.push(p.t);}
     const last=samples[samples.length-1];
-    if(!times.length||times[times.length-1]<last.t){points.push(new THREE.Vector3(last.x*sceneScale,0,last.z*sceneScale));times.push(last.t);}
+    if(!trajectoryLineTimes.length||trajectoryLineTimes[trajectoryLineTimes.length-1]<last.t){points.push(new THREE.Vector3(last.x*sceneScale,0,last.z*sceneScale));trajectoryLineTimes.push(last.t);}
     trajectoryGeometry=new THREE.BufferGeometry().setFromPoints(points);
     trajectoryLine=new THREE.Line(trajectoryGeometry,new THREE.LineBasicMaterial({color:0xf1f1c5,transparent:true,opacity:.72}));
     trajectoryLine.frustumCulled=false;trajectoryLine.renderOrder=3;worldGroup.add(trajectoryLine);
@@ -979,16 +994,14 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if(trajectoryLine)trajectoryLine.visible=true;
     if(idealTrajectoryLine)idealTrajectoryLine.visible=$("show-ideal").checked;
     if(trajectoryLine){
-      const times=trajectoryLine.geometry.attributes.position.count;
-      let visible=0;
-      // The stored line points are uniformly decimated from sample order; reveal only reached points.
-      const fraction=trajectory.flightTime>0?simulationTime/trajectory.flightTime:1;
-      visible=Math.max(1,Math.min(times,Math.floor(fraction*(times-1))+1));
+      let low=0,high=trajectoryLineTimes.length;
+      while(low<high){const mid=(low+high)>>1;if(trajectoryLineTimes[mid]<=simulationTime+1e-9)low=mid+1;else high=mid;}
+      const visible=Math.max(1,Math.min(trajectoryLineTimes.length,low));
       trajectoryLine.geometry.setDrawRange(0,visible);
       trajectoryLine.material.color.setHex(0xe5edc4);
       trajectoryLine.material.opacity=.9;
     }
-    timeMarkers.forEach(marker=>{if(marker.isSprite)marker.visible=marker.userData.time<=simulationTime+1e-8;else marker.visible=true;});
+    timeMarkers.forEach(marker=>{marker.visible=marker.userData.time<=simulationTime+1e-8;});
     if(controls3d)controls3d.update();
     realism.renderNow();
   }
@@ -1020,7 +1033,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
         return;
       }
       controls3d=new OrbitControls(realism.camera,realism.renderer.domElement);
-      controls3d.enableDamping=true;controls3d.dampingFactor=.075;
+      controls3d.enableDamping=false;
       controls3d.maxPolarAngle=Math.PI*.49;controls3d.minDistance=4;controls3d.maxDistance=800;
       controls3d.addEventListener("change",()=>{if(viewMode==="3d")realism.renderNow();});
       setupThreeWorld();
@@ -1187,6 +1200,11 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   });
   $("gravity-preset").addEventListener("change",()=>handleInputChange("gravity-preset"));
   ["air-resistance","object-type"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="object-type")updateObjectSpecs();handleInputChange(id);}));
+  ["custom-mass","custom-diameter","custom-cd"].forEach(id=>$(id).addEventListener("change",()=>{
+    const input=$(id),minimum=Number(input.min),maximum=Number(input.max),value=Number(input.value);
+    input.value=String(Math.max(minimum,Math.min(maximum,Number.isFinite(value)?value:minimum)));
+    updateObjectSpecs();handleInputChange(id);
+  }));
   ["showVectors","show-second-marks","show-ideal"].forEach(id=>$(id).addEventListener("change",()=>{draw2D();if(sceneReady)createTrajectory3D();render();}));
   $("view-2d").addEventListener("click",()=>setViewMode("2d"));
   $("view-3d").addEventListener("click",()=>setViewMode("3d"));
