@@ -210,8 +210,8 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
       <div class="control-group-title">Launch parameters</div>
       <label class="row" for="u"><span>Initial speed u</span><b id="uV">28 m/s</b></label>
       <div class="paired-control">
-        <div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="0" max="1000" step="0.5" value="28" data-value-output="#uV"></div>
-        <input class="number-control" id="uNumber" type="number" min="0" max="1000" step="0.5" value="28" aria-label="Initial speed in metres per second">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="0" max="1000" step="0.01" value="28" data-value-output="#uV"></div>
+        <input class="number-control" id="uNumber" type="number" min="0" max="1000" step="0.01" value="28" aria-label="Initial speed in metres per second">
       </div>
       <label class="row" for="th"><span>Launch angle θ</span><b id="thV">40°</b></label>
       <div class="paired-control">
@@ -484,7 +484,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   const TARGET_RANGE=100;
   const speedNode=$("speed-live"),positionNode=$("position-live"),velocityNode=$("velocity-live"),accelerationNode=$("acceleration-live");
   const inputPairs=[
-    ["u","uNumber",0,1000,.5],
+    ["u","uNumber",0,1000,.01],
     ["th","thNumber",0,90,.1],
     ["height","heightNumber",0,2000,1],
     ["g","gNumber",1.6,30,.01],
@@ -802,7 +802,8 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if(type==="horizontal"){
       const ys=graphSamples.map(v=>v.y);minY=Math.min(0,...ys);maxY=Math.max(1,...ys);
     }else if(type==="velocity"){
-      const ys=graphSamples.map(v=>v.y);minY=Math.min(-1,...ys);maxY=Math.max(1,...ys);
+      const velocityValues=samples.flatMap(sample=>[sample.vx,sample.vy]);
+      minY=Math.min(-1,...velocityValues);maxY=Math.max(1,...velocityValues);
     }else if(type==="speed"){
       minY=0;maxY=Math.max(1,...graphSamples.map(v=>v.y));
     }else if(type==="trajectory"||type==="position"){
@@ -918,7 +919,11 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if(shadowMesh)shadowMesh.scale.set(radius*2.5,radius*1.6,1);
   }
   function clearTimeMarkers(){
-    timeMarkers.forEach(mesh=>{worldGroup.remove(mesh);if(mesh.geometry)mesh.geometry.dispose();if(mesh.material)mesh.material.dispose();});
+    timeMarkers.forEach(mesh=>{
+      worldGroup.remove(mesh);
+      if(mesh.geometry)mesh.geometry.dispose();
+      if(mesh.material&&!mesh.isSprite)mesh.material.dispose();
+    });
     timeMarkers=[];markerMaterials.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});markerMaterials=[];
   }
   function makeLabelSprite(text){
@@ -1347,6 +1352,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
           $("u").value=String(appliedSpeed);$("uNumber").value=appliedSpeed.toFixed(2);
           $("th").value=String(solution.angle);$("thNumber").value=solution.angle.toFixed(2);
           syncInputPairs("u");syncInputPairs("th");
+          $("target-current-speed").textContent="Current launch speed · "+readNumber("u").toFixed(2)+" m/s";
           updateComputedModel();
           if(engine)engine.renderNow();
           status.dataset.state="success";
