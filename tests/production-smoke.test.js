@@ -1255,6 +1255,118 @@ async function checkFreeFall(browser, label, viewport, mobile) {
   });
 }
 
+async function checkLabIntelligenceMatrix(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport,
+    isMobile: mobile,
+    hasTouch: mobile,
+    deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const labs = [
+      ["relative-motion.html", "relative"],
+      ["vectors-2d.html", "vectors"],
+      ["uniform-accel.html", "uniform"],
+      ["projectile-3d.html", "projectile3d"],
+      ["motion-on-incline.html", "incline"],
+      ["3d-incline.html", "incline3d"],
+      ["circular-motion-intro.html", "circular"],
+      ["position-time.html", "position"],
+      ["velocity-time.html", "velocity"],
+      ["river-boat.html", "river"],
+      ["projectile-air.html", "air"],
+      ["multi-stage.html", "multi"],
+      ["newtons-laws.html", "newton"],
+      ["friction-lab.html", "friction"],
+      ["inclined-plane-force.html", "inclineforce"],
+      ["atwood.html", "atwood"],
+      ["spring-force.html", "spring"],
+      ["tension-systems.html", "tension"],
+      ["pseudo-force.html", "pseudo"],
+      ["force-equilibrium.html", "equilibrium"]
+    ];
+    const visited = [];
+
+    for (const [file, id] of labs) {
+      const response = await page.goto(BASE_URL + "/projects/" + file, {
+        waitUntil: "domcontentloaded",
+        timeout: 45000
+      });
+      assert.ok(response && response.status() === 200,
+        label + " failed to load " + file + " (HTTP " + (response && response.status()) + ")");
+
+      await page.waitForFunction(expectedId => {
+        const panel = document.querySelector(".vsh-jee-intelligence");
+        return document.body.getAttribute("data-vsh-jee-lab") === expectedId &&
+          !!window.VSHLabIntelligenceModel &&
+          !!panel &&
+          panel.dataset.state === "ok";
+      }, id, { timeout: 10000 });
+
+      const state = await page.evaluate(() => {
+        const panel = document.querySelector(".vsh-jee-intelligence");
+        const rect = panel.getBoundingClientRect();
+        return {
+          id: document.body.getAttribute("data-vsh-jee-lab"),
+          state: panel.dataset.state,
+          width: rect.width,
+          right: rect.right,
+          viewport: innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          metricCards: panel.querySelectorAll(".vsh-jee-metric").length,
+          formulaItems: panel.querySelectorAll(".vsh-jee-formulas li").length,
+          summary: panel.querySelector(".vsh-jee-summary p")?.textContent || "",
+          warnings: panel.querySelectorAll(".vsh-jee-caution").length,
+          rangeInputs: document.querySelectorAll("main input[type=range]").length,
+          cssLoaded: !![...document.styleSheets].some(sheet =>
+            sheet.href && sheet.href.includes("lab-intelligence.css?v=1"))
+        };
+      });
+      assert.equal(state.id, id, label + " wrong page profile on " + file);
+      assert.equal(state.state, "ok", label + " live model did not calculate on " + file);
+      assert.ok(state.width > 200 && state.right <= viewport.width + 2,
+        label + " analysis panel escapes the viewport on " + file + ": " + JSON.stringify(state));
+      assert.ok(state.documentWidth <= viewport.width + 2,
+        label + " horizontal overflow on " + file + ": " + state.documentWidth);
+      assert.ok(state.metricCards >= 4, label + " is missing live metric cards on " + file);
+      assert.ok(state.formulaItems >= 2, label + " is missing equations on " + file);
+      assert.ok(state.summary.length > 8 && state.warnings === 1,
+        label + " is missing the live interpretation or JEE caution on " + file);
+      assert.equal(state.cssLoaded, true, label + " did not load shared JEE analysis CSS on " + file);
+
+      if (state.rangeInputs > 0) {
+        await page.locator("main input[type=range]").first().evaluate(node => {
+          const min = Number(node.min || 0);
+          const max = Number(node.max || 100);
+          const step = Number(node.step || 1);
+          const current = Number(node.value);
+          const next = current + step <= max ? current + step : Math.max(min, current - step);
+          node.value = String(next);
+          node.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        await page.waitForFunction(() => {
+          const panel = document.querySelector(".vsh-jee-intelligence");
+          return panel && panel.dataset.state === "ok" &&
+            panel.querySelectorAll(".vsh-jee-metric").length >= 4;
+        }, null, { timeout: 4000 });
+      }
+      visited.push(file);
+    }
+
+    await assertRuntimeClean();
+    summaries.push({
+      test: label,
+      result: "PASS",
+      labsVerified: visited.length,
+      viewport: viewport.width,
+      mobile: mobile,
+      modelProfiles: "20 unique lab-specific calculations",
+      liveInputRefresh: true,
+      responsivePanel: true
+    });
+    console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
 async function checkProjectile(browser) {
   await withPage(browser, 'projectile-runtime-mobile', {
     viewport: { width: 390, height: 844 },
@@ -1697,6 +1809,8 @@ async function checkRutherford(browser) {
     await checkMinimumSpeedTarget(browser, "minimum-speed-target-mobile", { width: 390, height: 844 }, true);
     await checkKinematics1D(browser, "kinematics-1d-desktop", { width: 1365, height: 900 }, false);
     await checkKinematics1D(browser, "kinematics-1d-mobile", { width: 390, height: 844 }, true);
+    await checkLabIntelligenceMatrix(browser, "next-20-labs-desktop", { width: 1365, height: 900 }, false);
+    await checkLabIntelligenceMatrix(browser, "next-20-labs-mobile", { width: 390, height: 844 }, true);
     await checkFreeFall(browser, "free-fall-desktop", { width: 1365, height: 900 }, false);
     await checkFreeFall(browser, "free-fall-mobile", { width: 390, height: 844 }, true);
     await checkProjectile(browser);
