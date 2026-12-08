@@ -570,6 +570,9 @@ check('The next 20 Physics labs are wired to their individual live JEE analysis 
     assert.ok(page.includes('../core/LabIntelligenceModel.js?v=1'), file + ' does not load the independent physics calculations');
     assert.ok(page.includes('../core/LabIntelligence.js?v=1'), file + ' does not load the live JEE analysis panel');
     assert.ok(page.includes('../core/lab-intelligence.css?v=1'), file + ' is missing responsive JEE panel styling');
+    if (file === 'projectile-3d.html') {
+      assert.ok(page.includes('.wrap{box-sizing:border-box;'), '3D Projectile wrapper must include its padding inside viewport width');
+    }
     assert.ok(model.includes(id + ': {'), 'missing independent physics model for ' + id);
     assert.ok(ui.includes(id + ': ['), 'missing UI input mapping for ' + id);
   }
