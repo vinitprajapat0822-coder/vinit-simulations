@@ -54,6 +54,9 @@ jobs:
       - name: Run minimum-speed target model tests
         run: node tests/min-speed-target.test.js
 
+      - name: Run 1D kinematics model tests
+        run: node tests/kinematics-1d.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
