@@ -25,12 +25,12 @@
     '</div>' +
     '<dl class="vsh-shortcuts-list">' +
       '<div class="vsh-shortcuts-row"><dt>Open shortcuts guide</dt><dd><kbd>?</kbd></dd></div>' +
-      '<div class="vsh-shortcuts-row"><dt>Focus the lab search</dt><dd><kbd>/</kbd></dd></div>' +
+      '<div class="vsh-shortcuts-row"><dt>Focus a search field, when available</dt><dd><kbd>/</kbd></dd></div>' +
       '<div class="vsh-shortcuts-row"><dt>Focus search (Windows / Linux)</dt><dd><kbd>Ctrl</kbd><kbd>K</kbd></dd></div>' +
       '<div class="vsh-shortcuts-row"><dt>Focus search (macOS)</dt><dd><kbd>⌘</kbd><kbd>K</kbd></dd></div>' +
-      '<div class="vsh-shortcuts-row"><dt>Close an open panel</dt><dd><kbd>Esc</kbd></dd></div>' +
+      '<div class="vsh-shortcuts-row"><dt>Close the guide</dt><dd><kbd>Esc</kbd></dd></div>' +
     '</dl>' +
-    '<p class="vsh-shortcuts-note">Tip: use the mouse wheel or trackpad to move through the workspace. Use the navigation menu to switch between Physics, Chemistry, Mathematics and practice.</p>';
+    '<p class="vsh-shortcuts-note">Tip: use the mouse wheel or trackpad to move through the workspace. On the hub, use the navigation menu to switch between Physics, Chemistry, Mathematics and practice.</p>';
 
   document.body.appendChild(trigger);
   document.body.appendChild(dialog);
@@ -42,6 +42,32 @@
   function closeGuide() {
     if (typeof dialog.close === "function" && dialog.open) dialog.close();
     else dialog.removeAttribute("open");
+  }
+  function findSearchField() {
+    var selectors = [
+      "#search",
+      "[data-vsh-search-input]",
+      "input[type='search']",
+      "input[aria-label*='search' i]",
+      "input[placeholder*='search' i]"
+    ];
+    for (var i = 0; i < selectors.length; i++) {
+      var candidates = document.querySelectorAll(selectors[i]);
+      for (var j = 0; j < candidates.length; j++) {
+        var node = candidates[j];
+        var style = window.getComputedStyle(node);
+        if (!node.disabled && style.display !== "none" &&
+            style.visibility !== "hidden" && node.getClientRects().length) return node;
+      }
+    }
+    return null;
+  }
+  function focusSearch() {
+    var field = findSearchField();
+    if (!field) return false;
+    try { field.focus({ preventScroll: true }); }
+    catch (error) { field.focus(); }
+    return true;
   }
 
   trigger.addEventListener("click", openGuide);
@@ -55,10 +81,17 @@
       target.isContentEditable ||
       /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
     );
-    if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === "?" && !dialog.open) {
+    if (typing || event.altKey) return;
+
+    if (event.key === "?" && !dialog.open && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       openGuide();
+      return;
     }
+
+    var searchShortcut =
+      (event.key === "/" && !event.ctrlKey && !event.metaKey) ||
+      (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey));
+    if (searchShortcut && focusSearch()) event.preventDefault();
   });
 })();
