@@ -1001,7 +1001,7 @@
         var nextHeight = Math.max(minHeight, Math.min(maxHeight, gripStartHeight + delta));
 
         sidebar.classList.remove("is-expanded");
-        sidebar.style.setProperty("--vsh-sidebar-height", Math.round(nextHeight) + "px");
+        sidebar.style.setProperty("--vsh-sidebar-height", (nextHeight / viewportHeight * 100).toFixed(2) + "dvh");
         sidebarGrip.setAttribute("aria-expanded", "false");
         sidebarGrip.setAttribute("aria-label", "Resize or expand navigation panel");
       });
