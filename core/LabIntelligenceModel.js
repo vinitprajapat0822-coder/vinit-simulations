@@ -490,7 +490,18 @@
   function calculate(id, raw) {
     const definition = definitions[id];
     if (!definition) throw new RangeError("Unknown lab intelligence profile: " + id);
-    const p = finiteInput(raw, required[id]);
+    let source = raw;
+    if (id === "relative") {
+      source = Object.assign({}, raw || {});
+      if (source.va === undefined) source.va = source.vax ?? 0;
+      if (source.vb === undefined) source.vb = source.vbx ?? 0;
+      ["vax", "vay", "vbx", "vby", "ax", "ay", "bx", "by", "radius"].forEach(key => {
+        if (source[key] !== undefined && !Number.isFinite(Number(source[key]))) {
+          throw new TypeError(key + " must be finite.");
+        }
+      });
+    }
+    const p = finiteInput(source, required[id]);
     if (p.T !== undefined && p.T <= 0) throw new RangeError("T must be positive.");
     if (p.r !== undefined && p.r <= 0) throw new RangeError("r must be positive.");
     if (p.m !== undefined && p.m <= 0) throw new RangeError("m must be positive.");
