@@ -7,6 +7,7 @@
 
   const MAX_SPEED = 1000;
   const MAX_STEPS = 24000;
+  const MAX_DRAG_DURATION = 180;
   const DEFAULT_AIR_DENSITY = 1.225;
 
   const OBJECTS = Object.freeze({
@@ -54,7 +55,9 @@
     if (gravity <= 0 || gravity > 100) throw new RangeError("Gravity must be greater than 0 and no more than 100 m/s².");
     if (Math.abs(wind) > 100) throw new RangeError("Wind must be between -100 and +100 m/s.");
     if (airDensity < 0 || airDensity > 2) throw new RangeError("Air density must be between 0 and 2 kg/m³.");
-    if (mass <= 0 || diameter <= 0 || cd < 0) throw new RangeError("Object mass and diameter must be positive; drag coefficient cannot be negative.");
+    if (mass < 0.001 || mass > 10000 || diameter < 0.001 || diameter > 10 || cd < 0 || cd > 5) {
+      throw new RangeError("Object properties are outside the supported lab bounds.");
+    }
 
     const theta = angleDeg * Math.PI / 180;
     const phi = azimuthDeg * Math.PI / 180;
@@ -136,7 +139,7 @@
     const timeToPeak=s.vy>0?Math.min(flightTime,s.vy/p.gravity):0;
     const maxHeight=p.height+(s.vy>0?s.vy*s.vy/(2*p.gravity):0);
     const range=Math.hypot(s.vx*flightTime,s.vz*flightTime);
-    const count=Math.max(1,Math.min(640,Math.ceil(flightTime*24)));
+    const count=Math.max(1,Math.min(12000,Math.ceil(flightTime*30)));
     const samples=[];
     for(let i=0;i<=count;i++){
       const t=flightTime*i/count;
@@ -161,8 +164,8 @@
     const p=normalized || normalize(input);
     const idealResult=ideal(input,p);
     const estimate=Math.max(idealResult.flightTime,0.02);
-    const steps=Math.min(MAX_STEPS,Math.max(240,Math.ceil(estimate*120)));
-    const baseDt=estimate/steps;
+    const timeLimit=Math.min(MAX_DRAG_DURATION,Math.max(estimate*3+10,10));
+    const baseDt=Math.min(1/120,timeLimit/MAX_STEPS);
     let state=Object.assign({},p.initial);
     let time=0;
     const samples=[makeSample(state,0,p,true)];
@@ -184,13 +187,13 @@
       };
     }
 
-    for(let i=0;i<MAX_STEPS && time<estimate+baseDt;i++){
+    for(let i=0;i<MAX_STEPS && time<timeLimit-1e-10;i++){
       const previous=state;
       const previousTime=time;
       const relativeSpeed=Math.hypot(state.vx-p.wind,state.vy,state.vz);
       const dragK=.5*p.airDensity*p.cd*p.area/p.mass;
       const stableDt=dragK*relativeSpeed>0 ? .18/(dragK*relativeSpeed) : baseDt;
-      const dt=Math.max(1e-5,Math.min(baseDt,stableDt));
+      const dt=Math.max(1e-6,Math.min(baseDt,stableDt,timeLimit-time));
       let next=rk4(previous,p,dt);
       if(![next.x,next.y,next.z,next.vx,next.vy,next.vz].every(Number.isFinite)){
         throw new RangeError("Air-resistance integration became numerically unstable for these settings.");
@@ -227,7 +230,7 @@
     }
 
     if(!impact){
-      impact=samples[samples.length-1];
+      throw new RangeError("This drag trajectory exceeded the 180 s calculation window. Reduce launch height or gravity settings.");
     }
     const range=Math.hypot(impact.x,impact.z);
     return {
@@ -288,7 +291,7 @@
   }
 
   const api=Object.freeze({
-    MAX_SPEED,MAX_STEPS,DEFAULT_AIR_DENSITY,OBJECTS,
+    MAX_SPEED,MAX_STEPS,MAX_DRAG_DURATION,DEFAULT_AIR_DENSITY,OBJECTS,
     normalize,simulate,ideal,dragSimulation,sampleAt,sampleBySecond
   });
 
