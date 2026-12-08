@@ -135,6 +135,10 @@ async function checkBootPersistence(browser) {
     });
     assert.ok(lab && lab.status() >= 200 && lab.status() < 400,
       "lab navigation returned an unsuccessful HTTP response");
+    // Finish lab assets before navigating away; otherwise the test itself aborts
+    // an in-flight script request and mistakes the expected navigation for a failure.
+    await page.waitForFunction(() => document.readyState === "complete",
+      null, { timeout: 30000 });
 
     const returned = await page.goto(BASE_URL + "/", {
       waitUntil: "domcontentloaded", timeout: 45000
@@ -146,6 +150,8 @@ async function checkBootPersistence(browser) {
       !document.getElementById("vsh-splash"),
       null, { timeout: 5000 }
     );
+    await page.waitForFunction(() => document.readyState === "complete",
+      null, { timeout: 30000 });
 
     await page.reload({ waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() =>
