@@ -37,6 +37,13 @@
         const dot = rx * vx + ry * vy;
         const radial = separation > EPS ? dot / separation : 0;
         const radius = Math.max(0, Number(p.radius ?? 0));
+        const speedA = Math.hypot(vax, vay), speedB = Math.hypot(vbx, vby);
+        const velocityCross = vax * vby - vay * vbx;
+        const velocityDot = vax * vbx + vay * vby;
+        const directionRelation = speedA < EPS && speedB < EPS ? "Both at rest" :
+          speedA < EPS || speedB < EPS ? "One object at rest" :
+          Math.abs(velocityCross) > EPS ? "Non-collinear directions" :
+          velocityDot < 0 ? "Opposite directions" : "Same direction";
         const timeCPA = speedSquared > EPS ? Math.max(0, -dot / speedSquared) : null;
         const cpaX = rx + (timeCPA || 0) * vx;
         const cpaY = ry + (timeCPA || 0) * vy;
@@ -61,9 +68,7 @@
             ["Relative velocity x", fmt(vx, 2, "m/s")],
             ["Relative velocity y", fmt(vy, 2, "m/s")],
             ["Relative speed magnitude", fmt(relativeSpeed, 2, "m/s")],
-            ["Direction relation", Math.abs(vax) < EPS && Math.abs(vbx) < EPS ? "Both at rest" :
-              Math.abs(vax) < EPS || Math.abs(vbx) < EPS ? "One object at rest" :
-              vax * vbx < 0 ? "Opposite directions" : "Same direction"],
+            ["Direction relation", directionRelation],
             ["Current separation", fmt(separation, 2, "m")],
             ["Radial separation rate", fmt(radial, 2, "m/s")],
             ["Closing speed", fmt(Math.max(0, -radial), 2, "m/s")],
