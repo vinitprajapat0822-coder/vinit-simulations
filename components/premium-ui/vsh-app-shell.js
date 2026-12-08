@@ -1120,6 +1120,9 @@
 
     window.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
+        // Let the desktop keyboard-help dialog consume Escape first.
+        var shortcutGuide = document.getElementById("vsh-shortcuts-dialog");
+        if (shortcutGuide && shortcutGuide.open) return;
         if (viewIsOpen) { event.preventDefault(); closeView(); }
         else if (sidebarIsOpen) { event.preventDefault(); closeSidebar(); }
         return;
