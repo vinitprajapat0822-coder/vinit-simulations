@@ -200,7 +200,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="hub-experiences.js?v=45"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
-          !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]'),
+          !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]') &&
+          !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
+          !!document.querySelector('script[src*="vsh-desktop-guide.js?v=1"]'),
           null,
           { timeout: 8000 }
         );
@@ -221,7 +223,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
     assert.ok(await page.locator('script[src*="vsh-desktop-guide.js?v=1"]').count(),
       'desktop keyboard guide script is missing');
-    assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=1"]').count(),
+    assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=2"]').count(),
       'shared responsive system stylesheet is missing');
     const layoutMetrics = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
