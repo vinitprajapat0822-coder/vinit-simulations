@@ -705,10 +705,10 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     ctx.fillStyle=shadow;ctx.beginPath();ctx.ellipse(groundShadowX,shadowY,shadowRadius*1.5,shadowRadius*.42,0,0,Math.PI*2);ctx.fill();
     if(showVectorsInput.checked){
       const velocityScale=Math.max(1,Math.min(3,110/Math.max(trajectory.maxSpeed,1)));
-      vectorArrow(ctx,px,py,p.vx,-p.vy,"#fff1b0","v",velocityScale,width,height);
+      vectorArrow(ctx,px,py,Math.hypot(p.vx,p.vz),-p.vy,"#fff1b0","v",velocityScale,width,height);
       vectorArrow(ctx,px+8,py+7,0,1,"#d9b6ff","g",57,width,height);
       if(simulationTime<.025){
-        vectorArrow(ctx,map.X(0),map.Y(input.height),p.vx,0,"#9df5d2","vₓ",velocityScale,width,height);
+        vectorArrow(ctx,map.X(0),map.Y(input.height),Math.hypot(p.vx,p.vz),0,"#9df5d2","vₕ",velocityScale,width,height);
         vectorArrow(ctx,map.X(0),map.Y(input.height),0,-p.vy,"#e4c8ff","vᵧ",velocityScale,width,height);
       }
     }
@@ -988,7 +988,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if($("showVectors").checked){
       velocityArrow.visible=true;gravityArrow.visible=true;
       const v=new THREE.Vector3(p.vx,p.vy,p.vz);
-      if(v.lengthSq()>1e-8){velocityArrow.position.copy(ballMesh.position);velocityArrow.setDirection(v.normalize());velocityArrow.setLength(Math.min(sceneExtent*.34,Math.max(1,v.length()*sceneScale*.5)),.6,.32);}
+      if(v.lengthSq()>1e-8){velocityArrow.visible=true;velocityArrow.position.copy(ballMesh.position);velocityArrow.setDirection(v.normalize());velocityArrow.setLength(Math.min(sceneExtent*.34,Math.max(1,v.length()*sceneScale*.5)),.6,.32);}else{velocityArrow.visible=false;}
       gravityArrow.position.set(ballMesh.position.x,ballMesh.position.y+radius*.2,ballMesh.position.z);
       gravityArrow.setLength(Math.max(.7,Math.min(sceneExtent*.15,trajectory.maxHeight*sceneScale*.12+1)),.5,.24);
     }else{velocityArrow.visible=false;gravityArrow.visible=false;}
@@ -1039,7 +1039,16 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       controls3d.addEventListener("change",()=>{if(viewMode==="3d")realism.renderNow();});
       setupThreeWorld();
       threeReady=true;
-      fitThreeCamera();updateThreeView();
+      fitThreeCamera();
+      if(typeof ResizeObserver==="function"){
+        rendererResizeObserver=new ResizeObserver(()=>{
+          if(viewMode==="3d"&&realism&&realism.mode==="webgl2"){
+            realism.resize();updateThreeView();
+          }
+        });
+        rendererResizeObserver.observe($("projectile3dHost"));
+      }
+      updateThreeView();
       $("renderer-label").textContent="RENDERER · THREE.JS WEBGL2";
       $("scene-scale-label").textContent="ADAPTIVE WORLD SCALE";
       const rendererCanvas=realism.canvas;
@@ -1069,7 +1078,11 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     $("view-2d").setAttribute("aria-pressed",String(viewMode==="2d"));
     $("view-3d").setAttribute("aria-pressed",String(viewMode==="3d"));
     $("scene-mode-label").textContent=viewMode==="3d"?"3D REALISM VIEW":"2D SCIENTIFIC VIEW";
-    if(viewMode==="3d")updateThreeView();else draw2D();
+    if(viewMode==="3d"){
+      if(realism)realism.resize();
+      if(rendererResizeObserver)rendererResizeObserver.disconnect();
+      requestAnimationFrame(()=>{if(viewMode==="3d")updateThreeView();});
+    }else draw2D();
   }
   function updateComputedModel(){
     const p=getInput();
