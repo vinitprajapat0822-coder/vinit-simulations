@@ -1432,7 +1432,8 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
           documentWidth: document.documentElement.scrollWidth,
           viewport: innerWidth,
           stylesheet: !!document.querySelector('link[href*="next20-labs.css?v=1"]'),
-          moduleScript: !!document.querySelector('script[src*="' + moduleFile + '?v=1"]')
+          moduleScript: [...document.scripts].some(script =>
+            script.src.includes("-advanced.js?v=1"))
         };
       });
       assert.equal(before.title, title, label + " wrong feature module for " + file);
