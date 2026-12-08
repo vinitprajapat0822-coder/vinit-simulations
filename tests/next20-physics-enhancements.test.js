@@ -34,10 +34,16 @@ test("one-dimensional collision conserves momentum and uses restitution", () => 
   near((v2 - v1) / (u1 - u2), e);
 });
 
-test("2D momentum components form a vector resultant", () => {
-  const m = 2, u = 8, angle = Math.PI / 3, p0 = -3;
-  const px = m * u * Math.cos(angle) + p0, py = m * u * Math.sin(angle);
-  near(Math.hypot(px, py), Math.hypot(5, 8 * Math.sqrt(3)));
+test("smooth oblique 2D collision conserves vector momentum and applies restitution along the normal", () => {
+  const m1 = 2, m2 = 3, u = 8, e = .5, phi = Math.PI / 6;
+  const nx = Math.cos(phi), ny = Math.sin(phi), normalSpeed = u * nx;
+  const J = (1 + e) * normalSpeed / (1 / m1 + 1 / m2);
+  const v1x = u - J / m1 * nx, v1y = -J / m1 * ny;
+  const v2x = J / m2 * nx, v2y = J / m2 * ny;
+  near(m1 * u, m1 * v1x + m2 * v2x);
+  near(0, m1 * v1y + m2 * v2y);
+  near((v2x - v1x) * nx + (v2y - v1y) * ny, e * normalSpeed);
+  assert.ok(.5*m1*u*u >= .5*m1*(v1x*v1x+v1y*v1y)+.5*m2*(v2x*v2x+v2y*v2y)-1e-8);
 });
 
 test("constant, triangular and ramp force pulses have distinct impulse areas", () => {
