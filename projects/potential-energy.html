@@ -53,7 +53,8 @@ input[type=range]::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0
 .start-cta:active{transform:scale(.97)}
 @media(max-width:600px){.start-card{padding:20px 17px}.simulation-stage{border-radius:12px}}
 
-</style></head><body>
+</style>  <link rel="stylesheet" href="../core/next20-labs.css?v=1">
+</head><body>
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>CONSERVATION</a><a href="../index.html" style="color:#63e6ff">← Hub</a></div></header>
 <main class="wrap">
@@ -99,4 +100,6 @@ function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);width=window.inne
 function frame(timestamp){rafId=requestAnimationFrame(frame);if(timestamp-lastFrame<1000/30)return;const dt=lastFrame?Math.min(.05,(timestamp-lastFrame)/1000):0;lastFrame=timestamp;phase+=dt*.22;ctx.clearRect(0,0,width,height);let g=ctx.createRadialGradient(width*(.16+.025*Math.sin(phase)),height*.22,0,width*.16,height*.22,Math.max(width,height)*.72);g.addColorStop(0,'rgba(0,240,255,.12)');g.addColorStop(1,'rgba(0,240,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);g=ctx.createRadialGradient(width*(.84+.02*Math.cos(phase*.8)),height*.74,0,width*.84,height*.74,Math.max(width,height)*.62);g.addColorStop(0,'rgba(130,105,255,.11)');g.addColorStop(1,'rgba(130,105,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);}
 function stop(){if(rafId)cancelAnimationFrame(rafId);window.removeEventListener('resize',resize);}resize();window.addEventListener('resize',resize,{passive:true});rafId=requestAnimationFrame(frame);window.addEventListener('pagehide',stop,{once:true});})();
 </script>
+
+<script src="potential-energy-advanced.js?v=1"></script>
 </body></html>
