@@ -101,8 +101,10 @@ test("river-boat across mode cancels current and drift mode calculates downstrea
   const across = run("river", { vb: 5, vr: 2, w: 100, mode: "across" });
   assert.equal(metric(across, "Downstream drift"), "0.00 m");
   near(parseFloat(metric(across, "Crossing time")), 100 / Math.sqrt(21), .005);
+  near(parseFloat(metric(across, "Resultant ground speed")), Math.sqrt(21), .005);
   const drift = run("river", { vb: 5, vr: 2, w: 100, mode: "drift" });
   assert.equal(metric(drift, "Downstream drift"), "40.00 m");
+  near(parseFloat(metric(drift, "Resultant ground speed")), Math.sqrt(29), .005);
 });
 
 test("river-boat rejects impossible straight-across course when current dominates", () => {
