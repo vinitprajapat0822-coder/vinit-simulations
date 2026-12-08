@@ -513,8 +513,8 @@
       number.value = range.value;
       label.textContent = format(range.value);
       updateModel();
-      if (key === "g") nodes.gravityPreset.value = "custom";
-      if (key !== "g") nodes.preset.value = "custom";
+      if (range === controls.g) nodes.gravityPreset.value = "custom";
+      else nodes.preset.value = "custom";
     });
 
     number.addEventListener("input", () => {
@@ -525,8 +525,8 @@
       range.value = String(value);
       label.textContent = format(value);
       updateModel();
-      if (key === "g") nodes.gravityPreset.value = "custom";
-      if (key !== "g") nodes.preset.value = "custom";
+      if (range === controls.g) nodes.gravityPreset.value = "custom";
+      else nodes.preset.value = "custom";
     });
 
     number.addEventListener("change", () => {
@@ -537,6 +537,8 @@
       number.value = String(value);
       label.textContent = format(value);
       updateModel();
+      if (range === controls.g) nodes.gravityPreset.value = "custom";
+      else nodes.preset.value = "custom";
     });
   }
 
