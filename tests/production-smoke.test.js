@@ -162,6 +162,28 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
     await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 15000 });
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
+    assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=1"]').count(),
+      'shared responsive system stylesheet is missing');
+    const layoutMetrics = await page.evaluate(() => ({
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: document.body.scrollWidth
+    }));
+    assert.ok(layoutMetrics.documentWidth <= layoutMetrics.viewportWidth + 1,
+      label + ' has horizontal document overflow: ' + JSON.stringify(layoutMetrics));
+    if (mobile) {
+      assert.equal(await page.locator('.vsh-desktop-hints').count(), 0,
+        'desktop keyboard hint should stay hidden on touch-first phone layout');
+    } else {
+      assert.equal(await page.locator('.vsh-desktop-hints').count(), 1,
+        'desktop keyboard shortcut hint is missing');
+      await page.locator('.vsh-desktop-hints').click();
+      assert.equal(await page.locator('#vsh-shortcuts-dialog').evaluate(node => node.open), true,
+        'desktop shortcut dialog did not open');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#vsh-shortcuts-dialog').evaluate(node => node.open), false,
+        'Escape should close the desktop shortcut dialog');
+    }
 
     const openNavigation = async () => {
       if (mobile) await page.locator('.vsh-sidebar-launcher').click();
