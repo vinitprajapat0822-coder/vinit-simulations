@@ -1,0 +1,56 @@
+.vsh-jee-intelligence{
+  --vji-panel:rgba(12,20,38,.84);
+  --vji-border:rgba(141,177,226,.2);
+  --vji-text:#edf5ff;
+  --vji-muted:#a1b0ca;
+  --vji-accent:#65e4f6;
+  width:min(1200px,calc(100% - 24px));
+  margin:20px auto 32px;
+  padding:clamp(14px,2.2vw,22px);
+  border:1px solid var(--vji-border);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 0 0,rgba(99,230,255,.075),transparent 43%),
+    linear-gradient(145deg,var(--vji-panel),rgba(8,14,28,.91));
+  color:var(--vji-text);
+  box-shadow:0 18px 45px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  position:relative;
+  z-index:1;
+}
+.vsh-jee-intelligence *{box-sizing:border-box}
+.vsh-jee-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--vji-border)}
+.vsh-jee-heading{min-width:0}
+.vsh-jee-kicker{font-size:9px;font-weight:900;letter-spacing:.16em;color:var(--vji-accent)}
+.vsh-jee-heading h2{margin:5px 0 3px;font-size:clamp(17px,2.3vw,21px);line-height:1.2;letter-spacing:-.025em;color:var(--vji-text)}
+.vsh-jee-heading p{margin:0;color:var(--vji-muted);font-size:11px;line-height:1.5}
+.vsh-jee-badge{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(124,240,189,.28);border-radius:99px;background:rgba(124,240,189,.06);color:#8ff0c4;font-size:9px;font-weight:900;letter-spacing:.12em}
+.vsh-jee-summary{margin:13px 0;padding:11px 13px;border:1px solid rgba(99,230,255,.18);border-radius:13px;background:rgba(99,230,255,.05)}
+.vsh-jee-summary strong{display:block;color:var(--vji-accent);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.vsh-jee-summary p{margin:4px 0 0;color:var(--vji-text);font-size:12px;line-height:1.55}
+.vsh-jee-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vsh-jee-metric{min-width:0;padding:11px;border:1px solid var(--vji-border);border-radius:12px;background:rgba(3,10,22,.38)}
+.vsh-jee-metric span{display:block;color:var(--vji-muted);font-size:9px;line-height:1.4}
+.vsh-jee-metric strong{display:block;margin-top:4px;color:var(--vji-text);font-size:clamp(12px,1.3vw,16px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vsh-jee-lower{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px;margin-top:11px}
+.vsh-jee-block{min-width:0;padding:12px;border:1px solid var(--vji-border);border-radius:13px;background:rgba(255,255,255,.022)}
+.vsh-jee-block h3{margin:0 0 8px;color:var(--vji-accent);font-size:11px;letter-spacing:.04em}
+.vsh-jee-formulas{display:grid;gap:6px;margin:0;padding-left:17px}
+.vsh-jee-formulas li{padding-left:2px;color:var(--vji-muted);font-size:10px;line-height:1.4}
+.vsh-jee-formulas code{color:var(--vji-text);font-size:10px;white-space:normal;overflow-wrap:anywhere}
+.vsh-jee-copy,.vsh-jee-caution{margin:0;color:var(--vji-muted);font-size:10px;line-height:1.6}
+.vsh-jee-caution{margin-top:8px;padding:9px 10px;border-left:2px solid #ffcb7b;border-radius:0 9px 9px 0;background:rgba(255,203,123,.055);color:#e5d6ba}
+.vsh-jee-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--vji-muted);font-size:9px}
+.vsh-jee-reset{min-height:34px;padding:7px 11px;border:1px solid var(--vji-border);border-radius:10px;background:rgba(255,255,255,.04);color:var(--vji-text);font-size:10px;font-weight:800;cursor:pointer}
+.vsh-jee-reset:hover{border-color:rgba(99,230,255,.55)}
+.vsh-jee-intelligence[data-state="error"] .vsh-jee-badge{border-color:rgba(255,142,156,.35);color:#ff9da9;background:rgba(255,142,156,.07)}
+@media(max-width:760px){
+  .vsh-jee-intelligence{width:calc(100% - 22px);margin:14px auto 24px;padding:13px;border-radius:15px}
+  .vsh-jee-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .vsh-jee-metric{padding:9px}
+  .vsh-jee-metric strong{font-size:13px}
+  .vsh-jee-lower{grid-template-columns:1fr;gap:8px}
+  .vsh-jee-footer{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.vsh-jee-intelligence *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
