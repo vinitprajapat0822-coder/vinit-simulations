@@ -19,13 +19,13 @@ test("overtaking motion finds the catch-up time from signed relative velocity",(
 
 test("two-dimensional crossing solves an exact meeting without assuming collinearity",()=>{
   const r=Relative.analyze({ax:-6,ay:0,avx:2,avy:0,bx:0,by:-6,bvx:0,bvy:2,radius:.2});
-  near(r.timeToCPA,3);near(r.closestApproach.distance,0);near(r.contactTime,2.9);
+  near(r.timeToCPA,3);near(r.closestApproach.distance,0);near(r.contactTime,3-Math.sqrt(.2*.2/8));
   assert.equal(r.willContact,true);
 });
 
 test("near-miss geometry computes nonzero closest separation and no collision",()=>{
-  const r=Relative.analyze({ax:-6,ay:0,avx:2,avy:0,bx:0,by:-6,bvx:0,bvy:1.7,radius:.55});
-  near(r.timeToCPA,3);near(r.closestApproach.distance,.9);
+  const r=Relative.analyze({ax:-6,ay:0,avx:2,avy:0,bx:0,by:-6,bvx:0,bvy:1.5,radius:.55});
+  near(r.timeToCPA,3.36);near(r.closestApproach.distance,1.2);
   assert.equal(r.willContact,false);assert.equal(r.classification,"near-miss");
 });
 
