@@ -261,6 +261,7 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
         <option value="wood">Wooden ball</option>
         <option value="custom">Custom sphere</option>
       </select>
+      <p class="mini-note">Mass, diameter and drag coefficient are approximate teaching profiles for this virtual model.</p>
       <div class="object-specs" id="object-specs">
         <span><small>Mass</small><b id="object-mass">0.43 kg</b></span>
         <span><small>Diameter</small><b id="object-diameter">0.22 m</b></span>
@@ -613,8 +614,17 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     }
     ctx.strokeStyle="rgba(241,247,224,.68)";ctx.lineWidth=1.4;
     ctx.beginPath();ctx.moveTo(0,map.groundY);ctx.lineTo(width,map.groundY);ctx.stroke();
+    // Optional 100 m target for the focused challenge.
+    if(challengeActive){
+      const targetX=map.X(TARGET_RANGE),targetY=map.groundY;
+      ctx.save();ctx.strokeStyle="#fff0a8";ctx.lineWidth=2;ctx.shadowColor="rgba(255,232,153,.7)";ctx.shadowBlur=10;
+      ctx.beginPath();ctx.arc(targetX,targetY-7,12,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(targetX,targetY-7,4,0,Math.PI*2);ctx.stroke();
+      ctx.shadowBlur=0;ctx.font="bold 9px DM Mono,monospace";ctx.fillStyle="#fff7d5";
+      ctx.fillText("TARGET · 100 m",Math.min(width-106,targetX+12),targetY-24);ctx.restore();
+    }
     // Adaptive metric grid.
-    const maxDistance=Math.max(trajectory.range,1);
+    const maxDistance=Math.max(trajectory.range,challengeActive?TARGET_RANGE:0,1);
     const step=niceStep(maxDistance/7);
     ctx.font="9px DM Mono,monospace";ctx.fillStyle="rgba(247,249,239,.75)";ctx.textAlign="center";
     for(let d=0;d<=maxDistance+step*.25;d+=step){
