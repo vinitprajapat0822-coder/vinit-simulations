@@ -178,6 +178,7 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 
 </style>
 <link rel="stylesheet" href="../components/premium-ui/lab-components.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>KINEMATICS</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
@@ -877,7 +878,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     ballMesh.userData.physicalRadius=physicalRadius;ballMesh.userData.visualRadius=radius;
     worldGroup.add(ballMesh);
     $("scene-scale-label").textContent=radius>physicalRadius*1.2?"AUTO SCALE · OBJECT ENLARGED":"AUTO SCALE · PHYSICAL OBJECT SCALE";
-    if(shadowMesh)shadowMesh.scale.set(radius*2.5,.012,radius*2.5);
+    if(shadowMesh)shadowMesh.scale.set(radius*2.5,radius*1.6,1);
   }
   function clearTimeMarkers(){
     timeMarkers.forEach(mesh=>{worldGroup.remove(mesh);mesh.geometry.dispose();if(mesh.material)mesh.material.dispose();});
@@ -1146,6 +1147,10 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if(viewMode==="2d")draw2D();
     else updateThreeView();
     updateReadouts();drawGraph();
+    if(hasStarted&&!firstFrameAfterStart){
+      firstFrameAfterStart=true;
+      document.dispatchEvent(new CustomEvent("vsh-simulation-ready"));
+    }
   }
   function scrubTime(){
     if(engine&&engine.isRunning)engine.pause();
