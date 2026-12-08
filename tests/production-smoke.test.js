@@ -637,10 +637,123 @@ async function checkProjectile(browser) {
     });
     assert.equal(await launchSpeed.inputValue(), '32');
     await page.locator('#resetBtn').click();
+
+    assert.equal(await launchSpeed.getAttribute('max'), '1000',
+      'Projectile speed slider must support the configured finite 1000 m/s ceiling');
+    const numericSpeed = page.locator('#uNumber');
+    await numericSpeed.fill('1000');
+    assert.equal(await launchSpeed.inputValue(), '1000',
+      'Numeric speed input did not sync with the speed range');
+    await numericSpeed.fill('32');
+    assert.equal(await launchSpeed.inputValue(), '32',
+      'Numeric speed input did not restore the slider value');
+
+    await page.locator('#object-type').selectOption('custom');
+    await page.locator('#custom-mass').fill('2');
+    await page.locator('#custom-diameter').fill('0.35');
+    await page.locator('#custom-cd').fill('0.8');
+    assert.equal(await page.locator('#custom-object-controls').isVisible(), true,
+      'Custom projectile property controls did not open');
+    await page.locator('#object-type').selectOption('tennis');
+    await page.locator('#air-resistance').check();
+    await page.locator('#windNumber').fill('-12');
+    await page.locator('#air-density-number').count().then(count => {
+      assert.equal(count, 0, 'Unexpected alternate air-density input ID');
+    });
+    await page.locator('#airDensityNumber').fill('1.225');
+    assert.ok((await page.locator('#res').innerText()).includes('Quadratic drag'),
+      'Air resistance model was not reflected in the calculated telemetry');
+
+    await page.locator('#show-second-marks').uncheck();
+    await page.locator('#graph-type').selectOption('velocity');
+    await page.locator('#playback-rate').selectOption('2');
+    await page.locator('#startSimulationBtn').click();
+    await page.waitForFunction(() => {
+      const node = document.getElementById('timeline-value');
+      return node && Number.parseFloat(node.textContent) > 0.05;
+    }, null, { timeout: 10000 });
+    const pausedTime = await page.locator('#timeline-value').innerText();
+    await page.locator('#time-scrubber').evaluate(element => {
+      element.value = '500';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const scrubbedTime = Number.parseFloat(await page.locator('#timeline-value').innerText());
+    assert.ok(scrubbedTime > 0 && scrubbedTime !== Number.parseFloat(pausedTime),
+      'Time scrubber did not move the selected physics instant');
+    await page.locator('#step-forward').click();
+
+    await page.waitForFunction(() => {
+      const button = document.getElementById('view-3d');
+      const renderer = document.getElementById('renderer-label');
+      return button && (button.disabled || (renderer && renderer.textContent.includes('THREE.JS WEBGL2')));
+    }, null, { timeout: 25000 });
+    const view3d = page.locator('#view-3d');
+    if (!(await view3d.isDisabled())) {
+      await view3d.click();
+      assert.equal(await page.locator('#projectile3dHost').isVisible(), true,
+        '3D rendering host did not become visible');
+      await page.locator('#view-2d').click();
+    } else {
+      assert.ok((await page.locator('#renderer-label').innerText()).includes('2D FALLBACK'),
+        'Unavailable 3D renderer did not report its Canvas fallback');
+    }
+
+    const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(finalWidth <= 392,
+      'Projectile Motion gained horizontal overflow on mobile: ' + finalWidth + 'px');
     await assertRuntimeClean();
 
-    summaries.push({ test: 'projectile-interactive-mobile', result: 'PASS', canvas: true, controls: 5 });
-    console.log('PASS: projectile-interactive-mobile');
+    summaries.push({
+      test: 'projectile-interactive-mobile',
+      result: 'PASS',
+      canvas: true,
+      controls: 11,
+      speedCeiling: 1000,
+      model: 'analytical + RK4 drag',
+      timeline: true,
+      graph: true
+    });
+    console.log('PASS: projectile-interactive-mobile', JSON.stringify(summaries[summaries.length - 1]));
+  });
+
+  await withPage(browser, 'projectile-runtime-desktop', {
+    viewport: { width: 1365, height: 900 }
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + '/projects/projectile.html', {
+      waitUntil: 'domcontentloaded',
+      timeout: 45000
+    });
+    assert.ok(response && response.status() === 200,
+      'Projectile Motion desktop page did not return HTTP 200');
+    for (const selector of ['#c', '#u', '#uNumber', '#view-2d', '#view-3d', '#graph-canvas', '#time-scrubber']) {
+      await page.waitForSelector(selector, { state: 'attached', timeout: 20000 });
+    }
+    await page.waitForFunction(() => {
+      const button = document.getElementById('view-3d');
+      const renderer = document.getElementById('renderer-label');
+      return button && (button.disabled || (renderer && renderer.textContent.includes('THREE.JS WEBGL2')));
+    }, null, { timeout: 25000 });
+    const start = page.locator('#startSimulationBtn');
+    if (await start.isVisible()) await start.click();
+    const range = page.locator('#u');
+    await range.evaluate(element => {
+      element.value = '240';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    assert.equal(await range.inputValue(), '240');
+    await page.locator('#air-resistance').check();
+    await page.locator('#object-type').selectOption('basketball');
+    await page.locator('#graph-type').selectOption('speed');
+    await page.locator('#resetBtn').click();
+    if (!(await page.locator('#view-3d').isDisabled())) {
+      await page.locator('#view-3d').click();
+      assert.equal(await page.locator('#projectile3dHost').isVisible(), true);
+    }
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(width <= 1367, 'Projectile Motion desktop horizontal overflow: ' + width + 'px');
+    await assertRuntimeClean();
+    summaries.push({ test: 'projectile-interactive-desktop', result: 'PASS', speedCeiling: 1000, drag: true, graph: true });
+    console.log('PASS: projectile-interactive-desktop');
   });
 }
 
