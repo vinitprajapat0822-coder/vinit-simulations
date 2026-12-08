@@ -65,6 +65,7 @@ input[type=range]::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0
 @media(max-width:600px){.start-card{padding:20px 17px}.simulation-stage,.liquid-canvas-stage{border-radius:12px}.start-overlay{padding:10px}}
 @media(prefers-reduced-motion:reduce){.start-overlay,.start-cta{transition:none!important}}
 </style>
+  <link rel="stylesheet" href="../core/next20-labs.css?v=1">
 </head>
 <body>
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
@@ -119,5 +120,7 @@ function resume(){if(running||document.hidden)return;running=true;lastFrame=0;ra
 resize();window.addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else resume();});rafId=requestAnimationFrame(frame);
 window.addEventListener("pagehide",function(){stop();window.removeEventListener("resize",resize);},{once:true});
 })();</script>
+
+<script src="resonance-advanced.js?v=1"></script>
 </body>
 </html>
