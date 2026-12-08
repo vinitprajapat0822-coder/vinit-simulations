@@ -891,6 +891,125 @@ async function checkMinimumSpeedTarget(browser, label, viewport, mobile) {
   });
 }
 
+
+async function checkKinematics1D(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport,
+    isMobile: mobile,
+    hasTouch: mobile,
+    deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const consoleErrors = [];
+    page.on("console", message => {
+      if (message.type() === "error") consoleErrors.push(message.text());
+    });
+    const response = await page.goto(BASE_URL + "/projects/kinematics-1d.html", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(response && response.status() === 200,
+      label + " did not return HTTP 200");
+    await page.waitForFunction(() =>
+      !!window.Kinematics1DModel &&
+      !!window.VSHKinematics1D &&
+      window.VSHKinematics1D.ready === true,
+      null, { timeout: 12000 }
+    );
+
+    if (mobile) {
+      await page.waitForSelector("#vsh-control-dock-toggle", { state: "visible", timeout: 10000 });
+      const toggle = page.locator("#vsh-control-dock-toggle");
+      if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+      await page.waitForFunction(() => document.body.classList.contains("vsh-dock-open"),
+        null, { timeout: 7000 });
+    }
+
+    const initial = await page.evaluate(() => ({
+      state: window.VSHKinematics1D.getState(),
+      viewport: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      canvases: ["motionTrack", "graphPosition", "graphVelocity", "graphAcceleration"].map(id => {
+        const node = document.getElementById(id);
+        return node ? { id, width: node.clientWidth, height: node.clientHeight } : null;
+      }),
+      sharedResponsiveCss: !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]')
+    }));
+    assert.ok(initial.sharedResponsiveCss, label + " is missing the shared responsive stylesheet");
+    assert.equal(initial.canvases.length, 4);
+    assert.ok(initial.canvases.every(canvas => canvas && canvas.width > 120 && canvas.height > 100),
+      label + " has a canvas with no usable dimensions: " + JSON.stringify(initial.canvases));
+    assert.ok(initial.documentWidth <= initial.viewport + 2,
+      label + " has horizontal overflow: " + initial.documentWidth + " > " + initial.viewport);
+    assert.equal(initial.state.params.u, 12);
+    assert.equal(initial.state.params.a, -3);
+    assert.equal(initial.state.turningTime, 4);
+
+    const velocityNumber = page.locator("#uNumber");
+    await velocityNumber.fill("10");
+    await velocityNumber.press("Tab");
+    assert.equal(await page.evaluate(() => window.VSHKinematics1D.getState().params.u), 10,
+      label + " numeric velocity input did not update the model");
+    await page.locator("#presetSelect").selectOption("braking");
+
+    await page.locator("#playBtn").click();
+    await page.waitForFunction(() => window.VSHKinematics1D.getState().time > 0.04,
+      null, { timeout: 5000 });
+    await page.locator("#playBtn").click();
+    const playedTime = await page.evaluate(() => window.VSHKinematics1D.getState().time);
+    assert.ok(playedTime > 0.04, label + " Play/Pause did not advance simulated time");
+
+    await page.locator("#timeScrubber").evaluate(node => {
+      node.value = "4";
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const turning = await page.evaluate(() => window.VSHKinematics1D.getState());
+    assert.ok(Math.abs(turning.time - 4) < 1e-6, label + " time scrubber did not select 4 seconds");
+    assert.ok(Math.abs(turning.position - 24) < 1e-6,
+      label + " turning-point position is incorrect: " + turning.position);
+    assert.ok(Math.abs(turning.velocity) < 1e-6,
+      label + " velocity should be zero at the turning point");
+    assert.ok(Math.abs(turning.distance - 24) < 1e-6,
+      label + " path distance before the turning point is incorrect");
+
+    await page.locator("#solver-target-position").fill("16");
+    await page.locator("#solve-position-btn").click();
+    const times = page.locator("#solver-results [data-time]");
+    assert.equal(await times.count(), 2,
+      label + " target solver should return two valid crossing times");
+    await times.first().click();
+    const selected = await page.evaluate(() => window.VSHKinematics1D.getState());
+    assert.ok(Math.abs(selected.position - 16) < 1e-6,
+      label + " selecting a solver result did not synchronize the graph cursor");
+    assert.ok(selected.time > 0 && selected.time < 4,
+      label + " solver selected an unexpected crossing time");
+
+    await page.locator("#resetBtn").click();
+    const reset = await page.evaluate(() => window.VSHKinematics1D.getState());
+    assert.equal(reset.time, 0, label + " Reset did not return to time zero");
+    assert.equal(reset.params.u, 12, label + " Reset should preserve the selected motion parameters");
+
+    const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(finalWidth <= viewport.width + 2,
+      label + " gained horizontal overflow after interactions: " + finalWidth);
+    assert.deepEqual(consoleErrors, [],
+      label + " browser console errors: " + consoleErrors.join("\\n"));
+    await assertRuntimeClean();
+
+    summaries.push({
+      test: label,
+      result: "PASS",
+      renderer: "Canvas 2D",
+      graphs: "position-time, velocity-time, acceleration-time",
+      synchronizedCursor: true,
+      turningPoint: "t=4 s, x=24 m, v=0",
+      distanceTravelled: "24 m at turning point",
+      targetSolverRoots: 2,
+      viewport: viewport.width,
+      documentWidth: finalWidth
+    });
+    console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
 async function checkProjectile(browser) {
   await withPage(browser, 'projectile-runtime-mobile', {
     viewport: { width: 390, height: 844 },
