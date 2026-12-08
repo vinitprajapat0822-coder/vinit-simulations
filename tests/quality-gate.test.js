@@ -473,5 +473,34 @@ check('Minimum Speed to Hit a Target lab uses its dedicated stable model and res
   assert.ok(targetModel.includes('solutionCount'));
 });
 
+
+check('1D Motion Graphs lab loads shared engines before its application and exposes JEE motion analysis', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'projects/kinematics-1d.html'), 'utf8');
+  const script = fs.readFileSync(path.join(ROOT, 'projects/kinematics-1d.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(ROOT, 'projects/kinematics-1d.css'), 'utf8');
+  const model = fs.readFileSync(path.join(ROOT, 'core/Kinematics1DModel.js'), 'utf8');
+  const modelScript = page.indexOf('../core/Kinematics1DModel.js?v=1');
+  const canvasScript = page.indexOf('../core/CanvasManager.js');
+  const engineScript = page.indexOf('../core/SimulationEngine.js');
+  const appScript = page.indexOf('kinematics-1d.js?v=1');
+  assert.ok(modelScript >= 0 && modelScript < canvasScript && canvasScript < engineScript && engineScript < appScript,
+    'the model, CanvasManager and SimulationEngine must load before the 1D lab app');
+  for (const id of ['motionTrack', 'graphPosition', 'graphVelocity', 'graphAcceleration',
+    'timeScrubber', 'presetSelect', 'solver-target-position', 'solve-position-btn',
+    'rDistance', 'motionInsight']) {
+    assert.ok(page.includes('id="' + id + '"'), 'missing 1D motion lab element: ' + id);
+  }
+  assert.ok(script.includes('window.VSHKinematics1D'));
+  assert.ok(script.includes('Motion.timesAtPosition'));
+  assert.ok(script.includes('Motion.distanceTravelled'));
+  assert.ok(script.includes('new CanvasManager'));
+  assert.ok(script.includes('new SimulationEngine'));
+  assert.ok(model.includes('function distanceTravelled'));
+  assert.ok(model.includes('function timesAtPosition'));
+  assert.ok(styles.includes('@media(max-width:600px)'));
+  assert.ok(styles.includes('prefers-reduced-motion'));
+  assert.ok(fs.existsSync(path.join(ROOT, 'tests/kinematics-1d.test.js')));
+});
+
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
