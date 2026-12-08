@@ -92,4 +92,37 @@ test('second markers are exact interpolated timestamps',()=>{
   assert.ok(marks.length>=1);
   marks.forEach((mark,index)=>near(mark.t,index+1,1e-9));
 });
-console.log('\n'+passed+'/13 advanced projectile model tests passed.');
+
+test('1000 m/s ideal run is accepted and generates a finite adaptive visual path',()=>{
+  const r=M.simulate({speed:1000,angleDeg:45,height:0,gravity:9.81,airResistance:false,object:'steel'});
+  assert.ok(r.range>0 && r.maxHeight>0 && r.flightTime>0);
+  assert.ok(r.samples.length<=12001);
+  near(r.samples.at(-1).y,0,1e-9);
+});
+test('high-speed, elevated steel sphere with drag reaches the ground within the solver bound',()=>{
+  const r=M.simulate({speed:1000,angleDeg:89,height:2000,gravity:1.6,airResistance:true,object:'steel'});
+  assert.ok(r.flightTime>0 && r.flightTime<=M.MAX_DRAG_DURATION);
+  near(r.samples.at(-1).y,0,1e-8);
+});
+test('zero air density approaches the analytical no-drag trajectory',()=>{
+  const p={speed:120,angleDeg:53,height:18,gravity:9.81,object:'basketball'};
+  const ideal=M.simulate({...p,airResistance:false});
+  const vacuum=M.simulate({...p,airResistance:true,airDensity:0});
+  near(vacuum.range,ideal.range,0.002);
+  near(vacuum.maxHeight,ideal.maxHeight,0.002);
+  near(vacuum.flightTime,ideal.flightTime,0.002);
+});
+test('custom object mass, diameter and drag coefficient are validated and applied',()=>{
+  const custom={id:'custom',label:'Custom sphere',mass:2,diameter:.35,cd:.8,color:0x73c8e5};
+  const r=M.simulate({speed:42,angleDeg:37,height:0,gravity:9.81,airResistance:true,object:custom});
+  assert.equal(r.parameters.mass,2);
+  assert.equal(r.parameters.diameter,.35);
+  assert.equal(r.parameters.cd,.8);
+  assert.ok(r.range>0);
+  assert.throws(()=>M.simulate({speed:20,angleDeg:45,height:0,gravity:9.81,airResistance:true,object:{...custom,mass:0}}),RangeError);
+});
+test('long flights use a finite bounded integration time rather than returning a partial trajectory',()=>{
+  assert.throws(()=>M.simulate({speed:0,angleDeg:0,height:2000,gravity:.01,airResistance:true,object:'steel'}),RangeError);
+});
+
+console.log('\n'+passed+'/18 advanced projectile model tests passed.');
