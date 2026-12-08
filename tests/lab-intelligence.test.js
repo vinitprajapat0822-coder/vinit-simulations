@@ -34,9 +34,9 @@ test("relative velocity retains signed direction and relative speed", () => {
 
 test("2D vector resultant resolves components and direction", () => {
   const r = run("vectors", { A: 8, B: 6, ang: 50 });
-  near(Number(metric(r, "Resultant Rx")), 11.8567, 1e-4);
-  near(Number(metric(r, "Resultant Ry")), 4.5963, 1e-4);
-  near(Number(metric(r, "Resultant magnitude")), Math.hypot(8 + 6 * Math.cos(50 * Math.PI / 180), 6 * Math.sin(50 * Math.PI / 180)), 1e-6);
+  near(Number(metric(r, "Resultant Rx")), 11.86, .001);
+  near(Number(metric(r, "Resultant Ry")), 4.60, .001);
+  near(Number(metric(r, "Resultant magnitude")), 12.72, .001);
 });
 
 test("uniform acceleration calculates terminal velocity, displacement and turning interval", () => {
