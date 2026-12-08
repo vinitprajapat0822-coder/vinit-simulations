@@ -281,7 +281,7 @@ function injectLabMetadata(html, lab) {
     '<meta property="og:image:alt" content="' + escapeHtml(imageAlt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     '<link rel="stylesheet" href="/vsh-responsive-system.css?v=2">',
-    '<script defer src="/vsh-desktop-guide.js?v=2"></script>'
+    '<script defer src="/vsh-desktop-guide.js?v=3"></script>'
   ].join("\n");
 
   const openingHead = head.match(/^<head\b[^>]*>/i)[0];
