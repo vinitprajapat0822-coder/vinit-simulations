@@ -750,7 +750,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     $("emitted").textContent = fmt(state.emitted);
     $("detected").textContent = fmt(state.detected);
     $("total-count").textContent = fmt(state.detected);
-    $("expected-back").textContent = "1 / " + fmt(1 / Math.max(p.probabilities[3],1e-12));
+    $("expected-back").textContent = state.model === "thomson" ? "0 predicted" : "1 / " + fmt(1 / Math.max(p.probabilities[3],1e-12));
     const ids = ["straight","slight","strong","back"];
     for (let i=0;i<4;i++) {
       $("count-"+ids[i]).textContent = fmt(state.bins[i]);
