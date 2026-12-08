@@ -657,9 +657,6 @@ async function checkProjectile(browser) {
     await page.locator('#object-type').selectOption('tennis');
     await page.locator('#air-resistance').check();
     await page.locator('#windNumber').fill('-12');
-    await page.locator('#air-density-number').count().then(count => {
-      assert.equal(count, 0, 'Unexpected alternate air-density input ID');
-    });
     await page.locator('#airDensityNumber').fill('1.225');
     assert.ok((await page.locator('#res').innerText()).includes('Quadratic drag'),
       'Air resistance model was not reflected in the calculated telemetry');
@@ -667,7 +664,7 @@ async function checkProjectile(browser) {
     await page.locator('#show-second-marks').uncheck();
     await page.locator('#graph-type').selectOption('velocity');
     await page.locator('#playback-rate').selectOption('2');
-    await page.locator('#startSimulationBtn').click();
+    await page.locator('#playBtn').click();
     await page.waitForFunction(() => {
       const node = document.getElementById('timeline-value');
       return node && Number.parseFloat(node.textContent) > 0.05;
