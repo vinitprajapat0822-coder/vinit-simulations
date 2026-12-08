@@ -1210,7 +1210,7 @@ async function checkFreeFall(browser, label, viewport, mobile) {
       label + " upward preset did not produce an apex");
     assert.ok(Math.abs(upward.impactVelocity + Math.sqrt(492)) < 1e-6,
       label + " signed impact velocity is incorrect");
-    assert.ok(Math.abs(upward.state.mechanicalSpecific - (0.5 * 100 + 9.8 * 20)) < 1e-6,
+    assert.ok(Math.abs(upward.mechanicalSpecific - (0.5 * 100 + 9.8 * 20)) < 1e-6,
       label + " mechanical energy per unit mass is not conserved");
 
     await page.locator("#ff-target-height").fill("24");
@@ -1688,12 +1688,15 @@ async function checkRutherford(browser) {
     browser = await chromium.launch({ headless: true });
     await checkHomeViewport(browser, 'homepage-desktop', { width: 1365, height: 900 }, false);
     await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);
+    await checkSidebarResponsiveDrawer(browser);
     await checkBootPersistence(browser);
     await auditAllProductionLinks(browser);
     await checkMinimumSpeedTarget(browser, "minimum-speed-target-desktop", { width: 1365, height: 900 }, false);
     await checkMinimumSpeedTarget(browser, "minimum-speed-target-mobile", { width: 390, height: 844 }, true);
     await checkKinematics1D(browser, "kinematics-1d-desktop", { width: 1365, height: 900 }, false);
     await checkKinematics1D(browser, "kinematics-1d-mobile", { width: 390, height: 844 }, true);
+    await checkFreeFall(browser, "free-fall-desktop", { width: 1365, height: 900 }, false);
+    await checkFreeFall(browser, "free-fall-mobile", { width: 390, height: 844 }, true);
     await checkProjectile(browser);
     await checkChemistry(browser);
     await checkOrganicChemistry(browser);
