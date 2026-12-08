@@ -300,7 +300,7 @@ function injectLabMetadata(html, lab) {
   const cleanHead = openingHead + "\n" + generatedBlock +
     (remainingHeadContent ? "\n" + remainingHeadContent : "") + closingHead;
 
-  return html.replace(headMatch[0], cleanHead);
+  return html.replace(headMatch[0], () => cleanHead);
 }
 
 function updateLabPages(labs, checkOnly) {
