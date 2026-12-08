@@ -90,7 +90,7 @@ test("travelling string wave uses tension and linear density", () => {
 
 test("same-frequency superposition follows phasor amplitude law", () => {
   const A1 = 30, A2 = 22, phase = Math.PI / 3;
-  near(Math.sqrt(A1 * A1 + A2 * A2 + 2 * A1 * A2 * Math.cos(phase)), Math.sqrt(1864));
+  near(Math.sqrt(A1 * A1 + A2 * A2 + 2 * A1 * A2 * Math.cos(phase)), Math.sqrt(2044));
   near(A1 + A2, 52); near(Math.abs(A1 - A2), 8);
 });
 
