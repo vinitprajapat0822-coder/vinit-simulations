@@ -463,6 +463,8 @@ check('Minimum Speed to Hit a Target lab uses its dedicated stable model and res
   assert.ok(targetPage.includes('id="gravity-preset"'));
   assert.ok(targetPage.includes('data-chart-mode="height-time"'));
   assert.ok(targetScript.includes('window.VSHMinSpeedTarget'));
+  assert.ok(targetScript.indexOf('let engine = null;') < targetScript.indexOf('new CanvasManager('),
+    'simulation state must be initialized before the synchronous canvas resize callback');
   assert.ok(targetScript.includes('data-chart-mode'));
   assert.ok(targetScript.includes('prefers-reduced-motion') === false || targetCss.includes('prefers-reduced-motion'));
   assert.ok(targetCss.includes('@media (max-width: 680px)'));
