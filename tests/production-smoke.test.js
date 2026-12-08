@@ -200,8 +200,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=8"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=13"]') &&
+          !!document.querySelector('link[href*="vsh-app-shell.css?v=9"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js?v=14"]') &&
           !!document.querySelector('link[href*="hub-experiences.css?v=23"]') &&
           !!document.querySelector('script[src*="hub-experiences.js?v=45"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
@@ -306,7 +306,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'sidebar must start closed on desktop and mobile');
     if (mobile) {
       assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), true,
-        'mobile three-dot launcher must be visible');
+        'mobile two-dot sidebar handle must be visible');
     } else {
       assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), false,
         'mobile-only launcher must stay hidden on desktop');
