@@ -1077,7 +1077,8 @@ async function checkSidebarResponsiveDrawer(browser) {
         const drawer = document.getElementById("vsh-sidebar");
         if (!document.body.classList.contains("vsh-sidebar-open") || !drawer) return false;
         const rect = drawer.getBoundingClientRect();
-        return Math.abs(rect.bottom - window.innerHeight) < 3;
+        const bottomInset = Number.parseFloat(getComputedStyle(drawer).bottom) || 0;
+        return Math.abs(rect.bottom - (window.innerHeight - bottomInset)) < 3;
       }, null, { timeout: 5000 });
 
       const initialDrawer = await page.locator("#vsh-sidebar").evaluate(node => {
