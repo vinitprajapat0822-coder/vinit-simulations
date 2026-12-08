@@ -12,6 +12,13 @@
   trigger.setAttribute("aria-haspopup", "dialog");
   trigger.setAttribute("aria-controls", "vsh-shortcuts-dialog");
   trigger.setAttribute("aria-label", "Show desktop keyboard shortcuts");
+  // Keep the fixed help control above the workspace surface even when
+  // the shared theme applies generic positioning to buttons.
+  trigger.style.setProperty("position", "fixed", "important");
+  trigger.style.setProperty("z-index", "1885", "important");
+  trigger.style.setProperty("left", "max(18px, env(safe-area-inset-left))", "important");
+  trigger.style.setProperty("bottom", "max(18px, env(safe-area-inset-bottom))", "important");
+  trigger.style.setProperty("pointer-events", "auto", "important");
   trigger.innerHTML = '<kbd>?</kbd><span>Shortcuts</span><span aria-hidden="true">·</span><kbd>/</kbd><span>Search</span>';
 
   var dialog = document.createElement("dialog");
