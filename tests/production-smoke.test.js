@@ -294,8 +294,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'sidebar must contain exactly six workspace links');
     assert.equal(await page.locator('#vsh-sidebar [data-vsh-classic-view]').count(), 0,
       'Classic View must not exist');
-    assert.equal(await page.locator('body > main').evaluate(node => getComputedStyle(node).display), 'none',
-      'legacy Explore/Catalog main surface must be hidden');
+    assert.equal(await page.locator('body > main').evaluate(node => node.inert), true,
+      'legacy Explore/Catalog main surface must be inert while the workspace overlay is open');
     assert.equal(await page.locator('#vsh-sidebar').isVisible(), false,
       'sidebar must start closed on desktop and mobile');
     if (mobile) {
