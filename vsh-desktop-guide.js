@@ -77,6 +77,14 @@
     return true;
   }
 
+  // Capture Escape before the workspace shell's global Escape listener.
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !dialog.open) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closeGuide();
+  }, true);
+
   trigger.addEventListener("click", openGuide);
   dialog.querySelector(".vsh-shortcuts-close").addEventListener("click", closeGuide);
   dialog.addEventListener("click", function (event) {
