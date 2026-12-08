@@ -64,7 +64,7 @@ test("rough incline identifies sliding versus static hold", () => {
 test("3D incline analytical reference uses its Rapier gravity constant", () => {
   const r = run("incline3d", { mass: 3, angle: 30, mu: .18 });
   near(parseFloat(metric(r, "Normal force (reference)")), 3 * 9.81 * Math.cos(Math.PI / 6), .005);
-  assert.ok(r.caution.includes("Rapier"));
+  assert.ok(r.concept.includes("Rapier"));
 });
 
 test("uniform circular motion calculates centripetal quantities", () => {
