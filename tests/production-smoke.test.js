@@ -721,16 +721,63 @@ async function checkMinimumSpeedTarget(browser, label, viewport, mobile) {
     hasTouch: mobile,
     deviceScaleFactor: mobile ? 2 : 1
   }, async (page, assertRuntimeClean) => {
+    const targetRuntimeDiagnostics = { pageErrors: [], consoleErrors: [], failedRequests: [] };
+    page.on("pageerror", error => targetRuntimeDiagnostics.pageErrors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error") targetRuntimeDiagnostics.consoleErrors.push(message.text());
+    });
+    page.on("requestfailed", request => {
+      try {
+        if (new URL(request.url()).origin === BASE_ORIGIN) {
+          targetRuntimeDiagnostics.failedRequests.push(
+            request.url() + " — " + (request.failure()?.errorText || "request failed")
+          );
+        }
+      } catch {}
+    });
     const response = await page.goto(BASE_URL + "/projects/min-speed-target.html", {
       waitUntil: "domcontentloaded", timeout: 45000
     });
     assert.ok(response && response.status() >= 200 && response.status() < 400,
       label + " returned an unsuccessful HTTP response");
-    await page.waitForFunction(() =>
-      !!window.VSHMinSpeedTarget && window.VSHMinSpeedTarget.ready === true &&
-      !!window.TargetMotionModel,
-      null, { timeout: 10000 }
-    );
+    try {
+      await page.waitForFunction(() =>
+        !!window.VSHMinSpeedTarget && window.VSHMinSpeedTarget.ready === true &&
+        !!window.TargetMotionModel,
+        null, { timeout: 10000 }
+      );
+    } catch (error) {
+      const browserState = await page.evaluate(() => ({
+        modelType: typeof window.TargetMotionModel,
+        runtimeType: typeof window.VSHMinSpeedTarget,
+        runtimeReady: !!(window.VSHMinSpeedTarget && window.VSHMinSpeedTarget.ready),
+        canvasManagerType: typeof window.CanvasManager,
+        engineType: typeof window.SimulationEngine,
+        bodyState: document.readyState,
+        scripts: Array.from(document.scripts).map(script => ({
+          src: script.src || "inline",
+          loaded: !script.src || script.readyState === "loaded" || script.readyState === "complete"
+        })),
+        canvas: (() => {
+          const node = document.getElementById("target-canvas");
+          return node ? {
+            width: node.clientWidth,
+            height: node.clientHeight,
+            backingWidth: node.width,
+            backingHeight: node.height
+          } : null;
+        })()
+      }));
+      throw new Error(
+        label + " target lab initialization timed out: " + JSON.stringify({
+          timeout: error.message,
+          browserState,
+          pageErrors: targetRuntimeDiagnostics.pageErrors,
+          consoleErrors: targetRuntimeDiagnostics.consoleErrors,
+          failedRequests: targetRuntimeDiagnostics.failedRequests
+        })
+      );
+    }
 
     const initial = await page.evaluate(() => ({
       state: window.VSHMinSpeedTarget.getState(),
