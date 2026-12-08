@@ -165,7 +165,7 @@
     const idealResult=ideal(input,p);
     const estimate=Math.max(idealResult.flightTime,0.02);
     const timeLimit=Math.min(MAX_DRAG_DURATION,Math.max(estimate*3+10,10));
-    const baseDt=Math.min(1/120,timeLimit/MAX_STEPS);
+    const baseDt=1/120;
     let state=Object.assign({},p.initial);
     let time=0;
     const samples=[makeSample(state,0,p,true)];
