@@ -1,0 +1,41 @@
+.rm-layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:14px;padding-bottom:30px}
+.rm-panel{margin-bottom:12px}.rm-panel .pb{padding:14px}
+.rm-section-label{margin:3px 0 8px;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.rm-field{margin:8px 0 12px}.rm-field label{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;color:var(--muted);font-size:12px}
+.rm-field output{color:var(--text);font-weight:750;font-variant-numeric:tabular-nums}
+.rm-field input[type=range]{width:100%;min-height:38px}
+.rm-field select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.rm-object-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rm-details{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,14,28,.35)}
+.rm-details summary{cursor:pointer;color:var(--text);font-weight:800;font-size:12px}
+.rm-details[open] summary{margin-bottom:9px}
+.rm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rm-actions .btn{min-width:0}
+.rm-actions .btn.rm-wide{grid-column:1/-1}
+.rm-clock{font-variant-numeric:tabular-nums;color:var(--cyan);font-weight:900}
+.rm-stage{position:relative;min-width:0}
+#rm-canvas{width:100%;height:clamp(360px,58vh,620px);min-height:300px;border:1px solid var(--line);border-radius:14px;background:#07101f}
+#rm-start-screen{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(4,9,20,.68);backdrop-filter:blur(10px)}
+#rm-start-screen.is-dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.rm-start-card{width:min(420px,100%);padding:25px;border:1px solid rgba(99,230,255,.28);border-radius:18px;background:rgba(8,17,33,.96);text-align:center}
+.rm-start-card h2{margin:8px 0;color:var(--text);font-size:clamp(22px,3vw,30px)}
+.rm-start-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.rm-chart-wrap{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(8,14,28,.6)}
+#rm-separation-graph{display:block;width:100%;height:180px;border-radius:10px}
+.rm-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rm-metric{min-width:0;padding:11px;border:1px solid var(--line);border-radius:12px;background:rgba(8,14,28,.72)}
+.rm-metric span{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+.rm-metric strong{display:block;margin-top:4px;color:var(--text);font-size:clamp(12px,1.3vw,16px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rm-status-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px}
+#rm-status{display:inline-flex;padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--text);font-size:10px;font-weight:900;letter-spacing:.06em}
+#rm-status[data-state=warning]{border-color:rgba(255,142,156,.5);color:#ffabb5}
+#rm-status[data-state=safe]{border-color:rgba(124,240,189,.4);color:#7cf0bd}
+#rm-insight{margin:0;padding:11px 12px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(99,230,255,.055);color:var(--muted);font-size:12px;line-height:1.65}
+.rm-formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rm-formula{padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(8,14,28,.46);font-size:12px;color:var(--muted)}
+.rm-formula strong{display:block;margin-bottom:4px;color:var(--cyan);font-size:11px}
+.rm-note{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.6}
+.rm-2d-only[hidden]{display:none!important}
+@media(max-width:900px){.rm-layout{grid-template-columns:1fr}.rm-controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rm-results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.rm-layout{gap:10px}.rm-controls-grid{grid-template-columns:1fr}.rm-results{grid-template-columns:repeat(2,minmax(0,1fr))}.rm-formula-grid{grid-template-columns:1fr}#rm-canvas{height:380px;min-height:280px}.rm-metric{padding:9px}.rm-metric strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#rm-start-screen,.rm-details,.rm-actions .btn{transition:none!important}}
