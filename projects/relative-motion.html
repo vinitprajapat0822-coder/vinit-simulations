@@ -94,8 +94,9 @@ canvas:not(#fluid-bg){height:clamp(360px,62vh,720px);min-height:320px}
   canvas:not(#fluid-bg){height:min(390px,48vh);min-height:240px}
 }
 </style>
+  <link rel="stylesheet" href="../core/lab-intelligence.css?v=1">
 </head>
-<body>
+<body data-vsh-jee-lab="relative">
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>KINEMATICS</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
 <main class="wrap">
@@ -291,5 +292,5 @@ var overlay=document.getElementById("liquidStartScreen"),button=document.getElem
 if(overlay&&button)button.addEventListener("click",function(){overlay.classList.add("is-dismissed");overlay.setAttribute("aria-hidden","true");button.setAttribute("tabindex","-1")});
 })();
 </script>
-</body>
+\n<script src="../core/LabIntelligenceModel.js?v=1"></script>\n<script src="../core/LabIntelligence.js?v=1"></script>\n</body>
 </html>
