@@ -65,8 +65,9 @@ input[type=range]::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0
 @media(max-width:600px){.start-card{padding:20px 17px}.simulation-stage,.liquid-canvas-stage{border-radius:12px}.start-overlay{padding:10px}}
 @media(prefers-reduced-motion:reduce){.start-overlay,.start-cta{transition:none!important}}
 </style>
+  <link rel="stylesheet" href="../core/lab-intelligence.css?v=1">
 </head>
-<body>
+<body data-vsh-jee-lab="river">
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>KINEMATICS</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
 <main class="wrap">
@@ -136,5 +137,5 @@ function resume(){if(running||document.hidden)return;running=true;lastFrame=0;ra
 resize();window.addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else resume();});rafId=requestAnimationFrame(frame);
 window.addEventListener("pagehide",function(){stop();window.removeEventListener("resize",resize);},{once:true});
 })();</script>
-</body>
+\n<script src="../core/LabIntelligenceModel.js?v=1"></script>\n<script src="../core/LabIntelligence.js?v=1"></script>\n</body>
 </html>
