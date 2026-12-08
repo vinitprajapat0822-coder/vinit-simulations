@@ -63,6 +63,9 @@ jobs:
       - name: Run next 20 lab intelligence model tests
         run: node tests/lab-intelligence.test.js
 
+      - name: Run dedicated next-20 Physics enhancement tests
+        run: node tests/next20-physics-enhancements.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
