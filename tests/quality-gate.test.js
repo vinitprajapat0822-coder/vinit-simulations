@@ -622,7 +622,7 @@ check('The next 20 Physics labs use 20 distinct lab-specific advanced modules, n
   assert.ok(css.includes('prefers-reduced-motion'));
 
   const resonance = fs.readFileSync(path.join(ROOT, 'projects/resonance.html'), 'utf8');
-  assert.ok(resonance.includes('(2*z*r)**2'), "resonance main frequency-response plot must include damping");
+  assert.ok(resonance.includes('(2*z*rr)**2'), "resonance main frequency-response plot must include damping");
   const standing = fs.readFileSync(path.join(ROOT, 'projects/standing-waves.html'), 'utf8');
   const string = fs.readFileSync(path.join(ROOT, 'projects/string-harmonics.html'), 'utf8');
   assert.ok(standing.includes('document.getElementById("sw-mu")'), 'standing-wave core must read adjustable linear density');
