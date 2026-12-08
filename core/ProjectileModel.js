@@ -238,7 +238,7 @@
       maxHeight,timeToPeak,
       initialVelocity:{x:p.initial.vx,y:p.initial.vy,z:p.initial.vz},
       impactVelocity:{x:impact.vx,y:impact.vy,z:impact.vz,speed:impact.speed},
-      maxSpeed,maxAcceleration,samples,parameters:p,stepSize:dt,
+      maxSpeed,maxAcceleration,samples,parameters:p,stepSize:baseDt,
       idealComparison:idealResult
     };
   }
