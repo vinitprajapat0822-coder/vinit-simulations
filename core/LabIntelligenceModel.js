@@ -23,12 +23,13 @@
         return {
           summary: Math.abs(rel) < EPS ? "Both objects keep a constant separation." :
             rel > 0 ? "A moves in the positive direction relative to B." : "A moves in the negative direction relative to B.",
-          metrics: [["Relative velocity A/B", fmt(rel, 2, "m/s")],
+          metrics: [["Velocity of A", fmt(p.va, 2, "m/s")],
+            ["Velocity of B", fmt(p.vb, 2, "m/s")],
+            ["Relative velocity A/B", fmt(rel, 2, "m/s")],
             ["Relative speed magnitude", fmt(Math.abs(rel), 2, "m/s")],
             ["Direction relation", p.va === 0 && p.vb === 0 ? "Both at rest" :
               p.va === 0 || p.vb === 0 ? "One object at rest" :
-              p.va * p.vb < 0 ? "Opposite directions" : "Same direction"],
-            ["Signed velocity difference", fmt(rel, 2, "m/s")]]
+              p.va * p.vb < 0 ? "Opposite directions" : "Same direction"]]
         };
       }
     },
@@ -225,7 +226,7 @@
           metrics: [["Across-river speed", fmt(across, 2, "m/s")],
             ["Crossing time", fmt(t, 2, "s")],
             ["Downstream drift", fmt(drift, 2, "m")],
-            ["Resultant ground speed", fmt(Math.hypot(p.vb, p.vr), 2, "m/s")]]
+            ["Resultant ground speed", fmt(straight ? across : Math.hypot(p.vb, p.vr), 2, "m/s")]]
         };
       }
     },
