@@ -33,7 +33,7 @@
     const timeToCPA=moving?Math.max(0,-dot/speedSquared):null;
     const cpaX=rx+(timeToCPA||0)*vx, cpaY=ry+(timeToCPA||0)*vy;
     const cpaDistance=Math.hypot(cpaX,cpaY);
-    const c=p.radius*p.radius-distance*distance;
+    const c=distance*distance-p.radius*p.radius;
     const discriminant=dot*dot-speedSquared*c;
     let contactTime=null,contactKind="none";
     if(distance<=p.radius+EPS){
