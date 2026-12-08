@@ -84,7 +84,7 @@
       x: Number(controls.xRange.value),
       y: Number(controls.yRange.value),
       g: Number(controls.gravityRange.value),
-      speed: Number(controls.speedRange.value)
+      speed: Number(controls.speedNumber.value)
     };
   }
 
@@ -109,8 +109,8 @@
   function setSpeed(value) {
     const clean = clamp(value, Number(controls.speedRange.min), Number(controls.speedRange.max));
     controls.speedRange.value = String(clean);
-    controls.speedNumber.value = controls.speedRange.value;
-    $("launch-speed-label").textContent = Number(controls.speedRange.value).toFixed(3) + " m/s";
+    controls.speedNumber.value = String(clean);
+    $("launch-speed-label").textContent = Number(controls.speedNumber.value).toFixed(3) + " m/s";
     recompute();
   }
 
@@ -118,7 +118,7 @@
     const x = Number(controls.xRange.value);
     const y = Number(controls.yRange.value);
     const g = Number(controls.gravityRange.value);
-    const speed = Number(controls.speedRange.value);
+    const speed = Number(controls.speedNumber.value);
     $("target-x-label").textContent = x.toFixed(1) + " m";
     $("target-y-label").textContent = signed(y, 1) + " m";
     $("gravity-label").textContent = g.toFixed(2) + " m/s²";
@@ -655,10 +655,10 @@
   function useMinimumSpeed() {
     const minimum = state.minimum.speed;
     // Round upward to the slider precision so this action never lands just below u_min.
-    const safeSpeed = Math.ceil((minimum - 1e-10) * 1000) / 1000;
+    const exactSpeed = minimum;
     controls.angleChoice.value = "low";
     controls.showBoth.checked = true;
-    setSpeed(safeSpeed);
+    setSpeed(exactSpeed);
   }
 
   function setupEvents() {
