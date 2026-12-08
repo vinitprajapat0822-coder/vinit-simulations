@@ -308,7 +308,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shell.includes('body.classList.remove("vsh-shell-pinned")'), 'sidebar must not start permanently docked');
   assert.ok(shell.includes('vsh-sidebar-launcher'), 'mobile three-dot launcher is missing');
   assert.ok(shell.includes('THEME CATALOG'), 'four-theme sidebar catalog is missing');
-  assert.ok(shell.includes('setSidebarExpanded(true)'), 'mobile swipe-up expansion is missing');
+  assert.ok(shell.includes('sidebarGrip.addEventListener("pointermove"'), 'mobile sidebar drag-resize handler is missing');
   assert.ok(shellCss.includes('overflow-y: auto'), 'sidebar vertical scrolling is missing');
   assert.ok(shellCss.includes('body.vsh-view-open > main'), 'legacy landing surface must be hidden beneath active workspaces');
   assert.ok(shellCss.includes('Cormorant Garamond'));
