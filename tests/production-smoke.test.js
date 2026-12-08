@@ -1108,6 +1108,10 @@ async function checkSidebarResponsiveDrawer(browser) {
         node.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       });
 
+      await page.waitForFunction(initialHeight => {
+        const drawer = document.getElementById("vsh-sidebar");
+        return drawer && drawer.getBoundingClientRect().height >= initialHeight + 25;
+      }, initialDrawer.height, { timeout: 2500 });
       const resizedDrawer = await page.locator("#vsh-sidebar").evaluate(node => {
         const rect = node.getBoundingClientRect();
         return { height: rect.height, width: rect.width, viewportHeight: innerHeight,
