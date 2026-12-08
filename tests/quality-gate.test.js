@@ -502,5 +502,50 @@ check('1D Motion Graphs lab loads shared engines before its application and expo
   assert.ok(fs.existsSync(path.join(ROOT, 'tests/kinematics-1d.test.js')));
 });
 
+
+check('VSH mobile sidebar handle is safe-area anchored at the top-left and the drawer supports viewport-based resizing', () => {
+  const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
+  assert.match(shell, /sidebarLauncher\\.innerHTML = '<span aria-hidden="true"><\\/span><span aria-hidden="true"><\\/span>'/);
+  assert.match(shell, /sidebarGrip\\.addEventListener\\("pointermove"/);
+  assert.match(shell, /--vsh-sidebar-height/);
+  assert.match(shell, /toFixed\\(2\\) \\+ "dvh"/);
+  assert.match(styles, /top: max\\(8px, calc\\(env\\(safe-area-inset-top, 0px\\) \\+ 8px\\)\\)/);
+  assert.match(styles, /left: max\\(0px, env\\(safe-area-inset-left, 0px\\)\\)/);
+  assert.match(styles, /width: clamp\\(30px, 8vw, 38px\\)/);
+  assert.match(styles, /height: var\\(--vsh-sidebar-height, min\\(68dvh, 620px\\)\\)/);
+  assert.match(styles, /width: min\\(100vw, 560px\\) !important/);
+  assert.match(styles, /prefers-reduced-motion/);
+});
+
+check('Free Fall lab loads the dedicated stable model before its shared engines and exposes synchronized JEE analysis', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'projects/free-fall.html'), 'utf8');
+  const script = fs.readFileSync(path.join(ROOT, 'projects/free-fall.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(ROOT, 'projects/free-fall.css'), 'utf8');
+  const model = fs.readFileSync(path.join(ROOT, 'core/FreeFallModel.js'), 'utf8');
+  const modelScript = page.indexOf('../core/FreeFallModel.js?v=1');
+  const canvasScript = page.indexOf('../core/CanvasManager.js');
+  const engineScript = page.indexOf('../core/SimulationEngine.js');
+  const appScript = page.indexOf('free-fall.js?v=1');
+  assert.ok(modelScript >= 0 && modelScript < canvasScript && canvasScript < engineScript && engineScript < appScript,
+    'free-fall model and shared engines must load before the lab runtime');
+  for (const id of ['ff-scene', 'ff-height-graph', 'ff-velocity-graph', 'ff-acceleration-graph',
+    'ff-scrubber', 'ff-gravity-preset', 'ff-target-height', 'ff-solve', 'ff-distance',
+    'ff-total-energy', 'ff-start']) {
+    assert.ok(page.includes('id="' + id + '"'), 'missing free-fall interface element: ' + id);
+  }
+  assert.ok(page.includes('no air resistance'));
+  assert.ok(script.includes('window.VSHFreeFall'));
+  assert.ok(script.includes('Fall.timesAtHeight'));
+  assert.ok(script.includes('state.mechanicalSpecific'));
+  assert.ok(script.includes('new CanvasManager'));
+  assert.ok(script.includes('new SimulationEngine'));
+  assert.ok(model.includes('(2 * p.h) / (root - p.u)'));
+  assert.ok(model.includes('function timesAtHeight'));
+  assert.ok(model.includes('mechanicalSpecific'));
+  assert.ok(styles.includes('@media(max-width:680px)'));
+  assert.ok(styles.includes('prefers-reduced-motion'));
+  assert.ok(fs.existsSync(path.join(ROOT, 'tests/free-fall.test.js')));
+});
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
