@@ -1081,7 +1081,10 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if(viewMode==="3d"){
       if(realism)realism.resize();
       requestAnimationFrame(()=>{if(viewMode==="3d")updateThreeView();});
-    }else draw2D();
+    }else{
+      canvasManager.resize();
+      draw2D();
+    }
   }
   function updateComputedModel(){
     const p=getInput();
