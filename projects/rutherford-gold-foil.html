@@ -274,7 +274,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
           <span class="scene-label label-scope">VIEWING SCOPE</span>
         </div>
         <div class="scene-legend">
-          <span class="legend-item"><i class="legend-dot" style="--dot:#6ba9d8"></i>Source</span>
+          <span class="legend-item"><i class="legend-dot" style="--dot:#6ba9d8"></i>Emitter</span>
           <span class="legend-item"><i class="legend-dot" style="--dot:#f7c948"></i>Gold foil</span>
           <span class="legend-item"><i class="legend-dot" style="--dot:#39e7c4"></i>ZnS screen</span>
           <span class="legend-item"><i class="legend-dot" style="--dot:#fb7185"></i>Backscatter</span>
@@ -538,7 +538,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
     state.flashes.length = 0;
     state.emitAccumulator = 0;
     state.demoOnlyRun = false;
-    $("start-btn").textContent = "▶ Start experiment";
+    $("start-btn").textContent = "▶ Start";
     if (message) setStatus(message,"good");
     updateReadouts();
     drawChart();
@@ -1026,7 +1026,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
       app.pColors[j]=color[0];app.pColors[j+1]=color[1];app.pColors[j+2]=color[2];n++;
       if(state.view.paths&&p.path.length>1){
         for(let k=1;k<p.path.length&&pathCount<app.pathPositions.length/3;k++){
-          const a=p.path[k-1],b=p.path[k],o=pathCount*6;
+          const a=p.path[k-1],b=p.path[k],o=pathCount*3;
           app.pathPositions[o]=a[0];app.pathPositions[o+1]=a[1];app.pathPositions[o+2]=a[2];
           app.pathPositions[o+3]=b[0];app.pathPositions[o+4]=b[1];app.pathPositions[o+5]=b[2];
           pathCount+=2;
@@ -1234,7 +1234,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
       state.running=!state.running;
       if (state.running) state.demoOnlyRun = false;
       $("start-btn").textContent=state.running?"Ⅱ Pause":"▶ Resume";
-      setStatus(state.running?"Source active. Alpha particles are being emitted.":"Experiment paused. All particles and counters are frozen.",state.running?"good":"");
+      setStatus(state.running?"Particle stream active. The conceptual trajectories are being generated.":"Experiment paused. All trajectories and counters are frozen.",state.running?"good":"");
     });
     $("reset-btn").addEventListener("click",()=>resetExperiment("Experiment reset. Counters and particle paths cleared."));
     $("demo-btn").addEventListener("click",()=>{
@@ -1244,7 +1244,7 @@ input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;b
         // Advance the demonstration particle without starting the real source.
         state.running=true;
         state.demoOnlyRun=true;
-        $("start-btn").textContent="Ⅱ Pause experiment";
+        $("start-btn").textContent="Ⅱ Pause";
       }
     });
     $("camera-btn").addEventListener("click",resetCamera);
