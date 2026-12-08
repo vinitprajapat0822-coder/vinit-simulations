@@ -60,7 +60,7 @@ test("component-based 2D vector profile reports dot, cross, projection and area"
   assert.equal(metric(r, "Resultant Ry"), "7.00");
   assert.equal(metric(r, "Dot product A·B"), "0.00");
   assert.equal(metric(r, "Cross product A×B"), "25.00");
-  assert.equal(metric(r, "Angle between vectors"), "90.00°");
+  assert.equal(metric(r, "Angle between vectors"), "90.00 °");
   assert.equal(metric(r, "Parallelogram area"), "25.00 u²");
 });
 
