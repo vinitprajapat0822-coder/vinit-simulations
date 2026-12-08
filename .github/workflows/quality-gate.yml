@@ -63,6 +63,9 @@ jobs:
       - name: Run Relative Velocity analytical model tests
         run: node tests/relative-motion.test.js
 
+      - name: Run 2D Vector algebra and geometry tests
+        run: node tests/vector-2d-model.test.js
+
       - name: Run next 20 lab intelligence model tests
         run: node tests/lab-intelligence.test.js
 

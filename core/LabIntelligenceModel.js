@@ -1,10 +1,11 @@
 /* VSH Lab Intelligence — independent JEE calculations for the next 20 Physics labs. */
 (function (root, factory) {
   "use strict";
-  const api = factory();
+  const vectorModel = typeof module === "object" && module.exports ? require("./Vector2DModel.js") : root.VSHVector2DModel;
+  const api = factory(vectorModel);
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.VSHLabIntelligenceModel = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (Vector2DModel) {
   "use strict";
 
   const G = 9.8;
@@ -81,24 +82,32 @@
       }
     },
     vectors: {
-      title: "2D vector addition",
-      formulas: ["Rx = A + B cosθ", "Ry = B sinθ", "|R| = √(A² + B² + 2AB cosθ)", "φ = atan2(Ry, Rx)"],
-      concept: "The included angle is measured from vector A (the positive x direction) to vector B.",
-      caution: "Use components for direction. The magnitude formula alone cannot tell the quadrant of the resultant.",
+      title: "2D vector algebra and geometry",
+      formulas: ["A + B = (Ax + Bx)i + (Ay + By)j", "A − B = (Ax − Bx)i + (Ay − By)j", "A·B = AxBx + AyBy = |A||B|cosθ", "A×B = (AxBy − AyBx)k", "proj_B A = [(A·B)/|B|²]B"],
+      concept: "Signed Cartesian components define each vector. The dot product measures alignment, the 2D cross-product z-component gives oriented area, and projection resolves a vector parallel/perpendicular to another.",
+      caution: "The angle is undefined when either vector is zero. Projection onto a zero vector is undefined; never divide by |B|² = 0. The sign of AxBy − AyBx identifies orientation.",
       calculate: p => {
-        const theta = p.ang * DEG;
-        const rx = p.A + p.B * Math.cos(theta);
-        const ry = p.B * Math.sin(theta);
-        const magnitude = Math.hypot(rx, ry);
-        const direction = Math.atan2(ry, rx) * RAD;
+        if (!Vector2DModel) throw new Error("The dedicated 2D vector model did not load.");
+        const r = Vector2DModel.analyze(p), sum = r.sum, direction = r.selectedDirection;
+        const relation = r.relation === "zero-vector" ? "At least one vector is zero." :
+          r.relation === "parallel" ? "The vectors are parallel and point in the same direction." :
+          r.relation === "antiparallel" ? "The vectors are antiparallel." :
+          r.relation === "perpendicular" ? "The vectors are perpendicular; their dot product is zero." :
+          "The vectors are oblique; both dot and cross products contain directional information.";
         return {
-          summary: p.ang < EPS ? "Parallel vectors: the resultant is the sum of their magnitudes." :
-            Math.abs(p.ang - 180) < EPS ? "Antiparallel vectors: the resultant is the difference of their magnitudes." :
-            "The resultant lies between the two vector directions.",
-          metrics: [["Resultant Rx", fmt(rx, 2)],
-            ["Resultant Ry", fmt(ry, 2)],
-            ["Resultant magnitude", fmt(magnitude, 2)],
-            ["Direction from A", fmt(direction, 2, "°")]]
+          summary: relation + " Resultant R = (" + fmt(sum.x, 2) + ", " + fmt(sum.y, 2) + ").",
+          metrics: [
+            ["Resultant Rx", fmt(sum.x, 2)], ["Resultant Ry", fmt(sum.y, 2)],
+            ["Resultant magnitude", fmt(r.magnitudeSum, 2)],
+            ["Resultant direction from +x", direction === null ? "Undefined" : fmt(direction, 2, "°")],
+            ["Direction from A", direction === null ? "Undefined" : fmt(direction, 2, "°")],
+            ["Angle between vectors", r.angleBetween === null ? "Undefined" : fmt(r.angleBetween, 2, "°")],
+            ["Dot product A·B", fmt(r.dot, 2)], ["Cross product A×B", fmt(r.cross, 2)],
+            ["Parallelogram area", fmt(r.parallelogramArea, 2, "u²")],
+            ["Triangle area", fmt(r.triangleArea, 2, "u²")],
+            ["Scalar projection of A on B", r.scalarProjectionAonB === null ? "Undefined" : fmt(r.scalarProjectionAonB, 2, "u")],
+            ["Vector projection magnitude", r.projectionAonB === null ? "Undefined" : fmt(Math.hypot(r.projectionAonB.x, r.projectionAonB.y), 2, "u")]
+          ]
         };
       }
     },
@@ -487,7 +496,7 @@
   }
 
   const required = {
-    relative: ["va", "vb"], vectors: ["A", "B", "ang"], uniform: ["u", "a", "T"],
+    relative: ["va", "vb"], vectors: ["ax", "ay", "bx", "by"], uniform: ["u", "a", "T"],
     projectile3d: ["u", "ang"], incline: ["m", "th", "mu"], incline3d: ["mass", "angle", "mu"],
     circular: ["v", "r", "m"], position: ["u", "a", "T"], velocity: ["u", "a", "T"],
     river: ["vb", "vr", "w"], air: ["u", "ang", "k"], multi: ["a1", "t1", "a2", "t2"],
@@ -510,13 +519,20 @@
         }
       });
     }
+    if (id === "vectors") {
+      source = Object.assign({}, raw || {});
+      if (source.ax === undefined && source.ay === undefined && source.bx === undefined && source.by === undefined) {
+        const a = Number(source.A), b = Number(source.B), theta = Number(source.ang) * DEG;
+        source.ax = a; source.ay = 0; source.bx = b * Math.cos(theta); source.by = b * Math.sin(theta);
+      }
+    }
     const p = finiteInput(source, required[id]);
     if (p.T !== undefined && p.T <= 0) throw new RangeError("T must be positive.");
     if (p.r !== undefined && p.r <= 0) throw new RangeError("r must be positive.");
     if (p.m !== undefined && p.m <= 0) throw new RangeError("m must be positive.");
     if (p.mass !== undefined && p.mass <= 0) throw new RangeError("mass must be positive.");
     if (p.k !== undefined && p.k < 0) throw new RangeError("k cannot be negative.");
-    if (p.A !== undefined && (id === "vectors" || id === "spring" || id === "pseudo") && p.A <= 0 && id === "vectors") throw new RangeError("A must be positive.");
+
     if (id === "river" && (p.vb <= 0 || p.vr < 0 || p.w <= 0)) throw new RangeError("Boat speed and width must be positive; current speed cannot be negative.");
     if (p.t1 !== undefined && (p.t1 <= 0 || p.t2 <= 0)) throw new RangeError("Stage times must be positive.");
     const result = definition.calculate(p);

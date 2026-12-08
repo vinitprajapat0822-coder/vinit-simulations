@@ -8,7 +8,7 @@
   const ROOT_CLASS = "vsh-jee-intelligence";
   const idMap = {
     relative: ["rm-mode", "rm-ax", "rm-ay", "rm-avx", "rm-avy", "rm-bx", "rm-by", "rm-bvx", "rm-bvy", "rm-radius"],
-    vectors: ["A", "B", "ang"],
+    vectors: ["v2-ax", "v2-ay", "v2-bx", "v2-by"],
     uniform: ["u", "a", "T"],
     projectile3d: ["u", "ang"],
     incline: ["m", "th", "mu"],
@@ -38,6 +38,7 @@
 
   function readInputs() {
     const result = {};
+    const vectorKeys = { "v2-ax": "ax", "v2-ay": "ay", "v2-bx": "bx", "v2-by": "by" };
     const relativeKeys = {
       "rm-mode": "mode", "rm-ax": "ax", "rm-ay": "ay", "rm-avx": "vax",
       "rm-avy": "vay", "rm-bx": "bx", "rm-by": "by", "rm-bvx": "vbx",
@@ -46,7 +47,7 @@
     (idMap[labId] || []).forEach(id => {
       const node = document.getElementById(id);
       if (!node) return;
-      const key = labId === "relative" ? relativeKeys[id] : (id === "friction" ? "mu" : id);
+      const key = labId === "relative" ? relativeKeys[id] : labId === "vectors" ? vectorKeys[id] : (id === "friction" ? "mu" : id);
       if (node.tagName === "SELECT") result[key] = node.value;
       else result[key] = Number(node.value);
     });

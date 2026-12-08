@@ -54,6 +54,16 @@ test("2D vector resultant resolves components and direction", () => {
   near(Number(metric(r, "Resultant magnitude")), 12.72, .001);
 });
 
+test("component-based 2D vector profile reports dot, cross, projection and area", () => {
+  const r = run("vectors", { ax: 3, ay: 4, bx: -4, by: 3 });
+  assert.equal(metric(r, "Resultant Rx"), "-1.00");
+  assert.equal(metric(r, "Resultant Ry"), "7.00");
+  assert.equal(metric(r, "Dot product A·B"), "0.00");
+  assert.equal(metric(r, "Cross product A×B"), "25.00");
+  assert.equal(metric(r, "Angle between vectors"), "90.00°");
+  assert.equal(metric(r, "Parallelogram area"), "25.00 u²");
+});
+
 test("uniform acceleration calculates terminal velocity, displacement and turning interval", () => {
   const r = run("uniform", { u: 5, a: 2, T: 6 });
   assert.equal(metric(r, "Final velocity"), "17.00 m/s");

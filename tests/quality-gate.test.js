@@ -567,8 +567,10 @@ check('The next 20 Physics labs are wired to their individual live JEE analysis 
   for (const [file, id] of labs) {
     const page = fs.readFileSync(path.join(ROOT, 'projects', file), 'utf8');
     assert.ok(page.includes('data-vsh-jee-lab="' + id + '"'), file + ' has the wrong Lab Intelligence profile');
-    assert.ok(page.includes('../core/LabIntelligenceModel.js?v=1'), file + ' does not load the independent physics calculations');
-    assert.ok(page.includes('../core/LabIntelligence.js?v=1'), file + ' does not load the live JEE analysis panel');
+    const modelVersion = file === "vectors-2d.html" ? "v=2" : "v=1";
+    assert.ok(page.includes('../core/LabIntelligenceModel.js?' + modelVersion), file + ' does not load the independent physics calculations');
+    const panelVersion = file === "vectors-2d.html" ? "v=2" : "v=1";
+    assert.ok(page.includes('../core/LabIntelligence.js?' + panelVersion), file + ' does not load the live JEE analysis panel');
     assert.ok(page.includes('../core/lab-intelligence.css?v=1'), file + ' is missing responsive JEE panel styling');
     if (file === 'projectile-3d.html') {
       assert.ok(page.includes('.wrap{box-sizing:border-box;'), '3D Projectile wrapper must include its padding inside viewport width');
@@ -656,5 +658,28 @@ check('Relative Velocity lab uses an individual vector encounter engine and inte
     assert.ok(unitTest.toLowerCase().includes(phrase), 'missing relative-motion validation case: ' + phrase);
   }
 });
+check('2D Vector Lab uses its own component engine, shared rendering engines and regression tests', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'projects/vectors-2d.html'), 'utf8');
+  const app = fs.readFileSync(path.join(ROOT, 'projects/vectors-2d-advanced.js'), 'utf8');
+  const model = fs.readFileSync(path.join(ROOT, 'core/Vector2DModel.js'), 'utf8');
+  const style = fs.readFileSync(path.join(ROOT, 'projects/vectors-2d-advanced.css'), 'utf8');
+  const unit = fs.readFileSync(path.join(ROOT, 'tests/vector-2d-model.test.js'), 'utf8');
+  assert.ok(page.includes('Vector2DModel.js?v=1'));
+  assert.ok(page.includes('vectors-2d-advanced.js?v=1'));
+  assert.ok(page.includes('vectors-2d-advanced.css?v=1'));
+  assert.ok(page.indexOf('Vector2DModel.js?v=1') < page.indexOf('LabIntelligenceModel.js?v=2'));
+  assert.ok(page.indexOf('vectors-2d-advanced.js?v=1') < page.indexOf('LabIntelligence.js?v=2'));
+  for (const id of ['v2-ax','v2-ay','v2-bx','v2-by','v2-operation','v2-preset','v2-canvas','v2-results']) {
+    assert.ok(app.includes('id="' + id + '"'), 'missing vector control: ' + id);
+  }
+  assert.ok(app.includes('new CanvasManager'));
+  assert.ok(app.includes('new SimulationEngine'));
+  assert.ok(app.includes('Model.analyze'));
+  assert.ok(model.includes('function projection'));
+  assert.ok(model.includes('function angleBetween'));
+  assert.ok(style.includes('@media(max-width:600px)'));
+  assert.ok(unit.includes('perpendicular vectors'));
+});
+
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
