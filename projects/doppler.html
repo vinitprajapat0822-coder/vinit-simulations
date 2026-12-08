@@ -67,6 +67,7 @@ body{isolation:isolate}
 @media(max-width:700px){.wrap{padding-left:12px;padding-right:12px}.liquid-start-card{padding:20px 16px}.liquid-canvas-stage>canvas:not(#fluid-bg){height:min(430px,52vh);min-height:260px}}
 @media(prefers-reduced-motion:reduce){.liquid-start-screen,.liquid-btn{transition:none!important}}
 </style>
+  <link rel="stylesheet" href="../core/next20-labs.css?v=1">
 </head>
 <body>
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
@@ -168,5 +169,7 @@ window.addEventListener('pagehide',handlePageHide,{once:true});
 resize();rafId=window.requestAnimationFrame(frame);
 })();
 </script>
+
+<script src="doppler-advanced.js?v=1"></script>
 </body>
 </html>
