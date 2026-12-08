@@ -193,7 +193,7 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
       <div class="control-group-title">Launch parameters</div>
       <label class="row" for="u"><span>Initial speed u</span><b id="uV">28 m/s</b></label>
       <div class="paired-control">
-        <div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="0" max="1000" step="1" value="28" data-value-output="#uV"></div>
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="0" max="1000" step="0.5" value="28" data-value-output="#uV"></div>
         <input class="number-control" id="uNumber" type="number" min="0" max="1000" step="0.5" value="28" aria-label="Initial speed in metres per second">
       </div>
       <label class="row" for="th"><span>Launch angle θ</span><b id="thV">40°</b></label>
@@ -881,7 +881,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     if(shadowMesh)shadowMesh.scale.set(radius*2.5,radius*1.6,1);
   }
   function clearTimeMarkers(){
-    timeMarkers.forEach(mesh=>{worldGroup.remove(mesh);mesh.geometry.dispose();if(mesh.material)mesh.material.dispose();});
+    timeMarkers.forEach(mesh=>{worldGroup.remove(mesh);if(mesh.geometry)mesh.geometry.dispose();if(mesh.material)mesh.material.dispose();});
     timeMarkers=[];markerMaterials.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});markerMaterials=[];
   }
   function makeLabelSprite(text){
@@ -1197,11 +1197,14 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   }
   inputPairs.forEach(([rangeId,numberId,min,max])=>{
     $(rangeId).addEventListener("input",()=>handleInputChange(rangeId));
-    $(numberId).addEventListener("change",()=>{
+    const syncNumber=()=>{
       const number=$(numberId);if(number.value==="")number.value=String(min);
-      number.value=String(Math.max(min,Math.min(max,Number(number.value)||0)));
+      const value=Number(number.value);
+      number.value=String(Math.max(min,Math.min(max,Number.isFinite(value)?value:min)));
       handleInputChange(numberId);
-    });
+    };
+    $(numberId).addEventListener("input",syncNumber);
+    $(numberId).addEventListener("change",syncNumber);
   });
   $("gravity-preset").addEventListener("change",()=>handleInputChange("gravity-preset"));
   ["air-resistance","object-type"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="object-type")updateObjectSpecs();handleInputChange(id);}));
