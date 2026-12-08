@@ -147,7 +147,7 @@ let t=0,entered=false,engine=null;
 const canvasManager=new CanvasManager(canvas,{maxDpr:2,onResize:function(){if(engine)engine.renderNow();}});
 const ctx=canvasManager.context;
 function sync(){document.getElementById("nV").textContent=nEl.value;document.getElementById("LV").textContent=LEl.value+" m";document.getElementById("TV").textContent=TEl.value+" N";}
-function phys(){const n=+nEl.value,L=+LEl.value,Ten=+TEl.value,mu=.01,v=Math.sqrt(Ten/mu),f=n*v/(2*L),lam=2*L/n;return{n,L,v,f,lam};}
+function phys(){const n=+nEl.value,L=+LEl.value,Ten=+TEl.value,mu=Number(document.getElementById("sw-mu")?.value||.01),v=Math.sqrt(Ten/mu),f=n*v/(2*L),lam=2*L/n;return{n,L,v,f,lam};}
 
 function drawVectorArrow(context,x,y,dx,dy,color,label,requestedLength,width,height){
  const magnitude=Math.hypot(dx,dy);
