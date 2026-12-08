@@ -648,6 +648,21 @@ async function checkProjectile(browser) {
     assert.equal(await launchSpeed.inputValue(), '32',
       'Numeric speed input did not restore the slider value');
 
+    await page.locator('#target-x').fill('20');
+    await page.locator('#target-y').fill('0');
+    await page.locator('#target-mode').selectOption('angles');
+    await page.locator('#solve-target').click();
+    assert.equal(await page.locator('.target-solution').count(), 2,
+      'Reachable target did not return the low-angle and high-angle solutions');
+    await page.locator('.target-solution button').first().click();
+    const appliedAngle = Number(await page.locator('#thNumber').inputValue());
+    assert.ok(appliedAngle > 0 && appliedAngle < 90,
+      'Selected target solution did not update the launch angle');
+    await page.locator('#target-mode').selectOption('minimum');
+    await page.locator('#solve-target').click();
+    assert.equal(await page.locator('.target-solution').count(), 1,
+      'Minimum-speed target mode did not return one limiting solution');
+
     await page.locator('#object-type').selectOption('custom');
     await page.locator('#custom-mass').fill('2');
     await page.locator('#custom-diameter').fill('0.35');
@@ -656,6 +671,9 @@ async function checkProjectile(browser) {
       'Custom projectile property controls did not open');
     await page.locator('#object-type').selectOption('tennis');
     await page.locator('#air-resistance').check();
+    await page.locator('#solve-target').click();
+    assert.ok((await page.locator('#target-solver-status').innerText()).includes('disabled'),
+      'Analytical target solver did not explain that drag changes its assumptions');
     await page.locator('#windNumber').fill('-12');
     await page.locator('#airDensityNumber').fill('1.225');
     assert.ok((await page.locator('#res').innerText()).includes('Quadratic drag'),
