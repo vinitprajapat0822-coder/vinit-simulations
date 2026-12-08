@@ -813,7 +813,11 @@ async function checkRutherford(browser) {
       await page.locator('#model-thomson').click();
       assert.equal(await page.locator('#model-value').innerText(), 'Thomson',
         config.label + ' did not switch to the Thomson prediction');
+      assert.equal(await page.locator('#demo-btn').isDisabled(), true,
+        config.label + ' allowed a Rutherford-only backscatter demonstration in the Thomson model');
       await page.locator('#model-rutherford').click();
+      assert.equal(await page.locator('#demo-btn').isDisabled(), false,
+        config.label + ' did not re-enable the rare-event demonstration for Rutherford');
       assert.equal(await page.locator('#model-value').innerText(), 'Rutherford',
         config.label + ' did not switch back to the Rutherford model');
 
@@ -854,6 +858,20 @@ async function checkRutherford(browser) {
       assert.ok((await page.locator('#quiz-counter').innerText()).includes('2'),
         config.label + ' quiz did not advance to the next question');
       await page.locator('[data-analysis-tab="scattering"]').click();
+
+      for (const selector of [
+        '.numbers-grid .number-cell',
+        '.apparatus-grid .apparatus-item',
+        '.observation-list article',
+        '.mistakes-grid article',
+        '.faq-list details'
+      ]) {
+        assert.ok(await page.locator(selector).count() >= 4,
+          config.label + ' is missing explanatory content for ' + selector);
+      }
+      await page.locator('.faq-list details').first().locator('summary').click();
+      assert.equal(await page.locator('.faq-list details').first().evaluate(node => node.open), true,
+        config.label + ' FAQ accordion did not expand');
 
       const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       assert.ok(finalWidth <= initial.viewport + 2,
