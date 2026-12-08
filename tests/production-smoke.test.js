@@ -239,6 +239,31 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     } else {
       assert.equal(await page.locator('.vsh-desktop-hints').count(), 1,
         'desktop keyboard shortcut hint is missing');
+      const hintLayer = await page.evaluate(() => {
+        const button = document.querySelector('.vsh-desktop-hints');
+        const rect = button.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const hit = document.elementFromPoint(x, y);
+        const view = document.querySelector('#vsh-view-root');
+        const link = document.querySelector('link[href*="vsh-responsive-system.css?v=2"]');
+        const style = node => node ? {
+          position: getComputedStyle(node).position,
+          zIndex: getComputedStyle(node).zIndex,
+          display: getComputedStyle(node).display,
+          pointerEvents: getComputedStyle(node).pointerEvents
+        } : null;
+        return {
+          button: style(button),
+          rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+          view: style(view),
+          hit: hit ? { tag: hit.tagName, id: hit.id, className: String(hit.className || '') } : null,
+          hitIsButton: hit === button || button.contains(hit),
+          cssLink: link ? { href: link.href, loaded: !!link.sheet } : null,
+          bodyChildren: [...document.body.children].map(node => ({ tag: node.tagName, id: node.id, className: String(node.className || '') }))
+        };
+      });
+      console.log('DEBUG desktop shortcut layer:', JSON.stringify(hintLayer));
       await page.locator('.vsh-desktop-hints').click();
       assert.equal(await page.locator('#vsh-shortcuts-dialog').evaluate(node => node.open), true,
         'desktop shortcut dialog did not open');
