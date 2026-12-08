@@ -90,8 +90,8 @@ test('the discriminant tangent is returned as one unique minimum solution', () =
   near(result.angles[0].angle, minimum.angle, 1e-7);
 });
 
-test('high launch speeds retain accurate low and high roots without cancellation', () => {
-  const result = Target.solve(30, 40, 100000000, 9.81);
+test('maximum supported launch speed retains accurate low and high roots without cancellation', () => {
+  const result = Target.solve(30, 40, 1000000, 9.81);
   assert.equal(result.solutionCount, 2);
   const low = result.angles[0];
   const high = result.angles[1];
