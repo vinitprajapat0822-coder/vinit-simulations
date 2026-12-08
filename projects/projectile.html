@@ -124,6 +124,8 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 .simulation-canvas{height:clamp(440px,64vh,760px);min-height:390px;background:#91b4c5;border:1px solid rgba(225,241,245,.36);border-radius:11px}
 .projectile-3d-host{position:absolute;z-index:1;inset:8px;border-radius:11px;overflow:hidden;display:none;background:linear-gradient(#9bb9c8,#d5e0d7 52%,#324637)}
 .projectile-3d-host canvas{display:block;width:100%;height:100%}
+.projectile-3d-host .vsh-realism-canvas{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.projectile-3d-host .vsh-realism-canvas:active{cursor:grabbing}
 .scene-hud{position:absolute;z-index:4;top:21px;left:21px;right:21px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;pointer-events:none}
 .scene-hud span{padding:6px 8px;border:1px solid rgba(236,246,245,.34);border-radius:6px;background:rgba(8,19,26,.68);color:#ecf6f4;font:8px var(--mono);letter-spacing:.06em;backdrop-filter:blur(8px)}
 .paired-control{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center}
