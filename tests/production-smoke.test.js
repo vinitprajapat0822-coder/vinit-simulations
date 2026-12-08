@@ -202,7 +202,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]') &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
-          !!document.querySelector('script[src*="vsh-desktop-guide.js?v=2"]') &&
+          !!document.querySelector('script[src*="vsh-desktop-guide.js?v=3"]') &&
           !!document.querySelector('script[src*="vsh-boot-experience.js?v=5"]'),
           null,
           { timeout: 8000 }
@@ -222,7 +222,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForSelector('#vsh-splash', { state: 'detached', timeout: 15000 });
     await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 15000 });
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
-    assert.ok(await page.locator('script[src*="vsh-desktop-guide.js?v=2"]').count(),
+    assert.ok(await page.locator('script[src*="vsh-desktop-guide.js?v=3"]').count(),
       'desktop keyboard guide script is missing');
     assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=2"]').count(),
       'shared responsive system stylesheet is missing');
@@ -264,6 +264,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         };
       });
       console.log('DEBUG desktop shortcut layer:', JSON.stringify(hintLayer));
+      assert.equal(hintLayer.button.position, 'fixed',
+        'desktop shortcut control must remain fixed above the workspace');
+      assert.equal(hintLayer.button.zIndex, '1885',
+        'desktop shortcut control must retain its explicit stacking level');
+      assert.equal(hintLayer.hitIsButton, true,
+        'desktop shortcut control must receive the pointer at its center: ' + JSON.stringify(hintLayer));
       await page.locator('.vsh-desktop-hints').click();
       assert.equal(await page.locator('#vsh-shortcuts-dialog').evaluate(node => node.open), true,
         'desktop shortcut dialog did not open');
