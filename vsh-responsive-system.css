@@ -1,0 +1,354 @@
+/* VSH Responsive System — shared viewport, layout and desktop-help refinements. */
+:root {
+  --vsh-responsive-gutter: clamp(16px, 3.4vw, 42px);
+  --vsh-responsive-content: 1440px;
+  --vsh-responsive-radius: clamp(16px, 2vw, 24px);
+}
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+img, video, svg, canvas { max-inline-size: 100%; }
+button, input, select, textarea { max-inline-size: 100%; }
+:where(.container, .wrap, .page, .shell, .mole-shell, .layout, .maincol, .side, .panel, .card, .stage) {
+  min-width: 0;
+}
+:where(.layout, .grid, .cat-grid, .dashboard-grid, .topic-grid, .topic-chapter-grid) > * {
+  min-width: 0;
+}
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+
+/* Hub: stable content width and safe screen gutters on wide monitors. */
+body[data-theme] {
+  min-width: 320px;
+  overflow-x: clip;
+}
+body[data-theme] .container {
+  width: min(var(--vsh-responsive-content), calc(100% - (2 * var(--vsh-responsive-gutter)))) !important;
+  max-width: var(--vsh-responsive-content);
+}
+body[data-theme] > .nav-wrap {
+  width: min(1500px, calc(100% - clamp(18px, 3.2vw, 54px))) !important;
+  max-width: 1500px;
+}
+body[data-theme] .nav,
+body[data-theme] .nav-tools,
+body[data-theme] .vsh-nav-leading,
+body[data-theme] .vsh-header-search-slot {
+  min-width: 0;
+}
+body[data-theme] .hero.container {
+  width: min(1200px, calc(100% - (2 * var(--vsh-responsive-gutter)))) !important;
+  max-width: 1200px;
+  border-radius: var(--vsh-responsive-radius);
+}
+body[data-theme] .hero-title {
+  max-width: 1040px;
+  font-size: clamp(34px, 4.7vw, 64px);
+  text-wrap: balance;
+}
+body[data-theme] .hero > p,
+body[data-theme] .section-head p {
+  text-wrap: pretty;
+}
+body[data-theme] .grid,
+body[data-theme] .cat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+body[data-theme] .card,
+body[data-theme] .bento-card,
+body[data-theme] .dashboard-card,
+body[data-theme] .topic-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-theme] .card h3,
+body[data-theme] .card p,
+body[data-theme] .bento-card h3,
+body[data-theme] .bento-card p {
+  overflow-wrap: anywhere;
+}
+body[data-theme] :where(button, .filter, .view-more-btn, .nav-links a, .nav-toggle) {
+  touch-action: manipulation;
+}
+body[data-theme] :where(button, a, input, select):focus-visible {
+  scroll-margin-block: 90px;
+}
+
+/* Desktop and laptop: give the workspace breathing room without stretching text. */
+@media (min-width: 1101px) {
+  body[data-theme] .section { padding-block: clamp(34px, 4vw, 58px); }
+  body[data-theme] .section-head { gap: 22px; }
+  body[data-theme] .nav { gap: clamp(12px, 1.5vw, 24px); }
+  body[data-theme] .nav-links a { padding-inline: clamp(10px, 1vw, 16px); }
+  body[data-theme] .theme-picker { flex: 0 0 auto; }
+  body[data-theme] .theme-picker select { max-width: 150px; }
+  body[data-theme] .dashboard-grid,
+  body[data-theme] .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  body[data-theme] .container {
+    width: min(1040px, calc(100% - 40px)) !important;
+  }
+  body[data-theme] > .nav-wrap {
+    width: calc(100% - 24px) !important;
+    top: 8px;
+  }
+  body[data-theme] .nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body[data-theme] .vsh-header-search-slot {
+    flex: 1 1 220px;
+    max-width: 420px;
+  }
+  body[data-theme] .hero.container {
+    width: min(1000px, calc(100% - 40px)) !important;
+    padding-inline: clamp(22px, 4vw, 48px);
+  }
+  body[data-theme] .section-head {
+    align-items: stretch;
+  }
+  body[data-theme] .section-head .search,
+  body[data-theme] .catalog-search-label {
+    width: 100%;
+  }
+  body[data-theme] .grid,
+  body[data-theme] .cat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  }
+}
+
+/* Phones: compact outer gutters, predictable stacking and full-width controls. */
+@media (max-width: 760px) {
+  body[data-theme] .container {
+    width: min(720px, calc(100% - 28px)) !important;
+  }
+  body[data-theme] > .nav-wrap {
+    width: calc(100% - 16px) !important;
+    margin-top: 8px;
+    top: 7px;
+    border-radius: 20px;
+  }
+  body[data-theme] > .nav-wrap .nav {
+    width: 100%;
+    min-height: 58px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  body[data-theme] .vsh-nav-leading { flex: 0 1 auto; }
+  body[data-theme] .brand-wordmark {
+    max-width: min(54vw, 230px);
+    overflow-wrap: anywhere;
+  }
+  body[data-theme] .vsh-header-search-slot {
+    flex: 1 1 130px;
+    max-width: 230px;
+  }
+  body[data-theme] .hero.container {
+    width: calc(100% - 24px) !important;
+    margin-top: 16px;
+    padding: clamp(24px, 6vw, 34px) clamp(15px, 4.5vw, 22px);
+  }
+  body[data-theme] .hero-title {
+    font-size: clamp(29px, 7.8vw, 39px);
+    line-height: 1.08;
+  }
+  body[data-theme] .hero > p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  body[data-theme] .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 9px;
+  }
+  body[data-theme] .stat { min-width: 0; padding: 11px 12px; }
+  body[data-theme] .appearance-bar {
+    width: calc(100% - 18px);
+    margin-top: 9px;
+    padding: 10px !important;
+    gap: 9px;
+    border-radius: 18px !important;
+  }
+  body[data-theme] .appearance-bar .seg { max-width: 100%; }
+  body[data-theme] .appearance-bar .seg button {
+    min-height: 40px;
+    padding-inline: clamp(8px, 2.5vw, 12px);
+  }
+  body[data-theme] .section {
+    padding: 24px 0 34px;
+  }
+  body[data-theme] .section-head {
+    align-items: stretch;
+    gap: 11px;
+  }
+  body[data-theme] .catalog-search-row,
+  body[data-theme] .catalog-search-label,
+  body[data-theme] .catalog-search-control {
+    width: 100%;
+    max-width: 100%;
+  }
+  body[data-theme] .grid,
+  body[data-theme] .cat-grid,
+  body[data-theme] .dashboard-grid,
+  body[data-theme] .topic-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px;
+  }
+  body[data-theme] .bento-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-theme] .bento-card,
+  body[data-theme] .bento-card.wide { grid-column: 1 / -1; }
+  body[data-theme] .card,
+  body[data-theme] .dashboard-card,
+  body[data-theme] .bento-card { border-radius: 17px; }
+  body[data-theme] .card { padding: 16px; }
+  body[data-theme] .card-meta { flex-wrap: wrap; }
+  body[data-theme] .filters { gap: 7px; }
+  body[data-theme] .filter {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+  body[data-theme] .footer-inner { align-items: flex-start; }
+}
+@media (max-width: 420px) {
+  body[data-theme] .container { width: calc(100% - 24px) !important; }
+  body[data-theme] > .nav-wrap .nav { padding-inline: 8px; }
+  body[data-theme] .brand-icon.vinit-glass-logo {
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px;
+  }
+  body[data-theme] .brand-wordmark { font-size: 9px; letter-spacing: .025em; }
+  body[data-theme] .brand-wordmark small { font-size: 7px; letter-spacing: .1em; }
+  body[data-theme] .hero.container { width: calc(100% - 20px) !important; }
+  body[data-theme] .hero-title { font-size: clamp(27px, 8vw, 33px); }
+  body[data-theme] .stat strong { font-size: 20px; }
+  body[data-theme] .appearance-bar .seg button { font-size: 11px; }
+}
+@media (max-width: 350px) {
+  body[data-theme] .brand-wordmark { max-width: 118px; font-size: 8px; }
+  body[data-theme] .vsh-header-search-slot { flex-basis: 108px; }
+  body[data-theme] .catalog-search-control { gap: 6px; padding-inline: 8px; }
+  body[data-theme] .catalog-search-control kbd { display: none; }
+  body[data-theme] .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Shared simulation pages: protect canvas, controls, panels and two-column labs. */
+body:not([data-theme]) {
+  min-width: 320px;
+  overflow-x: clip;
+}
+body:not([data-theme]) :where(.layout, .main-layout, .lab-layout, .maincol, .side, .wrap, .page, .shell, .mole-shell, .panel, .stage, .card) {
+  min-width: 0;
+}
+body:not([data-theme]) :where(img, video, svg, canvas) {
+  max-width: 100%;
+}
+body:not([data-theme]) :where(button, input, select, textarea) {
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  body:not([data-theme]) .layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch;
+  }
+  body:not([data-theme]) .maincol,
+  body:not([data-theme]) .side {
+    min-width: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  body:not([data-theme]) :where(.wrap, .page, .shell, .mole-shell) {
+    width: calc(100% - 24px) !important;
+    max-width: 100% !important;
+  }
+  body:not([data-theme]) .actions {
+    flex-wrap: wrap;
+  }
+  body:not([data-theme]) .actions > * {
+    min-width: min(120px, 100%);
+    flex: 1 1 120px;
+  }
+  body:not([data-theme]) :where(.panel, .card, .stage, .simulation-stage) {
+    border-radius: 15px;
+  }
+  body:not([data-theme]) :where(input, select, button) {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* Desktop hint chip and keyboard guide. */
+.vsh-desktop-hints {
+  position: fixed;
+  z-index: 1201;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid rgba(170, 205, 255, .22);
+  border-radius: 14px;
+  color: #dceaff;
+  background: rgba(9, 15, 30, .78);
+  box-shadow: 0 10px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  font: 700 11px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.vsh-desktop-hints:hover { border-color: rgba(98,231,255,.48); background: rgba(14,24,43,.92); }
+.vsh-desktop-hints kbd,
+.vsh-shortcuts-dialog kbd {
+  display: inline-grid;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 3px 6px;
+  place-items: center;
+  border: 1px solid rgba(190,216,255,.2);
+  border-radius: 7px;
+  color: #c9f4ff;
+  background: rgba(255,255,255,.07);
+  font: 800 10px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.vsh-shortcuts-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-width: 460px;
+  padding: 22px;
+  border: 1px solid rgba(160,205,255,.24);
+  border-radius: 22px;
+  color: #edf5ff;
+  background: linear-gradient(145deg, rgba(20,31,55,.98), rgba(9,14,29,.98));
+  box-shadow: 0 28px 90px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.vsh-shortcuts-dialog::backdrop { background: rgba(2,6,16,.62); backdrop-filter: blur(5px); }
+.vsh-shortcuts-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+.vsh-shortcuts-head h2 { margin:0; font-size:18px; }
+.vsh-shortcuts-close {
+  min-width:36px; min-height:36px; border:1px solid rgba(190,216,255,.18);
+  border-radius:10px; color:#eaf4ff; background:rgba(255,255,255,.06); cursor:pointer;
+}
+.vsh-shortcuts-list { display:grid; gap:9px; margin:0; }
+.vsh-shortcuts-row {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:10px 11px; border:1px solid rgba(190,216,255,.1);
+  border-radius:12px; background:rgba(255,255,255,.035);
+}
+.vsh-shortcuts-row dt { color:#aabbd4; font-size:12px; }
+.vsh-shortcuts-row dd { display:flex; align-items:center; gap:5px; margin:0; }
+.vsh-shortcuts-note { margin:14px 0 0; color:#899db9; font-size:11px; line-height:1.5; }
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .vsh-desktop-hints,
+  .vsh-shortcuts-dialog { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsh-desktop-hints, .vsh-shortcuts-dialog { scroll-behavior: auto; }
+}
