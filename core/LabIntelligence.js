@@ -161,6 +161,10 @@
       node.addEventListener("input", schedule, { passive: true });
       node.addEventListener("change", schedule, { passive: true });
     });
+    if (labId === "relative") {
+      const presetButton = document.getElementById("rm-apply-preset");
+      if (presetButton) presetButton.addEventListener("click", schedule);
+    }
     update();
   }
 
