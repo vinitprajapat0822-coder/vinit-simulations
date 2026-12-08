@@ -387,7 +387,7 @@
           metrics: [["Resultant magnitude", fmt(R, 2, "N")],
             ["Resultant direction", fmt(phi, 2, "°")],
             ["Equilibrant magnitude", fmt(R, 2, "N")],
-            ["Equilibrant direction", fmt(phi + 180 > 180 ? phi - 180 : phi + 180, 2, "°")]]
+            ["Equilibrant direction", fmt(((phi + 180) % 360 + 360) % 360, 2, "°")]]
         };
       }
     }
