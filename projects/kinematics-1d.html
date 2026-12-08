@@ -3,9 +3,9 @@
 <head>
 <!-- STATIC_LAB_SEO_START -->
 <title>1D Motion Graphs | Vinit Simulation Hub</title>
-<meta name="description" content="Position, velocity and acceleration graphs with interactive controls and real-time animation.">
+<meta name="description" content="Explore 1D motion with a live particle track, synchronized position-time, velocity-time and acceleration-time graphs, playback, and JEE-focused slope and area insights.">
 <meta property="og:title" content="1D Motion Graphs | Vinit Simulation Hub">
-<meta property="og:description" content="Position, velocity and acceleration graphs with interactive controls and real-time animation.">
+<meta property="og:description" content="Explore 1D motion with a live particle track, synchronized position-time, velocity-time and acceleration-time graphs, playback, and JEE-focused slope and area insights.">
 <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
 <meta property="og:image:alt" content="📈 1D Motion Graphs | Vinit Simulation Hub">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,532 +15,193 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b16">
-
-
-<style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#10172a;--panel2:#151f36;--text:#f2f6ff;--muted:#9cabc8;--cyan:#63e6ff;--violet:#a78bfa;--green:#7cf0bd;--red:#ff8e9c;--line:#273451;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#192650 0,transparent 34%),radial-gradient(ellipse at 100% 20%,#281942 0,transparent 27%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}a{color:inherit;text-decoration:none}.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 14px}
-header{position:sticky;top:0;z-index:10;background:#080b16eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.3px}.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;color:var(--cyan);background:linear-gradient(135deg,#17334b,#2b2050);border:1px solid #3d5878;font-size:22px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.nav a:last-child{color:var(--cyan);font-size:13px}
-.hero{padding:35px 0 24px}.eyebrow{display:inline-flex;border:1px solid #63e6ff45;background:#63e6ff0d;border-radius:99px;padding:5px 11px;color:var(--cyan);font-size:11px;font-weight:750;letter-spacing:1.4px}.hero h1{font-size:clamp(30px,5vw,52px);letter-spacing:-1.6px;line-height:1.08;margin:14px 0 10px}.grad{background:linear-gradient(100deg,var(--cyan),#b4b8ff 65%,var(--violet));color:transparent;background-clip:text}.hero p{max-width:780px;color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:30px}.panel{background:linear-gradient(145deg,#111a2eF2,#0d1324F7);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h2,.panel-head h3{font-size:16px;margin:0}.panel-body{padding:17px}
-.field{margin-bottom:14px}.field label{display:flex;justify-content:space-between;gap:8px;color:#dce6fb;font-size:13px;margin-bottom:6px}.hint{color:var(--muted);font-size:11px}.inputrow{display:grid;grid-template-columns:minmax(0,1fr) 83px;gap:9px;align-items:center}.inputrow input[type=range]{width:100%;accent-color:var(--cyan)}input[type=number]{width:100%;min-height:39px;padding:7px 9px;color:var(--text);background:#080e1d;border:1px solid #31415f;border-radius:10px;font-variant-numeric:tabular-nums}
-.btn{border:1px solid #34425e;border-radius:10px;background:#141e33;color:var(--text);padding:10px 11px;cursor:pointer;font-size:13px;font-weight:750;min-height:42px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#07111b}.btn:hover{border-color:var(--cyan)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions .btn{flex:1}
-.note{padding:10px 12px;border-radius:10px;background:#63e6ff0a;border:1px solid #63e6ff25;color:var(--muted);font-size:12px;margin-top:13px}.note strong{color:var(--cyan)}
-.maincol{display:grid;gap:16px;min-width:0}.canvasbox{padding:12px}.canvas-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 4px 10px}.canvas-top strong{font-size:14px}.canvas-top span{font-size:11px;color:var(--muted)}canvas{display:block;width:100%;height:420px;border-radius:13px;background:#080e1c;border:1px solid #24314b}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.result{background:#0c1426;border:1px solid #2a3a58;border-radius:12px;padding:12px}.result span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.result strong{font-size:17px;font-variant-numeric:tabular-nums}
-.formulas{font-size:13px;color:var(--muted);line-height:1.7}.formulas code{color:var(--cyan);font-size:12px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-@media(max-width:520px){canvas{height:340px}.hero h1{font-size:28px}}
-
-/* Liquid Flow UI — presentation-only layer */
-:root{--purple:var(--violet,#a78bfa);--surface:var(--panel,#101629);--surface-2:#151f36;--liquid-cyan-rgb:98,231,255;--liquid-purple-rgb:167,139,250}
-body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 12% 0%,rgba(var(--liquid-cyan-rgb),.065),transparent 35%),radial-gradient(ellipse at 92% 22%,rgba(var(--liquid-purple-rgb),.065),transparent 30%),var(--bg);color:var(--text)}
-body>header,body>main,body>.wrap{position:relative;z-index:1}
-#fluid-bg{position:fixed;inset:0;z-index:-1;display:block;width:100vw;height:100vh;border:0;border-radius:0;background:transparent;opacity:.15;pointer-events:none}
-.panel,.liquid-glass-panel{min-width:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(16,22,41,.78),rgba(10,16,31,.72));box-shadow:0 16px 38px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px) saturate(145%);-webkit-backdrop-filter:blur(14px) saturate(145%)}
-.control-panel{overflow:hidden}.panel-head,.panel-head h2,.panel-head h3,.ph{color:var(--text)}
-.control-group-title{margin:3px 0 9px;color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-.control-group-title:not(:first-child){padding-top:10px;border-top:1px solid var(--line)}
-.field label,label.row{color:var(--muted)}.field label .hint,label.row b{color:var(--text)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;min-height:48px;margin:0;padding:0;background:transparent;accent-color:var(--cyan);cursor:pointer;touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{width:100%;height:8px;border:1px solid rgba(var(--liquid-cyan-rgb),.2);border-radius:99px;background:linear-gradient(90deg,rgba(var(--liquid-cyan-rgb),.32),rgba(var(--liquid-purple-rgb),.14));box-shadow:inset 0 0 5px rgba(var(--liquid-cyan-rgb),.24)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border:2px solid var(--bg);border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(var(--liquid-cyan-rgb),.7),0 0 19px rgba(var(--liquid-cyan-rgb),.35);transition:transform .2s ease}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16)}
-input[type=range]::-moz-range-track{height:8px;border:1px solid rgba(var(--liquid-cyan-rgb),.2);border-radius:99px;background:linear-gradient(90deg,rgba(var(--liquid-cyan-rgb),.32),rgba(var(--liquid-purple-rgb),.14));box-shadow:inset 0 0 5px rgba(var(--liquid-cyan-rgb),.24)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border:2px solid var(--bg);border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(var(--liquid-cyan-rgb),.7),0 0 19px rgba(var(--liquid-cyan-rgb),.35)}
-input[type=range]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-input[type=number],select{min-height:48px;border-color:var(--line);border-radius:11px;background:var(--surface);color:var(--text)}
-.btn,.liquid-btn,button{-webkit-tap-highlight-color:transparent}
-.btn,.liquid-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2,var(--surface));color:var(--text);font-weight:800;cursor:pointer;transition:transform .35s cubic-bezier(.68,-.55,.265,1.55),border-color .22s ease,box-shadow .22s ease,background .22s ease}
-.btn.primary,.liquid-btn{border-color:transparent;background:linear-gradient(135deg,var(--cyan),var(--purple));color:var(--bg);box-shadow:0 8px 22px rgba(var(--liquid-cyan-rgb),.12),inset 0 1px 0 rgba(255,255,255,.22)}
-.btn:hover,.liquid-btn:hover{border-color:var(--cyan);box-shadow:0 10px 26px rgba(var(--liquid-cyan-rgb),.12)}.btn:active,.liquid-btn:active{transform:scale(.92)}
-.actions{gap:9px}.actions .btn{flex:1}
-.liquid-canvas-stage{position:relative;isolation:isolate;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(160deg,var(--surface),var(--bg))}
-.liquid-canvas-stage>canvas:not(#fluid-bg){position:relative;z-index:0;display:block;width:100%;max-width:100%;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,var(--surface-2,var(--surface)),var(--bg))}
-.liquid-start-screen{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(5,10,22,.62),rgba(5,10,22,.46));backdrop-filter:blur(11px) saturate(135%);-webkit-backdrop-filter:blur(11px) saturate(135%);opacity:1;visibility:visible;transform:scale(1);transition:opacity .45s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
-.liquid-start-screen.is-dismissed{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.975);transition:opacity .45s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .5s}
-.liquid-start-card{width:min(440px,100%);padding:clamp(20px,4vw,34px);border:1px solid transparent;border-radius:20px;background:linear-gradient(145deg,rgba(16,25,45,.96),rgba(8,14,28,.96)) padding-box,linear-gradient(135deg,rgba(var(--liquid-cyan-rgb),.48),rgba(var(--liquid-purple-rgb),.36),var(--line)) border-box;box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}
-.liquid-start-kicker{color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.16em}.liquid-start-card h2{margin:9px 0 8px;color:var(--text);font-size:clamp(22px,4vw,31px);letter-spacing:-.045em}
-.liquid-start-card p{max-width:38ch;margin:0 auto 18px;color:var(--muted);font-size:13px;line-height:1.65}.liquid-start-card .liquid-btn{width:100%;min-height:54px;font-size:14px}.liquid-start-card small{display:block;margin-top:12px;color:var(--muted);font-size:10px}
-.note,.tip{border-color:var(--line)}
-body[data-theme="holographic"]{--bg:#080b16;--surface:#101629;--surface-2:#151f36;--text:#f2f5ff;--muted:#9ba8c5;--cyan:#62e7ff;--purple:#a78bfa;--violet:var(--purple);--green:#7cf0bd;--line:rgba(163,184,230,.18);--liquid-cyan-rgb:98,231,255;--liquid-purple-rgb:167,139,250;--panel:rgba(16,22,41,.72)}
-body[data-theme="constellation"]{--bg:#080d1b;--surface:#111b32;--surface-2:#172440;--text:#edf6ff;--muted:#9db3cf;--cyan:#83d9ff;--purple:#c0a7ff;--violet:var(--purple);--green:#80edc1;--line:rgba(151,190,241,.23);--liquid-cyan-rgb:131,217,255;--liquid-purple-rgb:192,167,255;--panel:rgba(15,27,51,.8)}
-body[data-theme="control-room"]{--bg:#0a111b;--surface:#141f2d;--surface-2:#1a2939;--text:#edf4fb;--muted:#a4b3c5;--cyan:#78cce9;--purple:#9baed0;--violet:var(--purple);--green:#83d8b0;--line:rgba(155,185,218,.34);--liquid-cyan-rgb:120,204,233;--liquid-purple-rgb:155,174,208;--panel:#111c2a}
-body[data-theme="terminal"]{--bg:#050b08;--surface:#0b1710;--surface-2:#102117;--text:#d9ffe4;--muted:#8eae98;--cyan:#73f59d;--purple:#55cf86;--violet:var(--purple);--green:#8bffb0;--line:rgba(115,245,157,.3);--liquid-cyan-rgb:115,245,157;--liquid-purple-rgb:85,207,134;--panel:#0b1710;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
-body[data-theme="terminal"] .panel,body[data-theme="terminal"] .liquid-start-card,body[data-theme="terminal"] .liquid-start-screen,body[data-theme="terminal"] .liquid-canvas-stage{border-radius:7px;background:var(--surface);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-body[data-theme="terminal"] .liquid-start-card,body[data-theme="terminal"] .liquid-start-screen{border:1px solid var(--line)}
-body[data-theme="terminal"] .btn.primary,body[data-theme="terminal"] .liquid-btn{border:1px solid var(--cyan);border-radius:5px;background:var(--surface-2);color:var(--cyan);box-shadow:none}
-body[data-theme="control-room"] .panel,body[data-theme="control-room"] .liquid-canvas-stage{border-radius:13px}body[data-theme="control-room"] .liquid-start-card{border-radius:13px}
-@media(max-width:600px){.liquid-start-card{padding:20px 16px}.liquid-start-screen{padding:10px}.actions .btn{min-height:48px}}
-@media(prefers-reduced-motion:reduce){.liquid-start-screen,.liquid-start-card .liquid-btn,.btn,.liquid-btn{transition:none!important}.liquid-start-screen.is-dismissed{transform:none}input[type=range]::-webkit-slider-thumb{transition:none}}
-
-
-/* Phase 3 Batch 1 — vector toggle and live educational insight. */
-.vector-toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 2px;padding:11px 12px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:13px;background:linear-gradient(135deg,rgba(98,231,255,.075),rgba(167,139,250,.055));cursor:pointer;user-select:none}
-.vector-toggle-copy{display:flex;flex-direction:column;gap:2px;color:var(--text,#f2f5ff);font-size:12px;font-weight:800}
-.vector-toggle-copy small{color:var(--muted,#9ba8c5);font-size:10px;font-weight:500}
-.vector-toggle input{position:absolute;width:1px;height:1px;opacity:0}
-.vector-switch{position:relative;flex:0 0 42px;width:42px;height:24px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:#27334a;box-shadow:inset 0 2px 5px rgba(0,0,0,.28);transition:background .2s ease,border-color .2s ease}
-.vector-switch:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#c4cde0;box-shadow:0 1px 5px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s ease}
-.vector-toggle input:checked+.vector-switch{border-color:rgba(98,231,255,.62);background:rgba(98,231,255,.28);box-shadow:0 0 16px rgba(98,231,255,.12),inset 0 1px 4px rgba(0,0,0,.2)}
-.vector-toggle input:checked+.vector-switch:after{transform:translateX(18px);background:var(--cyan,#62e7ff);box-shadow:0 0 12px rgba(98,231,255,.65)}
-.vector-toggle input:focus-visible+.vector-switch{outline:2px solid var(--cyan,#62e7ff);outline-offset:4px}
-.motion-insight{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid rgba(98,231,255,.2);border-radius:14px;background:linear-gradient(135deg,rgba(98,231,255,.075),rgba(167,139,250,.055));min-height:76px}
-.motion-insight .insight-indicator{flex:0 0 9px;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--cyan,#62e7ff);box-shadow:0 0 13px currentColor}
-.motion-insight[data-phase="opposite"],.motion-insight[data-phase="sliding"],.motion-insight[data-phase="after"],.motion-insight[data-phase="decreasing"]{border-color:rgba(167,139,250,.3)}
-.motion-insight[data-phase="opposite"] .insight-indicator,.motion-insight[data-phase="sliding"] .insight-indicator,.motion-insight[data-phase="after"] .insight-indicator,.motion-insight[data-phase="decreasing"] .insight-indicator{background:var(--purple,#a78bfa)}
-.motion-insight-title{display:block;margin:0 0 3px;color:var(--text,#f2f5ff);font-size:13px;font-weight:850}
-.motion-insight-text{margin:0;color:var(--muted,#9ba8c5);font-size:12px;line-height:1.6}
-
-</style>
 <link rel="stylesheet" href="../lab-polish.css?v=2">
-<style id="core-engine-responsive">
-.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 14px}
-canvas:not(#fluid-bg){height:clamp(360px,62vh,720px);min-height:320px}
-.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
-@media(max-width:600px){
-  .wrap{padding:0 12px}
-  canvas:not(#fluid-bg){height:min(390px,48vh);min-height:240px}
-}
-</style>
+<link rel="stylesheet" href="kinematics-1d.css?v=1">
 </head>
 <body>
-<canvas id="fluid-bg" aria-hidden="true"></canvas>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="../index.html">
-      <span class="logo">∑</span>
-      <span>VINIT SIMULATION HUB<small>1D MOTION GRAPHS</small></span>
+<header class="lab-header">
+  <div class="page-shell nav-row">
+    <a class="brand" href="../index.html" aria-label="Vinit Simulation Hub home">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span>VINIT SIMULATION HUB<small>PHYSICS · KINEMATICS</small></span>
     </a>
-    <a href="../index.html">← Back to Hub</a>
+    <a class="back-link" href="../index.html">← Back to Hub</a>
   </div>
 </header>
 
-<main class="wrap">
+<main class="page-shell">
   <section class="hero">
-    <div class="eyebrow">KINEMATICS · 1D MOTION</div>
-    <h1>1D Motion <span class="grad">Graphs Lab</span></h1>
-    <p>Interactive position-time, velocity-time and acceleration-time graphs. Adjust initial position, velocity and acceleration. Watch the particle move and graphs update in real time.</p>
+    <div class="eyebrow">KINEMATICS · ONE-DIMENSIONAL MOTION</div>
+    <h1>1D Motion <span>Graphs Lab</span></h1>
+    <p>Connect the particle's motion to its x–t, v–t and a–t graphs. Change the initial conditions, scrub through time, and read slopes, signed areas and direction changes from the same instant.</p>
   </section>
 
-  <div class="layout">
-    <aside class="panel liquid-glass-panel control-panel">
-      <div class="panel-head"><h2>Controls</h2></div>
+  <div class="lab-layout">
+    <aside class="panel control-panel" aria-labelledby="controls-title">
+      <div class="panel-heading"><div><span class="section-kicker">MODEL INPUT</span><h2 id="controls-title">Motion controls</h2></div><span class="live-dot">LIVE</span></div>
       <div class="panel-body">
-        <div class="control-group-title">Motion Parameters</div>
+        <div class="control-group-title">Choose a motion</div>
+        <label class="field-label" for="presetSelect">Preset scenario</label>
+        <select id="presetSelect" class="full-control">
+          <option value="braking" selected>Braking, then reversing</option>
+          <option value="rest">Object at rest</option>
+          <option value="uniform">Uniform velocity</option>
+          <option value="speeding">Speeding up</option>
+          <option value="negative">Motion in negative direction</option>
+          <option value="custom">Custom values</option>
+        </select>
+
+        <div class="control-group-title spaced">Initial conditions</div>
         <div class="field">
-          <label>Initial Position (x₀) <span class="hint" id="x0Val">0 m</span></label>
-          <div class="inputrow">
-            <input type="range" id="x0" min="-20" max="20" step="0.5" value="0">
-            <input type="number" id="x0Num" min="-20" max="20" step="0.5" value="0">
+          <label for="x0">Initial position <span id="x0Value">0.0 m</span></label>
+          <div class="input-pair">
+            <input id="x0" type="range" min="-50" max="50" step="0.5" value="0">
+            <input id="x0Number" type="number" min="-50" max="50" step="0.5" value="0" aria-label="Initial position in metres">
+          </div>
+        </div>
+        <div class="field">
+          <label for="u">Initial velocity <span id="uValue">12.0 m/s</span></label>
+          <div class="input-pair">
+            <input id="u" type="range" min="-30" max="30" step="0.5" value="12">
+            <input id="uNumber" type="number" min="-30" max="30" step="0.5" value="12" aria-label="Initial velocity in metres per second">
+          </div>
+        </div>
+        <div class="field">
+          <label for="a">Acceleration <span id="aValue">−3.00 m/s²</span></label>
+          <div class="input-pair">
+            <input id="a" type="range" min="-10" max="10" step="0.25" value="-3">
+            <input id="aNumber" type="number" min="-10" max="10" step="0.25" value="-3" aria-label="Acceleration in metres per second squared">
+          </div>
+        </div>
+        <div class="field">
+          <label for="tmax">Time window <span id="tmaxValue">8.0 s</span></label>
+          <div class="input-pair">
+            <input id="tmax" type="range" min="2" max="20" step="0.5" value="8">
+            <input id="tmaxNumber" type="number" min="2" max="20" step="0.5" value="8" aria-label="Total time in seconds">
           </div>
         </div>
 
+        <div class="control-group-title spaced">Playback and graph view</div>
+        <div class="playback-buttons">
+          <button class="button primary" id="playBtn" type="button">▶ Play</button>
+          <button class="button" id="resetBtn" type="button">↺ Reset time</button>
+        </div>
+        <div class="step-buttons">
+          <button class="button subtle" id="stepBack" type="button" aria-label="Step backward by 0.1 second">− 0.1 s</button>
+          <button class="button subtle" id="stepForward" type="button" aria-label="Step forward by 0.1 second">+ 0.1 s</button>
+        </div>
+        <div class="field timeline-field">
+          <label for="timeScrubber">Simulation time <strong id="timelineValue">0.00 s</strong></label>
+          <input id="timeScrubber" type="range" min="0" max="8" step="0.01" value="0">
+        </div>
         <div class="field">
-          <label>Initial Velocity (u) <span class="hint" id="uVal">8 m/s</span></label>
-          <div class="inputrow">
-            <input type="range" id="u" min="-15" max="15" step="0.5" value="8">
-            <input type="number" id="uNum" min="-15" max="15" step="0.5" value="8">
-          </div>
+          <label for="playback-rate">Playback speed</label>
+          <select id="playback-rate" class="full-control">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1× · Real time</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
         </div>
-
-        <div class="field">
-          <label>Acceleration (a) <span class="hint" id="aVal">-2 m/s²</span></label>
-          <div class="inputrow">
-            <input type="range" id="a" min="-8" max="8" step="0.25" value="-2">
-            <input type="number" id="aNum" min="-8" max="8" step="0.25" value="-2">
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Time Window <span class="hint" id="tVal">8 s</span></label>
-          <div class="inputrow">
-            <input type="range" id="tmax" min="3" max="15" step="0.5" value="8">
-            <input type="number" id="tmaxNum" min="3" max="15" step="0.5" value="8">
-          </div>
-        </div>
-
-        <div class="control-group-title">Playback</div>
-        <div class="actions">
-          <button class="btn primary" id="playBtn">Play</button>
-          <button class="btn" id="resetBtn">Reset</button>
-        </div><label class="vector-toggle"><span class="vector-toggle-copy"><span>Show Vectors</span><small>Velocity and acceleration at the current instant</small></span><input id="showVectors" type="checkbox" checked aria-label="Show vectors"><span class="vector-switch" aria-hidden="true"></span></label>
-
-        <div class="note">
-          <strong>Constant acceleration model.</strong> Graphs show exact SUVAT relations.
-        </div>
+        <label class="check-row" for="showTangents">
+          <input id="showTangents" type="checkbox" checked>
+          <span><strong>Show slope tangents and signed areas</strong><small>Visualize v on x–t, a on v–t, and areas under the time graphs.</small></span>
+        </label>
+        <p class="control-note">Constant-acceleration model. Every graph, cursor and result is calculated from the same analytical equations.</p>
       </div>
     </aside>
 
-    <div class="maincol">
-      <div class="panel">
-        <div class="canvasbox">
-          <div class="canvas-top">
-            <strong>Position · Velocity · Acceleration</strong>
-            <span id="timeLabel">t = 0.00 s</span>
-          </div>
-          <div class="liquid-canvas-stage">
-<canvas id="canvas" width="800" height="420"></canvas>
-<div class="liquid-start-screen" id="liquidStartScreen" role="region" aria-labelledby="liquidStartTitle">
- <div class="liquid-start-card">
-  <span class="liquid-start-kicker">KINEMATICS LAB · 01</span>
-  <h2 id="liquidStartTitle">1D Motion Graphs</h2>
-  <p>Explore position, velocity and acceleration as you change the motion parameters.</p>
-  <button class="liquid-btn" id="liquidStartButton" type="button">Start Simulation <span aria-hidden="true">→</span></button>
-  <small>Explore the controls after entering the simulation.</small>
- </div>
-</div>
-</div>
+    <section class="workspace" aria-label="Motion visualization and analysis">
+      <section class="panel track-panel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">LIVE POSITION VIEW</span><h2>Particle on a 1D track</h2></div>
+          <span class="time-pill" id="trackTime">t = 0.00 s</span>
         </div>
-      </div>
-
-      <div class="panel phase3-insight-panel"><div class="ph">Step-by-step physics insight</div><div class="pb"><div class="motion-insight" id="motionInsight" data-phase="same" role="status" aria-live="polite"><span class="insight-indicator" aria-hidden="true"></span><div><strong class="motion-insight-title" id="motionInsightTitle">Changing velocity</strong><p class="motion-insight-text" id="motionInsightText">The arrows show instantaneous velocity and acceleration.</p></div></div></div></div>
-<div class="panel">
-        <div class="panel-head"><h3>Results at current time</h3></div>
         <div class="panel-body">
-          <div class="results">
-            <div class="result"><span>Position (x)</span><strong id="rX">—</strong></div>
-            <div class="result"><span>Velocity (v)</span><strong id="rV">—</strong></div>
-            <div class="result"><span>Acceleration (a)</span><strong id="rA">—</strong></div>
-            <div class="result"><span>Displacement</span><strong id="rS">—</strong></div>
+          <canvas id="motionTrack" width="900" height="210" role="img" aria-label="One-dimensional track showing the initial position and the particle's current position">Your browser does not support the canvas element.</canvas>
+          <div class="track-legend">
+            <span><i class="legend-dot current"></i> Current particle</span>
+            <span><i class="legend-dot initial"></i> Initial position x₀</span>
+            <span id="directionLabel">Positive direction →</span>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="panel">
-        <div class="panel-head"><h3>Key Formulas (SUVAT)</h3></div>
-        <div class="panel-body formulas">
-          <div>v = u + at</div>
-          <div>x = x₀ + ut + ½at²</div>
-          <div>v² = u² + 2a(x − x₀)</div>
-          <div>Displacement s = ut + ½at²</div>
+      <section class="graph-section" aria-labelledby="graphs-title">
+        <div class="section-heading"><div><span class="section-kicker">SYNCHRONIZED GRAPHS</span><h2 id="graphs-title">Read the motion from its graphs</h2></div><span class="sync-pill">ONE TIME CURSOR</span></div>
+        <article class="panel graph-card">
+          <div class="graph-heading"><div><span class="graph-index">01</span><div><h3>Position–time</h3><p>Slope at an instant = velocity</p></div></div><strong class="graph-unit">x (m)</strong></div>
+          <canvas id="graphPosition" width="900" height="230" role="img" aria-label="Position versus time graph">Position-time graph.</canvas>
+        </article>
+        <article class="panel graph-card">
+          <div class="graph-heading"><div><span class="graph-index">02</span><div><h3>Velocity–time</h3><p>Slope = acceleration · signed area = displacement</p></div></div><strong class="graph-unit">v (m/s)</strong></div>
+          <canvas id="graphVelocity" width="900" height="230" role="img" aria-label="Velocity versus time graph">Velocity-time graph.</canvas>
+        </article>
+        <article class="panel graph-card">
+          <div class="graph-heading"><div><span class="graph-index">03</span><div><h3>Acceleration–time</h3><p>Signed area = change in velocity</p></div></div><strong class="graph-unit">a (m/s²)</strong></div>
+          <canvas id="graphAcceleration" width="900" height="230" role="img" aria-label="Acceleration versus time graph">Acceleration-time graph.</canvas>
+        </article>
+      </section>
+
+      <section class="panel metrics-panel">
+        <div class="panel-heading"><div><span class="section-kicker">INSTANTANEOUS TELEMETRY</span><h2>At the selected time</h2></div><span class="time-pill" id="stateBadge">Initial state</span></div>
+        <div class="metrics-grid">
+          <div class="metric"><span>Position x</span><strong id="rX">0.00 m</strong></div>
+          <div class="metric"><span>Velocity v</span><strong id="rV">12.00 m/s</strong></div>
+          <div class="metric"><span>Acceleration a</span><strong id="rA">−3.00 m/s²</strong></div>
+          <div class="metric"><span>Displacement Δx</span><strong id="rS">0.00 m</strong></div>
+          <div class="metric"><span>Distance travelled</span><strong id="rDistance">0.00 m</strong></div>
+          <div class="metric"><span>Average velocity</span><strong id="rAverage">—</strong></div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section class="panel insight-panel">
+        <div class="panel-heading"><div><span class="section-kicker">LIVE PHYSICS INTERPRETATION</span><h2>What is happening now?</h2></div></div>
+        <div class="panel-body">
+          <div class="motion-insight" id="motionInsight" data-phase="slowing-down" role="status" aria-live="polite">
+            <span class="insight-indicator" aria-hidden="true"></span>
+            <div><strong id="motionInsightTitle">Slowing down</strong><p id="motionInsightText">Velocity and acceleration point in opposite directions, so speed decreases.</p></div>
+          </div>
+          <div class="relations-grid">
+            <div><span>x–t slope</span><strong id="slopeVelocity">v = 12.00 m/s</strong></div>
+            <div><span>v–t slope</span><strong id="slopeAcceleration">a = −3.00 m/s²</strong></div>
+            <div><span>v–t signed area</span><strong id="areaDisplacement">Δx = 0.00 m</strong></div>
+            <div><span>a–t signed area</span><strong id="areaVelocity">Δv = 0.00 m/s</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel solver-panel">
+        <div class="panel-heading"><div><span class="section-kicker">JEE EQUATION SOLVER</span><h2>When does the particle reach a position?</h2></div></div>
+        <div class="panel-body">
+          <p class="solver-copy">Solve x = x₀ + ut + ½at² for the selected target position. The solver returns only times inside the current time window.</p>
+          <div class="solver-controls">
+            <label for="solver-target-position">Target position (m)</label>
+            <input id="solver-target-position" type="number" step="0.5" value="16">
+            <button class="button primary" id="solve-position-btn" type="button">Find time(s)</button>
+          </div>
+          <div id="solver-results" class="solver-results" role="status" aria-live="polite">Choose a target position and solve.</div>
+        </div>
+      </section>
+
+      <section class="panel theory-panel">
+        <div class="panel-heading"><div><span class="section-kicker">JEE MAIN CONCEPT LINKS</span><h2>Equations behind the curves</h2></div></div>
+        <div class="theory-grid">
+          <div class="equation-card"><span>Position</span><strong>x = x₀ + ut + ½at²</strong><p>The x–t graph is a parabola when acceleration is non-zero.</p></div>
+          <div class="equation-card"><span>Velocity</span><strong>v = u + at</strong><p>The v–t graph is a straight line; its slope is a.</p></div>
+          <div class="equation-card"><span>Displacement</span><strong>Δx = ut + ½at²</strong><p>The signed area under the v–t graph gives displacement.</p></div>
+          <div class="equation-card"><span>Velocity relation</span><strong>v² = u² + 2aΔx</strong><p>Use this when time is not directly involved.</p></div>
+        </div>
+      </section>
+    </section>
   </div>
 </main>
 
-<script>
-(function () {
-  "use strict";
-
-  const $ = function (id) { return document.getElementById(id); };
-  const canvas = $("canvas");
-  const playButton = $("playBtn");
-  const resetButton = $("resetBtn");
-  const startScreen = $("liquidStartScreen");
-  const startButton = $("liquidStartButton");
-  const showVectorsInput=document.getElementById("showVectors");
-  const motionInsight=document.getElementById("motionInsight");
-  const motionInsightTitle=document.getElementById("motionInsightTitle");
-  const motionInsightText=document.getElementById("motionInsightText");
-
-  const x0 = $("x0"), x0Num = $("x0Num");
-  const u = $("u"), uNum = $("uNum");
-  const a = $("a"), aNum = $("aNum");
-  const tmax = $("tmax"), tmaxNum = $("tmaxNum");
-
-  let t = 0;
-  let hasStarted = false;
-  let engine = null;
-
-  const canvasManager = new CanvasManager(canvas, {
-    maxDpr: 2,
-    onResize: function () {
-      if (engine) engine.renderNow();
-    }
-  });
-  const ctx = canvasManager.context;
-
-  function getParams() {
-    return {
-      x0: parseFloat(x0.value),
-      u: parseFloat(u.value),
-      a: parseFloat(a.value),
-      tmax: parseFloat(tmax.value)
-    };
-  }
-
-  function pos(p, time) {
-    return p.x0 + p.u * time + 0.5 * p.a * time * time;
-  }
-
-  function vel(p, time) {
-    return p.u + p.a * time;
-  }
-
-  function updateLabels() {
-    $("x0Val").textContent = Number(x0.value).toFixed(1) + " m";
-    $("uVal").textContent = Number(u.value).toFixed(1) + " m/s";
-    $("aVal").textContent = Number(a.value).toFixed(2) + " m/s²";
-    $("tVal").textContent = Number(tmax.value).toFixed(1) + " s";
-  }
-
-  function updateResults(p, time) {
-    const position = pos(p, time);
-    const velocity = vel(p, time);
-    $("rX").textContent = position.toFixed(2) + " m";
-    $("rV").textContent = velocity.toFixed(2) + " m/s";
-    $("rA").textContent = p.a.toFixed(2) + " m/s²";
-    $("rS").textContent = (position - p.x0).toFixed(2) + " m";
-  }
-
-  
-  function drawVectorArrow(context,x,y,dx,dy,color,label,requestedLength,width,height){
-    const magnitude=Math.hypot(dx,dy);if(!Number.isFinite(magnitude)||magnitude<0.000001)return;
-    if(x<8||x>width-8||y<8||y>height-8)return;
-    const ux=dx/magnitude,uy=dy/magnitude,margin=22;let length=Math.min(110,Math.max(0,requestedLength));
-    if(ux>0)length=Math.min(length,(width-margin-x)/ux);else if(ux<0)length=Math.min(length,(margin-x)/ux);
-    if(uy>0)length=Math.min(length,(height-margin-y)/uy);else if(uy<0)length=Math.min(length,(margin-y)/uy);
-    if(!Number.isFinite(length)||length<13)return;
-    const ex=x+ux*length,ey=y+uy*length,angle=Math.atan2(ey-y,ex-x),head=Math.min(10,Math.max(7,length*.22));
-    context.save();context.strokeStyle=color;context.fillStyle=color;context.lineWidth=3;context.lineCap="round";context.lineJoin="round";context.shadowColor=color;context.shadowBlur=9;
-    context.beginPath();context.moveTo(x,y);context.lineTo(ex,ey);context.stroke();context.beginPath();context.moveTo(ex,ey);
-    context.lineTo(ex-head*Math.cos(angle-Math.PI/6),ey-head*Math.sin(angle-Math.PI/6));context.lineTo(ex-head*Math.cos(angle+Math.PI/6),ey-head*Math.sin(angle+Math.PI/6));context.closePath();context.fill();
-    context.shadowBlur=0;context.font="700 10px system-ui";const lx=Math.min(width-60,Math.max(8,ex+(ux>=0?7:-52))),ly=Math.min(height-8,Math.max(14,ey-7));context.fillText(label,lx,ly);context.restore();
-  }
-  function updateMotionInsight(phase,title,message){
-    if(motionInsight.dataset.phase===phase&&motionInsightText.textContent===message)return;
-    motionInsight.dataset.phase=phase;motionInsightTitle.textContent=title;motionInsightText.textContent=message;
-  }
-function draw() {
-    const p = getParams();
-    const width = canvasManager.width;
-    const height = canvasManager.height;
-
-    updateResults(p, t);
-
-    ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#07101f";
-    ctx.fillRect(0, 0, width, height);
-
-    // Three stacked graph areas.
-    const padL = 48, padR = 16, padT = 18, padB = 22;
-    const graphH = (height - padT - padB - 20) / 3;
-    const graphW = width - padL - padR;
-
-    const graphs = [
-      { title: "Position x (m)", color: "#63e6ff", yFn: function (tt) { return pos(p, tt); } },
-      { title: "Velocity v (m/s)", color: "#7cf0bd", yFn: function (tt) { return vel(p, tt); } },
-      { title: "Acceleration a (m/s²)", color: "#a78bfa", yFn: function () { return p.a; } }
-    ];
-
-    let maxAbs = 1;
-    for (let i = 0; i <= 60; i += 1) {
-      const sampleTime = (i / 60) * p.tmax;
-      maxAbs = Math.max(
-        maxAbs,
-        Math.abs(pos(p, sampleTime)),
-        Math.abs(vel(p, sampleTime)),
-        Math.abs(p.a)
-      );
-    }
-    maxAbs *= 1.15;
-
-    graphs.forEach(function (graph, index) {
-      const y0 = padT + index * (graphH + 10);
-      const midY = y0 + graphH / 2;
-
-      ctx.fillStyle = "#0a1220";
-      ctx.fillRect(padL, y0, graphW, graphH);
-
-      ctx.strokeStyle = "#1b2b40";
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i += 1) {
-        const yy = y0 + (i / 4) * graphH;
-        ctx.beginPath();
-        ctx.moveTo(padL, yy);
-        ctx.lineTo(padL + graphW, yy);
-        ctx.stroke();
-      }
-
-      ctx.strokeStyle = "#334155";
-      ctx.beginPath();
-      ctx.moveTo(padL, midY);
-      ctx.lineTo(padL + graphW, midY);
-      ctx.stroke();
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "10px system-ui";
-      ctx.textAlign = "right";
-      ctx.fillText(maxAbs.toFixed(0), padL - 6, y0 + 10);
-      ctx.fillText((-maxAbs).toFixed(0), padL - 6, y0 + graphH - 2);
-      ctx.textAlign = "left";
-      ctx.fillStyle = graph.color;
-      ctx.font = "bold 11px system-ui";
-      ctx.fillText(graph.title, padL + 6, y0 + 14);
-
-      ctx.strokeStyle = graph.color;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      const steps = 120;
-      for (let i = 0; i <= steps; i += 1) {
-        const sampleTime = (i / steps) * p.tmax;
-        const value = graph.yFn(sampleTime);
-        const xx = padL + (sampleTime / p.tmax) * graphW;
-        const yy = midY - (value / maxAbs) * (graphH / 2);
-        if (i === 0) ctx.moveTo(xx, yy);
-        else ctx.lineTo(xx, yy);
-      }
-      ctx.stroke();
-
-      const currentX = padL + (t / p.tmax) * graphW;
-      const currentY = midY - (graph.yFn(t) / maxAbs) * (graphH / 2);
-      ctx.fillStyle = graph.color;
-      ctx.beginPath();
-      ctx.arc(currentX, currentY, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(currentX, y0);
-      ctx.lineTo(currentX, y0 + graphH);
-      ctx.stroke();
-    });
-    const currentVelocity=vel(p,t);
-    if(Math.abs(p.a)<0.0001)updateMotionInsight("constant","Constant velocity",Math.abs(currentVelocity)<0.0001?"Velocity and acceleration are both zero; the object remains at rest.":"Acceleration is zero, so velocity remains constant at "+currentVelocity.toFixed(2)+" m/s.");
-    else if(Math.abs(currentVelocity)<0.05)updateMotionInsight("turning","Direction changing","Velocity is momentarily zero; acceleration determines the direction of the next motion.");
-    else if(currentVelocity*p.a>0)updateMotionInsight("same","Speed increasing","Velocity and acceleration point in the same direction, so the object speeds up.");
-    else updateMotionInsight("opposite","Speed decreasing","Velocity and acceleration point in opposite directions, so the object slows down.");
-    if(showVectorsInput.checked){const css=getComputedStyle(document.body),cyan=css.getPropertyValue("--cyan").trim()||"#62e7ff",purple=css.getPropertyValue("--purple").trim()||"#a78bfa";
-      const vx=padL+(t/p.tmax)*graphW,vy=padT+graphH/2-(pos(p,t)/maxAbs)*(graphH/2);
-      drawVectorArrow(ctx,vx,vy,Math.sign(currentVelocity),0,cyan,"v",Math.max(20,Math.min(62,Math.abs(currentVelocity)*3.5)),width,height);
-      drawVectorArrow(ctx,vx,vy+17,Math.sign(p.a),0,purple,"a",Math.max(20,Math.min(62,Math.abs(p.a)*4)),width,height);}
-    ctx.fillStyle = "#94a3b8";ctx.font = "11px system-ui";ctx.textAlign = "center";
-    ctx.fillText("Time (s)", padL + graphW / 2, height - 6);
-    $("timeLabel").textContent = "t = " + t.toFixed(2) + " s";
-  }
-
-  engine = new SimulationEngine({
-    maxDelta: 0.05,
-    update: function (deltaTime) {
-      const p = getParams();
-      t = Math.min(t + deltaTime, p.tmax);
-      return t < p.tmax;
-    },
-    render: draw,
-    onReset: function () {
-      t = 0;
-      $("timeLabel").textContent = "t = 0.00 s";
-    },
-    onStateChange: function (state) {
-      playButton.textContent = state.running ? "Pause" : "Play";
-    },
-    onError: function (error) {
-      playButton.textContent = "Play";
-      $("timeLabel").textContent = "Simulation error";
-      if (window.console && console.error) console.error("Kinematics lab error:", error);
-    }
-  });
-
-  function resetAnimation() {
-    engine.reset();
-  }
-
-  function syncPair(range, number, label, suffix, decimals) {
-    range.addEventListener("input", function () {
-      number.value = range.value;
-      label.textContent = Number(range.value).toFixed(decimals) + suffix;
-      resetAnimation();
-    });
-
-    number.addEventListener("input", function () {
-      let value = parseFloat(number.value);
-      if (!Number.isFinite(value)) return;
-      value = Math.max(Number(range.min), Math.min(Number(range.max), value));
-      range.value = value;
-      number.value = value;
-      label.textContent = value.toFixed(decimals) + suffix;
-      resetAnimation();
-    });
-  }
-
-  syncPair(x0, x0Num, $("x0Val"), " m", 1);
-  syncPair(u, uNum, $("uVal"), " m/s", 1);
-  syncPair(a, aNum, $("aVal"), " m/s²", 2);
-  syncPair(tmax, tmaxNum, $("tVal"), " s", 1);
-  updateLabels();
-  engine.reset();
-
-  startButton.addEventListener("click", function () {
-    if (hasStarted) return;
-    hasStarted = true;
-    playButton.disabled = false;
-    startScreen.classList.add("is-dismissed");
-    startScreen.setAttribute("aria-hidden", "true");
-    startButton.setAttribute("tabindex", "-1");
-    engine.start();
-  });
-
-  playButton.disabled = true;
-  playButton.addEventListener("click", function () {
-    if (!hasStarted) return;
-    if (engine.isRunning) {
-      engine.pause();
-    } else {
-      if (t >= getParams().tmax) engine.reset();
-      engine.resume();
-    }
-  });
-
-  resetButton.addEventListener("click", function () {
-    x0.value = x0Num.value = 0;
-    u.value = uNum.value = 8;
-    a.value = aNum.value = -2;
-    tmax.value = tmaxNum.value = 8;
-    updateLabels();
-    engine.reset();
-  });
-
-  showVectorsInput.addEventListener("change",function(){engine.renderNow();});
-
-  window.addEventListener("pagehide", function (event) {
-    if (event.persisted) return;
-    engine.destroy();
-    canvasManager.destroy();
-  });
-})();
-</script>
-<script src="../lab-theme.js?v=3"></script>
+<script src="../core/Kinematics1DModel.js?v=1"></script>
 <script src="../core/CanvasManager.js"></script>
 <script src="../core/SimulationEngine.js"></script>
-
-<script id="liquid-flow-runtime">
-(function(){
-"use strict";
-var canvas=document.getElementById("fluid-bg");if(!canvas)return;
-var ctx=canvas.getContext("2d");if(!ctx){canvas.hidden=true;return;}
-var key="vsh-interface-theme-v2",themes=["holographic","constellation","control-room","terminal"];
-var motion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
-var lowCore=(Number(navigator.hardwareConcurrency)||4)<4,lowMemory=Number(navigator.deviceMemory)>0&&Number(navigator.deviceMemory)<=2;
-var staticMode=lowCore||lowMemory||!!(motion&&motion.matches),w=0,h=0,dpr=1,t=0,last=0,raf=0,running=false;
-var mobile=window.matchMedia&&window.matchMedia("(max-width: 600px)").matches,count=mobile?2:3;
-function syncTheme(){try{var v=localStorage.getItem(key);if(themes.indexOf(v)>=0)document.body.setAttribute("data-theme",v)}catch(e){}}
-function palette(){var s=getComputedStyle(document.body);return[s.getPropertyValue("--cyan").trim()||"#62e7ff",s.getPropertyValue("--purple").trim()||s.getPropertyValue("--violet").trim()||"#a78bfa"]}
-function paint(){
- ctx.clearRect(0,0,w,h);var colors=palette(),n=staticMode?2:count;
- for(var i=0;i<n;i++){
-  var x=w/2+Math.sin(t+i)*w*(mobile?0.24:0.32),y=h/2+Math.cos(t*1.5+i)*h*(mobile?0.22:0.30);
-  var base=mobile?108:154,r=staticMode?base:base+Math.sin(t*2+i)*(mobile?22:42),g=ctx.createRadialGradient(x,y,0,x,y,r);
-  g.addColorStop(0,i%2===0?colors[0]:colors[1]);g.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
- }
-}
-function resize(){mobile=window.matchMedia&&window.matchMedia("(max-width: 600px)").matches;count=mobile?2:3;dpr=Math.min(devicePixelRatio||1,mobile?1:1.25);w=Math.max(1,innerWidth);h=Math.max(1,innerHeight);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);paint()}
-function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0}
-function frame(now){if(!running||document.hidden){stop();return}if(now-last>=33){var dt=last?Math.min((now-last)/1000,.06):.033;last=now;t+=dt*2.8;paint()}raf=requestAnimationFrame(frame)}
-function start(){if(staticMode){paint();return}if(running||document.hidden)return;running=true;last=0;raf=requestAnimationFrame(frame)}
-syncTheme();resize();if(staticMode)paint();else start();
-addEventListener("resize",resize,{passive:true});
-document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start()});
-addEventListener("storage",function(e){if(!e.key||e.key===key){syncTheme();paint()}});
-document.addEventListener("vsh-theme-change",function(e){if(e.detail&&themes.indexOf(e.detail.theme)>=0){document.body.setAttribute("data-theme",e.detail.theme);paint()}});
-if(motion&&motion.addEventListener)motion.addEventListener("change",function(e){staticMode=lowCore||lowMemory||e.matches;stop();if(staticMode)paint();else start()});
-var overlay=document.getElementById("liquidStartScreen"),button=document.getElementById("liquidStartButton");
-if(overlay&&button)button.addEventListener("click",function(){overlay.classList.add("is-dismissed");overlay.setAttribute("aria-hidden","true");button.setAttribute("tabindex","-1")});
-})();
-</script>
+<script src="kinematics-1d.js?v=1"></script>
+<script src="../lab-theme.js?v=3"></script>
 </body>
 </html>
