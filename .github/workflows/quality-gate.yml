@@ -48,6 +48,9 @@ jobs:
       - name: Run projectile physics unit tests
         run: node tests/projectile-physics.test.js
 
+      - name: Run advanced Projectile Model tests
+        run: node tests/projectile-model.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
