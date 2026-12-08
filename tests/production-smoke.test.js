@@ -714,6 +714,127 @@ async function auditAllProductionLinks(browser) {
   }
 }
 
+async function checkMinimumSpeedTarget(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport,
+    isMobile: mobile,
+    hasTouch: mobile,
+    deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + "/projects/min-speed-target.html", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(response && response.status() >= 200 && response.status() < 400,
+      label + " returned an unsuccessful HTTP response");
+    await page.waitForFunction(() =>
+      !!window.VSHMinSpeedTarget && window.VSHMinSpeedTarget.ready === true &&
+      !!window.TargetMotionModel,
+      null, { timeout: 10000 }
+    );
+
+    const initial = await page.evaluate(() => ({
+      state: window.VSHMinSpeedTarget.getState(),
+      width: document.documentElement.scrollWidth,
+      viewport: window.innerWidth,
+      canvasWidth: document.getElementById("target-canvas").clientWidth,
+      canvasHeight: document.getElementById("target-canvas").clientHeight,
+      responsive: !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]'),
+      localCss: !!document.querySelector('link[href*="min-speed-target.css?v=1"]')
+    }));
+    assert.equal(initial.responsive, true, label + " is missing the shared responsive stylesheet");
+    assert.equal(initial.localCss, true, label + " is missing the target lab stylesheet");
+    assert.ok(initial.canvasWidth > 0 && initial.canvasHeight > 0,
+      label + " target canvas has no measurable size");
+    assert.ok(initial.width <= initial.viewport + 2,
+      label + " has horizontal overflow: " + initial.width + "px > " + initial.viewport + "px");
+    assert.equal(initial.state.reachable, true, label + " default target should be reachable");
+    assert.equal(initial.state.solutionCount, 2,
+      label + " default target should expose low and high angle solutions");
+
+    await page.locator("#use-minimum-btn").click();
+    await page.waitForFunction(() => {
+      const s = window.VSHMinSpeedTarget.getState();
+      return Math.abs(s.speed - s.minimumSpeed) < 1e-8 && s.solutionCount === 1;
+    }, null, { timeout: 5000 });
+    assert.equal(await page.locator("#status-title").innerText(),
+      "At the theoretical minimum speed",
+      label + " did not report the repeated-root minimum-speed state");
+
+    await page.locator('[data-chart-mode="height-time"]').click();
+    assert.equal((await page.evaluate(() => window.VSHMinSpeedTarget.getState().chartMode)), "height-time",
+      label + " height-time graph did not activate");
+    await page.locator('[data-chart-mode="velocity-time"]').click();
+    assert.equal((await page.evaluate(() => window.VSHMinSpeedTarget.getState().chartMode)), "velocity-time",
+      label + " velocity-time graph did not activate");
+    await page.locator('[data-chart-mode="trajectory"]').click();
+
+    await page.locator("#launch-speed-number").fill("40");
+    await page.locator("#launch-speed-number").press("Tab");
+    await page.waitForFunction(() => window.VSHMinSpeedTarget.getState().solutionCount === 2,
+      null, { timeout: 5000 });
+    await page.locator("#angle-choice").selectOption("high");
+    const highAngle = await page.evaluate(() => window.VSHMinSpeedTarget.getState());
+    assert.ok(highAngle.selectedAngleDeg > highAngle.anglesDeg[0],
+      label + " high-angle selector did not choose the steeper trajectory");
+
+    await page.locator("#play-btn").click();
+    await page.waitForFunction(() => window.VSHMinSpeedTarget.getState().elapsedTime > 0.02,
+      null, { timeout: 5000 });
+    await page.locator("#play-btn").click();
+    const beforeStep = await page.evaluate(() => window.VSHMinSpeedTarget.getState().elapsedTime);
+    await page.locator("#step-forward-btn").click();
+    const afterStep = await page.evaluate(() => window.VSHMinSpeedTarget.getState().elapsedTime);
+    assert.ok(afterStep > beforeStep,
+      label + " step-forward control did not advance simulation time");
+
+    await page.locator("#target-y-number").fill("-30");
+    await page.locator("#target-y-number").press("Tab");
+    await page.locator("#launch-speed-number").fill("15");
+    await page.locator("#launch-speed-number").press("Tab");
+    await page.waitForFunction(() => {
+      const s = window.VSHMinSpeedTarget.getState();
+      return s.y === -30 && s.solutionCount === 1 && s.reachable;
+    }, null, { timeout: 5000 });
+    const belowTarget = await page.evaluate(() => window.VSHMinSpeedTarget.getState());
+    assert.ok(belowTarget.anglesDeg[0] >= 0,
+      label + " counted a negative mathematical root as a physical launch angle");
+
+    await page.locator("#launch-speed-number").fill("5");
+    await page.locator("#launch-speed-number").press("Tab");
+    await page.waitForFunction(() => {
+      const s = window.VSHMinSpeedTarget.getState();
+      return !s.reachable && s.solutionCount === 0;
+    }, null, { timeout: 5000 });
+    assert.equal(await page.locator("#play-btn").isDisabled(), true,
+      label + " allowed playback while the target is unreachable");
+
+    await page.locator("#gravity-preset").selectOption("moon");
+    const moon = await page.evaluate(() => window.VSHMinSpeedTarget.getState());
+    assert.ok(Math.abs(moon.gravity - 1.62) < 1e-8,
+      label + " Moon gravity preset did not update the physics model");
+
+    const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(finalWidth <= viewport.width + 2,
+      label + " gained horizontal overflow after interaction: " + finalWidth + "px");
+    await assertRuntimeClean();
+
+    summaries.push({
+      test: label,
+      result: "PASS",
+      defaultSolutions: initial.state.solutionCount,
+      exactMinimumSpeed: true,
+      lowAndHighAngleSelection: true,
+      heightAndVelocityGraphs: true,
+      belowLaunchTarget: "single physical solution verified",
+      unreachableState: true,
+      gravityPreset: "Moon",
+      viewport: viewport.width,
+      documentWidth: finalWidth
+    });
+    console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
 async function checkProjectile(browser) {
   await withPage(browser, 'projectile-runtime-mobile', {
     viewport: { width: 390, height: 844 },
@@ -1151,6 +1272,8 @@ async function checkRutherford(browser) {
     await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);
     await checkBootPersistence(browser);
     await auditAllProductionLinks(browser);
+    await checkMinimumSpeedTarget(browser, "minimum-speed-target-desktop", { width: 1365, height: 900 }, false);
+    await checkMinimumSpeedTarget(browser, "minimum-speed-target-mobile", { width: 390, height: 844 }, true);
     await checkProjectile(browser);
     await checkChemistry(browser);
     await checkOrganicChemistry(browser);
