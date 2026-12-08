@@ -81,7 +81,11 @@ function attachRuntimeMonitors(page, scope) {
   page.on('requestfailed', request => {
     try {
       if (new URL(request.url()).origin === BASE_ORIGIN) {
-        failedSameOrigin.push(request.url() + ' — ' + (request.failure()?.errorText || 'request failed'));
+        const failureText = request.failure()?.errorText || 'request failed';
+        // A full-page navigation may intentionally abort an in-flight asset request
+        // from the document being replaced. That is not a failed server response.
+        if (failureText === 'net::ERR_ABORTED') return;
+        failedSameOrigin.push(request.url() + ' — ' + failureText);
       }
     } catch {}
   });
