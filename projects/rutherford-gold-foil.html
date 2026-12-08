@@ -3,9 +3,9 @@
 <head>
 <!-- STATIC_LAB_SEO_START -->
 <title>Rutherford Gold Foil Experiment | Vinit Simulation Hub</title>
-<meta name="description" content="Explore Rutherford alpha-particle scattering in an interactive 3D experiment. Adjust gold foil thickness, count scattering events and compare observations with theory.">
+<meta name="description" content="Explore Rutherford alpha-particle scattering in a detailed interactive laboratory visualizer, inspect scattering angles, compare atomic models and test your understanding.">
 <meta property="og:title" content="Rutherford Gold Foil Experiment | Vinit Simulation Hub">
-<meta property="og:description" content="Explore Rutherford alpha-particle scattering in an interactive 3D experiment. Adjust gold foil thickness, count scattering events and compare observations with theory.">
+<meta property="og:description" content="Explore Rutherford alpha-particle scattering in a detailed interactive laboratory visualizer, inspect scattering angles, compare atomic models and test your understanding.">
 <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
 <meta property="og:image:alt" content="⚛️ Rutherford Gold Foil Experiment | Vinit Simulation Hub">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,6 +122,102 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
 @media(max-width:700px){.shell{width:calc(100% - 18px);padding-top:9px}.topbar{margin-bottom:15px}.heading{display:block}.lab-badge{display:inline-block;margin-top:10px}.stage{height:52vh;min-height:320px;max-height:510px}.side{grid-template-columns:1fr}.analysis{grid-template-columns:1fr}.explain-grid{grid-template-columns:1fr}.chart-wrap canvas{height:215px}}
 @media(max-width:380px){.brand strong{font-size:9px}.back{font-size:9px;padding:0 9px}.scene-note{max-width:125px;font-size:8px}.bin{gap:6px;padding:8px}.bin-pct{min-width:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Reference-led Rutherford laboratory interface */
+:root{--bg:#080c14;--surface:#111a25;--surface2:#172332;--text:#edf2f6;--muted:#a1aebb;--cyan:#71d8dc;--purple:#a99be8;--green:#83d7b1;--line:rgba(180,198,214,.17);--mono:"DM Mono",ui-monospace,monospace;--sans:Inter,system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 48% -18%,rgba(91,154,169,.12),transparent 48%),#080c14}
+.shell{width:min(1540px,calc(100% - 38px));padding:16px 0 46px}
+.topbar{margin-bottom:22px}
+.heading{margin-bottom:20px}
+h1{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.04em}
+.sub{font-size:13px;max-width:900px;color:#b1bdc9}
+.lab-badge{border-radius:5px;background:rgba(131,215,177,.055);font-size:9px}
+.layout{grid-template-columns:minmax(0,1fr) 350px;gap:16px}
+.card{border-radius:12px;background:rgba(15,23,33,.95);box-shadow:0 12px 34px rgba(0,0,0,.22)}
+.card-head{padding:13px 16px}
+.card-head h2{font-size:11px;letter-spacing:.085em}
+.card-head small{font-size:9px}
+.stage{height:clamp(500px,66vh,740px);min-height:420px;background:radial-gradient(ellipse at 48% 44%,#172532 0,#0b141f 64%,#070d15 100%)}
+.stage-caption{font-size:10px;line-height:1.6;padding:11px 15px}
+.scene-top{top:14px;left:15px;right:15px}
+.pill{border-radius:5px;font-size:8px;letter-spacing:.04em}
+.scene-note{max-width:210px;border-radius:5px;font-size:9px}
+.scene-legend{left:15px;bottom:13px}
+.legend-item{border-radius:5px;background:rgba(5,12,19,.82);font-size:8px}
+.lab-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(6,12,18,.75)}
+.toolbar-primary,.toolbar-secondary{display:flex;align-items:center;gap:7px}
+.lab-toolbar .btn{min-height:34px;padding:7px 12px;border-radius:6px;font-size:9px}
+.lab-toolbar .btn.primary{background:linear-gradient(110deg,#72d5d6,#b2a0e8);color:#10171f}
+.side{gap:13px}
+.panel-body{padding:15px}
+.control{margin-bottom:17px}
+.control-label{font-size:10px;letter-spacing:.015em}
+input[type=range]{height:31px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,rgba(113,216,220,.58),rgba(163,184,230,.16))}
+input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-6px;background:#9edce0}
+.model-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.model-choice{min-height:34px;border:1px solid var(--line);border-radius:6px;background:#111b27;color:#b9c6d1;font-size:9px;font-weight:750;cursor:pointer}
+.model-choice.is-active{border-color:rgba(113,216,220,.5);background:rgba(113,216,220,.11);color:#baf4f2}
+.view-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:2px 0 15px;padding:12px;border:1px solid rgba(180,198,214,.13);border-radius:8px;background:rgba(4,10,16,.28)}
+.view-controls .control-label{grid-column:1/-1;margin:0}
+.view-controls label{display:flex;align-items:center;gap:7px;color:#b9c6d1;font-size:9px;cursor:pointer}
+.view-controls input{accent-color:#75d9d9;width:13px;height:13px;margin:0}
+.actions{margin-top:7px}
+.btn{border-radius:7px;font-size:9px;min-height:37px}
+.btn.primary{background:linear-gradient(110deg,#72d5d6,#b2a0e8);color:#111821}
+.metric{border-radius:7px;background:rgba(4,10,16,.42)}
+.metric strong{font-size:16px}
+.bin{border-radius:7px;background:rgba(4,10,16,.34)}
+.total-row{border-radius:7px}
+.analysis-tabs{display:flex;align-items:center;gap:5px;margin:16px 0 10px;padding:5px;border:1px solid var(--line);border-radius:8px;background:#0d151f;overflow-x:auto}
+.analysis-tab{flex:1;min-width:120px;min-height:38px;padding:8px 12px;border:1px solid transparent;border-radius:5px;background:transparent;color:#9eacb9;font-size:9px;font-weight:800;white-space:nowrap;cursor:pointer}
+.analysis-tab.is-active{border-color:rgba(113,216,220,.28);background:rgba(113,216,220,.09);color:#c7f3f1}
+.analysis-panel{display:block}
+.analysis-panel[hidden]{display:none!important}
+.analysis-panel>.card{margin:0}
+.chart-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.chart-action{min-height:30px;padding:6px 10px;border:1px solid rgba(180,198,214,.16);border-radius:5px;background:#111c28;color:#aebbc7;font-size:8px;font-weight:750;cursor:pointer}
+.chart-action.is-active{border-color:rgba(113,216,220,.4);background:rgba(113,216,220,.09);color:#c5f0ef}
+.chart-spacer{flex:1}
+.chart-wrap{padding:11px 15px 14px}
+.chart-wrap canvas{height:285px}
+.chart-legend{gap:16px}
+.analysis-note{margin:0 15px 15px;color:#91a0ad;font-size:9px;line-height:1.6}
+.model-comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.model-detail{padding:17px;border:1px solid rgba(180,198,214,.14);border-radius:8px;background:#0d151f}
+.model-detail-featured{border-color:rgba(113,216,220,.34);background:linear-gradient(145deg,rgba(113,216,220,.06),rgba(15,23,33,.75))}
+.model-detail-top{display:flex;justify-content:space-between;gap:8px;color:#8da0af;font:8px var(--mono);letter-spacing:.06em}
+.model-state{color:#a6d4d1;text-align:right}
+.model-detail h3{margin:15px 0 8px;font-size:14px}
+.model-detail p{margin:0;color:#aab7c2;font-size:10px;line-height:1.7}
+.model-result{margin:14px 0;padding:11px;border-left:2px solid #76d0ce;background:rgba(113,216,220,.055);color:#c0d9d8;font-size:9px;line-height:1.6}
+.model-run{width:100%}
+.findings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:15px}
+.finding{padding:16px;border:1px solid rgba(180,198,214,.13);border-radius:8px;background:#0d151f}
+.finding-number{color:#76d0ce;font:10px var(--mono)}
+.finding h3{margin:10px 0 8px;font-size:12px;line-height:1.4}
+.finding p{margin:0;color:#aab7c2;font-size:10px;line-height:1.7}
+.science-callout{display:grid;grid-template-columns:120px 1fr;gap:12px;margin:0 15px 12px;padding:13px;border:1px solid rgba(113,216,220,.16);border-radius:7px;background:rgba(113,216,220,.05);color:#b8cbd2;font-size:10px;line-height:1.65}
+.science-callout strong{color:#8de1dd}
+.quiz-body{padding:16px}
+.quiz-progress{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#9caeba;font:9px var(--mono)}
+.quiz-progress-track{width:48%;height:4px;border-radius:9px;background:#263544;overflow:hidden}
+.quiz-progress-track i{display:block;width:20%;height:100%;background:#76d0ce;transition:width .2s ease}
+.quiz-question{margin:18px 0 14px;font-size:13px;line-height:1.55}
+.quiz-options{display:grid;grid-template-columns:1fr;gap:7px}
+.quiz-option{min-height:42px;text-align:left;padding:10px 12px;border-radius:6px;background:#101b27;color:#bfcad4;font-size:10px}
+.quiz-option.is-correct{border-color:rgba(131,215,177,.55);background:rgba(131,215,177,.09);color:#c8f0dc}
+.quiz-option.is-wrong{border-color:rgba(244,175,117,.55);background:rgba(244,175,117,.07);color:#f2cfad}
+.quiz-feedback{min-height:30px;margin-top:12px;font-size:10px}
+.quiz-footer{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.scene-labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.scene-label{position:absolute;padding:5px 7px;border:1px solid rgba(180,198,214,.2);border-radius:4px;background:rgba(4,10,16,.72);color:#c2d1d8;font:8px var(--mono);letter-spacing:.06em}
+.label-emitter{left:8%;top:43%}.label-collimator{left:24%;top:56%}.label-target{left:49%;top:37%}.label-screen{right:10%;top:24%}.label-scope{right:20%;bottom:23%}
+.scene-labels[hidden]{display:none}
+@media(max-width:1040px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .controls-card{grid-row:auto}.stage{height:58vh}.analysis{grid-template-columns:1fr}.model-comparison-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.shell{width:calc(100% - 18px);padding-top:9px}.layout{gap:10px}.lab-toolbar{align-items:flex-start;flex-direction:column}.toolbar-primary,.toolbar-secondary{width:100%}.toolbar-primary .btn,.toolbar-secondary .btn{flex:1}.stage{height:53vh;min-height:340px;max-height:530px}.scene-note{max-width:145px}.scene-label{font-size:7px;padding:4px 5px}.view-controls{grid-template-columns:1fr 1fr}.analysis-tabs{margin-top:11px}.analysis-tab{min-width:108px}.model-comparison-grid,.findings-grid{grid-template-columns:1fr}.science-callout{grid-template-columns:1fr;gap:5px}.chart-wrap canvas{height:255px}}
+@media(max-width:380px){.shell{width:calc(100% - 12px)}.scene-note{max-width:120px;font-size:7px}.lab-toolbar .btn{font-size:8px;padding:7px 8px}.view-controls{gap:8px}.view-controls label{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -137,8 +233,8 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
   <section class="heading">
     <div>
       <span class="eyebrow">VSH / MODERN PHYSICS / NUCLEAR MODEL</span>
-      <h1>Rutherford Gold Foil Experiment</h1>
-      <p class="sub">Fire alpha particles at a thin gold foil, observe the scattering pattern on a zinc sulfide screen, and compare your measured detections with the Rutherford prediction.</p>
+      <h1>Rutherford’s Gold Foil Experiment</h1>
+      <p class="sub">Explore the evidence behind the nuclear model. Follow the simulated alpha-particle paths, inspect the angular distribution and compare Thomson’s diffuse-charge model with Rutherford’s concentrated nucleus.</p>
     </div>
     <span class="lab-badge">INTERACTIVE EXPERIMENT · 3D / 2D</span>
   </section>
@@ -146,8 +242,19 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
   <section class="layout" aria-label="Rutherford experiment">
     <section class="card">
       <div class="card-head">
-        <h2>GEIGER–MARSDEN EXPERIMENTAL APPARATUS</h2>
+        <div><h2>RUTHERFORD SCATTERING LABORATORY</h2><small>CONCEPTUAL APPARATUS VIEW · NOT TO SCALE</small></div>
         <small id="render-status">INITIALIZING</small>
+      </div>
+      <div class="lab-toolbar" aria-label="Experiment toolbar">
+        <div class="toolbar-primary">
+          <button class="btn primary" id="start-btn" type="button">▶ Start</button>
+          <button class="btn" id="reset-btn" type="button">↺ Reset</button>
+        </div>
+        <div class="toolbar-secondary">
+          <button class="btn" id="slow-btn" type="button" aria-pressed="false">◷ Slow motion</button>
+          <button class="btn" id="camera-btn" type="button">◎ Reset view</button>
+          <button class="btn" id="explain-btn" type="button">ⓘ Explain</button>
+        </div>
       </div>
       <div class="stage" id="scene-host">
         <canvas id="fallback-canvas" aria-label="2D view of the Rutherford gold foil apparatus and alpha particle trajectories"></canvas>
@@ -157,7 +264,14 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
             <span class="pill" id="time-pill">0.00 s</span>
             <span class="pill" id="foil-pill">GOLD · 400 nm</span>
           </div>
-          <div class="scene-note">Drag to rotate · scroll or pinch to zoom<br>Particles are counted at the screen</div>
+          <div class="scene-note">Drag to rotate · scroll or pinch to zoom<br>Model view · particle paths · detector flashes</div>
+        </div>
+        <div class="scene-labels" id="scene-labels" aria-hidden="true">
+          <span class="scene-label label-emitter">PARTICLE EMITTER</span>
+          <span class="scene-label label-collimator">COLLIMATOR</span>
+          <span class="scene-label label-target">GOLD FOIL</span>
+          <span class="scene-label label-screen">ZnS DETECTOR</span>
+          <span class="scene-label label-scope">VIEWING SCOPE</span>
         </div>
         <div class="scene-legend">
           <span class="legend-item"><i class="legend-dot" style="--dot:#6ba9d8"></i>Source</span>
@@ -166,7 +280,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
           <span class="legend-item"><i class="legend-dot" style="--dot:#fb7185"></i>Backscatter</span>
         </div>
       </div>
-      <div class="stage-caption">Simplified apparatus geometry. The foil is shown enlarged for visibility; the scattering calculation uses the entered physical thickness and the gold material constants.</div>
+      <div class="stage-caption">Scientific visualization only. Component dimensions are enlarged for clarity; particle paths and detector flashes represent the scattering model rather than a real-world operating procedure.</div>
     </section>
 
     <aside class="side">
@@ -174,7 +288,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
         <div class="card-head"><h2>EXPERIMENT CONTROLS</h2><small>LIVE PARAMETERS</small></div>
         <div class="panel-body">
           <div class="control">
-            <label class="control-label" for="emission-rate"><span>Alpha emission rate</span><output id="emission-value">600 particles/s</output></label>
+            <label class="control-label" for="emission-rate"><span>Animation particle rate</span><output id="emission-value">600 particles/s</output></label>
             <input id="emission-rate" type="range" min="100" max="1800" step="50" value="600">
             <div class="range-scale"><span>100 / s</span><span>1800 / s</span></div>
           </div>
@@ -184,16 +298,29 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
             <div class="range-scale"><span>50 nm</span><span>1200 nm</span></div>
           </div>
           <div class="control">
-            <label class="control-label"><span>Alpha particle energy</span><output>5.5 MeV</output></label>
-            <div class="range-scale"><span>Am-241 teaching reference</span><span>Fixed model input</span></div>
+            <label class="control-label"><span>Particle energy</span><output>5.5 MeV</output></label>
+            <div class="range-scale"><span>Reference model parameter</span><span>Fixed for this run</span></div>
+          </div>
+          <div class="control model-control">
+            <div class="control-label"><span>Atomic model</span><output id="model-value">Rutherford</output></div>
+            <div class="model-switch" role="group" aria-label="Choose atomic model">
+              <button class="model-choice is-active" id="model-rutherford" type="button" aria-pressed="true">Rutherford</button>
+              <button class="model-choice" id="model-thomson" type="button" aria-pressed="false">Thomson</button>
+            </div>
+          </div>
+          <div class="view-controls" aria-label="Scene visibility">
+            <div class="control-label"><span>View options</span><output>Display</output></div>
+            <label><input id="show-paths" type="checkbox" checked> Particle paths</label>
+            <label><input id="show-labels" type="checkbox" checked> Apparatus labels</label>
+            <label><input id="show-nucleus" type="checkbox" checked> Nucleus marker</label>
+            <label><input id="show-cloud" type="checkbox"> Electron cloud</label>
+            <label><input id="show-angle" type="checkbox"> Scattering angle</label>
+            <label><input id="cutaway-lead" type="checkbox"> Cutaway view</label>
           </div>
           <div class="actions">
-            <button class="btn primary" id="start-btn" type="button">▶ Start experiment</button>
-            <button class="btn" id="reset-btn" type="button">↺ Reset data</button>
-            <button class="btn" id="demo-btn" type="button">✦ Show rare event</button>
-            <button class="btn" id="camera-btn" type="button">◎ Reset view</button>
+            <button class="btn" id="demo-btn" type="button">✦ Show rare return</button>
           </div>
-          <div class="status" id="lab-status" role="status" aria-live="polite">Ready. Start the source to begin counting alpha-particle detections.</div>
+          <div class="status" id="lab-status" role="status" aria-live="polite">Ready. Start the conceptual model to animate particle scattering.</div>
           <p class="mini-note">Changing foil thickness resets the current run so one dataset never mixes results from different foil settings. The emission rate can be adjusted during a run.</p>
         </div>
       </section>
@@ -225,55 +352,80 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     </aside>
   </section>
 
-  <section class="analysis" aria-label="Experimental analysis">
+  <nav class="analysis-tabs" aria-label="Experiment analysis">
+    <button class="analysis-tab is-active" type="button" data-analysis-tab="scattering">Scattering graph</button>
+    <button class="analysis-tab" type="button" data-analysis-tab="models">Compare models</button>
+    <button class="analysis-tab" type="button" data-analysis-tab="findings">What it showed</button>
+    <button class="analysis-tab" type="button" data-analysis-tab="quiz">Take quiz</button>
+  </nav>
+
+  <section class="analysis-panel is-active" id="analysis-scattering" data-analysis-panel="scattering">
     <section class="card">
-      <div class="card-head"><h2>OBSERVED COUNTS vs RUTHERFORD PREDICTION</h2><small>EXPECTED VALUES ARE STATISTICAL</small></div>
+      <div class="card-head"><div><h2>ANGULAR DISTRIBUTION</h2><small>OBSERVED COUNTS AND MODEL EXPECTATION</small></div><small id="chart-model-label">RUTHERFORD MODEL</small></div>
+      <div class="chart-actions">
+        <button class="chart-action is-active" type="button" data-chart-mode="angle">Angle graph</button>
+        <button class="chart-action" type="button" data-chart-mode="polar">Polar plot</button>
+        <span class="chart-spacer"></span>
+        <button class="chart-action" id="clear-data" type="button">Clear data</button>
+        <button class="chart-action" id="repeat-experiment" type="button">Run again</button>
+      </div>
       <div class="chart-wrap">
         <div class="chart-legend">
-          <span><i class="chart-key" style="--key:#39e7c4"></i>Observed detections</span>
-          <span><i class="chart-key" style="--key:#a78bfa"></i>Rutherford expected</span>
+          <span><i class="chart-key" style="--key:#45d9c0"></i>Observed detections</span>
+          <span><i class="chart-key" style="--key:#9d8cff"></i>Model expectation</span>
         </div>
-        <canvas id="comparison-chart" aria-label="Bar chart comparing observed detections with Rutherford model expected counts"></canvas>
+        <canvas id="comparison-chart" aria-label="Scattering angle graph and polar plot of particle detections"></canvas>
       </div>
+      <div class="analysis-note">The distribution is statistical. A short run may not contain a rare large-angle event; the demonstration control illustrates one separately and does not alter the measured counts.</div>
     </section>
+  </section>
+
+  <section class="analysis-panel" id="analysis-models" data-analysis-panel="models" hidden>
     <section class="card">
-      <div class="card-head"><h2>MODEL COMPARISON</h2><small>WHY THE NUCLEUS MATTERS</small></div>
-      <div class="model-cards">
-        <article class="model-card active">
-          <h3>Rutherford nuclear model</h3>
-          <p>A small, dense, positively charged nucleus produces a strong Coulomb field. Rare close encounters can create large-angle scattering.</p>
-          <span class="model-tag">Explains large-angle events</span>
+      <div class="card-head"><div><h2>WHY THE ATOMIC MODEL HAD TO CHANGE</h2><small>COMPARE THE PREDICTIONS</small></div></div>
+      <div class="model-comparison-grid">
+        <article class="model-detail">
+          <div class="model-detail-top"><span class="model-index">MODEL A</span><span class="model-state">DIFFUSE POSITIVE CHARGE</span></div>
+          <h3>Thomson · plum-pudding picture</h3>
+          <p>Positive charge is distributed through the atom rather than concentrated at one compact centre. An incoming positive particle would experience many weak contributions, so the model predicts only very small changes in direction.</p>
+          <div class="model-result">Prediction: almost all paths remain close to the forward direction.</div>
+          <button class="btn model-run" id="model-thomson-card" type="button">Preview this prediction</button>
         </article>
-        <article class="model-card">
-          <h3>Thomson plum-pudding model</h3>
-          <p>Positive charge is spread throughout the atom. It does not predict the observed rare, very large deflections from a concentrated nucleus.</p>
-          <span class="model-tag">Fails the backscattering evidence</span>
+        <article class="model-detail model-detail-featured">
+          <div class="model-detail-top"><span class="model-index">MODEL B</span><span class="model-state">CONCENTRATED NUCLEUS</span></div>
+          <h3>Rutherford · nuclear picture</h3>
+          <p>Nearly all positive charge and most atomic mass are concentrated in a tiny central nucleus. Most particles pass far from it; a close approach can produce a large deflection through electrostatic repulsion.</p>
+          <div class="model-result">Prediction: many near-forward paths, with a small large-angle tail.</div>
+          <button class="btn model-run" id="model-rutherford-card" type="button">Preview this prediction</button>
         </article>
       </div>
     </section>
   </section>
 
-  <section class="card explain">
-    <div class="card-head"><h2>HOW THE EXPERIMENT WORKS</h2><small>GUIDED CONCEPTS</small></div>
-    <div class="explain-grid">
-      <article class="explain-item"><b>1 · Aim the alpha beam</b><p>A collimator produces a narrow beam from the radioactive source. The alpha particles carry positive charge and approach the thin gold foil.</p></article>
-      <article class="explain-item"><b>2 · Scatter at the nucleus</b><p>Electrostatic repulsion changes the direction of an alpha particle. The angle depends on its impact parameter: closer approaches produce larger deflections.</p></article>
-      <article class="explain-item"><b>3 · Count the flashes</b><p>The zinc sulfide screen represents a detector. Each arriving particle creates one flash and is assigned to exactly one angular category.</p></article>
-    </div>
-    <div class="formula">θ = 2 tan⁻¹(d / 2b) &nbsp; · &nbsp; d = 2 Z (1.43996 MeV·fm) / E<br>Rutherford: dσ/dΩ ∝ 1 / sin⁴(θ/2)</div>
+  <section class="analysis-panel" id="analysis-findings" data-analysis-panel="findings" hidden>
+    <section class="card findings-card">
+      <div class="card-head"><div><h2>WHAT THE SCATTERING PATTERN TELLS US</h2><small>THE EVIDENCE FOR A NUCLEUS</small></div><small>GUIDED EXPLANATION</small></div>
+      <div class="findings-grid">
+        <article class="finding"><span class="finding-number">01</span><h3>Most of the atom is empty space</h3><p>The overwhelming majority of simulated particles continue almost straight ahead. They pass through the atomic region without coming close to a nucleus.</p></article>
+        <article class="finding"><span class="finding-number">02</span><h3>Positive charge is concentrated</h3><p>Large deflections require a strong repulsive force acting over a small region. A diffuse positive charge cannot account for the rare, dramatic changes in direction.</p></article>
+        <article class="finding"><span class="finding-number">03</span><h3>The nucleus is extremely small</h3><p>The contrast between the atom’s overall size and the tiny region responsible for strong scattering implies a compact central nucleus.</p></article>
+      </div>
+      <div class="science-callout"><strong>Key physics</strong><span>For Coulomb scattering, the differential cross-section varies as 1 / sin⁴(θ/2). Large scattering angles are therefore much less frequent than small ones.</span></div>
+      <p class="analysis-note">The simulation exaggerates the size of the nucleus and the foil so they can be seen. It illustrates the reasoning and does not reproduce every detail of a laboratory measurement.</p>
+    </section>
   </section>
 
-  <section class="card explain">
-    <div class="card-head"><h2>QUICK CHECK</h2><small>TEST YOUR OBSERVATION</small></div>
-    <div class="quiz-body">
-      <p class="quiz-question">What observation most strongly supports the existence of a small, dense nucleus?</p>
-      <div class="quiz-options">
-        <button class="quiz-option" type="button" data-answer="a">All particles stop</button>
-        <button class="quiz-option" type="button" data-answer="b">A few return at large angles</button>
-        <button class="quiz-option" type="button" data-answer="c">Every particle bends equally</button>
+  <section class="analysis-panel" id="analysis-quiz" data-analysis-panel="quiz" hidden>
+    <section class="card quiz-card">
+      <div class="card-head"><div><h2>CHECK YOUR UNDERSTANDING</h2><small>FIVE QUESTIONS · INSTANT FEEDBACK</small></div><small id="quiz-score">0 / 5</small></div>
+      <div class="quiz-body">
+        <div class="quiz-progress"><span id="quiz-counter">QUESTION 1 OF 5</span><div class="quiz-progress-track"><i id="quiz-progress-fill"></i></div></div>
+        <p class="quiz-question" id="quiz-question">What does the fact that most particles travel almost straight ahead suggest?</p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Select one answer to receive feedback.</div>
+        <div class="quiz-footer"><button class="btn" id="quiz-restart" type="button">Restart quiz</button><button class="btn primary" id="quiz-next" type="button" disabled>Next question →</button></div>
       </div>
-      <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Choose an answer to check your understanding.</div>
-    </div>
+    </section>
   </section>
 </main>
 
@@ -299,8 +451,10 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
   const COLORS = ["#6ba9d8", "#39e7c4", "#f0a33c", "#fb7185"];
   const RGB = [[0.42,0.66,0.85],[0.22,0.90,0.77],[0.94,0.64,0.24],[1.0,0.30,0.48]];
   const state = {
-    running:false, demoOnlyRun:false, elapsed:0, emitted:0, detected:0,
-    bins:[0,0,0,0], active:[], flashes:[],
+    running:false, demoOnlyRun:false, slowMotion:false, elapsed:0, emitted:0, detected:0,
+    bins:[0,0,0,0], angleBins:Array(36).fill(0), active:[], flashes:[],
+    model:"rutherford", chartMode:"angle",
+    view:{paths:true,labels:true,nucleus:true,electronCloud:false,angle:false,cutaway:false},
     emitAccumulator:0, lastFrame:0, lastReadout:0,
     rate:600, thickness:400, physics:null,
     renderer:"2D Canvas", three:null, scene:null, camera:null,
@@ -356,6 +510,11 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     return {b,theta};
   }
 
+  function sampleThomson() {
+    const theta=(Math.random()*0.8)*Math.PI/180;
+    return {b:Infinity,theta};
+  }
+
   function sampleBackscatter(physics) {
     const upper = physics.bAt(90) * 0.98;
     const b = Math.max(1e-4,upper * Math.sqrt(Math.random()));
@@ -374,6 +533,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     state.emitted = 0;
     state.detected = 0;
     state.bins = [0,0,0,0];
+    state.angleBins.fill(0);
     state.active.length = 0;
     state.flashes.length = 0;
     state.emitAccumulator = 0;
@@ -388,7 +548,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     if (state.active.length >= CONSTANTS.maxActive) return;
     const jy = (Math.random() - 0.5) * 0.10;
     const jz = (Math.random() - 0.5) * 0.10;
-    const sampled = isDemo ? sampleBackscatter(state.physics) : sampleImpact(state.physics);
+    const sampled = isDemo ? sampleBackscatter(state.physics) : (state.model === "thomson" ? sampleThomson() : sampleImpact(state.physics));
     const angle = sampled.theta;
     const degrees = angle * 180 / Math.PI;
     const azimuth = Math.random() * Math.PI * 2;
@@ -412,6 +572,8 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     if (!particle.demo) {
       state.detected += 1;
       state.bins[particle.category] += 1;
+      const angleIndex=clamp(Math.floor(particle.theta/5),0,35);
+      state.angleBins[angleIndex] += 1;
     }
     state.flashes.push({
       x:particle.x,y:particle.y,z:particle.z,
@@ -468,13 +630,29 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     if (state.demoOnlyRun && !state.active.some(p => p.demo)) {
       state.running = false;
       state.demoOnlyRun = false;
-      $("start-btn").textContent = "▶ Start experiment";
+      $("start-btn").textContent = "▶ Start";
       setStatus("Demonstration complete. Its detection was excluded from the experimental counters.","warn");
     }
   }
 
   function expectedCounts() {
+    if(state.model==="thomson") return [state.detected,0,0,0];
     return state.physics.probabilities.map(p=>p*state.detected);
+  }
+
+  function expectedAngleCounts() {
+    if(state.model==="thomson") {
+      const values=Array(36).fill(0);
+      values[0]=state.detected;
+      return values;
+    }
+    const values=[];
+    const squareRatio=b=>Number.isFinite(b)?Math.min(1,(b/state.physics.bMax)**2):1;
+    for(let i=0;i<36;i++) {
+      const low=i*5,high=(i+1)*5;
+      values.push(Math.max(0,squareRatio(state.physics.bAt(low))-squareRatio(state.physics.bAt(high)))*state.detected);
+    }
+    return values;
   }
 
   function updateReadouts() {
@@ -499,57 +677,64 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
   }
 
   function drawChart() {
-    const canvas = $("comparison-chart");
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1,1.7);
-    canvas.width = Math.round(rect.width*dpr);
-    canvas.height = Math.round(rect.height*dpr);
+    const canvas=$("comparison-chart"),ctx=canvas.getContext("2d");
+    if(!ctx)return;
+    const rect=canvas.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.7);
+    canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const w=rect.width,h=rect.height;
     ctx.clearRect(0,0,w,h);
-    const labels=["Straight","Slight","Strong","Back"];
-    const expected=expectedCounts();
-    const observed=state.bins;
-    const max=Math.max(1,...expected,...observed);
-    const top=24,bottom=43,left=12,right=10;
-    const chartH=h-top-bottom;
+    const observed=state.angleBins,expected=expectedAngleCounts();
+    const max=Math.max(1,...observed,...expected);
     ctx.font="9px Inter,system-ui,sans-serif";
-    ctx.fillStyle="#8192ad";
-    ctx.strokeStyle="rgba(163,184,230,.13)";
-    ctx.lineWidth=1;
-    for(let i=0;i<4;i++){
-      const y=top+chartH*i/3;
-      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
-    }
-    const groupW=(w-left-right)/4;
-    const barW=Math.min(21,groupW*0.27);
-    for(let i=0;i<4;i++){
-      const cx=left+groupW*(i+0.5);
-      const oh=chartH*observed[i]/max;
-      const eh=chartH*expected[i]/max;
-      ctx.fillStyle="#39e7c4";
-      ctx.globalAlpha=.86;
-      ctx.fillRect(cx-barW-2,top+chartH-oh,barW,oh);
-      ctx.fillStyle="#a78bfa";
-      ctx.globalAlpha=.82;
-      ctx.fillRect(cx+2,top+chartH-eh,barW,eh);
-      ctx.globalAlpha=1;
-      ctx.textAlign="center";
-      ctx.fillStyle="#aab9cf";
-      ctx.fillText(labels[i],cx,h-20);
-      if(expected[i] < 0.01 && observed[i]===0){
-        ctx.fillStyle="#71829e";
-        ctx.fillText("≈0",cx+barW+5,top+chartH-5);
+    ctx.fillStyle="#9aaaba";ctx.strokeStyle="rgba(180,198,214,.13)";ctx.lineWidth=1;
+    if(state.chartMode==="polar") {
+      const cx=w*.5,cy=h*.86,radius=Math.min(w*.43,h*.78);
+      for(let ring=1;ring<=4;ring++) {
+        ctx.beginPath();ctx.arc(cx,cy,radius*ring/4,Math.PI,Math.PI*2);ctx.stroke();
       }
+      for(let angle=0;angle<=180;angle+=30) {
+        const a=Math.PI+(angle/180)*Math.PI;
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*radius,cy+Math.sin(a)*radius);ctx.stroke();
+        ctx.textAlign="center";ctx.fillStyle="#91a0ad";
+        ctx.fillText(angle+"°",cx+Math.cos(a)*(radius+15),cy+Math.sin(a)*(radius+15));
+      }
+      const drawSeries=(values,color,offset)=>{
+        ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.globalAlpha=.95;
+        values.forEach((v,i)=>{
+          const a=Math.PI+(i/35)*Math.PI;
+          const r=radius*.94*(v/max);
+          const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r+offset;
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        });
+        ctx.stroke();ctx.globalAlpha=1;
+      };
+      drawSeries(expected,"#a99be8",0);
+      drawSeries(observed,"#45d9c0",0);
+      ctx.textAlign="left";
+    } else {
+      const left=34,right=12,top=18,bottom=42,plotW=w-left-right,plotH=h-top-bottom;
+      for(let i=0;i<=4;i++) {
+        const y=top+plotH*i/4;
+        ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+      }
+      const slot=plotW/36,barW=Math.max(2,slot*.34);
+      for(let i=0;i<36;i++) {
+        const x=left+i*slot+slot*.12;
+        const oh=plotH*observed[i]/max,eh=plotH*expected[i]/max;
+        ctx.fillStyle="#45d9c0";ctx.globalAlpha=.88;ctx.fillRect(x,top+plotH-oh,barW,oh);
+        ctx.fillStyle="#a99be8";ctx.globalAlpha=.78;ctx.fillRect(x+barW+1,top+plotH-eh,barW,eh);
+      }
+      ctx.globalAlpha=1;ctx.fillStyle="#9aaaba";ctx.textAlign="center";
+      [0,30,60,90,120,150,180].forEach(a=>{
+        const x=left+(a/180)*plotW;
+        ctx.fillText(a+"°",x,h-19);
+      });
+      ctx.textAlign="left";ctx.fillText("DETECTION COUNT",left,11);
     }
-    ctx.textAlign="left";
-    ctx.fillStyle="#7f90a8";
-    ctx.fillText("count",left,12);
-    ctx.textAlign="right";
-    ctx.fillText("Scale maximum: "+fmt(max),w-right,12);
+    $("chart-model-label").textContent=state.model.toUpperCase()+" MODEL";
   }
 
   function projectFallback(x,y,z,w,h,scale) {
@@ -565,54 +750,118 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
 
   function drawFallback() {
     const canvas=state.fallbackCanvas,ctx=state.fallbackContext;
-    if (!canvas || !ctx) return;
+    if(!canvas||!ctx)return;
     const w=canvas.clientWidth||canvas.width,h=canvas.clientHeight||canvas.height;
-    if (!w||!h) return;
-    const dpr=Math.min(window.devicePixelRatio||1,1.6);
-    const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+    if(!w||!h)return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.6),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
     if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,w,h);
-    const bg=ctx.createLinearGradient(0,0,0,h);
-    bg.addColorStop(0,"#10213b");bg.addColorStop(1,"#060c17");
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#1a2936");bg.addColorStop(.58,"#101c28");bg.addColorStop(1,"#080f17");
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-    const scale=Math.min(w/13,h/9)*state.fallbackZoom;
+    const scale=Math.min(w/13.2,h/8.5)*state.fallbackZoom;
     const point=(x,y,z)=>projectFallback(x,y,z,w,h,scale);
-    const ellipse=(x,y,z,rx,ry,color,alpha)=>{
-      const c=point(x,y,z);
-      ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.1;
-      ctx.beginPath();ctx.ellipse(c[0],c[1],rx*scale,ry*scale,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+    const poly=(coords,fill,stroke,width)=>{
+      ctx.beginPath();coords.forEach((v,i)=>{const p=point(v[0],v[1],v[2]);if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});
+      ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width||1;ctx.stroke();}
     };
-    // Chamber and zinc-sulfide detector are drawn as projected spherical shells.
-    ellipse(0,0,0,3.8,3.8,"#39e7c4",.48);
-    ellipse(0,0,0,4.25,4.25,"#85a4c5",.15);
-    const left=point(-5.95,0,0),right=point(-4.85,0,0);
-    ctx.fillStyle="#66758b";ctx.strokeStyle="#b2c2d6";ctx.lineWidth=1;
-    ctx.fillRect(left[0]-scale*.45,left[1]-scale*.48,scale*.9,scale*.96);ctx.strokeRect(left[0]-scale*.45,left[1]-scale*.48,scale*.9,scale*.96);
-    ctx.fillStyle="#ffbd75";ctx.beginPath();ctx.arc(right[0],right[1],Math.max(3,scale*.10),0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle="#a8bbd3";ctx.lineWidth=Math.max(3,scale*.12);ctx.beginPath();ctx.moveTo(point(-4.8,0,0)[0],point(-4.8,0,0)[1]);ctx.lineTo(point(-.35,0,0)[0],point(-.35,0,0)[1]);ctx.stroke();
-    ctx.strokeStyle="#f7c948";ctx.lineWidth=Math.max(3,scale*.10);const foilA=point(0,-1.3,-1.2),foilB=point(0,1.3,1.2);
-    ctx.beginPath();ctx.moveTo(foilA[0],foilA[1]);ctx.lineTo(foilB[0],foilB[1]);ctx.stroke();
-    const nucleus=point(0,0,0);ctx.fillStyle="#f7d46b";ctx.beginPath();ctx.arc(nucleus[0],nucleus[1],Math.max(4,scale*.11),0,Math.PI*2);ctx.fill();
-    // Gold lattice marks.
-    ctx.fillStyle="rgba(255,226,139,.55)";
-    for(let yy=-1.05;yy<=1.05;yy+=.3)for(let zz=-.9;zz<=.9;zz+=.3){const q=point(.04,yy,zz);ctx.beginPath();ctx.arc(q[0],q[1],Math.max(1.2,scale*.018),0,Math.PI*2);ctx.fill();}
-    // Active alpha particles and recent detector flashes.
+    const line=(coords,color,width,dash)=>{
+      ctx.beginPath();coords.forEach((v,i)=>{const p=point(v[0],v[1],v[2]);if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});
+      ctx.strokeStyle=color;ctx.lineWidth=width||1;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);
+    };
+    const rounded=(x,y,width,height,r,fill,stroke)=>{
+      ctx.beginPath();ctx.roundRect(x,y,width,height,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+    };
+    const gradient=(x,y,width,height,stops)=>{
+      const g=ctx.createLinearGradient(x,y,x+width,y+height);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g;
+    };
+    const c=point(0,0,0),s=scale;
+    // Work surface and instrument rails.
+    poly([[-6.7,-2.25,-2.55],[5.6,-2.25,-2.55],[5.6,-2.25,2.55],[-6.7,-2.25,2.55]],"#1b2935","#5d7180",1.2);
+    line([[-6.4,-2.17,-2.25],[5.3,-2.17,-2.25],[5.3,-2.17,2.25],[-6.4,-2.17,2.25],[-6.4,-2.17,-2.25]],"#81909a",2);
+    for(let x=-5.6;x<=4.7;x+=2.6){
+      const a=point(x,-2.15,-1.95),b=point(x,-2.15,1.95);
+      ctx.strokeStyle="#9ba9b2";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    }
+    // Transparent vacuum chamber - stylised glass volume, not a physical construction guide.
+    ctx.save();ctx.globalAlpha=.14;ctx.fillStyle=gradient(c[0]-4*s,c[1]-2.3*s,8*s,4.6*s,[[0,"#8dbbc9"],[.48,"#536d80"],[1,"#a0c4cc"]]);
+    ctx.beginPath();ctx.ellipse(c[0],c[1],3.95*s,2.8*s,.02,0,Math.PI*2);ctx.fill();ctx.restore();
+    ctx.save();ctx.strokeStyle="rgba(177,218,224,.48)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(c[0],c[1],3.95*s,2.8*s,.02,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle="rgba(194,225,230,.25)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(c[0],c[1],3.72*s,2.61*s,.02,0,Math.PI*2);ctx.stroke();ctx.restore();
+    // Circular detector screen, with softly lit concentric traces.
+    ctx.save();ctx.strokeStyle="rgba(105,213,197,.54)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(c[0],c[1],3.55*s,2.45*s,0,Math.PI*.08,Math.PI*1.92);ctx.stroke();
+    ctx.strokeStyle="rgba(105,213,197,.18)";ctx.lineWidth=1;
+    for(let i=1;i<5;i++){ctx.beginPath();ctx.ellipse(c[0],c[1],3.55*s*i/5,2.45*s*i/5,0,Math.PI,Math.PI*2);ctx.stroke();}
+    ctx.restore();
+    // Emitter enclosure and machined aperture.
+    const src=point(-5.65,.06,0),boxW=1.08*s,boxH=.96*s;
+    rounded(src[0]-boxW/2,src[1]-boxH/2,boxW,boxH,Math.max(5,s*.08),gradient(src[0]-boxW/2,src[1]-boxH/2,boxW,boxH,[[0,"#c1cbd0"],[.35,"#667784"],[.7,"#354754"],[1,"#192733"]]),"#aebbc2");
+    ctx.save();ctx.strokeStyle="rgba(227,237,238,.5)";ctx.lineWidth=1;
+    for(const dx of [-.38,.38])for(const dy of [-.34,.34]){ctx.beginPath();ctx.arc(src[0]+dx*s,src[1]+dy*s,Math.max(1.4,s*.022),0,Math.PI*2);ctx.stroke();}
+    ctx.restore();
+    const aperture=point(-4.98,.06,0);
+    ctx.fillStyle="#121e29";ctx.beginPath();ctx.ellipse(aperture[0],aperture[1],s*.22,s*.27,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#9fb1b9";ctx.lineWidth=Math.max(2,s*.09);ctx.beginPath();ctx.ellipse(aperture[0],aperture[1],s*.22,s*.27,0,0,Math.PI*2);ctx.stroke();
+    // Collimator tube and beam channel.
+    const tubeA=point(-4.9,.06,0),tubeB=point(-.32,.06,0);
+    ctx.strokeStyle="#9aaab2";ctx.lineWidth=Math.max(5,s*.22);ctx.beginPath();ctx.moveTo(tubeA[0],tubeA[1]);ctx.lineTo(tubeB[0],tubeB[1]);ctx.stroke();
+    ctx.strokeStyle="#273b49";ctx.lineWidth=Math.max(2,s*.12);ctx.beginPath();ctx.moveTo(tubeA[0],tubeA[1]);ctx.lineTo(tubeB[0],tubeB[1]);ctx.stroke();
+    // Thin gold target and its frame.
+    const foil=[[-.04,-1.35,-1.18],[.04,-1.35,-1.18],[.04,1.35,1.18],[-.04,1.35,1.18]];
+    poly(foil,"rgba(194,151,55,.92)","#efcc76",1.4);
+    for(let y=-1.2;y<=1.21;y+=.28)for(let z=-1.05;z<=1.06;z+=.28){
+      const q=point(.06,y,z);ctx.fillStyle="rgba(255,226,147,.55)";ctx.beginPath();ctx.arc(q[0],q[1],Math.max(1,s*.013),0,Math.PI*2);ctx.fill();
+    }
+    line([[0,-1.5,-1.32],[0,1.5,-1.32]],"#c0a66a",3);line([[0,-1.5,1.32],[0,1.5,1.32]],"#c0a66a",3);
+    // Scope assembly on the detector arc.
+    const scope1=point(2.6,2.2,1.35),scope2=point(3.65,2.78,1.85);
+    line([[2.6,2.2,1.35],[3.65,2.78,1.85]],"#8196a4",Math.max(5,s*.18));
+    const scope3=point(3.95,2.98,2.0);
+    line([[3.65,2.78,1.85],[3.95,2.98,2.0]],"#becbd0",Math.max(7,s*.24));
+    ctx.strokeStyle="#b7c5cb";ctx.lineWidth=2;ctx.beginPath();ctx.arc(scope3[0],scope3[1],s*.21,0,Math.PI*2);ctx.stroke();
+    // Optional atom detail.
+    if(state.view.electronCloud){
+      ctx.save();ctx.strokeStyle="rgba(127,189,224,.48)";ctx.setLineDash([5,5]);ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.ellipse(c[0],c[1],s*.8,s*.55,-.1,0,Math.PI*2);ctx.stroke();ctx.restore();
+    }
+    if(state.view.nucleus){
+      ctx.save();ctx.fillStyle="#f1d58d";ctx.shadowColor="#f0c66e";ctx.shadowBlur=12;
+      ctx.beginPath();ctx.arc(c[0],c[1],Math.max(3.5,s*.075),0,Math.PI*2);ctx.fill();ctx.restore();
+    }
+    // Reference beam and animated tracks.
+    if(state.view.paths){
+      line([[-4.9,.06,0],[-.05,.06,0]],"rgba(127,208,228,.35)",2,[7,6]);
+      state.active.forEach(p=>{
+        if(p.path.length>1){
+          ctx.beginPath();p.path.forEach((v,i)=>{const q=point(v[0],v[1],v[2]);if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);});
+          ctx.strokeStyle=p.demo?"rgba(248,133,162,.8)":"rgba(174,226,238,.42)";ctx.lineWidth=1.35;ctx.stroke();
+        }
+      });
+    }
+    if(state.view.angle){
+      const a=Math.PI*.83,rr=s*.85;ctx.save();ctx.strokeStyle="#e6bd75";ctx.lineWidth=1.4;ctx.setLineDash([4,3]);
+      ctx.beginPath();ctx.arc(c[0],c[1],rr,a,Math.PI);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#e6bd75";ctx.font="9px DM Mono";ctx.fillText("θ",c[0]-rr*.45,c[1]-rr*.48);ctx.restore();
+    }
     state.active.forEach(p=>{
-      const q=point(p.x,p.y,p.z);ctx.fillStyle=p.demo?"#ff4d91":"#e7f8ff";ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=p.demo?12:7;
-      ctx.beginPath();ctx.arc(q[0],q[1],p.demo?3.7:2.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-      if(p.demo){ctx.fillStyle="#ff8db2";ctx.font="9px Inter";ctx.fillText("DEMO · NOT COUNTED",q[0]+7,q[1]-7);}
+      const q=point(p.x,p.y,p.z);ctx.save();ctx.fillStyle=p.demo?"#f48ba8":"#d9f6fa";ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=p.demo?10:6;
+      ctx.beginPath();ctx.arc(q[0],q[1],p.demo?3.4:2.15,0,Math.PI*2);ctx.fill();ctx.restore();
     });
     state.flashes.forEach(f=>{
-      const q=point(f.x,f.y,f.z);ctx.globalAlpha=clamp(f.life/.72,0,1);ctx.fillStyle=COLORS[f.category];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=17;
-      ctx.beginPath();ctx.arc(q[0],q[1],f.demo?7:5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;
+      const q=point(f.x,f.y,f.z),alpha=clamp(f.life/.72,0,1);
+      ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=COLORS[f.category];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=17;
+      ctx.beginPath();ctx.arc(q[0],q[1],f.demo?7:5.2,0,Math.PI*2);ctx.fill();ctx.restore();
     });
-    // Labels remain legible in Canvas fallback.
-    ctx.font="10px Inter,system-ui";ctx.fillStyle="#b7c8dc";ctx.textAlign="center";
-    ctx.fillText("LEAD SOURCE",left[0],left[1]+scale*.75);
-    ctx.fillText("GOLD FOIL",nucleus[0],nucleus[1]-scale*.47);
-    const screen=point(0,0,3.8);ctx.fillStyle="#7cebd4";ctx.fillText("ZnS SCREEN",screen[0]+scale*.22,screen[1]+scale*.2);
-    ctx.textAlign="left";ctx.fillStyle="rgba(190,211,235,.72)";ctx.font="8px DM Mono,monospace";ctx.fillText("2D CANVAS · SAME SCATTERING MODEL",12,h-13);
+    if(state.view.labels){
+      ctx.font="9px DM Mono,monospace";ctx.textAlign="center";ctx.fillStyle="#c2d0d6";
+      ctx.fillText("EMITTER",src[0],src[1]+boxH*.78);
+      ctx.fillText("GOLD FOIL",c[0],c[1]-s*1.48);
+      ctx.fillText("ZnS DETECTOR",c[0]+s*2.75,c[1]-s*1.6);
+      ctx.fillText("VIEWING SCOPE",scope3[0]+s*.2,scope3[1]-s*.35);
+    }
+    ctx.textAlign="left";ctx.font="8px DM Mono,monospace";ctx.fillStyle="rgba(188,210,220,.62)";
+    ctx.fillText("CONCEPTUAL SCATTERING MODEL",14,h-14);
   }
 
   function setupFallback() {
@@ -646,89 +895,149 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
 
   function createApparatus(THREE) {
     const scene=new THREE.Scene();
-    scene.background=new THREE.Color(0x07111f);
-    scene.fog=new THREE.FogExp2(0x07111f,.018);
-    const camera=new THREE.PerspectiveCamera(43,1,.1,100);
-    camera.position.set(9,6.4,10.6);
-    camera.lookAt(0,0,0);
-    scene.add(new THREE.HemisphereLight(0xc9e5ff,0x142033,1.55));
-    const key=new THREE.DirectionalLight(0xffffff,2.3);key.position.set(-5,9,7);scene.add(key);
-    const rim=new THREE.PointLight(0x39e7c4,32,18);rim.position.set(2,2,2);scene.add(rim);
-    const warm=new THREE.PointLight(0xffbd75,18,10);warm.position.set(-5,1,0);scene.add(warm);
+    scene.background=new THREE.Color(0x0a1119);
+    scene.fog=new THREE.FogExp2(0x0a1119,.013);
+    const camera=new THREE.PerspectiveCamera(39,1,.1,120);
+    camera.position.set(8.6,5.2,11.7);camera.lookAt(-.35,-.15,0);
+    scene.add(new THREE.HemisphereLight(0xdceaf0,0x18232b,1.65));
+    const key=new THREE.DirectionalLight(0xfff3dc,2.6);key.position.set(-4,9,7);key.castShadow=true;scene.add(key);
+    const fill=new THREE.DirectionalLight(0x9ccbd2,1.25);fill.position.set(5,4,-6);scene.add(fill);
+    const rim=new THREE.PointLight(0x64c5c4,13,18);rim.position.set(1,4,4);scene.add(rim);
+    const warm=new THREE.PointLight(0xdab56f,8,10);warm.position.set(-4,1,0);scene.add(warm);
     const group=new THREE.Group();scene.add(group);
-
     const mat=(color,roughness,metalness,extra)=>new THREE.MeshStandardMaterial(Object.assign({color,roughness,metalness},extra||{}));
-    const floor=new THREE.Mesh(new THREE.BoxGeometry(13,.12,8),mat(0x17263a,.82,.12));
-    floor.position.set(-.2,-2.35,0);group.add(floor);
-    const grid=new THREE.GridHelper(13,26,0x34516c,0x20364d);grid.position.set(-.2,-2.27,0);group.add(grid);
-
-    const shell=new THREE.Mesh(new THREE.SphereGeometry(4.28,42,26),new THREE.MeshBasicMaterial({color:0x76c6e7,transparent:true,opacity:.035,side:THREE.BackSide,depthWrite:false}));
-    group.add(shell);
-    const screen=new THREE.Mesh(new THREE.SphereGeometry(CONSTANTS.detectorRadius,44,28),new THREE.MeshBasicMaterial({color:0x39e7c4,wireframe:true,transparent:true,opacity:.11,depthWrite:false}));
-    group.add(screen);
-    const screenEquator=new THREE.Mesh(new THREE.TorusGeometry(CONSTANTS.detectorRadius,.025,5,100),new THREE.MeshBasicMaterial({color:0x39e7c4,transparent:true,opacity:.42}));
-    screenEquator.rotation.x=Math.PI/2;group.add(screenEquator);
-
-    const foil=new THREE.Mesh(new THREE.BoxGeometry(.075,2.6,2.4),mat(0xdcae38,.25,.86,{emissive:0x5f3b05,emissiveIntensity:.16}));
-    foil.name="gold-foil";group.add(foil);
-    const latticeGeo=new THREE.BufferGeometry(),lattice=[];
-    for(let y=-1.15;y<=1.16;y+=.22)for(let z=-1.05;z<=1.06;z+=.22)lattice.push(.055,y,z);
-    latticeGeo.setAttribute("position",new THREE.Float32BufferAttribute(lattice,3));
-    const latticePoints=new THREE.Points(latticeGeo,new THREE.PointsMaterial({color:0xffdf85,size:4,sizeAttenuation:false}));
-    group.add(latticePoints);
-
-    const lead=mat(0x59677a,.42,.48);
-    const housing=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.12,1.18),lead);housing.position.set(-6,0,0);group.add(housing);
-    const front=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.12,32),mat(0x263b52,.34,.35));front.rotation.z=Math.PI/2;front.position.set(-5.34,0,0);group.add(front);
-    const core=new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),new THREE.MeshBasicMaterial({color:0xffbd75}));core.position.set(-5.18,0,0);group.add(core);
-    const coreGlow=new THREE.PointLight(0xffa55d,22,4);coreGlow.position.set(-5.0,0,0);group.add(coreGlow);
-    const collarMat=mat(0x60758f,.33,.62);
-    const tube1=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,1.1,28,1,true),collarMat);tube1.rotation.z=Math.PI/2;tube1.position.set(-4.68,0,0);group.add(tube1);
-    const tube2=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.75,28,1,true),collarMat);tube2.rotation.z=Math.PI/2;tube2.position.set(-3.55,0,0);group.add(tube2);
-    const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,5.2,12),new THREE.MeshBasicMaterial({color:0x9deaff,transparent:true,opacity:.22}));beam.rotation.z=Math.PI/2;beam.position.set(-2.85,0,0);group.add(beam);
-
-    // Equipment label markers.
-    const markers=[[-5.9,-1.05,0],[-.05,-1.65,0],[2.8,-1.85,0]];
-    markers.forEach((p,i)=>{
-      const m=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:i===1?0xf7c948:0x39e7c4}));
-      m.position.set(p[0],p[1],p[2]);group.add(m);
-    });
-
-    const pPositions=new Float32Array(CONSTANTS.maxActive*3);
-    const pColors=new Float32Array(CONSTANTS.maxActive*3);
+    const addBox=(w,h,d,pos,material,name)=>{
+      const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(pos[0],pos[1],pos[2]);mesh.name=name||"";
+      mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;
+    };
+    const addCylinder=(radius,length,pos,material,radial)=>{
+      const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,length,radial||48,1),material);
+      mesh.rotation.z=Math.PI/2;mesh.position.set(pos[0],pos[1],pos[2]);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;
+    };
+    const addBar=(a,b,radius,material)=>{
+      const start=new THREE.Vector3(a[0],a[1],a[2]),end=new THREE.Vector3(b[0],b[1],b[2]);
+      const direction=end.clone().sub(start),length=direction.length();
+      const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,length,18),material);
+      mesh.position.copy(start.add(end).multiplyScalar(.5));
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
+      mesh.castShadow=true;group.add(mesh);return mesh;
+    };
+    const darkSteel=mat(0x36434c,.34,.78),brushed=mat(0x87959b,.27,.82),lead=mat(0x4a5962,.78,.18),gold=mat(0xc6a04c,.24,.9,{emissive:0x33220a,emissiveIntensity:.09});
+    const rubber=mat(0x151e25,.88,.02),glass=new THREE.MeshPhysicalMaterial({color:0xb6d1d5,roughness:.09,metalness:.03,transparent:true,opacity:.105,side:THREE.DoubleSide,depthWrite:false});
+    const screenMat=new THREE.MeshPhysicalMaterial({color:0x84d3c9,roughness:.25,metalness:.05,transparent:true,opacity:.105,side:THREE.DoubleSide,depthWrite:false});
+    const floor=addBox(13.7,.16,7.5,[-.35,-2.48,0],mat(0x1a2731,.76,.22));
+    const grid=new THREE.GridHelper(13.5,27,0x3c5966,0x293d49);grid.position.set(-.35,-2.385,0);group.add(grid);
+    // Precision rails and instrument feet.
+    for(const z of [-1.95,1.95]){
+      addBox(11.8,.11,.12,[-.4,-2.34,z],brushed);
+      for(const x of [-5.5,-2.8,0,2.8,4.8])addBox(.13,.2,.22,[x,-2.2,z],darkSteel);
+    }
+    for(const x of [-5.4,0,4.5]){
+      addBox(.16,.58,2.5,[x,-1.98,0],darkSteel);
+      addBox(.48,.12,2.7,[x,-2.26,0],brushed);
+    }
+    // Glass chamber with machined end rings.
+    const chamber=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,8.35,72,1,true),glass);
+    chamber.rotation.z=Math.PI/2;chamber.position.set(-.2,.05,0);chamber.name="glass-chamber";group.add(chamber);
+    for(const x of [-4.38,3.98]){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(3.62,.085,12,96),brushed);
+      ring.rotation.y=Math.PI/2;ring.position.set(x,.05,0);ring.castShadow=true;group.add(ring);
+      for(let i=0;i<12;i++){
+        const angle=i*Math.PI/6;
+        const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.08,12),darkSteel);
+        bolt.position.set(x,Math.cos(angle)*3.62+.05,Math.sin(angle)*3.62);bolt.rotation.z=Math.PI/2;group.add(bolt);
+      }
+    }
+    // Curved detector surface and its measurement rings.
+    const detectorShell=new THREE.Mesh(new THREE.SphereGeometry(CONSTANTS.detectorRadius,64,48),screenMat);
+    detectorShell.name="detector-screen";group.add(detectorShell);
+    const detectorWire=new THREE.Mesh(new THREE.SphereGeometry(CONSTANTS.detectorRadius+.018,28,18),new THREE.MeshBasicMaterial({color:0x72c9bb,wireframe:true,transparent:true,opacity:.115}));
+    detectorWire.name="detector-wire";group.add(detectorWire);
+    for(const radius of [1.1,2.15,3.15]){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.012,5,96),new THREE.MeshBasicMaterial({color:0x6ec5b8,transparent:true,opacity:.32}));
+      ring.rotation.x=Math.PI/2;ring.position.y=.02;group.add(ring);
+    }
+    // Thin gold target held in a precise frame.
+    const foil=addBox(.035,1.55,1.34,[0,.05,0],gold,"gold-foil");
+    const frameMat=darkSteel;
+    for(const y of [-.92,.92])addBar([-.11,y,-.82],[-.11,y,.82],.035,frameMat);
+    for(const z of [-.82,.82])addBar([-.11,-.92,z],[-.11,.92,z],.035,frameMat);
+    for(const y of [-1.06,1.06])addBar([-.18,y,0],[.18,y,0],.045,brushed);
+    // Nucleus and cloud markers are deliberately exaggerated for visibility.
+    const nucleus=new THREE.Mesh(new THREE.SphereGeometry(.12,28,20),mat(0xf0d28b,.33,.38,{emissive:0x77572a,emissiveIntensity:.42}));
+    nucleus.name="nucleus-marker";nucleus.position.set(0,.05,0);group.add(nucleus);
+    const cloud=new THREE.Mesh(new THREE.SphereGeometry(.78,40,28),new THREE.MeshBasicMaterial({color:0x74b9d3,wireframe:true,transparent:true,opacity:.16}));
+    cloud.name="electron-cloud";cloud.position.set(0,.05,0);cloud.visible=false;group.add(cloud);
+    // Emitter enclosure and its collimating channel are abstract visual markers.
+    const housing=addBox(1.25,1.12,1.2,[-5.8,.05,0],lead,"emitter-housing");
+    const housingEdges=new THREE.LineSegments(new THREE.EdgesGeometry(housing.geometry),new THREE.LineBasicMaterial({color:0x9aa8af,transparent:true,opacity:.65}));
+    housingEdges.position.copy(housing.position);group.add(housingEdges);
+    const face=addCylinder(.32,.17,[-5.1,.05,0],darkSteel);
+    const aperture=addCylinder(.19,.12,[-4.96,.05,0],rubber);
+    const bore=addCylinder(.105,1.28,[-4.34,.05,0],brushed);
+    const channel=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,3.25,32,1,true),new THREE.MeshBasicMaterial({color:0x8ac7d1,transparent:true,opacity:.055,side:THREE.DoubleSide}));
+    channel.rotation.z=Math.PI/2;channel.position.set(-2.65,.05,0);group.add(channel);
+    const axisLine=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,4.5,12),new THREE.MeshBasicMaterial({color:0x8dc6d1,transparent:true,opacity:.22}));
+    axisLine.rotation.z=Math.PI/2;axisLine.position.set(-2.7,.05,0);group.add(axisLine);
+    // Scope body, lenses and pivot arm on the detector arc.
+    addBar([2.65,2.1,1.2],[3.75,2.75,1.75],.09,darkSteel);
+    const scopeBarrel=new THREE.Mesh(new THREE.CylinderGeometry(.19,.25,1.25,36),brushed);
+    scopeBarrel.position.set(4.12,3.15,1.9);scopeBarrel.rotation.z=-.95;scopeBarrel.castShadow=true;group.add(scopeBarrel);
+    const eyepiece=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,.32,32),darkSteel);
+    eyepiece.position.set(4.52,3.48,2.06);eyepiece.rotation.z=-.95;group.add(eyepiece);
+    const lens=new THREE.Mesh(new THREE.CircleGeometry(.145,32),new THREE.MeshPhysicalMaterial({color:0x8eb9c8,roughness:.08,metalness:.18,transparent:true,opacity:.76,side:THREE.DoubleSide}));
+    lens.position.set(4.62,3.57,2.1);lens.rotation.y=Math.PI/2;group.add(lens);
+    const pivot=new THREE.Mesh(new THREE.TorusGeometry(.23,.045,10,32),gold);pivot.position.set(3.25,2.42,1.45);pivot.rotation.x=Math.PI/2;group.add(pivot);
+    addBar([3.25,2.42,1.45],[3.25,1.8,1.45],.045,brushed);
+    const scopeSupport=addBox(.68,.12,.7,[3.25,1.69,1.45],darkSteel);
+    // Small machining details.
+    for(const x of [-5.6,-5.2])for(const z of [-.42,.42]){
+      const screw=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.055,12),brushed);
+      screw.position.set(x,.64,z);group.add(screw);
+    }
+    const pPositions=new Float32Array(CONSTANTS.maxActive*3),pColors=new Float32Array(CONSTANTS.maxActive*3);
     const particleGeometry=new THREE.BufferGeometry();
     particleGeometry.setAttribute("position",new THREE.BufferAttribute(pPositions,3).setUsage(THREE.DynamicDrawUsage));
     particleGeometry.setAttribute("color",new THREE.BufferAttribute(pColors,3).setUsage(THREE.DynamicDrawUsage));
-    const particles=new THREE.Points(particleGeometry,new THREE.PointsMaterial({size:8,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.96,depthWrite:false,blending:THREE.AdditiveBlending}));
-    particles.frustumCulled=false;
-    group.add(particles);
-
-    const flashPositions=new Float32Array(CONSTANTS.maxFlashes*3);
-    const flashColors=new Float32Array(CONSTANTS.maxFlashes*3);
+    const particles=new THREE.Points(particleGeometry,new THREE.PointsMaterial({size:4.5,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
+    particles.frustumCulled=false;group.add(particles);
+    const flashPositions=new Float32Array(CONSTANTS.maxFlashes*3),flashColors=new Float32Array(CONSTANTS.maxFlashes*3);
     const flashGeometry=new THREE.BufferGeometry();
     flashGeometry.setAttribute("position",new THREE.BufferAttribute(flashPositions,3).setUsage(THREE.DynamicDrawUsage));
     flashGeometry.setAttribute("color",new THREE.BufferAttribute(flashColors,3).setUsage(THREE.DynamicDrawUsage));
-    const flashPoints=new THREE.Points(flashGeometry,new THREE.PointsMaterial({size:17,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));
-    flashPoints.frustumCulled=false;
-    group.add(flashPoints);
-
-    return {scene,camera,group,particleGeometry,pPositions,pColors,particles,flashGeometry,flashPositions,flashColors,flashPoints};
+    const flashPoints=new THREE.Points(flashGeometry,new THREE.PointsMaterial({size:12,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.88,depthWrite:false,blending:THREE.AdditiveBlending}));
+    flashPoints.frustumCulled=false;group.add(flashPoints);
+    const pathCapacity=CONSTANTS.maxActive*36;
+    const pathPositions=new Float32Array(pathCapacity*3);
+    const pathGeometry=new THREE.BufferGeometry();
+    pathGeometry.setAttribute("position",new THREE.BufferAttribute(pathPositions,3).setUsage(THREE.DynamicDrawUsage));
+    const pathLines=new THREE.LineSegments(pathGeometry,new THREE.LineBasicMaterial({color:0x9bdbe5,transparent:true,opacity:.27}));
+    pathLines.frustumCulled=false;group.add(pathLines);
+    return {scene,camera,group,particleGeometry,pPositions,pColors,particles,flashGeometry,flashPositions,flashColors,flashPoints,pathGeometry,pathPositions,pathLines,refs:{cloud,nucleus,housing,housingEdges,foil,detectorShell,detectorWire,channel}};
   }
 
   function updateThreeBuffers() {
-    const app=state.three;
-    if(!app)return;
-    const max=CONSTANTS.maxActive;
-    let n=0;
+    const app=state.three;if(!app)return;
+    const max=CONSTANTS.maxActive;let n=0,pathCount=0;
     state.active.forEach(p=>{
       if(n>=max)return;
       const j=n*3;app.pPositions[j]=p.x;app.pPositions[j+1]=p.y;app.pPositions[j+2]=p.z;
-      const color=p.demo?[1,.25,.52]:[.72,.91,1];
+      const color=p.demo?[1,.42,.58]:[.72,.91,.96];
       app.pColors[j]=color[0];app.pColors[j+1]=color[1];app.pColors[j+2]=color[2];n++;
+      if(state.view.paths&&p.path.length>1){
+        for(let k=1;k<p.path.length&&pathCount<app.pathPositions.length/3;k++){
+          const a=p.path[k-1],b=p.path[k],o=pathCount*6;
+          app.pathPositions[o]=a[0];app.pathPositions[o+1]=a[1];app.pathPositions[o+2]=a[2];
+          app.pathPositions[o+3]=b[0];app.pathPositions[o+4]=b[1];app.pathPositions[o+5]=b[2];
+          pathCount+=2;
+        }
+      }
     });
     app.particleGeometry.attributes.position.needsUpdate=true;
     app.particleGeometry.attributes.color.needsUpdate=true;
     app.particleGeometry.setDrawRange(0,n);
+    app.pathGeometry.attributes.position.needsUpdate=true;
+    app.pathGeometry.setDrawRange(0,pathCount);
     let f=0;
     state.flashes.forEach(item=>{
       if(f>=CONSTANTS.maxFlashes)return;
@@ -739,6 +1048,13 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     app.flashGeometry.attributes.position.needsUpdate=true;
     app.flashGeometry.attributes.color.needsUpdate=true;
     app.flashGeometry.setDrawRange(0,f);
+    if(app.refs){
+      app.refs.cloud.visible=state.view.electronCloud;
+      app.refs.nucleus.visible=state.view.nucleus;
+      app.refs.housing.visible=!state.view.cutaway;
+      app.refs.housingEdges.visible=!state.view.cutaway;
+      app.refs.detectorWire.visible=state.view.labels;
+    }
   }
 
   async function tryThree() {
@@ -749,8 +1065,9 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
       const THREE=loaded[0],OrbitControls=loaded[1].OrbitControls;
       const host=$("scene-host");
       const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.3:1.7));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<700?1.2:1.55));
       renderer.setSize(host.clientWidth,host.clientHeight,false);
+      renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.toneMapping=THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure=1.05;
@@ -761,7 +1078,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
       state.three=Object.assign({THREE,renderer},app);
       const controls=new OrbitControls(app.camera,renderer.domElement);
       controls.enableDamping=true;controls.dampingFactor=.055;
-      controls.target.set(-.15,0,0);controls.minDistance=7;controls.maxDistance=22;
+      controls.target.set(-.35,-.15,0);controls.minDistance=7.5;controls.maxDistance=21;
       controls.maxPolarAngle=Math.PI*.88;controls.minPolarAngle=.18;
       state.controls=controls;
       state.renderer3d=renderer;state.scene=app.scene;state.camera=app.camera;
@@ -784,13 +1101,13 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
         state.resizeObserver=new ResizeObserver(()=>resizeThree());
         state.resizeObserver.observe(host);
       }else window.addEventListener("resize",resizeThree,{passive:true});
-      setStatus("Three.js renderer ready. Start the alpha source when you are ready.","good");
+      setStatus("Instrument view ready. Start the conceptual scattering model when ready.","good");
     } catch(error) {
       console.warn("[Rutherford Lab] Three.js unavailable; Canvas fallback remains active.",error);
       state.renderer="2D Canvas";
       $("engine-pill").textContent="2D CANVAS FALLBACK";
       $("render-status").textContent="2D CANVAS";
-      setStatus("WebGL could not be initialized. The complete 2D experiment is ready.","warn");
+      setStatus("WebGL is unavailable. The detailed Canvas laboratory view is ready.","warn");
     }
   }
 
@@ -811,8 +1128,8 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
 
   function resetCamera() {
     if(state.controls&&state.camera){
-      state.camera.position.set(9,6.4,10.6);
-      state.controls.target.set(-.15,0,0);
+      state.camera.position.set(8.6,5.2,11.7);
+      state.controls.target.set(-.35,-.15,0);
       state.controls.update();
     }
     state.fallbackYaw=-.35;state.fallbackPitch=.18;state.fallbackZoom=1;
@@ -823,10 +1140,81 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     if(!state.lastFrame)state.lastFrame=now;
     const dt=Math.min(.05,Math.max(0,(now-state.lastFrame)/1000));
     state.lastFrame=now;
-    if(state.running)updateSimulation(dt);
+    if(state.running)updateSimulation(state.slowMotion?dt*.28:dt);
     if(state.renderer==="2D Canvas")drawFallback();else renderThree();
     if(now-state.lastReadout>120){updateReadouts();state.lastReadout=now;}
     requestAnimationFrame(animationFrame);
+  }
+
+
+  function setAnalysisTab(name) {
+    document.querySelectorAll("[data-analysis-tab]").forEach(button=>{
+      const active=button.dataset.analysisTab===name;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-selected",active?"true":"false");
+    });
+    document.querySelectorAll("[data-analysis-panel]").forEach(panel=>{
+      const active=panel.dataset.analysisPanel===name;
+      panel.hidden=!active;panel.classList.toggle("is-active",active);
+    });
+    drawChart();
+  }
+
+  function setModel(model) {
+    state.model=model;
+    $("model-value").textContent=model==="rutherford"?"Rutherford":"Thomson";
+    $("model-rutherford").classList.toggle("is-active",model==="rutherford");
+    $("model-thomson").classList.toggle("is-active",model==="thomson");
+    $("model-rutherford").setAttribute("aria-pressed",String(model==="rutherford"));
+    $("model-thomson").setAttribute("aria-pressed",String(model==="thomson"));
+    $("model-rutherford-card").classList.toggle("is-active",model==="rutherford");
+    $("model-thomson-card").classList.toggle("is-active",model==="thomson");
+    resetExperiment(model==="rutherford"
+      ?"Rutherford model selected. The angular distribution includes rare large deflections."
+      :"Thomson model selected. The diffuse-charge prediction keeps trajectories close to the forward direction.");
+    drawChart();
+  }
+
+  const QUIZ=[
+    {q:"What does the dominance of near-straight paths suggest about the atom?",a:["Most of the atom is empty space","The atom is a solid sphere","All alpha particles are absorbed"],c:0,why:"Most simulated particles pass far from a nucleus and continue almost straight ahead."},
+    {q:"Which observation is difficult for a diffuse positive-charge model to explain?",a:["A particle travelling forward","A rare particle turning through a very large angle","A particle moving through empty space"],c:1,why:"A large deflection needs a strong, concentrated repulsive field."},
+    {q:"Why can a close approach cause a large deflection?",a:["The alpha particle becomes neutral","The electron cloud attracts it","Two positive charges repel strongly"],c:2,why:"The alpha particle and the nucleus are both positively charged, so Coulomb repulsion changes the trajectory."},
+    {q:"What is concentrated in the tiny nucleus?",a:["Most positive charge and nearly all atomic mass","All the electrons","The entire volume of the atom"],c:0,why:"The nuclear model places the positive charge and almost all the mass in a compact central region."},
+    {q:"What does the Rutherford angular law depend on?",a:["Only the colour of the foil","The inverse fourth power of sin(θ/2)","The particle's screen brightness"],c:1,why:"The differential scattering cross-section is proportional to 1/sin⁴(θ/2)."}
+  ];
+  let quizIndex=0,quizScore=0,quizAnswered=false;
+  function renderQuiz() {
+    const item=QUIZ[quizIndex];
+    $("quiz-counter").textContent="QUESTION "+(quizIndex+1)+" OF "+QUIZ.length;
+    $("quiz-progress-fill").style.width=((quizIndex+1)/QUIZ.length*100)+"%";
+    $("quiz-score").textContent=quizScore+" / "+QUIZ.length;
+    $("quiz-question").textContent=item.q;
+    $("quiz-feedback").textContent="Select one answer to receive feedback.";
+    $("quiz-feedback").style.color="#aab7c2";
+    $("quiz-options").innerHTML="";
+    item.a.forEach((answer,index)=>{
+      const button=document.createElement("button");
+      button.type="button";button.className="quiz-option";button.textContent=String.fromCharCode(65+index)+". "+answer;
+      button.addEventListener("click",()=>{
+        if(quizAnswered)return;
+        quizAnswered=true;
+        const correct=index===item.c;
+        if(correct)quizScore++;
+        button.classList.add(correct?"is-correct":"is-wrong");
+        [...$("quiz-options").children].forEach((option,i)=>{
+          option.disabled=true;
+          if(i===item.c)option.classList.add("is-correct");
+        });
+        $("quiz-score").textContent=quizScore+" / "+QUIZ.length;
+        $("quiz-feedback").textContent=(correct?"Correct. ":"Not quite. ")+item.why;
+        $("quiz-feedback").style.color=correct?"#83d7b1":"#e8bd91";
+        $("quiz-next").disabled=false;
+        $("quiz-next").textContent=quizIndex===QUIZ.length-1?"Finish quiz":"Next question →";
+      });
+      $("quiz-options").appendChild(button);
+    });
+    quizAnswered=false;$("quiz-next").disabled=true;
+    $("quiz-next").textContent=quizIndex===QUIZ.length-1?"Finish quiz":"Next question →";
   }
 
   function setupControls() {
@@ -845,7 +1233,7 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
     $("start-btn").addEventListener("click",()=>{
       state.running=!state.running;
       if (state.running) state.demoOnlyRun = false;
-      $("start-btn").textContent=state.running?"Ⅱ Pause experiment":"▶ Resume experiment";
+      $("start-btn").textContent=state.running?"Ⅱ Pause":"▶ Resume";
       setStatus(state.running?"Source active. Alpha particles are being emitted.":"Experiment paused. All particles and counters are frozen.",state.running?"good":"");
     });
     $("reset-btn").addEventListener("click",()=>resetExperiment("Experiment reset. Counters and particle paths cleared."));
@@ -860,6 +1248,50 @@ input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;b
       }
     });
     $("camera-btn").addEventListener("click",resetCamera);
+    $("slow-btn").addEventListener("click",()=>{
+      state.slowMotion=!state.slowMotion;
+      $("slow-btn").setAttribute("aria-pressed",String(state.slowMotion));
+      $("slow-btn").classList.toggle("primary",state.slowMotion);
+      $("slow-btn").textContent=state.slowMotion?"◷ Slow motion · ON":"◷ Slow motion";
+      setStatus(state.slowMotion?"Slow motion enabled. The same model advances at a reduced animation speed.":"Normal animation speed restored.","good");
+    });
+    $("explain-btn").addEventListener("click",()=>{setAnalysisTab("findings");$("analysis-findings").scrollIntoView({behavior:"smooth",block:"start"});});
+    $("model-rutherford").addEventListener("click",()=>setModel("rutherford"));
+    $("model-thomson").addEventListener("click",()=>setModel("thomson"));
+    $("model-rutherford-card").addEventListener("click",()=>setModel("rutherford"));
+    $("model-thomson-card").addEventListener("click",()=>setModel("thomson"));
+    const viewBindings=[["show-paths","paths"],["show-labels","labels"],["show-nucleus","nucleus"],["show-cloud","electronCloud"],["show-angle","angle"],["cutaway-lead","cutaway"]];
+    viewBindings.forEach(([id,key])=>{
+      $(id).addEventListener("change",event=>{
+        state.view[key]=event.target.checked;
+        if(key==="labels")$("scene-labels").hidden=!event.target.checked;
+      });
+    });
+    document.querySelectorAll("[data-analysis-tab]").forEach(button=>button.addEventListener("click",()=>setAnalysisTab(button.dataset.analysisTab)));
+    document.querySelectorAll("[data-chart-mode]").forEach(button=>button.addEventListener("click",()=>{
+      state.chartMode=button.dataset.chartMode;
+      document.querySelectorAll("[data-chart-mode]").forEach(node=>node.classList.toggle("is-active",node===button));
+      drawChart();
+    }));
+    $("clear-data").addEventListener("click",()=>resetExperiment("Measurements cleared. The current model and settings are unchanged."));
+    $("repeat-experiment").addEventListener("click",()=>{
+      resetExperiment("New run started with the current settings.");
+      state.running=true;$("start-btn").textContent="Ⅱ Pause";
+    });
+    $("quiz-next").addEventListener("click",()=>{
+      if(!quizAnswered)return;
+      if(quizIndex===QUIZ.length-1){
+        $("quiz-question").textContent="Quiz complete · "+quizScore+" / "+QUIZ.length;
+        $("quiz-options").innerHTML="";
+        $("quiz-feedback").textContent="Your result is saved for this page session. Restart the quiz to try again.";
+        $("quiz-next").disabled=true;return;
+      }
+      quizIndex++;renderQuiz();
+    });
+    $("quiz-restart").addEventListener("click",()=>{quizIndex=0;quizScore=0;renderQuiz();});
+    renderQuiz();
+    $("scene-labels").hidden=!state.view.labels;
+    setAnalysisTab("scattering");
     document.querySelectorAll(".quiz-option").forEach(button=>{
       button.addEventListener("click",()=>{
         const correct=button.dataset.answer==="b";
