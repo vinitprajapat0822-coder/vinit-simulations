@@ -547,5 +547,35 @@ check('Free Fall lab loads the dedicated stable model before its shared engines 
   assert.ok(styles.includes('prefers-reduced-motion'));
   assert.ok(fs.existsSync(path.join(ROOT, 'tests/free-fall.test.js')));
 });
+
+check('The next 20 Physics labs are wired to their individual live JEE analysis profiles', () => {
+  const labs = [
+    ['relative-motion.html', 'relative'], ['vectors-2d.html', 'vectors'],
+    ['uniform-accel.html', 'uniform'], ['projectile-3d.html', 'projectile3d'],
+    ['motion-on-incline.html', 'incline'], ['3d-incline.html', 'incline3d'],
+    ['circular-motion-intro.html', 'circular'], ['position-time.html', 'position'],
+    ['velocity-time.html', 'velocity'], ['river-boat.html', 'river'],
+    ['projectile-air.html', 'air'], ['multi-stage.html', 'multi'],
+    ['newtons-laws.html', 'newton'], ['friction-lab.html', 'friction'],
+    ['inclined-plane-force.html', 'inclineforce'], ['atwood.html', 'atwood'],
+    ['spring-force.html', 'spring'], ['tension-systems.html', 'tension'],
+    ['pseudo-force.html', 'pseudo'], ['force-equilibrium.html', 'equilibrium']
+  ];
+  const ui = fs.readFileSync(path.join(ROOT, 'core/LabIntelligence.js'), 'utf8');
+  const model = fs.readFileSync(path.join(ROOT, 'core/LabIntelligenceModel.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(ROOT, 'core/lab-intelligence.css'), 'utf8');
+  for (const [file, id] of labs) {
+    const page = fs.readFileSync(path.join(ROOT, 'projects', file), 'utf8');
+    assert.ok(page.includes('data-vsh-jee-lab="' + id + '"'), file + ' has the wrong Lab Intelligence profile');
+    assert.ok(page.includes('../core/LabIntelligenceModel.js?v=1'), file + ' does not load the independent physics calculations');
+    assert.ok(page.includes('../core/LabIntelligence.js?v=1'), file + ' does not load the live JEE analysis panel');
+    assert.ok(page.includes('../core/lab-intelligence.css?v=1'), file + ' is missing responsive JEE panel styling');
+    assert.ok(model.includes(id + ': {'), 'missing independent physics model for ' + id);
+    assert.ok(ui.includes(id + ': ['), 'missing UI input mapping for ' + id);
+  }
+  assert.equal(labs.length, 20);
+  assert.ok(styles.includes('@media(max-width:760px)'));
+  assert.ok(ui.includes('requestAnimationFrame(update)'));
+});
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
