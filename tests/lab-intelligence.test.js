@@ -29,7 +29,10 @@ function metric(result, label) {
 test("relative velocity retains signed direction and relative speed", () => {
   const r = run("relative", { va: 6, vb: 2 });
   assert.equal(metric(r, "Relative velocity A/B"), "4.00 m/s");
-  assert.equal(metric(r, "Relative speed"), "4.00 m/s");
+  assert.equal(metric(r, "Relative speed magnitude"), "4.00 m/s");
+  assert.equal(metric(r, "Direction relation"), "Same direction");
+  const opposite = run("relative", { va: 6, vb: -2 });
+  assert.equal(metric(opposite, "Direction relation"), "Opposite directions");
 });
 
 test("2D vector resultant resolves components and direction", () => {
@@ -43,6 +46,9 @@ test("uniform acceleration calculates terminal velocity, displacement and turnin
   const r = run("uniform", { u: 5, a: 2, T: 6 });
   assert.equal(metric(r, "Final velocity"), "17.00 m/s");
   assert.equal(metric(r, "Displacement"), "66.00 m");
+  const reversal = run("uniform", { u: 10, a: -5, T: 4 });
+  assert.equal(metric(reversal, "Displacement"), "0.00 m");
+  assert.equal(metric(reversal, "Distance travelled"), "20.00 m");
 });
 
 test("ideal projectile derives range, peak and flight time", () => {
@@ -77,12 +83,18 @@ test("position-time analysis reads end position and local slope", () => {
   const r = run("position", { u: 2, a: 1, T: 5 });
   assert.equal(metric(r, "Position at T"), "22.50 m");
   assert.equal(metric(r, "Instantaneous slope at T"), "7.00 m/s");
+  const reversal = run("position", { u: 4, a: -2, T: 4 });
+  assert.equal(metric(reversal, "Position at T"), "0.00 m");
+  assert.equal(metric(reversal, "Distance travelled"), "8.00 m");
 });
 
 test("velocity-time graph uses signed area for displacement", () => {
   const r = run("velocity", { u: 2, a: 1.5, T: 5 });
   assert.equal(metric(r, "Velocity at T"), "9.50 m/s");
   assert.equal(metric(r, "Signed area / displacement"), "28.75 m");
+  const crossing = run("velocity", { u: 2, a: -1, T: 4 });
+  assert.equal(metric(crossing, "Signed area / displacement"), "0.00 m");
+  assert.equal(metric(crossing, "Total absolute area / distance"), "4.00 m");
 });
 
 test("river-boat across mode cancels current and drift mode calculates downstream drift", () => {
@@ -112,6 +124,9 @@ test("two-stage motion carries terminal velocity across the stage boundary", () 
   assert.equal(metric(r, "Stage 1 displacement"), "9.00 m");
   assert.equal(metric(r, "Stage 2 displacement"), "13.50 m");
   assert.equal(metric(r, "Final velocity"), "3.00 m/s");
+  const reversal = run("multi", { a1: 2, t1: 3, a2: -3, t2: 3 });
+  assert.equal(metric(reversal, "Total displacement"), "13.50 m");
+  assert.equal(metric(reversal, "Total distance travelled"), "16.50 m");
 });
 
 test("Newton second law preserves signed net force", () => {
