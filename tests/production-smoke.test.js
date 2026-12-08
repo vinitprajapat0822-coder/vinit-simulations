@@ -706,6 +706,125 @@ async function checkOrganicChemistry(browser) {
   });
 }
 
+
+async function checkRutherford(browser) {
+  const viewports = [
+    {
+      label: 'rutherford-lab-desktop',
+      options: { viewport: { width: 1365, height: 900 } }
+    },
+    {
+      label: 'rutherford-lab-mobile',
+      options: {
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+        deviceScaleFactor: 2
+      }
+    }
+  ];
+
+  for (const config of viewports) {
+    await withPage(browser, config.label, config.options, async (page, assertRuntimeClean) => {
+      const response = await page.goto(BASE_URL + '/projects/rutherford-gold-foil.html', {
+        waitUntil: 'domcontentloaded',
+        timeout: 45000
+      });
+      assert.ok(response && response.status() === 200,
+        config.label + ' did not return HTTP 200');
+
+      for (const selector of [
+        '#scene-host',
+        '#fallback-canvas',
+        '#emission-rate',
+        '#foil-thickness',
+        '#start-btn',
+        '#reset-btn',
+        '#demo-btn',
+        '#elapsed',
+        '#emitted',
+        '#detected',
+        '#count-straight',
+        '#count-slight',
+        '#count-strong',
+        '#count-back',
+        '#comparison-chart'
+      ]) {
+        await page.waitForSelector(selector, { state: 'attached', timeout: 15000 });
+      }
+
+      const initial = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        viewport: window.innerWidth,
+        fallbackContext: !!document.getElementById('fallback-canvas').getContext('2d'),
+        engine: document.getElementById('engine-pill').textContent
+      }));
+      assert.ok(initial.fallbackContext, config.label + ' has no usable 2D fallback context');
+      assert.ok(initial.width <= initial.viewport + 2,
+        config.label + ' has horizontal overflow: ' + initial.width + 'px > ' + initial.viewport + 'px');
+
+      const emission = page.locator('#emission-rate');
+      await emission.evaluate(element => {
+        element.value = '900';
+        element.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      assert.equal(await page.locator('#emission-value').innerText(), '900 particles/s',
+        config.label + ' did not apply the emission-rate control');
+
+      const thickness = page.locator('#foil-thickness');
+      await thickness.evaluate(element => {
+        element.value = '500';
+        element.dispatchEvent(new Event('input', { bubbles: true }));
+        element.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      assert.equal(await page.locator('#thickness-value').innerText(), '500 nm',
+        config.label + ' did not apply the foil-thickness control');
+
+      await page.locator('#start-btn').click();
+      await page.waitForFunction(() =>
+        document.getElementById('start-btn').textContent.includes('Pause'),
+      null, { timeout: 5000 });
+      await page.waitForFunction(() =>
+        Number(document.getElementById('emitted').textContent.replace(/,/g, '')) > 0,
+      null, { timeout: 5000 });
+
+      await page.locator('#start-btn').click();
+      await page.waitForFunction(() =>
+        !document.getElementById('start-btn').textContent.includes('Pause'),
+      null, { timeout: 5000 });
+
+      await page.locator('#reset-btn').click();
+      assert.equal(await page.locator('#emitted').innerText(), '0',
+        config.label + ' did not clear emitted count on reset');
+      assert.equal(await page.locator('#total-count').innerText(), '0',
+        config.label + ' did not clear detection count on reset');
+
+      await page.locator('#demo-btn').click();
+      await page.waitForFunction(() =>
+        document.getElementById('lab-status').textContent.includes('Demonstration complete'),
+      null, { timeout: 10000 });
+
+      assert.equal(await page.locator('#emitted').innerText(), '0',
+        config.label + ' counted the demonstration particle as an emitted experimental particle');
+      assert.equal(await page.locator('#detected').innerText(), '0',
+        config.label + ' counted the demonstration particle as a measured detection');
+
+      await assertRuntimeClean();
+      summaries.push({
+        test: config.label,
+        result: 'PASS',
+        renderer: initial.engine,
+        fallbackContext: true,
+        controls: 'emission, thickness, start, pause, reset',
+        demonstrationExcludedFromCounts: true,
+        viewport: initial.viewport,
+        documentWidth: initial.width
+      });
+      console.log('PASS:', config.label, JSON.stringify(summaries[summaries.length - 1]));
+    });
+  }
+}
+
 (async () => {
   let browser;
   try {
@@ -717,6 +836,7 @@ async function checkOrganicChemistry(browser) {
     await checkProjectile(browser);
     await checkChemistry(browser);
     await checkOrganicChemistry(browser);
+    await checkRutherford(browser);
   } catch (error) {
     recordFailure('production-smoke-suite', error);
   } finally {
