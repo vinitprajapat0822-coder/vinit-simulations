@@ -271,6 +271,7 @@ function injectLabMetadata(html, lab) {
 
   const pageTitle = lab.title + " | Vinit Simulation Hub";
   const imageAlt = lab.icon + " " + pageTitle;
+  // Shared responsive layout and desktop keyboard help are published with every live lab.
   const tags = [
     "<title>" + escapeHtml(pageTitle) + "</title>",
     '<meta name="description" content="' + escapeHtml(lab.description) + '">',
