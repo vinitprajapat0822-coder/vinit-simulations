@@ -51,6 +51,9 @@ jobs:
       - name: Run advanced Projectile Model tests
         run: node tests/projectile-model.test.js
 
+      - name: Run minimum-speed target model tests
+        run: node tests/min-speed-target.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
