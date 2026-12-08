@@ -7,7 +7,7 @@
 
   const ROOT_CLASS = "vsh-jee-intelligence";
   const idMap = {
-    relative: ["va", "vb"],
+    relative: ["rm-mode", "rm-ax", "rm-ay", "rm-avx", "rm-avy", "rm-bx", "rm-by", "rm-bvx", "rm-bvy", "rm-radius"],
     vectors: ["A", "B", "ang"],
     uniform: ["u", "a", "T"],
     projectile3d: ["u", "ang"],
@@ -38,13 +38,21 @@
 
   function readInputs() {
     const result = {};
+    const relativeKeys = {
+      "rm-mode": "mode", "rm-ax": "ax", "rm-ay": "ay", "rm-avx": "vax",
+      "rm-avy": "vay", "rm-bx": "bx", "rm-by": "by", "rm-bvx": "vbx",
+      "rm-bvy": "vby", "rm-radius": "radius"
+    };
     (idMap[labId] || []).forEach(id => {
       const node = document.getElementById(id);
       if (!node) return;
-      const key = id === "friction" ? "mu" : id;
+      const key = labId === "relative" ? relativeKeys[id] : (id === "friction" ? "mu" : id);
       if (node.tagName === "SELECT") result[key] = node.value;
       else result[key] = Number(node.value);
     });
+    if (labId === "relative" && result.mode === "1d") {
+      result.ay = 0; result.vay = 0; result.by = 0; result.vby = 0;
+    }
     return result;
   }
 
@@ -92,7 +100,7 @@
     const reset = el("button", "vsh-jee-reset", "Reset experiment");
     reset.type = "button";
     reset.addEventListener("click", () => {
-      const candidate = ["resetBtn", "reset", "reset-button", "resetSimulation", "reset-simulation"]
+      const candidate = ["rm-reset", "resetBtn", "reset", "reset-button", "resetSimulation", "reset-simulation"]
         .map(id => document.getElementById(id)).find(Boolean);
       if (candidate) candidate.click();
     });
@@ -124,7 +132,7 @@
   function init() {
     if (document.querySelector("." + ROOT_CLASS)) return;
     const main = document.querySelector("main") || document.body;
-    const layout = main.querySelector(".layout");
+    const layout = main.querySelector(".rm-layout") || main.querySelector(".layout");
     const panel = buildPanel();
     const insertion = layout || main.querySelector("section.hero") || main.lastElementChild;
     if (insertion && insertion.parentNode) insertion.insertAdjacentElement("afterend", panel.panel);
