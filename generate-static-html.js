@@ -240,6 +240,7 @@ function getMetaAttribute(tag, attributeName) {
 /*
  * Replace page-level SEO metadata only inside <head>. This is idempotent:
  * all existing target tags are removed before one canonical set is inserted.
+ * Every static lab also receives the shared responsive layout and desktop help assets.
  * The 200-character description limit matches the existing lab-theme.js logic.
  */
 function injectLabMetadata(html, lab) {
