@@ -1494,7 +1494,7 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
       ["work-energy.html", "Work Decomposition & Energy Check", "F"],
       ["potential-energy.html", "Gravitational + Elastic Potential Energy", "m"],
       ["momentum.html", "Collision Outcome & Energy Loss", "m1"],
-      ["momentum-2d.html", "Oblique Momentum Components", "u"],
+      ["momentum-2d.html", "Two-Body Collision Vector Solver", "u"],
       ["impulse.html", "Pulse Shape Laboratory", "F"],
       ["power.html", "Output, Input & Losses", "F"],
       ["energy-conservation.html", "Energy Transfer at Any Height", "m"],
