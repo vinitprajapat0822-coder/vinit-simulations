@@ -96,11 +96,7 @@ test("time-at-position solver handles a repeated tangent root", () => {
 test("time-at-position solver handles unreachable and uniform-motion cases", () => {
   assert.deepEqual(Motion.timesAtPosition(base, 20).times, []);
   assert.deepEqual(
-    Motion.timesAtPosition({ x0: 0, u: 2, a: 0, tMax: 5 }, 6).times,
-    []
-  );
-  assert.deepEqual(
-    Motion.timesAtPosition({ x0: 0, u: 2, a: 0, tMax: 5 }, 6).times,
+    Motion.timesAtPosition({ x0: 0, u: 2, a: 0, tMax: 5 }, 12).times,
     []
   );
   assert.deepEqual(
