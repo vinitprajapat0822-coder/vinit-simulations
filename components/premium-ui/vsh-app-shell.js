@@ -303,7 +303,7 @@
     sidebarLauncher.setAttribute("aria-label", "Open VSH menu");
     sidebarLauncher.setAttribute("aria-controls", "vsh-sidebar");
     sidebarLauncher.setAttribute("aria-expanded", "false");
-    sidebarLauncher.textContent = "•••";
+    sidebarLauncher.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span>';
     document.body.appendChild(sidebarLauncher);
     menuSearch = sidebar.querySelector(".vsh-side-search input");
     renderSidebarThemeCatalog();
@@ -340,8 +340,10 @@
 
   function setSidebarExpanded(expanded) {
     if (!sidebar || !window.matchMedia || !window.matchMedia("(max-width: 760px)").matches) return;
+    var wasExpanded = sidebar.classList.contains("is-expanded");
     var isExpanded = !!expanded;
     sidebar.classList.toggle("is-expanded", isExpanded);
+    if (isExpanded || wasExpanded) sidebar.style.removeProperty("--vsh-sidebar-height");
     if (sidebarGrip) {
       sidebarGrip.setAttribute("aria-expanded", isExpanded ? "true" : "false");
       sidebarGrip.setAttribute("aria-label", isExpanded ? "Collapse navigation panel" : "Expand navigation panel");
@@ -972,25 +974,52 @@
     if (sidebarLauncher) sidebarLauncher.addEventListener("click", openSidebar);
     if (sidebarGrip) {
       var gripStartY = null;
+      var gripStartHeight = null;
+      var gripDidResize = false;
       var suppressGripClick = false;
+
       sidebarGrip.addEventListener("pointerdown", function (event) {
         if (event.pointerType === "mouse" && event.button !== 0) return;
         gripStartY = event.clientY;
+        gripStartHeight = sidebar.getBoundingClientRect().height;
+        gripDidResize = false;
         if (sidebarGrip.setPointerCapture) {
           try { sidebarGrip.setPointerCapture(event.pointerId); } catch (error) {}
         }
       });
-      sidebarGrip.addEventListener("pointerup", function (event) {
-        if (gripStartY === null) return;
+
+      sidebarGrip.addEventListener("pointermove", function (event) {
+        if (gripStartY === null || gripStartHeight === null) return;
         var delta = gripStartY - event.clientY;
-        gripStartY = null;
-        if (Math.abs(delta) < 22) return;
+        if (Math.abs(delta) < 4 && !gripDidResize) return;
+        gripDidResize = true;
         suppressGripClick = true;
-        if (delta > 0) setSidebarExpanded(true);
-        else if (sidebar.classList.contains("is-expanded")) setSidebarExpanded(false);
-        else closeSidebar();
+
+        var viewportHeight = Math.max(1, window.visualViewport ? window.visualViewport.height : window.innerHeight);
+        var minHeight = Math.min(260, viewportHeight * 0.38);
+        var maxHeight = Math.max(minHeight, viewportHeight - 20);
+        var nextHeight = Math.max(minHeight, Math.min(maxHeight, gripStartHeight + delta));
+
+        sidebar.classList.remove("is-expanded");
+        sidebar.style.setProperty("--vsh-sidebar-height", Math.round(nextHeight) + "px");
+        sidebarGrip.setAttribute("aria-expanded", "false");
+        sidebarGrip.setAttribute("aria-label", "Resize or expand navigation panel");
       });
-      sidebarGrip.addEventListener("pointercancel", function () { gripStartY = null; });
+
+      sidebarGrip.addEventListener("pointerup", function () {
+        if (gripStartY === null) return;
+        if (gripDidResize) suppressGripClick = true;
+        gripStartY = null;
+        gripStartHeight = null;
+        gripDidResize = false;
+      });
+
+      sidebarGrip.addEventListener("pointercancel", function () {
+        gripStartY = null;
+        gripStartHeight = null;
+        gripDidResize = false;
+      });
+
       sidebarGrip.addEventListener("click", function (event) {
         if (suppressGripClick) {
           suppressGripClick = false;
