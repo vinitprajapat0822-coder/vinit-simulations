@@ -779,6 +779,15 @@ async function checkMinimumSpeedTarget(browser, label, viewport, mobile) {
       );
     }
 
+    if (mobile) {
+      const dockToggle = page.locator("#vsh-control-dock-toggle");
+      if (await dockToggle.count()) {
+        await dockToggle.click();
+        await page.waitForFunction(() => document.body.classList.contains("vsh-dock-open"),
+          null, { timeout: 5000 });
+      }
+    }
+
     const initial = await page.evaluate(() => ({
       state: window.VSHMinSpeedTarget.getState(),
       width: document.documentElement.scrollWidth,
