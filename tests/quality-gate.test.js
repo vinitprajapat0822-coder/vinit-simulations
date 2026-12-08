@@ -628,5 +628,33 @@ check('The next 20 Physics labs use 20 distinct lab-specific advanced modules, n
   assert.ok(standing.includes('document.getElementById("sw-mu")'), 'standing-wave core must read adjustable linear density');
   assert.ok(string.includes('document.getElementById("sh-mu")'), 'string-harmonic core must read adjustable linear density');
 });
+check('Relative Velocity lab uses an individual vector encounter engine and integrated 1D/2D renderer', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'projects/relative-motion.html'), 'utf8');
+  const app = fs.readFileSync(path.join(ROOT, 'projects/relative-motion-app.js'), 'utf8');
+  const model = fs.readFileSync(path.join(ROOT, 'projects/relative-motion-engine.js'), 'utf8');
+  const style = fs.readFileSync(path.join(ROOT, 'projects/relative-motion.css'), 'utf8');
+  const unitTest = fs.readFileSync(path.join(ROOT, 'tests/relative-motion.test.js'), 'utf8');
+  assert.ok(page.includes('data-vsh-jee-lab="relative"'));
+  assert.ok(page.includes('../projects/relative-motion-engine.js?v=1'));
+  assert.ok(page.includes('../projects/relative-motion-app.js?v=1'));
+  assert.ok(page.includes('../projects/relative-motion.css?v=1'));
+  assert.ok(page.indexOf('../projects/relative-motion-engine.js?v=1') < page.indexOf('../projects/relative-motion-app.js?v=1'));
+  for (const id of ['rm-mode', 'rm-preset', 'rm-ax', 'rm-avx', 'rm-bx', 'rm-bvx', 'rm-radius', 'rm-canvas', 'rm-separation-graph', 'rm-results', 'rm-play', 'rm-step']) {
+    assert.ok(page.includes('id="' + id + '"'), 'missing relative-motion control or output: ' + id);
+  }
+  assert.ok(model.includes('function analyze(input)'));
+  assert.ok(model.includes('timeToCPA'));
+  assert.ok(model.includes('contactTime'));
+  assert.ok(model.includes('radialSpeed'));
+  assert.ok(app.includes('new CanvasManager'));
+  assert.ok(app.includes('new SimulationEngine'));
+  assert.ok(app.includes('Model.analyze'));
+  assert.ok(app.includes('drawGraph'));
+  assert.ok(style.includes('@media(max-width:600px)'));
+  assert.ok(style.includes('prefers-reduced-motion'));
+  for (const phrase of ['head-on motion', 'overtaking motion', 'two-dimensional crossing', 'near-miss geometry', 'equal velocities']) {
+    assert.ok(unitTest.toLowerCase().includes(phrase), 'missing relative-motion validation case: ' + phrase);
+  }
+});
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
