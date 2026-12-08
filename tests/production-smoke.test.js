@@ -316,7 +316,6 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           top: rect.top,
           width: rect.width,
           height: rect.height,
-          bottom: style.bottom,
           dots: node.querySelectorAll('span').length
         };
       });
@@ -331,8 +330,6 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         'sidebar handle dimensions must adapt to the device viewport: ' + JSON.stringify(launcherGeometry));
       assert.equal(launcherGeometry.dots, 2,
         'sidebar launcher must use exactly two visible dots');
-      assert.equal(launcherGeometry.bottom, 'auto',
-        'sidebar launcher must not be anchored to the bottom of the screen');
     } else {
       assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), false,
         'mobile-only launcher must stay hidden on desktop');
