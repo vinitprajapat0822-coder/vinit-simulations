@@ -280,7 +280,7 @@ function injectLabMetadata(html, lab) {
     '<meta property="og:image" content="' + escapeHtml(SITE_URL_FOR_METADATA + "/og-image.png") + '">',
     '<meta property="og:image:alt" content="' + escapeHtml(imageAlt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
-    '<link rel="stylesheet" href="/vsh-responsive-system.css?v=1">',
+    '<link rel="stylesheet" href="/vsh-responsive-system.css?v=2">',
     '<script defer src="/vsh-desktop-guide.js?v=1"></script>'
   ].join("\n");
 
