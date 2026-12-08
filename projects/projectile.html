@@ -3,7 +3,7 @@
 <head>
 <!-- STATIC_LAB_SEO_START -->
 <title>Projectile Motion Lab | Vinit Simulation Hub</title>
-<meta name="description" content="Trajectories, range, max height, flight time, target angles &amp; minimum launch speed.">
+<meta name="description" content="Realistic 2D and 3D projectile motion with 0–1,000 m/s launch speed, object presets, quadratic air drag, per-second trajectory markers and live graphs.">
 <meta property="og:title" content="Projectile Motion Lab | Vinit Simulation Hub">
 <meta property="og:description" content="Trajectories, range, max height, flight time, target angles &amp; minimum launch speed.">
 <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
@@ -116,38 +116,232 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 .motion-insight-title{display:block;margin:0 0 3px;color:var(--text);font-size:13px;font-weight:850}
 .motion-insight-text{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 
+
+/* PROJECTILE REALISM UPGRADE */
+.layout{grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:16px;align-items:start}
+.simulation-viewport .pb{padding:10px}
+.simulation-stage{min-height:430px;background:linear-gradient(180deg,#8eb3c8 0%,#cad7d3 53%,#293d33 100%);padding:8px}
+.simulation-canvas{height:clamp(440px,64vh,760px);min-height:390px;background:#91b4c5;border:1px solid rgba(225,241,245,.36);border-radius:11px}
+.projectile-3d-host{position:absolute;z-index:1;inset:8px;border-radius:11px;overflow:hidden;display:none;background:linear-gradient(#9bb9c8,#d5e0d7 52%,#324637)}
+.projectile-3d-host canvas{display:block;width:100%;height:100%}
+.scene-hud{position:absolute;z-index:4;top:21px;left:21px;right:21px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;pointer-events:none}
+.scene-hud span{padding:6px 8px;border:1px solid rgba(236,246,245,.34);border-radius:6px;background:rgba(8,19,26,.68);color:#ecf6f4;font:8px var(--mono);letter-spacing:.06em;backdrop-filter:blur(8px)}
+.paired-control{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center}
+.paired-control .pui-slider-shell{min-width:0}
+.paired-control .number-control{width:100%;height:34px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:rgba(4,12,24,.75);color:var(--text);font:11px var(--mono);font-variant-numeric:tabular-nums}
+.number-control:focus-visible,.wide-select:focus-visible,.playback-select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wide-select{width:100%;min-height:39px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#111c30;color:var(--text);font:12px system-ui,sans-serif}
+.physics-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 4px;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(98,231,255,.045);cursor:pointer}
+.physics-toggle span{display:grid;gap:3px}
+.physics-toggle b{font-size:12px;color:var(--text)}
+.physics-toggle small{font-size:10px;color:var(--muted);line-height:1.4}
+.physics-toggle input{position:absolute;opacity:0}
+.physics-toggle i{position:relative;flex:0 0 40px;width:40px;height:23px;border-radius:99px;background:#36445a;transition:.2s}
+.physics-toggle i:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#d8e2ed;transition:.2s}
+.physics-toggle input:checked+i{background:rgba(98,231,255,.42)}
+.physics-toggle input:checked+i:after{transform:translateX(17px);background:var(--cyan)}
+.physics-toggle input:focus-visible+i{outline:2px solid var(--cyan);outline-offset:3px}
+.drag-controls{margin:12px 0 0;padding:10px;border:1px solid rgba(163,184,230,.14);border-radius:10px;background:rgba(8,14,28,.5)}
+.drag-controls[hidden]{display:none}
+.object-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.object-specs span{padding:8px 7px;border:1px solid var(--line);border-radius:8px;background:rgba(8,14,28,.58)}
+.object-specs small{display:block;color:var(--muted);font-size:9px}
+.object-specs b{display:block;margin-top:4px;color:var(--text);font:10px var(--mono)}
+.control-limit-note{margin:12px 0 0;padding:9px 10px;border-left:2px solid var(--cyan);background:rgba(98,231,255,.045);color:var(--muted);font-size:10px;line-height:1.55}
+.view-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;padding:4px;border:1px solid var(--line);border-radius:10px;background:rgba(4,10,20,.58)}
+.view-choice{min-height:37px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}
+.view-choice.is-active{border-color:rgba(98,231,255,.34);background:rgba(98,231,255,.12);color:var(--cyan)}
+.view-choice:disabled{opacity:.42;cursor:not-allowed}
+.timeline-panel .pb{padding:13px}
+.timeline-readout{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font:9px var(--mono)}
+.timeline-readout strong{color:var(--cyan);font-size:16px}
+.time-scrubber{display:block;width:100%;height:38px;margin:9px 0;accent-color:var(--cyan);cursor:pointer;touch-action:pan-y}
+.timeline-footer{display:flex;justify-content:space-between;color:var(--muted);font:8px var(--mono)}
+.timeline-actions{display:flex;align-items:center;gap:8px;margin-top:11px}
+.timeline-actions .btn{min-height:35px;padding:6px 9px;font-size:10px}
+.timeline-actions label{margin-left:auto;color:var(--muted);font-size:10px}
+.playback-select{min-height:35px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#111c30;color:var(--text);font-size:10px}
+.live-state-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.live-state-grid>div{min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(7,13,26,.68)}
+.live-state-grid small{display:block;color:var(--muted);font-size:9px}
+.live-state-grid strong{display:block;margin-top:6px;color:var(--text);font:10px/1.5 var(--mono);overflow-wrap:anywhere}
+.graph-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.graph-toolbar .wide-select{flex:1;min-width:0}
+.graph-toolbar span{color:var(--cyan);font:10px var(--mono)}
+.graph-canvas{width:100%;height:245px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,rgba(11,24,41,.92),rgba(6,12,24,.96))}
+.mini-note{margin:9px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
+.motion-insight{margin-top:12px}
+.challenge-panel{background:rgba(8,18,34,.72)}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.layout>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.layout>aside>.panel{margin-bottom:0}.control-panel{grid-row:span 2}}
+@media(max-width:650px){.wrap{padding:0 8px}.hero{padding-top:14px}.layout{gap:10px}.layout>aside{grid-template-columns:1fr}.control-panel{grid-row:auto}.simulation-stage{padding:6px;min-height:300px}.simulation-canvas{height:clamp(310px,48vh,460px);min-height:290px}.projectile-3d-host{inset:6px}.scene-hud{top:14px;left:14px;right:14px}.paired-control{grid-template-columns:minmax(0,1fr) 82px}.object-specs{gap:5px}.object-specs span{padding:7px 6px}.graph-canvas{height:220px}.timeline-actions{flex-wrap:wrap}.timeline-actions label{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.view-choice,.physics-toggle i,.physics-toggle i:after{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="../components/premium-ui/lab-components.css?v=1">
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>KINEMATICS</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">PROJECTILE</div><h1>Projectile Motion Laboratory</h1><p class="lead">Launch a projectile under constant gravity. Horizontal velocity stays constant; vertical motion is uniformly accelerated. Compare the dashed ideal path with the live trail and velocity vector.</p></section>
+<section class="hero"><div class="eyebrow">PROJECTILE · KINEMATICS</div><h1>Projectile Motion · Realism Laboratory</h1><p class="lead">Launch real-world object profiles in a responsive physics environment. Inspect 2D and 3D trajectories, velocity components, exact time snapshots, air resistance, second-by-second trail markers and live motion graphs.</p></section>
 <div class="layout">
 <aside>
-<div class="panel control-panel"><div class="ph">Parameters · launch setup</div><div class="pb"><div class="control-group"><div class="control-group-title">Launch parameters</div><label class="row">Launch speed u <b id="uV">28 m/s</b></label><div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="5" max="50" step="0.5" value="28" data-value-output="#uV"></div>
-<label class="row">Angle θ <b id="thV">40°</b></label><div class="pui-slider-shell" data-pui-slider><input type="range" id="th" min="10" max="90" step="1" value="40" data-value-output="#thV"></div></div><div class="control-group environment-group"><div class="control-group-title">Environment</div>
-<label class="row">g <b id="gV">9.8</b></label><div class="pui-slider-shell" data-pui-slider><input type="range" id="g" min="1.6" max="20" step="0.1" value="9.8" data-value-output="#gV"></div><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div>
-<div class="actions challenge-actions"><button class="btn" type="button" id="challengeBtn">Challenge Mode</button></div>
-<div class="challenge-panel" id="challengePanel" hidden>
-  <p class="challenge-mission">Mission: Hit the target at 100m.</p>
-  <p class="challenge-status" id="challengeStatus" role="status" aria-live="polite">Adjust launch speed or angle, then press Play.</p>
-</div></div>
-<label class="vector-toggle">
-  <span class="vector-toggle-copy"><span>Show Vectors</span><small>Velocity and gravity arrows on the canvas</small></span>
-  <input id="showVectors" type="checkbox" checked aria-label="Show vectors">
-  <span class="vector-switch" aria-hidden="true"></span>
-</label>
-</div></div>
-<div class="panel"><div class="ph">What to notice</div><div class="pb explain"><div class="tip">Range is maximum near 45° (flat ground, no air). Complementary angles (30° and 60°) give the same range but different flight times and max heights.</div>
-<ul>
-<li>Gold arrow = instantaneous velocity; its vertical part shrinks, then grows downward.</li>
-<li>At the top, v_y = 0 but acceleration is still g downward.</li>
-<li>Change g (Moon ≈ 1.6) and watch T, R, H scale.</li>
-</ul></div></div>
+<div class="panel control-panel">
+  <div class="ph">Launch setup · real-time controls</div>
+  <div class="pb">
+    <div class="control-group">
+      <div class="control-group-title">Launch parameters</div>
+      <label class="row" for="u"><span>Initial speed u</span><b id="uV">28 m/s</b></label>
+      <div class="paired-control">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="u" min="0" max="1000" step="1" value="28" data-value-output="#uV"></div>
+        <input class="number-control" id="uNumber" type="number" min="0" max="1000" step="0.5" value="28" aria-label="Initial speed in metres per second">
+      </div>
+      <label class="row" for="th"><span>Launch angle θ</span><b id="thV">40°</b></label>
+      <div class="paired-control">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="th" min="0" max="90" step="1" value="40" data-value-output="#thV"></div>
+        <input class="number-control" id="thNumber" type="number" min="0" max="90" step="1" value="40" aria-label="Launch angle in degrees">
+      </div>
+      <label class="row" for="height"><span>Launch height h₀</span><b id="heightV">0 m</b></label>
+      <div class="paired-control">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="height" min="0" max="2000" step="1" value="0" data-value-output="#heightV"></div>
+        <input class="number-control" id="heightNumber" type="number" min="0" max="2000" step="1" value="0" aria-label="Launch height in metres">
+      </div>
+      <label class="row" for="azimuth"><span>Horizontal direction φ</span><b id="azimuthV">0°</b></label>
+      <div class="paired-control">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="azimuth" min="0" max="360" step="1" value="0" data-value-output="#azimuthV"></div>
+        <input class="number-control" id="azimuthNumber" type="number" min="0" max="360" step="1" value="0" aria-label="Horizontal direction in degrees">
+      </div>
+    </div>
+
+    <div class="control-group environment-group">
+      <div class="control-group-title">Environment & gravity</div>
+      <label class="row" for="gravity-preset"><span>Planet / gravity preset</span></label>
+      <select id="gravity-preset" class="wide-select">
+        <option value="9.81" selected>Earth · 9.81 m/s²</option>
+        <option value="1.62">Moon · 1.62 m/s²</option>
+        <option value="3.71">Mars · 3.71 m/s²</option>
+        <option value="24.79">Jupiter · 24.79 m/s²</option>
+        <option value="custom">Custom gravity</option>
+      </select>
+      <label class="row" for="g"><span>Gravitational acceleration g</span><b id="gV">9.81 m/s²</b></label>
+      <div class="paired-control">
+        <div class="pui-slider-shell" data-pui-slider><input type="range" id="g" min="1.6" max="30" step="0.01" value="9.81" data-value-output="#gV"></div>
+        <input class="number-control" id="gNumber" type="number" min="1.6" max="30" step="0.01" value="9.81" aria-label="Gravity in metres per second squared">
+      </div>
+      <label class="physics-toggle">
+        <span><b>Air resistance</b><small>Quadratic drag · depends on mass, size and speed</small></span>
+        <input id="air-resistance" type="checkbox">
+        <i></i>
+      </label>
+      <div class="drag-controls" id="drag-controls" hidden>
+        <label class="row" for="wind"><span>Horizontal wind</span><b id="windV">0 m/s</b></label>
+        <div class="paired-control">
+          <input type="range" id="wind" min="-100" max="100" step="1" value="0">
+          <input class="number-control" id="windNumber" type="number" min="-100" max="100" step="1" value="0" aria-label="Wind velocity in metres per second">
+        </div>
+        <label class="row" for="air-density"><span>Air density ρ</span><b id="airDensityV">1.225 kg/m³</b></label>
+        <div class="paired-control">
+          <input type="range" id="air-density" min="0" max="2" step="0.005" value="1.225">
+          <input class="number-control" id="airDensityNumber" type="number" min="0" max="2" step="0.005" value="1.225" aria-label="Air density in kilograms per cubic metre">
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-group-title">Projectile selection</div>
+      <label class="row" for="object-type"><span>Object to launch</span></label>
+      <select id="object-type" class="wide-select">
+        <option value="soccer" selected>Football / soccer ball</option>
+        <option value="basketball">Basketball</option>
+        <option value="cricket">Cricket ball</option>
+        <option value="tennis">Tennis ball</option>
+        <option value="golf">Golf ball</option>
+        <option value="baseball">Baseball</option>
+        <option value="steel">Steel sphere</option>
+        <option value="paper">Paper ball</option>
+        <option value="wood">Wooden ball</option>
+        <option value="custom">Custom sphere</option>
+      </select>
+      <div class="object-specs" id="object-specs">
+        <span><small>Mass</small><b id="object-mass">0.43 kg</b></span>
+        <span><small>Diameter</small><b id="object-diameter">0.22 m</b></span>
+        <span><small>Drag coefficient</small><b id="object-cd">0.25</b></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="playBtn" type="button">Play</button>
+      <button class="btn" id="resetBtn" type="button">Reset</button>
+    </div>
+    <div class="actions challenge-actions">
+      <button class="btn" type="button" id="challengeBtn">100 m challenge</button>
+    </div>
+    <div class="challenge-panel" id="challengePanel" hidden>
+      <p class="challenge-mission">Mission · reach 100 m horizontally</p>
+      <p class="challenge-status" id="challengeStatus" role="status" aria-live="polite">Set your launch conditions and run the simulation.</p>
+    </div>
+    <p class="control-limit-note">Speed is adjustable from 0 to 1,000 m/s. The finite ceiling prevents unbounded values and keeps the visual scale stable. High-speed runs automatically zoom out.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Visualisation controls</div>
+  <div class="pb">
+    <div class="view-switch" role="group" aria-label="Simulation view">
+      <button class="view-choice is-active" id="view-2d" type="button" aria-pressed="true">2D physics</button>
+      <button class="view-choice" id="view-3d" type="button" aria-pressed="false">3D realism</button>
+    </div>
+    <label class="vector-toggle">
+      <span class="vector-toggle-copy"><span>Velocity and gravity vectors</span><small>Show v, vₓ, vᵧ and g arrows</small></span>
+      <input id="showVectors" type="checkbox" checked aria-label="Show velocity and gravity vectors">
+      <span class="vector-switch" aria-hidden="true"></span>
+    </label>
+    <label class="vector-toggle">
+      <span class="vector-toggle-copy"><span>Per-second trail markers</span><small>Mark t = 1 s, 2 s, 3 s … along the path</small></span>
+      <input id="show-second-marks" type="checkbox" checked aria-label="Show per-second markers">
+      <span class="vector-switch" aria-hidden="true"></span>
+    </label>
+    <label class="vector-toggle">
+      <span class="vector-toggle-copy"><span>Ideal path comparison</span><small>Compare with no-drag parabola when air resistance is on</small></span>
+      <input id="show-ideal" type="checkbox" checked aria-label="Show ideal no-drag comparison">
+      <span class="vector-switch" aria-hidden="true"></span>
+    </label>
+    <div class="motion-insight" id="motionInsight" data-phase="ascending" role="status" aria-live="polite">
+      <span class="insight-indicator" aria-hidden="true"></span>
+      <div><strong class="motion-insight-title" id="motionInsightTitle">Ready to launch</strong>
+      <p class="motion-insight-text" id="motionInsightText">The horizontal and vertical components combine to form the trajectory.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Physics telemetry · live</div>
+  <div class="pb"><div class="results" id="res"></div></div>
+</div>
+
+<div class="panel">
+  <div class="ph">JEE concept map</div>
+  <div class="pb explain">
+    <h3>Velocity components</h3>
+    <code>uₓ = u cosθ</code> · <code>uᵧ = u sinθ</code>
+    <h3>Ideal flight (same launch and landing level)</h3>
+    <code>T = 2u sinθ / g</code><br>
+    <code>R = u² sin2θ / g</code><br>
+    <code>H = u² sin²θ / 2g</code>
+    <h3>Position at time t</h3>
+    <code>x = uₓt</code> · <code>y = h₀ + uᵧt − ½gt²</code>
+    <h3>Important conditions</h3>
+    <ul>
+      <li>At the highest point, <code>vᵧ = 0</code>, but acceleration remains <code>−g</code>.</li>
+      <li>Without drag, horizontal velocity is constant.</li>
+      <li>Complementary angles give equal range only for equal launch and landing height, fixed speed and no air resistance.</li>
+    </ul>
+  </div>
+</div>
 </aside>
 <div>
-<div class="panel simulation-viewport"><div class="pb simulation-stage"><canvas id="c" class="simulation-canvas" width="960" height="430" aria-label="Projectile trajectory simulation canvas"></canvas>
+<div class="panel simulation-viewport"><div class="pb simulation-stage"><canvas id="c" class="simulation-canvas" width="960" height="430" aria-label="2D projectile trajectory, scale and vector canvas"></canvas>
+<div id="projectile3dHost" class="projectile-3d-host" aria-label="Three-dimensional projectile trajectory visualisation"></div>
+<div class="scene-hud" id="scene-hud"><span id="scene-mode-label">2D SCIENTIFIC VIEW</span><span id="scene-scale-label">AUTO SCALE</span><span id="renderer-label">RENDERER · CANVAS</span></div>
 <div class="simulation-start-screen" id="simulationStartScreen" role="region" aria-labelledby="simulationStartTitle">
   <div class="simulation-start-card">
     <span class="start-kicker">VINIT SIMULATION LAB · 01</span>
@@ -161,6 +355,24 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
   <span data-thinking-text>Preparing simulation…</span>
 </div>
 </div></div>
+<div class="panel timeline-panel"><div class="ph">Time control · inspect every instant</div><div class="pb">
+  <div class="timeline-readout"><span>SIMULATION TIME</span><strong id="timeline-value">0.00 s</strong><span id="timeline-duration">OF 0.00 s</span></div>
+  <input id="time-scrubber" class="time-scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub through projectile flight time">
+  <div class="timeline-footer"><span>Launch · 0 s</span><span id="timeline-half">Apex</span><span>Impact</span></div>
+  <div class="timeline-actions"><button class="btn" id="step-back" type="button">−1 s</button><label for="playback-rate">Playback</label><select id="playback-rate" class="playback-select"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><button class="btn" id="step-forward" type="button">+1 s</button></div>
+  <p class="mini-note" id="timeline-note">Drag the slider to inspect exact calculated position and velocity at any time.</p>
+</div></div>
+<div class="panel"><div class="ph">Live position · velocity · acceleration</div><div class="pb"><div class="live-state-grid">
+  <div><small>Position (x, y, z)</small><strong id="position-live">0.00, 0.00, 0.00 m</strong></div>
+  <div><small>Velocity (vₓ, vᵧ, v_z)</small><strong id="velocity-live">0.00, 0.00, 0.00 m/s</strong></div>
+  <div><small>Acceleration (aₓ, aᵧ, a_z)</small><strong id="acceleration-live">0.00, −9.81, 0.00 m/s²</strong></div>
+  <div><small>Current speed</small><strong id="speed-live">0.00 m/s</strong></div>
+</div></div></div>
+<div class="panel"><div class="ph">Motion graphs · choose a relation</div><div class="pb">
+  <div class="graph-toolbar"><select id="graph-type" class="wide-select"><option value="trajectory">Trajectory · y vs horizontal distance</option><option value="position">Position · y vs time</option><option value="horizontal">Horizontal position · x vs time</option><option value="velocity">Velocity components · vₓ and vᵧ</option><option value="speed">Speed · |v| vs time</option></select><span id="graph-unit">m</span></div>
+  <canvas id="graph-canvas" class="graph-canvas" aria-label="Live projectile motion graph"></canvas>
+  <p class="mini-note" id="graph-caption">The live cursor follows the current simulation time. Drag and ideal trajectories are distinguished in the graph.</p>
+</div></div>
 <div class="panel"><div class="ph">Step-by-step physics insight</div><div class="pb">
   <div class="motion-insight" id="motionInsight" data-phase="ascending" role="status" aria-live="polite">
     <span class="insight-indicator" aria-hidden="true"></span>
@@ -168,14 +380,14 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
     <p class="motion-insight-text" id="motionInsightText">Kinetic energy is converting to Potential energy.</p></div>
   </div>
 </div></div>
-<div class="panel"><div class="ph">Live measurements</div><div class="pb"><div class="results" id="res"></div></div></div>
+<div class="panel"><div class="ph">Calculated flight characteristics</div><div class="pb"><div class="results" id="res"></div></div></div>
 <div class="panel"><div class="ph">Theory · problem links</div><div class="pb explain"><h3>Components</h3>
 <code>u_x = u cosθ</code> · <code>u_y = u sinθ</code>
-<h3>Key results (flat ground)</h3>
+<h3>Key results (same launch and landing level, no drag)</h3>
 <code>T = 2 u sinθ / g</code><br>
 <code>R = u² sin2θ / g</code><br>
 <code>H = u² sin²θ / (2g)</code>
-<h3>Position</h3>
+<h3>Position (ideal model)</h3>
 <code>x = (u cosθ) t</code> · <code>y = (u sinθ)t − ½gt²</code>
 <h3>Problem use</h3>
 For a target (x,y), eliminate t to get the trajectory equation; solve for θ or minimum u.</div></div>
@@ -183,6 +395,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 </main>
 <script src="../lab-theme.js?v=4"></script>
 <script src="../physics-core.js"></script>
+<script src="../core/ProjectileModel.js?v=1"></script>
 <script src="../core/CanvasManager.js"></script>
 <script src="../core/SimulationEngine.js"></script>
 <script src="../components/premium-ui/advanced-parameter-slider.js?v=1"></script>
@@ -192,478 +405,801 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
 (function () {
   "use strict";
 
-  const canvas = document.getElementById("c");
-  const uEl = document.getElementById("u");
-  const thEl = document.getElementById("th");
-  const gEl = document.getElementById("g");
-  const uValue = document.getElementById("uV");
-  const thValue = document.getElementById("thV");
-  const gValue = document.getElementById("gV");
-  const playBtn = document.getElementById("playBtn");
-  const resetBtn = document.getElementById("resetBtn");
-  const resultPanel = document.getElementById("res");
-  const challengeBtn = document.getElementById("challengeBtn");
-  const challengePanel = document.getElementById("challengePanel");
-  const challengeStatus = document.getElementById("challengeStatus");
-  const startScreen = document.getElementById("simulationStartScreen");
-  const startButton = document.getElementById("startSimulationBtn");
-  const showVectorsInput = document.getElementById("showVectors");
-  const motionInsight = document.getElementById("motionInsight");
-  const motionInsightTitle = document.getElementById("motionInsightTitle");
-  const motionInsightText = document.getElementById("motionInsightText");
-  const targetRange = 100;
+  const $=id=>document.getElementById(id);
+  const canvas=$("c"),uEl=$("u"),thEl=$("th"),gEl=$("g");
+  const playBtn=$("playBtn"),resetBtn=$("resetBtn"),resultPanel=$("res");
+  const challengeBtn=$("challengeBtn"),challengePanel=$("challengePanel"),challengeStatus=$("challengeStatus");
+  const startScreen=$("simulationStartScreen"),startButton=$("startSimulationBtn");
+  const showVectorsInput=$("showVectors"),motionInsight=$("motionInsight");
+  const motionInsightTitle=$("motionInsightTitle"),motionInsightText=$("motionInsightText");
+  const timeScrubber=$("time-scrubber");
+  const MODEL=window.VSHProjectileModel;
 
-  if (!window.ProjectilePhysics ||
-      !window.CanvasManager ||
-      !window.SimulationEngine) {
-    throw new Error("Projectile lab core scripts failed to load.");
+  if(!MODEL||!window.ProjectilePhysics||!window.CanvasManager||!window.SimulationEngine){
+    throw new Error("Projectile lab model or shared simulation scripts failed to load.");
   }
 
-  let challengeActive = false;
-  let hasStarted = false;
-  let firstFrameAfterStart = false;
-  let simulationTime = 0;
-  let trail = [];
-  let engine = null;
-  let lastMotionPhase = "";
+  let challengeActive=false,hasStarted=false,firstFrameAfterStart=false;
+  let simulationTime=0,playbackRate=1,trajectory=null,engine=null,lastMotionPhase="";
+  let currentSample=null,viewMode="2d",threeReady=false,threeFailed=false;
+  let realism=null,THREE=null,OrbitControls=null,controls3d=null;
+  let worldGroup=null,ballMesh=null,ballMaterial=null,ballTexture=null;
+  let trajectoryLine=null,trajectoryGeometry=null,trajectoryMaterial=null;
+  let timeMarkers=[],markerMaterials=[],velocityArrow=null,gravityArrow=null;
+  let shadowMesh=null,groundMesh=null,rendererResizeObserver=null;
+  let sceneScale=1,sceneExtent=60,sceneReady=false,threeDisposed=false;
+  const canvasManager=new CanvasManager(canvas,{maxDpr:1.8,onResize:()=>{if(engine)engine.renderNow();drawGraph();}});
+  const graphCanvas=$("graph-canvas");
+  const graphType=$("graph-type");
+  const TARGET_RANGE=100;
+  const speedNode=$("speed-live"),positionNode=$("position-live"),velocityNode=$("velocity-live"),accelerationNode=$("acceleration-live");
+  const inputPairs=[
+    ["u","uNumber",0,1000,.5],
+    ["th","thNumber",0,90,1],
+    ["height","heightNumber",0,2000,1],
+    ["g","gNumber",1.6,30,.01],
+    ["azimuth","azimuthNumber",0,360,1],
+    ["wind","windNumber",-100,100,1],
+    ["air-density","airDensityNumber",0,2,.005]
+  ];
 
-  function getProjectileParameters() {
+  function readNumber(id){return Number($(id).value);}
+  function setStatus(text){
+    if(challengeStatus)challengeStatus.textContent=text;
+    $("timeline-note").textContent=text;
+  }
+  function getInput(){
     return {
-      u: Number(uEl.value),
-      theta: Number(thEl.value) * Math.PI / 180,
-      h: 0,
-      g: Number(gEl.value)
+      speed:readNumber("u"),
+      angleDeg:readNumber("th"),
+      azimuthDeg:readNumber("azimuth"),
+      height:readNumber("height"),
+      gravity:readNumber("g"),
+      object:$("object-type").value,
+      airResistance:$("air-resistance").checked,
+      wind:readNumber("wind"),
+      airDensity:readNumber("air-density")
     };
   }
-
-  function syncControls() {
-    uValue.textContent = uEl.value + " m/s";
-    thValue.textContent = thEl.value + "°";
-    gValue.textContent = gEl.value;
+  function syncInputPairs(sourceId){
+    inputPairs.forEach(([rangeId,numberId,min,max,step])=>{
+      const range=$(rangeId),number=$(numberId);
+      if(sourceId===rangeId){
+        number.value=range.value;
+      }else if(sourceId===numberId){
+        const value=Number(number.value);
+        if(Number.isFinite(value))range.value=String(Math.max(min,Math.min(max,value)));
+      }
+    });
+    $("uV").textContent=readNumber("u").toLocaleString("en-IN",{maximumFractionDigits:1})+" m/s";
+    $("thV").textContent=readNumber("th").toFixed(0)+"°";
+    $("heightV").textContent=readNumber("height").toFixed(0)+" m";
+    $("azimuthV").textContent=readNumber("azimuth").toFixed(0)+"°";
+    $("gV").textContent=readNumber("g").toFixed(2)+" m/s²";
+    $("windV").textContent=(readNumber("wind")>0?"+":"")+readNumber("wind").toFixed(0)+" m/s";
+    $("airDensityV").textContent=readNumber("air-density").toFixed(3)+" kg/m³";
   }
-
-  function updateMotionInsight(phase, title, message) {
-    if (phase === lastMotionPhase) return;
-    lastMotionPhase = phase;
-    motionInsight.dataset.phase = phase;
-    motionInsightTitle.textContent = title;
-    motionInsightText.textContent = message;
+  function profile(){
+    return MODEL.OBJECTS[$("object-type").value]||MODEL.OBJECTS.soccer;
   }
-
-  function drawVectorArrow(context, originX, originY, dx, dy, color, label, requestedLength, width, height) {
-    const magnitude = Math.hypot(dx, dy);
-    if (magnitude < 0.0001) return;
-    const unitX = dx / magnitude;
-    const unitY = dy / magnitude;
-    const margin = 18;
-    let length = requestedLength;
-    if (unitX > 0) length = Math.min(length, (width - margin - originX) / unitX);
-    else if (unitX < 0) length = Math.min(length, (margin - originX) / unitX);
-    if (unitY > 0) length = Math.min(length, (height - margin - originY) / unitY);
-    else if (unitY < 0) length = Math.min(length, (margin - originY) / unitY);
-    if (!Number.isFinite(length) || length < 12) return;
-
-    const endX = originX + unitX * length;
-    const endY = originY + unitY * length;
-    const angle = Math.atan2(endY - originY, endX - originX);
-    const head = Math.min(10, Math.max(7, length * 0.22));
+  function updateObjectSpecs(){
+    const p=profile();
+    $("object-mass").textContent=p.mass+" kg";
+    $("object-diameter").textContent=p.diameter+" m";
+    $("object-cd").textContent=p.cd.toFixed(2);
+    if(sceneReady)replaceThreeBall();
+  }
+  function niceStep(value){
+    if(!Number.isFinite(value)||value<=0)return 1;
+    const power=Math.pow(10,Math.floor(Math.log10(value)));
+    const normalized=value/power;
+    const factor=normalized<=1?1:normalized<=2?2:normalized<=5?5:10;
+    return factor*power;
+  }
+  function world(physics,width,height){
+    const paddingLeft=58,paddingRight=34,paddingTop=40,paddingBottom=56;
+    const vertical=physics.maxHeight;
+    const range=physics.range;
+    const scaleX=(width-paddingLeft-paddingRight)/Math.max(1,range*1.13);
+    const scaleY=(height-paddingTop-paddingBottom)/Math.max(1,vertical*1.2);
+    const scale=Math.max(.00001,Math.min(scaleX,scaleY));
+    const groundY=height-paddingBottom;
+    return {
+      paddingLeft,paddingRight,paddingTop,paddingBottom,scale,groundY,
+      X:distance=>paddingLeft+distance*scale,
+      Y:y=>groundY-y*scale
+    };
+  }
+  function objectRadius(){
+    const p=profile();
+    return Math.max(5,Math.min(17,p.diameter*0.5*sceneScale*11));
+  }
+  function drawObject(context,x,y,radius){
+    const p=profile();
+    const gradient=context.createRadialGradient(x-radius*.36,y-radius*.4,radius*.06,x,y,radius);
+    if(p.id==="basketball"){
+      gradient.addColorStop(0,"#ffbd76");gradient.addColorStop(.36,"#c86d31");gradient.addColorStop(.82,"#8b3d1d");gradient.addColorStop(1,"#3f1e16");
+    }else if(p.id==="cricket"){
+      gradient.addColorStop(0,"#ff7a78");gradient.addColorStop(.38,"#b82732");gradient.addColorStop(.86,"#681820");gradient.addColorStop(1,"#32121b");
+    }else if(p.id==="tennis"){
+      gradient.addColorStop(0,"#f3ff9f");gradient.addColorStop(.4,"#c5d844");gradient.addColorStop(.86,"#718b24");gradient.addColorStop(1,"#374719");
+    }else if(p.id==="steel"){
+      gradient.addColorStop(0,"#ffffff");gradient.addColorStop(.24,"#c7d3dd");gradient.addColorStop(.56,"#72818f");gradient.addColorStop(.84,"#344451");gradient.addColorStop(1,"#14202b");
+    }else{
+      gradient.addColorStop(0,"#ffffff");gradient.addColorStop(.28,"#d9e2e4");gradient.addColorStop(.72,"#697e8e");gradient.addColorStop(1,"#263542");
+    }
     context.save();
-    context.strokeStyle = color;
-    context.fillStyle = color;
-    context.lineWidth = 3;
-    context.lineCap = "round";
-    context.lineJoin = "round";
-    context.shadowColor = color;
-    context.shadowBlur = 10;
-    context.beginPath();
-    context.moveTo(originX, originY);
-    context.lineTo(endX, endY);
-    context.stroke();
-    context.beginPath();
-    context.moveTo(endX, endY);
-    context.lineTo(endX - head * Math.cos(angle - Math.PI / 6), endY - head * Math.sin(angle - Math.PI / 6));
-    context.lineTo(endX - head * Math.cos(angle + Math.PI / 6), endY - head * Math.sin(angle + Math.PI / 6));
-    context.closePath();
-    context.fill();
-    context.shadowBlur = 0;
-    context.font = "700 11px system-ui";
-    const labelX = Math.min(width - 64, Math.max(8, endX + (unitX >= 0 ? 8 : -54)));
-    const labelY = Math.min(height - 8, Math.max(14, endY - 7));
-    context.fillText(label, labelX, labelY);
+    context.shadowColor="rgba(0,0,0,.42)";context.shadowBlur=radius*.7;context.shadowOffsetY=radius*.4;
+    context.fillStyle=gradient;context.beginPath();context.arc(x,y,radius,0,Math.PI*2);context.fill();
+    context.shadowBlur=0;context.shadowOffsetY=0;
+    context.save();context.beginPath();context.arc(x,y,radius*.94,0,Math.PI*2);context.clip();
+    context.strokeStyle=p.id==="basketball"?"rgba(38,25,18,.9)":p.id==="cricket"?"rgba(245,204,179,.86)":p.id==="tennis"?"rgba(249,255,213,.9)":p.id==="baseball"?"rgba(180,40,43,.8)":"rgba(33,47,57,.62)";
+    context.lineWidth=Math.max(1,radius*.09);
+    if(p.id==="basketball"||p.id==="soccer"||p.id==="golf"){
+      context.beginPath();context.moveTo(x-radius,y);context.bezierCurveTo(x-radius*.2,y-radius*.48,x+radius*.2,y+radius*.48,x+radius,y);context.stroke();
+      context.beginPath();context.moveTo(x,y-radius);context.bezierCurveTo(x-radius*.45,y-radius*.2,x+radius*.45,y+radius*.2,x,y+radius);context.stroke();
+    }else if(p.id==="cricket"||p.id==="tennis"||p.id==="baseball"){
+      context.beginPath();context.ellipse(x,y,radius*.88,radius*.37,-.65,0,Math.PI*2);context.stroke();
+      if(p.id==="cricket"||p.id==="baseball"){
+        for(let i=-2;i<=2;i++){
+          context.beginPath();context.moveTo(x+i*radius*.09-radius*.25,y-radius*.25+i*radius*.035);context.lineTo(x+i*radius*.09+radius*.25,y+radius*.25+i*radius*.035);context.stroke();
+        }
+      }
+    }
+    context.restore();
+    context.strokeStyle="rgba(255,255,255,.42)";context.lineWidth=1;context.beginPath();context.arc(x,y,radius-.5,0,Math.PI*2);context.stroke();
     context.restore();
   }
-
-  function world(physics, width, height) {
-    const padding = 48;
-    const maxRange = challengeActive
-      ? Math.max(physics.range, targetRange)
-      : physics.range;
-    const maxHeight = Math.max(physics.maxHeight, 1);
-    const scaleX = (width - 2 * padding) /
-      Math.max(maxRange * 1.15, 1);
-    const scaleY = (height - 2 * padding) /
-      Math.max(maxHeight * 1.35, 1);
-    const scale = Math.max(0.001, Math.min(scaleX, scaleY));
-
-    return {
-      padding: padding,
-      scale: scale,
-      X: function (x) {
-        return padding + x * scale;
-      },
-      Y: function (y) {
-        return height - padding - y * scale;
+  function vectorArrow(ctx,x,y,dx,dy,color,label,scale,width,height){
+    const magnitude=Math.hypot(dx,dy);
+    if(magnitude<1e-5)return;
+    const unitX=dx/magnitude,unitY=dy/magnitude;
+    let length=Math.min(95,Math.max(24,scale*magnitude));
+    const margin=20;
+    if(unitX>0)length=Math.min(length,(width-margin-x)/unitX);
+    if(unitX<0)length=Math.min(length,(margin-x)/unitX);
+    if(unitY>0)length=Math.min(length,(height-margin-y)/unitY);
+    if(unitY<0)length=Math.min(length,(margin-y)/unitY);
+    if(!Number.isFinite(length)||length<12)return;
+    const ex=x+unitX*length,ey=y+unitY*length,angle=Math.atan2(ey-y,ex-x),head=Math.min(11,Math.max(7,length*.22));
+    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;ctx.lineCap="round";ctx.shadowColor=color;ctx.shadowBlur=8;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-head*Math.cos(angle-.48),ey-head*Math.sin(angle-.48));ctx.lineTo(ex-head*Math.cos(angle+.48),ey-head*Math.sin(angle+.48));ctx.closePath();ctx.fill();
+    ctx.shadowBlur=0;ctx.font="700 10px system-ui";ctx.fillText(label,Math.min(width-62,Math.max(8,ex+8)),Math.min(height-8,Math.max(14,ey-6)));
+    ctx.restore();
+  }
+  function getVisiblePoints(result,time,maxPoints){
+    const samples=result.samples;
+    if(!samples.length)return [];
+    let low=0,high=samples.length-1;
+    while(low<high){const mid=(low+high+1)>>1;if(samples[mid].t<=time)low=mid;else high=mid-1;}
+    const last=low,stride=Math.max(1,Math.ceil((last+1)/(maxPoints||420))),out=[];
+    for(let i=0;i<=last;i+=stride)out.push(samples[i]);
+    const current=MODEL.sampleAt(result,time);
+    const previous=out[out.length-1];
+    if(!previous||Math.abs(previous.t-current.t)>1e-7)out.push(current);
+    return out;
+  }
+  function updateInsight(sample){
+    let phase,title,message;
+    if(trajectory.flightTime<=0){phase="apex";title="No flight";message="At zero launch speed and zero launch height, the object remains at the ground.";}
+    else if(simulationTime>=trajectory.flightTime-1e-7){phase="impact";title="Impact";message="The projectile has reached the landing level. The final velocity is shown in the live telemetry.";}
+    else if(sample.vy>0.15){phase="ascending";title="Ascending";message="The vertical component is positive. Gravity continuously reduces vᵧ while the ideal horizontal components stay constant.";}
+    else if(sample.vy<-.15){phase="descending";title="Descending";message="The vertical component points downward. At the apex vᵧ = 0, but gravitational acceleration is still −g.";}
+    else{phase="apex";title="Near the apex";message="Vertical velocity is approximately zero here; the horizontal velocity component remains.";}
+    if(phase===lastMotionPhase)return;
+    lastMotionPhase=phase;motionInsight.dataset.phase=phase;motionInsightTitle.textContent=title;motionInsightText.textContent=message;
+  }
+  function draw2D(){
+    const width=canvasManager.width,height=canvasManager.height,ctx=canvasManager.context;
+    if(!width||!height||!trajectory)return;
+    const map=world(trajectory,width,height),input=getInput(),profileData=profile();
+    const sky=ctx.createLinearGradient(0,0,0,height);
+    sky.addColorStop(0,"#7ea8c0");sky.addColorStop(.53,"#c3d2cf");sky.addColorStop(.76,"#708a79");sky.addColorStop(1,"#263b31");
+    ctx.fillStyle=sky;ctx.fillRect(0,0,width,height);
+    const horizon=map.groundY-map.scale*Math.min(trajectory.maxHeight*.10,12);
+    ctx.fillStyle="rgba(222,231,222,.38)";ctx.fillRect(0,horizon,width,Math.max(0,map.groundY-horizon));
+    ctx.fillStyle=ctx.createLinearGradient(0,map.groundY,0,height);
+    ctx.fillStyle="rgba(36,67,49,.88)";ctx.fillRect(0,map.groundY,width,height-map.groundY);
+    // Ground plane depth strips and field markings.
+    for(let i=0;i<8;i++){
+      ctx.fillStyle=i%2?"rgba(150,184,128,.11)":"rgba(28,61,44,.1)";
+      ctx.fillRect(0,map.groundY+i*(height-map.groundY)/8,width,(height-map.groundY)/8+1);
+    }
+    ctx.strokeStyle="rgba(238,245,227,.28)";ctx.lineWidth=1;
+    for(let x=0;x<width;x+=Math.max(28,width/22)){
+      ctx.beginPath();ctx.moveTo(x,map.groundY);ctx.lineTo(width*.5+(x-width*.5)*1.8,height);ctx.stroke();
+    }
+    ctx.strokeStyle="rgba(241,247,224,.68)";ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(0,map.groundY);ctx.lineTo(width,map.groundY);ctx.stroke();
+    // Adaptive metric grid.
+    const maxDistance=Math.max(trajectory.range,1);
+    const step=niceStep(maxDistance/7);
+    ctx.font="9px DM Mono,monospace";ctx.fillStyle="rgba(247,249,239,.75)";ctx.textAlign="center";
+    for(let d=0;d<=maxDistance+step*.25;d+=step){
+      const x=map.X(d);
+      ctx.strokeStyle="rgba(243,247,230,.22)";ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x,map.groundY);ctx.lineTo(x,Math.max(20,map.groundY-trajectory.maxHeight*map.scale*1.12));ctx.stroke();
+      ctx.fillText(d.toLocaleString("en-IN",{maximumFractionDigits:1})+" m",x,map.groundY+18);
+    }
+    ctx.textAlign="left";
+    // Ideal path comparison is drawn behind the actual path in drag mode.
+    if(trajectory.airResistance&&$("show-ideal").checked&&trajectory.idealComparison){
+      const idealPoints=getVisiblePoints(trajectory.idealComparison,trajectory.idealComparison.flightTime,280);
+      ctx.save();ctx.beginPath();idealPoints.forEach((p,i)=>{
+        const x=map.X(Math.hypot(p.x,p.z)),y=map.Y(p.y);
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.strokeStyle="rgba(255,255,255,.57)";ctx.lineWidth=1.6;ctx.setLineDash([6,5]);ctx.stroke();ctx.restore();
+    }
+    // Full predicted trajectory (thin translucent) and travelled trail (solid bright).
+    const full=getVisiblePoints(trajectory,trajectory.flightTime,460);
+    ctx.beginPath();full.forEach((p,i)=>{
+      const x=map.X(Math.hypot(p.x,p.z)),y=map.Y(p.y);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    });ctx.strokeStyle="rgba(203,239,231,.28)";ctx.lineWidth=2;ctx.stroke();
+    const travelled=getVisiblePoints(trajectory,simulationTime,460);
+    if(travelled.length>1){
+      const line=ctx.createLinearGradient(map.paddingLeft,map.groundY,map.X(trajectory.range),map.Y(trajectory.maxHeight));
+      line.addColorStop(0,"#9be6d5");line.addColorStop(1,"#f2f4d6");
+      ctx.beginPath();travelled.forEach((p,i)=>{
+        const x=map.X(Math.hypot(p.x,p.z)),y=map.Y(p.y);
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.strokeStyle=line;ctx.lineWidth=3.1;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor="rgba(134,221,204,.45)";ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+    }
+    // Per-second dots and labels.
+    if($("show-second-marks").checked&&trajectory.flightTime>0){
+      let interval=1;
+      if(trajectory.flightTime>60)interval=5;
+      const marks=MODEL.sampleBySecond(trajectory,interval);
+      marks.forEach(mark=>{
+        if(mark.t>simulationTime+1e-8)return;
+        const x=map.X(Math.hypot(mark.x,mark.z)),y=map.Y(mark.y);
+        ctx.fillStyle="#fff8dc";ctx.strokeStyle="#264c47";ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(x,y,4.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.font="bold 9px DM Mono,monospace";ctx.fillStyle="#f8fff4";ctx.fillText("t="+mark.t.toFixed(0)+"s",x+7,y-9);
+      });
+    }
+    // Apex and impact markers.
+    const apex=MODEL.sampleAt(trajectory,trajectory.timeToPeak);
+    if(trajectory.maxHeight>0){
+      const ax=map.X(Math.hypot(apex.x,apex.z)),ay=map.Y(apex.y);
+      ctx.strokeStyle="rgba(255,241,188,.8)";ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax,map.groundY);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#fff4c9";ctx.font="bold 10px DM Mono,monospace";ctx.fillText("APEX · "+trajectory.maxHeight.toFixed(2)+" m",Math.min(width-150,ax+8),Math.max(16,ay-12));
+    }
+    const impactX=map.X(trajectory.range),impactY=map.groundY;
+    ctx.save();ctx.strokeStyle="rgba(248,248,225,.8)";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(impactX,impactY-16);ctx.lineTo(impactX,impactY+4);ctx.stroke();
+    ctx.fillStyle="rgba(249,248,224,.92)";ctx.font="bold 9px DM Mono,monospace";ctx.fillText("R = "+trajectory.range.toFixed(2)+" m",Math.max(8,impactX-95),impactY+34);ctx.restore();
+    // Ground shadow and current projectile body.
+    const p=currentSample||MODEL.sampleAt(trajectory,simulationTime);
+    const px=map.X(Math.hypot(p.x,p.z)),py=map.Y(p.y);
+    const groundShadowX=px,shadowY=map.groundY+3,shadowRadius=Math.max(5,Math.min(28,18/(1+p.y*.025)));
+    const shadow=ctx.createRadialGradient(groundShadowX,shadowY,1,groundShadowX,shadowY,shadowRadius);
+    shadow.addColorStop(0,"rgba(4,16,10,.48)");shadow.addColorStop(1,"rgba(4,16,10,0)");
+    ctx.fillStyle=shadow;ctx.beginPath();ctx.ellipse(groundShadowX,shadowY,shadowRadius*1.5,shadowRadius*.42,0,0,Math.PI*2);ctx.fill();
+    if(showVectorsInput.checked){
+      const velocityScale=Math.max(1,Math.min(3,110/Math.max(trajectory.maxSpeed,1)));
+      vectorArrow(ctx,px,py,p.vx,p.vy,"#fff1b0","v",velocityScale,width,height);
+      vectorArrow(ctx,px+8,py+7,0,-1,"#d9b6ff","g",57,width,height);
+      if(simulationTime<.025){
+        vectorArrow(ctx,map.X(0),map.Y(input.height),p.vx,0,"#9df5d2","vₓ",velocityScale,width,height);
+        vectorArrow(ctx,map.X(0),map.Y(input.height),0,p.vy,"#e4c8ff","vᵧ",velocityScale,width,height);
       }
+    }
+    drawObject(ctx,px,py,objectRadius());
+    // Current coordinates and exact instant.
+    ctx.save();ctx.fillStyle="rgba(5,18,23,.72)";ctx.strokeStyle="rgba(231,246,232,.24)";
+    const panelX=map.paddingLeft+8,panelY=map.paddingTop+8;
+    ctx.beginPath();ctx.roundRect(panelX,panelY,226,57,8);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#f2f6e9";ctx.font="10px DM Mono,monospace";
+    ctx.fillText("t = "+simulationTime.toFixed(2)+" s",panelX+12,panelY+19);
+    ctx.fillText("x = "+p.x.toFixed(2)+" m   y = "+p.y.toFixed(2)+" m",panelX+12,panelY+36);
+    ctx.fillText("z = "+p.z.toFixed(2)+" m",panelX+12,panelY+50);
+    ctx.restore();
+    updateInsight(p);
+    updateLiveReadouts(p);
+    updateTimeline();
+  }
+  function updateLiveReadouts(p){
+    $("position-live").textContent=p.x.toFixed(2)+", "+p.y.toFixed(2)+", "+p.z.toFixed(2)+" m";
+    $("velocity-live").textContent=p.vx.toFixed(2)+", "+p.vy.toFixed(2)+", "+p.vz.toFixed(2)+" m/s";
+    $("acceleration-live").textContent=p.ax.toFixed(2)+", "+p.ay.toFixed(2)+", "+p.az.toFixed(2)+" m/s²";
+    speedNode.textContent=p.speed.toFixed(2)+" m/s";
+  }
+  function updateTimeline(){
+    const duration=trajectory?trajectory.flightTime:0;
+    $("timeline-value").textContent=simulationTime.toFixed(2)+" s";
+    $("timeline-duration").textContent="OF "+duration.toFixed(2)+" s";
+    $("timeline-half").textContent="APEX "+trajectory.timeToPeak.toFixed(2)+" s";
+    timeScrubber.value=String(duration>0?Math.round(simulationTime/duration*1000):0);
+  }
+  function drawGraph(){
+    if(!trajectory||!graphCanvas)return;
+    const rect=graphCanvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    graphCanvas.width=Math.round(rect.width*dpr);graphCanvas.height=Math.round(rect.height*dpr);
+    const ctx=graphCanvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);
+    const left=47,right=13,top=18,bottom=34,pw=w-left-right,ph=h-top-bottom;
+    const type=graphType.value,samples=trajectory.samples,range=trajectory.range,duration=trajectory.flightTime;
+    const metric=(p)=>{
+      const distance=Math.hypot(p.x,p.z);
+      if(type==="trajectory")return {x:distance,y:p.y};
+      if(type==="position")return {x:p.t,y:p.y};
+      if(type==="horizontal")return {x:p.t,y:p.x};
+      if(type==="speed")return {x:p.t,y:p.speed};
+      return {x:p.t,y:p.vy};
     };
+    const graphSamples=[];const stride=Math.max(1,Math.ceil(samples.length/600));
+    for(let i=0;i<samples.length;i+=stride)graphSamples.push(metric(samples[i]));
+    const now=metric(currentSample||MODEL.sampleAt(trajectory,simulationTime));
+    graphSamples.push(now);
+    let minX=0,maxX=type==="trajectory"?Math.max(1,range):Math.max(.01,duration);
+    let minY=0,maxY=Math.max(1,trajectory.maxHeight);
+    if(type==="horizontal"){
+      const ys=graphSamples.map(v=>v.y);minY=Math.min(0,...ys);maxY=Math.max(1,...ys);
+    }else if(type==="velocity"){
+      const ys=graphSamples.map(v=>v.y);minY=Math.min(-1,...ys);maxY=Math.max(1,...ys);
+    }else if(type==="speed"){
+      minY=0;maxY=Math.max(1,...graphSamples.map(v=>v.y));
+    }else if(type==="trajectory"||type==="position"){
+      minY=Math.min(0,...graphSamples.map(v=>v.y));maxY=Math.max(1,...graphSamples.map(v=>v.y));
+    }
+    if(Math.abs(maxY-minY)<1e-6)maxY=minY+1;
+    const X=x=>left+(x-minX)/(maxX-minX)*pw,Y=y=>top+(maxY-y)/(maxY-minY)*ph;
+    ctx.strokeStyle="rgba(174,198,218,.14)";ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const y=top+ph*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+    }
+    ctx.font="8px DM Mono,monospace";ctx.fillStyle="#93a9bd";ctx.textAlign="center";
+    for(let i=0;i<=4;i++){
+      const x=left+pw*i/4;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ph);ctx.stroke();
+      const val=minX+(maxX-minX)*i/4;ctx.fillText(val.toFixed(val<10?1:0),x,h-14);
+    }
+    ctx.textAlign="left";ctx.fillStyle="#dfeef4";
+    const unit=type==="trajectory"||type==="horizontal"?"m":type==="velocity"||type==="speed"?"m/s":"m";
+    $("graph-unit").textContent=unit;
+    ctx.fillText(type==="trajectory"?"y (m)":type==="velocity"?"vᵧ (m/s)":type==="speed"?"|v| (m/s)":type==="horizontal"?"x (m)":"y (m)",6,12);
+    const drawSeries=(key,color,dash)=>{
+      ctx.beginPath();let count=0;
+      graphSamples.forEach((sample,i)=>{
+        const x=X(sample.x),y=Y(key==="velocity"?samples[Math.min(i*stride,samples.length-1)].vy:sample.y);
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);count++;
+      });
+      ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);
+      return count;
+    };
+    if(type==="velocity"){
+      // Draw both velocity components.
+      ctx.beginPath();samples.forEach((p,i)=>{
+        if(i%stride!==0&&i!==samples.length-1)return;
+        const x=X(p.t),y=Y(p.vx);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.strokeStyle="#7fe4d3";ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();samples.forEach((p,i)=>{
+        if(i%stride!==0&&i!==samples.length-1)return;
+        const x=X(p.t),y=Y(p.vy);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.strokeStyle="#c0a8ff";ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle="#7fe4d3";ctx.fillText("vₓ",w-48,14);ctx.fillStyle="#c0a8ff";ctx.fillText("vᵧ",w-26,14);
+    }else{
+      ctx.beginPath();graphSamples.forEach((sample,i)=>{
+        const x=X(sample.x),y=Y(sample.y);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.strokeStyle="#7fe4d3";ctx.lineWidth=2.4;ctx.stroke();
+    }
+    if(type!=="trajectory"){
+      const x=X(now.x);ctx.strokeStyle="rgba(248,229,165,.74)";ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ph);ctx.stroke();ctx.setLineDash([]);
+    }
   }
-
-  function draw() {
-    const parameters = getProjectileParameters();
-    const physics = ProjectilePhysics.calculate(parameters);
-    const width = canvasManager.width;
-    const height = canvasManager.height;
-    const mapping = world(physics, width, height);
-    const canvasStyle = getComputedStyle(canvas);
-    const context = canvasManager.context;
-    const gradient = context.createLinearGradient(0, 0, 0, height);
-
-    gradient.addColorStop(
-      0,
-      canvasStyle.getPropertyValue("--canvas-top").trim() || "#111c30"
-    );
-    gradient.addColorStop(
-      1,
-      canvasStyle.getPropertyValue("--canvas-bottom").trim() || "#080b16"
-    );
-
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, width, height);
-
-    // Ground line.
-    context.strokeStyle = "#1e293b";
-    context.beginPath();
-    context.moveTo(mapping.padding, height - mapping.padding);
-    context.lineTo(width - 20, height - mapping.padding);
-    context.stroke();
-
-    // Optional 100 m challenge target.
-    if (challengeActive) {
-      const targetX = mapping.X(targetRange);
-      const targetY = height - mapping.padding - 7;
-
-      context.save();
-      context.strokeStyle = "#62e7ff";
-      context.fillStyle = "#62e7ff";
-      context.lineWidth = 2;
-      context.shadowColor = "rgba(98,231,255,.7)";
-      context.shadowBlur = 12;
-
-      context.beginPath();
-      context.arc(targetX, targetY, 12, 0, Math.PI * 2);
-      context.stroke();
-      context.beginPath();
-      context.arc(targetX, targetY, 5, 0, Math.PI * 2);
-      context.stroke();
-      context.beginPath();
-      context.moveTo(targetX - 17, targetY);
-      context.lineTo(targetX + 17, targetY);
-      context.moveTo(targetX, targetY - 17);
-      context.lineTo(targetX, targetY + 17);
-      context.stroke();
-
-      context.shadowBlur = 0;
-      context.font = "bold 11px system-ui";
-      context.fillText(
-        "TARGET · 100 m",
-        targetX > width - 135 ? targetX - 112 : targetX + 15,
-        targetY - 15
-      );
-      context.restore();
+  function createGrassTexture(){
+    const canvas=document.createElement("canvas");canvas.width=512;canvas.height=512;
+    const ctx=canvas.getContext("2d");ctx.fillStyle="#35613d";ctx.fillRect(0,0,512,512);
+    let seed=27;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+    for(let i=0;i<12500;i++){
+      const x=rand()*512,y=rand()*512,len=2+rand()*7;
+      ctx.strokeStyle=rand()>.5?"rgba(181,205,131,.16)":"rgba(11,40,25,.19)";
+      ctx.lineWidth=.5+rand()*1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(rand()-.5)*2,y-len);ctx.stroke();
     }
-
-    // Ideal trajectory is calculated by the shared physics core.
-    context.strokeStyle = "rgba(148,163,184,.35)";
-    context.setLineDash([4, 4]);
-    context.beginPath();
-
-    for (let index = 0; index <= 80; index += 1) {
-      const sampleTime = index / 80 * physics.flightTime;
-      const position = ProjectilePhysics.positionAt(
-        parameters,
-        sampleTime
-      );
-      const x = mapping.X(position.x);
-      const y = mapping.Y(position.y - parameters.h);
-
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(14,8);texture.anisotropy=4;
+    return texture;
+  }
+  function makeObjectTexture(profile){
+    const c=document.createElement("canvas");c.width=1024;c.height=512;
+    const ctx=c.getContext("2d");const p=profile;
+    ctx.fillStyle=p.id==="basketball"?"#c76b2b":p.id==="cricket"?"#8e1722":p.id==="tennis"?"#c8d944":p.id==="steel"?"#9aa8b2":p.id==="paper"?"#cbbf9e":p.id==="wood"?"#9a673b":"#e8e8df";
+    ctx.fillRect(0,0,c.width,c.height);
+    if(p.id==="basketball"){
+      ctx.strokeStyle="#2d2119";ctx.lineWidth=13;
+      for(let x=-300;x<1400;x+=340){ctx.beginPath();ctx.moveTo(x,0);ctx.bezierCurveTo(x+140,130,x-140,380,x+20,512);ctx.stroke();}
+      ctx.beginPath();ctx.moveTo(0,256);ctx.bezierCurveTo(270,130,700,380,1024,256);ctx.stroke();
+    }else if(p.id==="tennis"){
+      ctx.strokeStyle="#f3f5d7";ctx.lineWidth=27;ctx.beginPath();ctx.moveTo(-80,90);ctx.bezierCurveTo(210,290,720,220,1100,420);ctx.stroke();
+      ctx.strokeStyle="rgba(59,91,29,.3)";ctx.lineWidth=3;for(let i=0;i<900;i++){const x=(i*73)%1024,y=(i*127)%512;ctx.fillStyle=randTint(i);ctx.fillRect(x,y,2,2);}
+    }else if(p.id==="cricket"||p.id==="baseball"){
+      ctx.strokeStyle=p.id==="cricket"?"#e6c2a7":"#aa2e31";ctx.lineWidth=12;
+      ctx.beginPath();ctx.moveTo(-50,160);ctx.bezierCurveTo(260,470,740,40,1080,340);ctx.stroke();
+      for(let i=0;i<42;i++){const x=i*25;ctx.beginPath();ctx.moveTo(x,160+Math.sin(i/42*Math.PI*2)*90);ctx.lineTo(x+12,175+Math.sin(i/42*Math.PI*2)*90);ctx.stroke();}
+    }else if(p.id==="soccer"){
+      ctx.strokeStyle="rgba(36,49,55,.8)";ctx.lineWidth=9;
+      for(let row=0;row<3;row++)for(let col=0;col<7;col++){const x=col*170+(row%2)*80,y=row*170+70;ctx.beginPath();for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;const px=x+Math.cos(a)*55,py=y+Math.sin(a)*55;if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.closePath();ctx.stroke();}
+    }else if(p.id==="golf"){
+      for(let y=0;y<512;y+=22)for(let x=0;x<1024;x+=22){ctx.fillStyle="rgba(80,92,94,.16)";ctx.beginPath();ctx.arc(x+11,y+11,4,0,Math.PI*2);ctx.fill();}
+    }else if(p.id==="paper"){
+      for(let i=0;i<2400;i++){const x=(i*71)%1024,y=(i*139)%512;ctx.strokeStyle=i%2?"rgba(255,255,255,.16)":"rgba(80,68,45,.12)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+10,y+((i%7)-3));ctx.stroke();}
+    }else if(p.id==="wood"){
+      ctx.strokeStyle="rgba(69,39,19,.18)";for(let i=0;i<30;i++){const y=i*18;ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(260,y+10,640,y-12,1024,y+4);ctx.stroke();}
     }
-
-    context.stroke();
-    context.setLineDash([]);
-
-    // Live trail.
-    context.strokeStyle = "#63e6ff";
-    context.lineWidth = 2;
-    context.beginPath();
-
-    trail.forEach(function (point, index) {
-      const x = mapping.X(point[0]);
-      const y = mapping.Y(point[1]);
-
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
+    return new THREE.CanvasTexture(c);
+  }
+  function randTint(i){return i%3?"rgba(35,65,26,.12)":"rgba(255,255,255,.08)";}
+  function clearThreeBall(){
+    if(!ballMesh||!realism||!realism.scene)return;
+    realism.scene.remove(ballMesh);ballMesh.geometry.dispose();if(ballMesh.material)ballMesh.material.dispose();
+    ballMesh=null;
+  }
+  function replaceThreeBall(){
+    if(!sceneReady||!THREE||!realism||realism.mode!=="webgl2")return;
+    clearThreeBall();if(ballTexture)ballTexture.dispose();
+    const p=profile(),radius=Math.max(.075,p.diameter*.5*sceneScale);
+    ballTexture=makeObjectTexture(p);
+    ballMaterial=new THREE.MeshPhysicalMaterial({
+      color:p.color,map:ballTexture,roughness:p.roughness,metalness:p.metalness,
+      clearcoat:p.id==="steel"?.82:.18,clearcoatRoughness:.25
     });
-
-    context.stroke();
-
-    // Current position and velocity come from the shared physics core.
-    const currentTime = Math.min(simulationTime, physics.flightTime);
-    const position = ProjectilePhysics.positionAt(parameters, currentTime);
-    const velocity = ProjectilePhysics.velocityAt(parameters, currentTime);
-    const visibleHeight = Math.max(0, position.y - parameters.h);
-    const pointX = mapping.X(position.x);
-    const pointY = mapping.Y(visibleHeight);
-
-    const verticalTolerance = 0.5;
-    if (velocity.vy > verticalTolerance) {
-      updateMotionInsight("ascending", "Moving upward", "Kinetic energy is converting to Potential energy.");
-    } else if (velocity.vy < -verticalTolerance) {
-      updateMotionInsight("descending", "Moving downward", "Potential energy is converting back to Kinetic.");
-    } else {
-      updateMotionInsight("apex", "At the peak", "Vertical velocity is zero. Horizontal velocity is constant.");
-    }
-
-    if (showVectorsInput.checked) {
-      const styles = getComputedStyle(document.body);
-      const velocityColor = styles.getPropertyValue("--cyan").trim() || "#62e7ff";
-      const gravityColor = styles.getPropertyValue("--purple").trim() || "#a78bfa";
-      const velocityLength = Math.max(34, Math.min(88, velocity.speed * 2.1));
-      drawVectorArrow(context, pointX, pointY, velocity.vx, -velocity.vy, velocityColor, "Velocity", velocityLength, width, height);
-      drawVectorArrow(context, pointX + 9, pointY + 8, 0, 1, gravityColor, "g", 58, width, height);
-    }
-
-    // Launch velocity components.
-    if (showVectorsInput.checked && currentTime < 0.05) {
-      context.strokeStyle = "rgba(167,139,250,.8)";
-      context.beginPath();
-      context.moveTo(mapping.X(0), mapping.Y(0));
-      context.lineTo(
-        mapping.X(0) + physics.ux * 1.1,
-        mapping.Y(0)
-      );
-      context.stroke();
-
-      context.beginPath();
-      context.moveTo(mapping.X(0), mapping.Y(0));
-      context.lineTo(
-        mapping.X(0),
-        mapping.Y(0) - physics.uy * 1.1
-      );
-      context.stroke();
-    }
-
-    // Projectile body.
-    context.fillStyle = "#63e6ff";
-    context.shadowColor = "rgba(99,230,255,0.5)";
-    context.shadowBlur = 12;
-    context.beginPath();
-    context.arc(pointX, pointY, 7, 0, Math.PI * 2);
-    context.fill();
-    context.shadowBlur = 0;
-
-    // Range and height markers.
-    context.fillStyle = "#64748b";
-    context.font = "11px system-ui";
-    context.fillText(
-      "R",
-      mapping.X(physics.range) - 4,
-      height - mapping.padding + 16
-    );
-    context.fillText(
-      "H",
-      8,
-      mapping.Y(physics.maxHeight - parameters.h) + 4
-    );
-
-    resultPanel.innerHTML =
-      '<div class="result"><span>Time of flight</span><strong>' +
-      physics.flightTime.toFixed(2) + " s</strong></div>" +
-      '<div class="result"><span>Range R</span><strong>' +
-      physics.range.toFixed(2) + " m</strong></div>" +
-      '<div class="result"><span>Max height H</span><strong>' +
-      (physics.maxHeight - parameters.h).toFixed(2) + " m</strong></div>" +
-      '<div class="result"><span>v_x (const)</span><strong>' +
-      velocity.vx.toFixed(2) + " m/s</strong></div>" +
-      '<div class="result"><span>v_y now</span><strong>' +
-      velocity.vy.toFixed(2) + " m/s</strong></div>" +
-      '<div class="result"><span>speed now</span><strong>' +
-      velocity.speed.toFixed(2) + " m/s</strong></div>";
-
-    if (hasStarted && !firstFrameAfterStart) {
-      firstFrameAfterStart = true;
-      document.dispatchEvent(new CustomEvent("vsh-simulation-ready"));
+    ballMesh=new THREE.Mesh(new THREE.SphereGeometry(radius,48,36),ballMaterial);
+    ballMesh.castShadow=true;ballMesh.receiveShadow=true;ballMesh.name="projectile-object";
+    worldGroup.add(ballMesh);
+    if(shadowMesh)shadowMesh.scale.set(radius*2.5,.012,radius*2.5);
+  }
+  function clearTimeMarkers(){
+    timeMarkers.forEach(mesh=>{worldGroup.remove(mesh);mesh.geometry.dispose();if(mesh.material)mesh.material.dispose();});
+    timeMarkers=[];markerMaterials.forEach(m=>m.dispose());markerMaterials=[];
+  }
+  function makeLabelSprite(text){
+    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=64;
+    const ctx=canvas.getContext("2d");ctx.fillStyle="rgba(5,18,25,.76)";ctx.beginPath();ctx.roundRect(4,5,248,54,12);ctx.fill();
+    ctx.strokeStyle="rgba(219,242,235,.38)";ctx.stroke();
+    ctx.fillStyle="#f3fff7";ctx.font="bold 29px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,128,32);
+    const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+    const material=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false});
+    const sprite=new THREE.Sprite(material);sprite.scale.set(6.5,1.65,1);markerMaterials.push(material);
+    return sprite;
+  }
+  function clearTrajectory3D(){
+    if(trajectoryLine&&worldGroup){worldGroup.remove(trajectoryLine);trajectoryLine.geometry.dispose();trajectoryLine.material.dispose();}
+    trajectoryLine=null;trajectoryGeometry=null;clearTimeMarkers();
+  }
+  function createTrajectory3D(){
+    if(!sceneReady||!trajectory||!THREE||realism.mode!=="webgl2")return;
+    clearTrajectory3D();
+    const samples=trajectory.samples,stride=Math.max(1,Math.ceil(samples.length/720)),points=[],times=[];
+    for(let i=0;i<samples.length;i+=stride){const p=samples[i];points.push(new THREE.Vector3(p.x*sceneScale,p.y*sceneScale,p.z*sceneScale));times.push(p.t);}
+    const last=samples[samples.length-1];
+    if(!times.length||times[times.length-1]<last.t){points.push(new THREE.Vector3(last.x*sceneScale,0,last.z*sceneScale));times.push(last.t);}
+    trajectoryGeometry=new THREE.BufferGeometry().setFromPoints(points);
+    trajectoryLine=new THREE.Line(trajectoryGeometry,new THREE.LineBasicMaterial({color:0xf1f1c5,transparent:true,opacity:.72}));
+    trajectoryLine.frustumCulled=false;trajectoryLine.renderOrder=3;worldGroup.add(trajectoryLine);
+    if($("show-second-marks").checked){
+      const interval=trajectory.flightTime>60?5:1;
+      MODEL.sampleBySecond(trajectory,interval).forEach(mark=>{
+        const pin=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshStandardMaterial({color:0xffefb0,emissive:0x79632d,emissiveIntensity:.8}));
+        pin.position.set(mark.x*sceneScale,mark.y*sceneScale,mark.z*sceneScale);
+        worldGroup.add(pin);timeMarkers.push(pin);
+        const label=makeLabelSprite("t = "+mark.t.toFixed(0)+" s");
+        label.position.set(mark.x*sceneScale,mark.y*sceneScale+1.2,mark.z*sceneScale);worldGroup.add(label);timeMarkers.push(label);
+      });
     }
   }
-
-  function updateSimulation(deltaTime) {
-    const parameters = getProjectileParameters();
-    const physics = ProjectilePhysics.calculate(parameters);
-
-    simulationTime = Math.min(
-      simulationTime + deltaTime,
-      physics.flightTime
-    );
-
-    const position = ProjectilePhysics.positionAt(
-      parameters,
-      simulationTime
-    );
-
-    if (position.y >= parameters.h - 1e-8) {
-      trail.push([position.x, position.y - parameters.h]);
+  function setupThreeWorld(){
+    if(!realism||realism.mode!=="webgl2")return;
+    const scene=realism.scene;
+    scene.background=new THREE.Color(0x92adbd);
+    scene.fog=new THREE.Fog(0x92adbd,sceneExtent*.8,sceneExtent*4.5);
+    const fill=new THREE.HemisphereLight(0xe8f1ee,0x2a3c2e,1.25);scene.add(fill);
+    const sun=new THREE.DirectionalLight(0xfff0d7,2.2);sun.position.set(-sceneExtent*.25,sceneExtent*.75,sceneExtent*.32);
+    sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-sceneExtent;sun.shadow.camera.right=sceneExtent;
+    sun.shadow.camera.top=sceneExtent;sun.shadow.camera.bottom=-sceneExtent;sun.shadow.camera.far=sceneExtent*5;scene.add(sun);sun.target.position.set(0,0,0);scene.add(sun.target);
+    const groundTexture=createGrassTexture();
+    const groundMaterial=new THREE.MeshStandardMaterial({map:groundTexture,roughness:.97,metalness:0});
+    const groundSize=sceneExtent*3.2;
+    groundMesh=new THREE.Mesh(new THREE.PlaneGeometry(groundSize,groundSize),groundMaterial);
+    groundMesh.rotation.x=-Math.PI/2;groundMesh.position.y=-.025;groundMesh.receiveShadow=true;groundMesh.name="stadium-grass";scene.add(groundMesh);
+    const lineMaterial=new THREE.MeshStandardMaterial({color:0xe1e9d5,roughness:.9});
+    for(let i=-5;i<=5;i++){
+      const line=new THREE.Mesh(new THREE.BoxGeometry(groundSize*.94,.008,.035),lineMaterial);
+      line.position.set(0,.005,i*sceneExtent*.14);scene.add(line);
     }
-
-    if (simulationTime >= physics.flightTime) {
-      simulationTime = physics.flightTime;
-
-      if (challengeActive) {
-        const targetCheck = ProjectilePhysics.checkTarget(
-          parameters,
-          targetRange,
-          0,
-          2.5
-        );
-        const hit = targetCheck.hit;
-
-        challengePanel.classList.toggle("is-success", hit);
-        challengeStatus.textContent = hit
-          ? "🎯 Target hit! Your calculated range is " +
-            physics.range.toFixed(2) + " m. Excellent launch!"
-          : "Not quite. Your range is " +
-            physics.range.toFixed(2) +
-            " m. Adjust speed or angle and try again.";
-      }
-
-      return false;
-    }
-
-    return true;
+    const circle=new THREE.Mesh(new THREE.TorusGeometry(sceneExtent*.12,.028,6,100),lineMaterial);
+    circle.rotation.x=Math.PI/2;circle.position.y=.012;scene.add(circle);
+    worldGroup=new THREE.Group();scene.add(worldGroup);
+    const platform=new THREE.Mesh(new THREE.BoxGeometry(4*sceneScale,.16,4*sceneScale),new THREE.MeshStandardMaterial({color:0x596a63,roughness:.72,metalness:.12}));
+    platform.position.set(0,-.03,0);platform.receiveShadow=true;worldGroup.add(platform);
+    const grid=new THREE.GridHelper(sceneExtent*2.4,Math.max(20,Math.min(90,Math.round(sceneExtent*1.2))),0xe0eade,0x8fa89b);
+    grid.position.y=.015;grid.material.transparent=true;grid.material.opacity=.13;worldGroup.add(grid);
+    shadowMesh=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0x101c12,transparent:true,opacity:.24,depthWrite:false}));
+    shadowMesh.rotation.x=-Math.PI/2;shadowMesh.position.y=.035;worldGroup.add(shadowMesh);
+    velocityArrow=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(),1,0xd4fbff,.6,.34);
+    gravityArrow=new THREE.ArrowHelper(new THREE.Vector3(0,-1,0),new THREE.Vector3(),2,0xd4a7ff,.55,.28);
+    worldGroup.add(velocityArrow,gravityArrow);
+    sceneReady=true;replaceThreeBall();createTrajectory3D();
+    if(controls3d){controls3d.target.set(sceneExtent*.26,sceneExtent*.1,0);controls3d.update();}
   }
-
-  function resetChallengeStatus() {
-    if (!challengeActive) return;
-
-    challengePanel.classList.remove("is-success");
-    challengeStatus.textContent =
-      "Mission: Hit the target at 100m. Adjust speed or angle, then press Play.";
+  function fitThreeCamera(){
+    if(!sceneReady||!realism||realism.mode!=="webgl2")return;
+    const targetRange=Math.max(trajectory.range,1),targetHeight=Math.max(trajectory.maxHeight,1);
+    sceneExtent=Math.max(14,targetRange*sceneScale,targetHeight*sceneScale)*1.22;
+    const centreX=trajectory.range*sceneScale*.42;
+    const centreY=trajectory.maxHeight*sceneScale*.22;
+    realism.camera.position.set(centreX-sceneExtent*.08,Math.max(12,sceneExtent*.56),-sceneExtent*.96);
+    if(controls3d){controls3d.target.set(centreX,centreY,0);controls3d.maxDistance=sceneExtent*3.8;controls3d.minDistance=Math.max(2,sceneExtent*.08);controls3d.update();}
+    realism.camera.far=sceneExtent*8;realism.camera.updateProjectionMatrix();
   }
-
-  const canvasManager = new CanvasManager(canvas, {
-    maxDpr: 2,
-    onResize: function () {
-      if (engine) engine.renderNow();
-    }
-  });
-
-  engine = new SimulationEngine({
-    maxDelta: 0.05,
-    update: updateSimulation,
-    render: draw,
-    onReset: function () {
-      simulationTime = 0;
-      trail = [];
-      resetChallengeStatus();
-    },
-    onStateChange: function (state) {
-      playBtn.textContent = state.running ? "Pause" : "Play";
-    },
-    onError: function (error) {
-      playBtn.textContent = "Play";
-      challengeStatus.textContent =
-        "Simulation error: " + (error && error.message
-          ? error.message
-          : "An unexpected error occurred.");
-      if (window.console && typeof window.console.error === "function") {
-        window.console.error("Projectile simulation failed:", error);
+  function updateThreeView(){
+    if(!sceneReady||!realism||realism.mode!=="webgl2"||!ballMesh||!currentSample)return;
+    const p=currentSample;
+    ballMesh.position.set(p.x*sceneScale,Math.max(0,p.y*sceneScale)+ballMesh.geometry.parameters.radius,p.z*sceneScale);
+    const radius=ballMesh.geometry.parameters.radius;
+    const height=Math.max(0,p.y*sceneScale);
+    shadowMesh.position.set(p.x*sceneScale,.035,p.z*sceneScale);
+    const shadowScale=1/(1+height*.075);
+    shadowMesh.scale.set(radius*3.3*shadowScale,radius*2*shadowScale,1);
+    shadowMesh.material.opacity=.26*shadowScale;
+    if($("showVectors").checked){
+      velocityArrow.visible=true;gravityArrow.visible=true;
+      const v=new THREE.Vector3(p.vx,p.vy,p.vz);
+      if(v.lengthSq()>1e-8){velocityArrow.position.copy(ballMesh.position);velocityArrow.setDirection(v.normalize());velocityArrow.setLength(Math.min(sceneExtent*.34,Math.max(1,v.length()*sceneScale*.5)),.6,.32);}
+      gravityArrow.position.set(ballMesh.position.x,ballMesh.position.y+radius*.2,ballMesh.position.z);
+      gravityArrow.setLength(Math.max(.7,Math.min(sceneExtent*.15,trajectory.maxHeight*sceneScale*.12+1)),.5,.24);
+    }else{velocityArrow.visible=false;gravityArrow.visible=false;}
+    if(trajectoryLine)trajectoryLine.visible=true;
+    if(trajectoryLine){
+      const times=trajectoryLine.geometry.attributes.position.count;
+      let visible=0;
+      // The stored line points are uniformly decimated from sample order; reveal only reached points.
+      const fraction=trajectory.flightTime>0?simulationTime/trajectory.flightTime:1;
+      visible=Math.max(1,Math.min(times,Math.floor(fraction*(times-1))+1));
+      trajectoryLine.geometry.setDrawRange(0,visible);
+      if($("show-ideal").checked&&trajectory.airResistance){
+        trajectoryLine.material.color.setHex(0xdce8fa);
+        trajectoryLine.material.opacity=.75;
+      }else{
+        trajectoryLine.material.color.setHex(0xe5edc4);
+        trajectoryLine.material.opacity=.88;
       }
     }
-  });
-
-  syncControls();
-  playBtn.disabled = true;
-  engine.reset();
-
-  startButton.addEventListener("click", function () {
-    if (hasStarted) return;
-
-    hasStarted = true;
-    playBtn.disabled = false;
-    startScreen.classList.add("is-dismissed");
-    startScreen.setAttribute("aria-hidden", "true");
-    startButton.setAttribute("tabindex", "-1");
-
-    // Show a brief accessible preparation state until the first live frame renders.
-    firstFrameAfterStart = false;
-    if (window.VSHProjectilePremiumUI) window.VSHProjectilePremiumUI.showPreparing();
-    engine.start();
-  });
-
-  playBtn.addEventListener("click", function () {
-    if (!hasStarted) return;
-
-    if (engine.isRunning) {
-      engine.pause();
+    timeMarkers.forEach(marker=>{if(marker.isSprite)marker.visible=marker.userData.time<=simulationTime+1e-8;else marker.visible=true;});
+    if(controls3d)controls3d.update();
+    realism.renderNow();
+  }
+  async function initialize3D(){
+    try{
+      const modules=await Promise.all([
+        import("https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"),
+        import("https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js"),
+        import("../core/RealismEngine.js")
+      ]);
+      THREE=modules[0];OrbitControls=modules[1].OrbitControls;
+      const RealismEngine=modules[2].default;
+      realism=new RealismEngine({
+        background:0x91aebe,unitsToPixels:50,pixelRatioLimit:Math.min(1.45,window.innerWidth<700?1.12:1.45),
+        cameraPosition:{x:0,y:45,z:-100},cameraTarget:{x:40,y:10,z:0},
+        onDiagnostics:status=>{
+          if(status.mode==="webgl2"){
+            $("renderer-label").textContent="RENDERER · THREE.JS WEBGL2";
+          }
+        }
+      });
+      const status=await realism.init("projectile3dHost");
+      if(realism.raf){cancelAnimationFrame(realism.raf);realism.raf=0;}
+      if(status.mode!=="webgl2"){
+        threeFailed=true;$("view-3d").disabled=true;
+        $("view-3d").title="3D rendering is unavailable in this browser. The detailed 2D Canvas view remains active.";
+        $("renderer-label").textContent="RENDERER · 2D FALLBACK";
+        $("scene-scale-label").textContent="3D UNAVAILABLE";
+        return;
+      }
+      controls3d=new OrbitControls(realism.camera,realism.renderer.domElement);
+      controls3d.enableDamping=true;controls3d.dampingFactor=.075;
+      controls3d.maxPolarAngle=Math.PI*.49;controls3d.minDistance=4;controls3d.maxDistance=800;
+      controls3d.addEventListener("change",()=>{if(viewMode==="3d")realism.renderNow();});
+      setupThreeWorld();
+      threeReady=true;
+      fitThreeCamera();updateThreeView();
+      $("renderer-label").textContent="RENDERER · THREE.JS WEBGL2";
+      $("scene-scale-label").textContent="ADAPTIVE WORLD SCALE";
+      const rendererCanvas=realism.canvas;
+      rendererCanvas.setAttribute("aria-label","Interactive 3D sports projectile laboratory; drag to orbit and scroll to zoom");
+      rendererCanvas.addEventListener("webglcontextlost",()=>{
+        threeFailed=true;$("view-3d").disabled=true;setViewMode("2d");
+        $("renderer-label").textContent="RENDERER · 2D FALLBACK";
+      },{once:true});
+      if(viewMode==="3d")setViewMode("3d");
+    }catch(error){
+      console.warn("[Projectile Lab] 3D renderer unavailable; using the 2D scientific canvas.",error);
+      threeFailed=true;$("view-3d").disabled=true;
+      $("renderer-label").textContent="RENDERER · 2D FALLBACK";
+      $("scene-scale-label").textContent="2D MODE";
+    }
+  }
+  function setViewMode(mode){
+    if(mode==="3d"&&(!threeReady||threeFailed)){
+      setStatus("3D graphics are unavailable in this browser. The 2D physics view remains fully interactive.");
       return;
     }
-
-    const physics = ProjectilePhysics.calculate(
-      getProjectileParameters()
-    );
-
-    if (simulationTime >= physics.flightTime) {
-      engine.reset();
-    }
-
-    engine.start();
-  });
-
-  resetBtn.addEventListener("click", function () {
-    engine.reset();
-  });
-
-  challengeBtn.addEventListener("click", function () {
-    challengeActive = !challengeActive;
-    challengePanel.hidden = !challengeActive;
-    challengeBtn.textContent = challengeActive
-      ? "Exit Challenge"
-      : "Challenge Mode";
-    challengeBtn.classList.toggle("primary", challengeActive);
-    engine.reset();
-  });
-
-  function handleParameterChange() {
-    syncControls();
-
-    if (!engine.isRunning) {
-      simulationTime = 0;
-      trail = [];
-    }
-
-    engine.renderNow();
+    viewMode=mode==="3d"?"3d":"2d";
+    canvas.style.display=viewMode==="2d"?"block":"none";
+    $("projectile3dHost").style.display=viewMode==="3d"?"block":"none";
+    $("view-2d").classList.toggle("is-active",viewMode==="2d");
+    $("view-3d").classList.toggle("is-active",viewMode==="3d");
+    $("view-2d").setAttribute("aria-pressed",String(viewMode==="2d"));
+    $("view-3d").setAttribute("aria-pressed",String(viewMode==="3d"));
+    $("scene-mode-label").textContent=viewMode==="3d"?"3D REALISM VIEW":"2D SCIENTIFIC VIEW";
+    if(viewMode==="3d")updateThreeView();else draw2D();
   }
-
-  uEl.addEventListener("input", handleParameterChange);
-  thEl.addEventListener("input", handleParameterChange);
-  gEl.addEventListener("input", handleParameterChange);
-  showVectorsInput.addEventListener("change", function () {
+  function updateComputedModel(){
+    const p=getInput();
+    try{
+      trajectory=MODEL.simulate(p);
+      simulationTime=0;lastMotionPhase="";
+      currentSample=MODEL.sampleAt(trajectory,0);
+      if(engine)engine.reset();
+      fitThreeCamera();
+      if(sceneReady){replaceThreeBall();createTrajectory3D();updateThreeView();}
+      updateReadouts();
+      draw2D();drawGraph();updateTimeline();
+      const dragText=p.airResistance?"Quadratic air drag active · RK4 model":"Ideal projectile · closed-form equations";
+      $("timeline-note").textContent=dragText+" · Drag the time slider to inspect any instant.";
+      if($("show-second-marks").checked&&trajectory.flightTime>60){
+        $("timeline-note").textContent+=" Time markers use 5 s intervals for this long flight.";
+      }
+      if(challengeActive)resetChallengeStatus();
+    }catch(error){
+      setStatus("Invalid parameter: "+error.message);
+    }
+  }
+  function updateReadouts(){
+    if(!trajectory)return;
+    const p=currentSample||MODEL.sampleAt(trajectory,simulationTime);
+    const items=[
+      ["Time of flight",trajectory.flightTime.toFixed(3)+" s"],
+      ["Horizontal range",trajectory.range.toFixed(3)+" m"],
+      ["Maximum height",trajectory.maxHeight.toFixed(3)+" m"],
+      ["Time to apex",trajectory.timeToPeak.toFixed(3)+" s"],
+      ["Current time",simulationTime.toFixed(3)+" s"],
+      ["Current speed",p.speed.toFixed(3)+" m/s"],
+      ["Impact speed",trajectory.impactVelocity.speed.toFixed(3)+" m/s"],
+      ["Initial horizontal speed",Math.hypot(trajectory.initialVelocity.x,trajectory.initialVelocity.z).toFixed(3)+" m/s"],
+      ["Initial vertical speed",trajectory.initialVelocity.y.toFixed(3)+" m/s"],
+      ["Physics model",trajectory.model==="ideal"?"Ideal · analytical":"Quadratic drag · RK4"]
+    ];
+    resultPanel.replaceChildren();
+    items.forEach(([label,value])=>{
+      const card=document.createElement("div");card.className="result";
+      const span=document.createElement("span");span.textContent=label;
+      const strong=document.createElement("strong");strong.textContent=value;
+      card.append(span,strong);resultPanel.append(card);
+    });
+    updateLiveReadouts(p);
+  }
+  function resetChallengeStatus(){
+    if(!challengeActive)return;
+    challengePanel.classList.remove("is-success");
+    challengeStatus.textContent="Mission: reach 100 m horizontally. Adjust launch speed and angle, then run again.";
+  }
+  function finishChallenge(){
+    if(!challengeActive)return;
+    const hit=Math.abs(trajectory.range-TARGET_RANGE)<=2.5;
+    challengePanel.classList.toggle("is-success",hit);
+    challengeStatus.textContent=hit
+      ?"Target reached. Calculated horizontal range: "+trajectory.range.toFixed(2)+" m."
+      :"Range: "+trajectory.range.toFixed(2)+" m. Change speed, angle or gravity and repeat.";
+  }
+  function updateSimulation(dt){
+    if(!trajectory)return false;
+    simulationTime=Math.min(trajectory.flightTime,simulationTime+dt*playbackRate);
+    currentSample=MODEL.sampleAt(trajectory,simulationTime);
+    if(simulationTime>=trajectory.flightTime-1e-8){
+      simulationTime=trajectory.flightTime;currentSample=MODEL.sampleAt(trajectory,simulationTime);
+      finishChallenge();return false;
+    }
+    return true;
+  }
+  function render(){
+    if(!trajectory)return;
+    currentSample=MODEL.sampleAt(trajectory,simulationTime);
+    if(viewMode==="2d")draw2D();
+    else updateThreeView();
+    updateReadouts();drawGraph();
+  }
+  function scrubTime(){
+    if(engine&&engine.isRunning)engine.pause();
+    simulationTime=trajectory.flightTime*(Number(timeScrubber.value)/1000);
+    currentSample=MODEL.sampleAt(trajectory,simulationTime);
+    render();
+  }
+  const engineCore=new SimulationEngine({
+    maxDelta:.05,
+    update:updateSimulation,
+    render,
+    onReset:()=>{simulationTime=0;currentSample=trajectory?MODEL.sampleAt(trajectory,0):null;resetChallengeStatus();},
+    onStateChange:state=>{playBtn.textContent=state.running?"Pause":"Play";},
+    onError:error=>{playBtn.textContent="Play";setStatus("Simulation paused after an error: "+(error&&error.message||"unexpected error"));console.error("Projectile model error:",error);}
+  });
+  engine=engineCore;
+  function prepareStart(){
+    if(hasStarted)return;hasStarted=true;playBtn.disabled=false;
+    startScreen.classList.add("is-dismissed");startScreen.setAttribute("aria-hidden","true");
+    startButton.setAttribute("tabindex","-1");firstFrameAfterStart=false;
+    if(window.VSHProjectilePremiumUI)window.VSHProjectilePremiumUI.showPreparing();
+    engine.start();
+  }
+  function startOrResume(){
+    if(!hasStarted){prepareStart();return;}
+    if(engine.isRunning){engine.pause();return;}
+    if(simulationTime>=trajectory.flightTime-1e-8){simulationTime=0;engine.reset();}
+    engine.start();
+  }
+  function handleInputChange(id){
+    syncInputPairs(id);
+    if(id==="air-resistance"){
+      $("drag-controls").hidden=!$("air-resistance").checked;
+    }
+    if(id==="gravity-preset"&&$("gravity-preset").value!=="custom"){
+      $("g").value=$("gravity-preset").value;$("gNumber").value=$("gravity-preset").value;
+      syncInputPairs("g");
+    }
+    if(id==="g"||id==="gNumber"){
+      $("gravity-preset").value=[1.62,3.71,9.81,24.79].some(v=>Math.abs(v-readNumber("g"))<.011)?String([1.62,3.71,9.81,24.79].find(v=>Math.abs(v-readNumber("g"))<.011)):"custom";
+    }
+    updateComputedModel();
+    if(hasStarted&&engine&&!engine.isRunning)engine.renderNow();
+  }
+  inputPairs.forEach(([rangeId,numberId,min,max])=>{
+    $(rangeId).addEventListener("input",()=>handleInputChange(rangeId));
+    $(numberId).addEventListener("change",()=>{
+      const number=$(numberId);if(number.value==="")number.value=String(min);
+      number.value=String(Math.max(min,Math.min(max,Number(number.value)||0)));
+      handleInputChange(numberId);
+    });
+  });
+  $("gravity-preset").addEventListener("change",()=>handleInputChange("gravity-preset"));
+  ["air-resistance","object-type"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="object-type")updateObjectSpecs();handleInputChange(id);}));
+  ["showVectors","show-second-marks","show-ideal"].forEach(id=>$(id).addEventListener("change",()=>{draw2D();if(sceneReady)createTrajectory3D();render();}));
+  $("view-2d").addEventListener("click",()=>setViewMode("2d"));
+  $("view-3d").addEventListener("click",()=>setViewMode("3d"));
+  $("playBtn").addEventListener("click",startOrResume);
+  $("resetBtn").addEventListener("click",()=>{engine.reset();render();});
+  $("startSimulationBtn").addEventListener("click",prepareStart);
+  $("time-scrubber").addEventListener("input",scrubTime);
+  $("playback-rate").addEventListener("change",()=>{playbackRate=Number($("playback-rate").value)||1;});
+  $("step-back").addEventListener("click",()=>{if(engine.isRunning)engine.pause();simulationTime=Math.max(0,simulationTime-1);render();});
+  $("step-forward").addEventListener("click",()=>{if(engine.isRunning)engine.pause();simulationTime=Math.min(trajectory.flightTime,simulationTime+1);render();});
+  $("graph-type").addEventListener("change",drawGraph);
+  $("challengeBtn").addEventListener("click",()=>{
+    challengeActive=!challengeActive;challengePanel.hidden=!challengeActive;
+    challengeBtn.textContent=challengeActive?"Exit 100 m challenge":"100 m challenge";
+    challengeBtn.classList.toggle("primary",challengeActive);resetChallengeStatus();
     engine.renderNow();
   });
 
-  window.addEventListener("pagehide", function () {
-    engine.destroy();
-    canvasManager.destroy();
-  }, { once: true });
+  const resizeGraph=()=>drawGraph();
+  if(typeof ResizeObserver==="function"){
+    const graphObserver=new ResizeObserver(resizeGraph);graphObserver.observe(graphCanvas);
+  }else window.addEventListener("resize",resizeGraph,{passive:true});
+
+  syncInputPairs();updateObjectSpecs();
+  $("drag-controls").hidden=true;
+  $("g").value="9.81";$("gNumber").value="9.81";$("gravity-preset").value="9.81";syncInputPairs();
+  updateComputedModel();playBtn.disabled=true;engine.reset();
+  $("scene-scale-label").textContent="AUTO SCALE";
+  initialize3D();
+
+  window.addEventListener("pagehide",()=>{
+    if(engine)engine.destroy();
+    if(canvasManager)canvasManager.destroy();
+    if(realism&&!threeDisposed){threeDisposed=true;realism.dispose();}
+    if(controls3d)controls3d.dispose();
+    if(rendererResizeObserver)rendererResizeObserver.disconnect();
+  },{once:true});
 })();
 </script>
 
