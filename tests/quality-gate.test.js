@@ -586,7 +586,7 @@ check('The next 20 Physics labs use 20 distinct lab-specific advanced modules, n
     ['work-energy.html', 'work-energy-advanced.js', 'Work Decomposition & Energy Check'],
     ['potential-energy.html', 'potential-energy-advanced.js', 'Gravitational + Elastic Potential Energy'],
     ['momentum.html', 'momentum-advanced.js', 'Collision Outcome & Energy Loss'],
-    ['momentum-2d.html', 'momentum-2d-advanced.js', 'Oblique Momentum Components'],
+    ['momentum-2d.html', 'momentum-2d-advanced.js', 'Two-Body Collision Vector Solver'],
     ['impulse.html', 'impulse-advanced.js', 'Pulse Shape Laboratory'],
     ['power.html', 'power-advanced.js', 'Output, Input & Losses'],
     ['energy-conservation.html', 'energy-conservation-advanced.js', 'Energy Transfer at Any Height'],
