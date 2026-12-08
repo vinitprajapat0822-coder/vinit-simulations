@@ -1449,6 +1449,8 @@ async function checkRutherford(browser) {
     await auditAllProductionLinks(browser);
     await checkMinimumSpeedTarget(browser, "minimum-speed-target-desktop", { width: 1365, height: 900 }, false);
     await checkMinimumSpeedTarget(browser, "minimum-speed-target-mobile", { width: 390, height: 844 }, true);
+    await checkKinematics1D(browser, "kinematics-1d-desktop", { width: 1365, height: 900 }, false);
+    await checkKinematics1D(browser, "kinematics-1d-mobile", { width: 390, height: 844 }, true);
     await checkProjectile(browser);
     await checkChemistry(browser);
     await checkOrganicChemistry(browser);
