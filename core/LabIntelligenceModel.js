@@ -57,9 +57,13 @@
           summary: status + ". Relative speed is " + fmt(relativeSpeed, 2, "m/s") +
             " and the predicted minimum separation is " + fmt(cpaDistance, 2, "m") + ".",
           metrics: [
+            ["Relative velocity A/B", fmt(vx, 2, "m/s")],
             ["Relative velocity x", fmt(vx, 2, "m/s")],
             ["Relative velocity y", fmt(vy, 2, "m/s")],
             ["Relative speed magnitude", fmt(relativeSpeed, 2, "m/s")],
+            ["Direction relation", Math.abs(vax) < EPS && Math.abs(vbx) < EPS ? "Both at rest" :
+              Math.abs(vax) < EPS || Math.abs(vbx) < EPS ? "One object at rest" :
+              vax * vbx < 0 ? "Opposite directions" : "Same direction"],
             ["Current separation", fmt(separation, 2, "m")],
             ["Radial separation rate", fmt(radial, 2, "m/s")],
             ["Closing speed", fmt(Math.max(0, -radial), 2, "m/s")],
