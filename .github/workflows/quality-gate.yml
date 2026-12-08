@@ -60,6 +60,9 @@ jobs:
       - name: Run free-fall physics model tests
         run: node tests/free-fall.test.js
 
+      - name: Run Relative Velocity analytical model tests
+        run: node tests/relative-motion.test.js
+
       - name: Run next 20 lab intelligence model tests
         run: node tests/lab-intelligence.test.js
 
