@@ -197,7 +197,7 @@
               ["Crossing time", "No finite solution"], ["Downstream drift", "Not cancelled"]] };
         }
         const across = straight ? Math.sqrt(p.vb * p.vb - p.vr * p.vr) : p.vb;
-        const t = p.width / across;
+        const t = p.w / across;
         const drift = straight ? 0 : p.vr * t;
         return {
           summary: straight ? "The upstream heading cancels the current component; the boat crosses without downstream drift." : "The boat points directly across; the river carries it downstream during the crossing.",
