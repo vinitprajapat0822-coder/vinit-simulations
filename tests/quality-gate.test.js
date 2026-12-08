@@ -506,16 +506,16 @@ check('1D Motion Graphs lab loads shared engines before its application and expo
 check('VSH mobile sidebar handle is safe-area anchored at the top-left and the drawer supports viewport-based resizing', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   const styles = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
-  assert.match(shell, /sidebarLauncher\\.innerHTML = '<span aria-hidden="true"><\\/span><span aria-hidden="true"><\\/span>'/);
-  assert.match(shell, /sidebarGrip\\.addEventListener\\("pointermove"/);
-  assert.match(shell, /--vsh-sidebar-height/);
-  assert.match(shell, /toFixed\\(2\\) \\+ "dvh"/);
-  assert.match(styles, /top: max\\(8px, calc\\(env\\(safe-area-inset-top, 0px\\) \\+ 8px\\)\\)/);
-  assert.match(styles, /left: max\\(0px, env\\(safe-area-inset-left, 0px\\)\\)/);
-  assert.match(styles, /width: clamp\\(30px, 8vw, 38px\\)/);
-  assert.match(styles, /height: var\\(--vsh-sidebar-height, min\\(68dvh, 620px\\)\\)/);
-  assert.match(styles, /width: min\\(100vw, 560px\\) !important/);
-  assert.match(styles, /prefers-reduced-motion/);
+  assert.ok(shell.includes('sidebarLauncher.innerHTML = \'<span aria-hidden="true"></span><span aria-hidden="true"></span>\';'));
+  assert.ok(shell.includes('sidebarGrip.addEventListener("pointermove"'));
+  assert.ok(shell.includes('--vsh-sidebar-height'));
+  assert.ok(shell.includes('toFixed(2) + "dvh"'));
+  assert.ok(styles.includes('top: max(8px, calc(env(safe-area-inset-top, 0px) + 8px))'));
+  assert.ok(styles.includes('left: max(0px, env(safe-area-inset-left, 0px))'));
+  assert.ok(styles.includes('width: clamp(30px, 8vw, 38px)'));
+  assert.ok(styles.includes('height: var(--vsh-sidebar-height, min(68dvh, 620px))'));
+  assert.ok(styles.includes('width: min(100vw, 560px) !important'));
+  assert.ok(styles.includes('prefers-reduced-motion'));
 });
 
 check('Free Fall lab loads the dedicated stable model before its shared engines and exposes synchronized JEE analysis', () => {
