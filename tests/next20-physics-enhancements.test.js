@@ -103,7 +103,7 @@ test("same-frequency superposition follows phasor amplitude law", () => {
 test("fixed-string standing-wave modes have n+1 nodes and n antinodes", () => {
   const n = 3, L = 1, T = 40, mu = .01, v = Math.sqrt(T / mu);
   assert.equal(n + 1, 4); assert.equal(n, 3);
-  near(n * v / (2 * L), 30);
+  near(n * v / (2 * L), 3 * Math.sqrt(4000) / 2);
   near(L / n, 1 / 3);
 });
 
