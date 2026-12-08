@@ -1357,6 +1357,48 @@ async function checkLabIntelligenceMatrix(browser, label, viewport, mobile) {
             panel.querySelectorAll(".vsh-jee-metric").length >= 4;
         }, null, { timeout: 4000 });
       }
+      if (file === "relative-motion.html") {
+        await page.locator("#rm-mode").selectOption("2d");
+        await page.locator("#rm-preset").selectOption("crossing");
+        await page.locator("#rm-apply-preset").click();
+        await page.waitForFunction(() => {
+          const summary = document.querySelector(".vsh-jee-summary p");
+          return summary && summary.textContent.includes("Future contact predicted");
+        }, null, { timeout: 5000 });
+        const relativeState = await page.evaluate(() => ({
+          canvas: (() => {
+            const node = document.getElementById("rm-canvas");
+            return node && { width: node.width, height: node.height, clientWidth: node.clientWidth };
+          })(),
+          graph: (() => {
+            const node = document.getElementById("rm-separation-graph");
+            return node && { width: node.width, height: node.height, clientWidth: node.clientWidth };
+          })(),
+          metrics: [...document.querySelectorAll(".vsh-jee-metric")].map(node => node.textContent).join(" | "),
+          engine: typeof window.VSHRelativeMotion
+        }));
+        assert.ok(relativeState.canvas && relativeState.canvas.width > 100 && relativeState.canvas.clientWidth > 200,
+          label + " relative-motion vector scene has no usable canvas");
+        assert.ok(relativeState.graph && relativeState.graph.width > 100 && relativeState.graph.clientWidth > 200,
+          label + " relative-motion separation graph has no usable canvas");
+        assert.equal(relativeState.engine, "object", label + " relative-motion analytical engine did not load");
+        assert.ok(relativeState.metrics.includes("Time to closest approach") &&
+          relativeState.metrics.includes("Time to contact"), label + " relative-motion JEE outputs are incomplete");
+
+        await page.locator("#rm-start-button").click();
+        await page.waitForFunction(() => Number.parseFloat(document.getElementById("rm-clock").textContent) > 0.02,
+          null, { timeout: 3000 });
+        await page.locator("#rm-play").click();
+        const beforeStep = await page.locator("#rm-clock").innerText();
+        await page.locator("#rm-step").click();
+        await page.waitForFunction(previous => {
+          const current = Number.parseFloat(document.getElementById("rm-clock").textContent);
+          return current > Number.parseFloat(previous);
+        }, beforeStep, { timeout: 3000 });
+        await page.locator("#rm-reset").click();
+        assert.equal(await page.locator("#rm-clock").innerText(), "0.00 s",
+          label + " relative-motion reset did not restore t=0");
+      }
       visited.push(file);
     }
 
