@@ -428,6 +428,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   let timeMarkers=[],markerMaterials=[],velocityArrow=null,gravityArrow=null;
   let shadowMesh=null,groundMesh=null,rendererResizeObserver=null;
   let sceneScale=1,sceneExtent=60,sceneReady=false,threeDisposed=false;
+  let idealTrajectoryLine=null,idealTrajectoryGeometry=null;
   const canvasManager=new CanvasManager(canvas,{maxDpr:1.8,onResize:()=>{if(engine)engine.renderNow();drawGraph();}});
   const graphCanvas=$("graph-canvas");
   const graphType=$("graph-type");
@@ -679,11 +680,11 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     ctx.fillStyle=shadow;ctx.beginPath();ctx.ellipse(groundShadowX,shadowY,shadowRadius*1.5,shadowRadius*.42,0,0,Math.PI*2);ctx.fill();
     if(showVectorsInput.checked){
       const velocityScale=Math.max(1,Math.min(3,110/Math.max(trajectory.maxSpeed,1)));
-      vectorArrow(ctx,px,py,p.vx,p.vy,"#fff1b0","v",velocityScale,width,height);
-      vectorArrow(ctx,px+8,py+7,0,-1,"#d9b6ff","g",57,width,height);
+      vectorArrow(ctx,px,py,p.vx,-p.vy,"#fff1b0","v",velocityScale,width,height);
+      vectorArrow(ctx,px+8,py+7,0,1,"#d9b6ff","g",57,width,height);
       if(simulationTime<.025){
         vectorArrow(ctx,map.X(0),map.Y(input.height),p.vx,0,"#9df5d2","vₓ",velocityScale,width,height);
-        vectorArrow(ctx,map.X(0),map.Y(input.height),0,p.vy,"#e4c8ff","vᵧ",velocityScale,width,height);
+        vectorArrow(ctx,map.X(0),map.Y(input.height),0,-p.vy,"#e4c8ff","vᵧ",velocityScale,width,height);
       }
     }
     drawObject(ctx,px,py,objectRadius());
@@ -833,13 +834,15 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   function randTint(i){return i%3?"rgba(35,65,26,.12)":"rgba(255,255,255,.08)";}
   function clearThreeBall(){
     if(!ballMesh||!realism||!realism.scene)return;
-    realism.scene.remove(ballMesh);ballMesh.geometry.dispose();if(ballMesh.material)ballMesh.material.dispose();
+    if(worldGroup)worldGroup.remove(ballMesh);else realism.scene.remove(ballMesh);
+    ballMesh.geometry.dispose();if(ballMesh.material)ballMesh.material.dispose();
+    if(ballTexture)ballTexture.dispose();ballTexture=null;
     ballMesh=null;
   }
   function replaceThreeBall(){
     if(!sceneReady||!THREE||!realism||realism.mode!=="webgl2")return;
-    clearThreeBall();if(ballTexture)ballTexture.dispose();
-    const p=profile(),radius=Math.max(.075,p.diameter*.5*sceneScale);
+    clearThreeBall();
+    const p=profile(),physicalRadius=p.diameter*.5*sceneScale,radius=Math.max(.075,physicalRadius);
     ballTexture=makeObjectTexture(p);
     ballMaterial=new THREE.MeshPhysicalMaterial({
       color:p.color,map:ballTexture,roughness:p.roughness,metalness:p.metalness,
@@ -847,12 +850,14 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     });
     ballMesh=new THREE.Mesh(new THREE.SphereGeometry(radius,48,36),ballMaterial);
     ballMesh.castShadow=true;ballMesh.receiveShadow=true;ballMesh.name="projectile-object";
+    ballMesh.userData.physicalRadius=physicalRadius;ballMesh.userData.visualRadius=radius;
     worldGroup.add(ballMesh);
+    $("scene-scale-label").textContent=radius>physicalRadius*1.2?"AUTO SCALE · OBJECT ENLARGED":"AUTO SCALE · PHYSICAL OBJECT SCALE";
     if(shadowMesh)shadowMesh.scale.set(radius*2.5,.012,radius*2.5);
   }
   function clearTimeMarkers(){
     timeMarkers.forEach(mesh=>{worldGroup.remove(mesh);mesh.geometry.dispose();if(mesh.material)mesh.material.dispose();});
-    timeMarkers=[];markerMaterials.forEach(m=>m.dispose());markerMaterials=[];
+    timeMarkers=[];markerMaterials.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});markerMaterials=[];
   }
   function makeLabelSprite(text){
     const canvas=document.createElement("canvas");canvas.width=256;canvas.height=64;
@@ -866,7 +871,8 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
   }
   function clearTrajectory3D(){
     if(trajectoryLine&&worldGroup){worldGroup.remove(trajectoryLine);trajectoryLine.geometry.dispose();trajectoryLine.material.dispose();}
-    trajectoryLine=null;trajectoryGeometry=null;clearTimeMarkers();
+    if(idealTrajectoryLine&&worldGroup){worldGroup.remove(idealTrajectoryLine);idealTrajectoryLine.geometry.dispose();idealTrajectoryLine.material.dispose();}
+    trajectoryLine=null;trajectoryGeometry=null;idealTrajectoryLine=null;idealTrajectoryGeometry=null;clearTimeMarkers();
   }
   function createTrajectory3D(){
     if(!sceneReady||!trajectory||!THREE||realism.mode!=="webgl2")return;
@@ -878,14 +884,23 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     trajectoryGeometry=new THREE.BufferGeometry().setFromPoints(points);
     trajectoryLine=new THREE.Line(trajectoryGeometry,new THREE.LineBasicMaterial({color:0xf1f1c5,transparent:true,opacity:.72}));
     trajectoryLine.frustumCulled=false;trajectoryLine.renderOrder=3;worldGroup.add(trajectoryLine);
+    if(trajectory.airResistance&&trajectory.idealComparison){
+      const idealSamples=trajectory.idealComparison.samples,idealStride=Math.max(1,Math.ceil(idealSamples.length/720)),idealPoints=[];
+      for(let i=0;i<idealSamples.length;i+=idealStride){const p=idealSamples[i];idealPoints.push(new THREE.Vector3(p.x*sceneScale,p.y*sceneScale,p.z*sceneScale));}
+      const lastIdeal=idealSamples[idealSamples.length-1];idealPoints.push(new THREE.Vector3(lastIdeal.x*sceneScale,0,lastIdeal.z*sceneScale));
+      idealTrajectoryGeometry=new THREE.BufferGeometry().setFromPoints(idealPoints);
+      idealTrajectoryLine=new THREE.Line(idealTrajectoryGeometry,new THREE.LineDashedMaterial({color:0xd5e5ff,dashSize:.85,gapSize:.55,transparent:true,opacity:.58}));
+      idealTrajectoryLine.computeLineDistances();idealTrajectoryLine.frustumCulled=false;idealTrajectoryLine.renderOrder=2;worldGroup.add(idealTrajectoryLine);
+    }
     if($("show-second-marks").checked){
       const interval=trajectory.flightTime>60?5:1;
       MODEL.sampleBySecond(trajectory,interval).forEach(mark=>{
         const pin=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshStandardMaterial({color:0xffefb0,emissive:0x79632d,emissiveIntensity:.8}));
         pin.position.set(mark.x*sceneScale,mark.y*sceneScale,mark.z*sceneScale);
-        worldGroup.add(pin);timeMarkers.push(pin);
+        pin.userData.time=mark.t;worldGroup.add(pin);timeMarkers.push(pin);
         const label=makeLabelSprite("t = "+mark.t.toFixed(0)+" s");
-        label.position.set(mark.x*sceneScale,mark.y*sceneScale+1.2,mark.z*sceneScale);worldGroup.add(label);timeMarkers.push(label);
+        label.position.set(mark.x*sceneScale,mark.y*sceneScale+1.2,mark.z*sceneScale);
+        label.userData.time=mark.t;worldGroup.add(label);timeMarkers.push(label);
       });
     }
   }
@@ -932,6 +947,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     realism.camera.position.set(centreX-sceneExtent*.08,Math.max(12,sceneExtent*.56),-sceneExtent*.96);
     if(controls3d){controls3d.target.set(centreX,centreY,0);controls3d.maxDistance=sceneExtent*3.8;controls3d.minDistance=Math.max(2,sceneExtent*.08);controls3d.update();}
     realism.camera.far=sceneExtent*8;realism.camera.updateProjectionMatrix();
+    if(realism.scene.fog){realism.scene.fog.near=sceneExtent*.8;realism.scene.fog.far=sceneExtent*4.5;}
   }
   function updateThreeView(){
     if(!sceneReady||!realism||realism.mode!=="webgl2"||!ballMesh||!currentSample)return;
@@ -951,6 +967,7 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       gravityArrow.setLength(Math.max(.7,Math.min(sceneExtent*.15,trajectory.maxHeight*sceneScale*.12+1)),.5,.24);
     }else{velocityArrow.visible=false;gravityArrow.visible=false;}
     if(trajectoryLine)trajectoryLine.visible=true;
+    if(idealTrajectoryLine)idealTrajectoryLine.visible=$("show-ideal").checked;
     if(trajectoryLine){
       const times=trajectoryLine.geometry.attributes.position.count;
       let visible=0;
@@ -958,13 +975,8 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
       const fraction=trajectory.flightTime>0?simulationTime/trajectory.flightTime:1;
       visible=Math.max(1,Math.min(times,Math.floor(fraction*(times-1))+1));
       trajectoryLine.geometry.setDrawRange(0,visible);
-      if($("show-ideal").checked&&trajectory.airResistance){
-        trajectoryLine.material.color.setHex(0xdce8fa);
-        trajectoryLine.material.opacity=.75;
-      }else{
-        trajectoryLine.material.color.setHex(0xe5edc4);
-        trajectoryLine.material.opacity=.88;
-      }
+      trajectoryLine.material.color.setHex(0xe5edc4);
+      trajectoryLine.material.opacity=.9;
     }
     timeMarkers.forEach(marker=>{if(marker.isSprite)marker.visible=marker.userData.time<=simulationTime+1e-8;else marker.visible=true;});
     if(controls3d)controls3d.update();
@@ -1039,6 +1051,8 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     const p=getInput();
     try{
       trajectory=MODEL.simulate(p);
+      const extent=Math.max(trajectory.range,trajectory.maxHeight*1.45,10);
+      sceneScale=Math.max(.0001,Math.min(8,72/extent));
       simulationTime=0;lastMotionPhase="";
       currentSample=MODEL.sampleAt(trajectory,0);
       if(engine)engine.reset();
