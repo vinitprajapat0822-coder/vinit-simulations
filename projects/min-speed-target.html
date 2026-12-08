@@ -1,518 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- STATIC_LAB_SEO_START -->
-<title>Minimum Speed to Hit Target | Vinit Simulation Hub</title>
-<meta name="description" content="Find the smallest launch speed from (0,0) so the trajectory passes through a given point (x,y). Includes optimal angle and detailed analysis.">
-<meta property="og:title" content="Minimum Speed to Hit Target | Vinit Simulation Hub">
-<meta property="og:description" content="Find the smallest launch speed from (0,0) so the trajectory passes through a given point (x,y). Includes optimal angle and detailed analysis.">
-<meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
-<meta property="og:image:alt" content="🎯 Minimum Speed to Hit Target | Vinit Simulation Hub">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/vsh-responsive-system.css?v=2">
-<script defer src="/vsh-desktop-guide.js?v=4"></script>
-<!-- STATIC_LAB_SEO_END -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b16">
-
-
-<style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#10172a;--panel2:#151f36;--text:#f2f6ff;--muted:#9cabc8;--cyan:#63e6ff;--violet:#a78bfa;--green:#7cf0bd;--red:#ff8e9c;--orange:#ffb86c;--line:#273451;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#192650 0,transparent 34%),radial-gradient(ellipse at 100% 20%,#281942 0,transparent 27%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}a{color:inherit;text-decoration:none}
-.wrap{width:min(1240px,calc(100% - 28px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#080b16ef;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850}
-.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;color:var(--cyan);background:linear-gradient(135deg,#17334b,#2b2050);border:1px solid #3d5878;font-size:22px}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.nav a:last-child{color:var(--cyan);font-size:13px}
-.hero{padding:32px 0 20px}
-.eyebrow{display:inline-flex;border:1px solid #63e6ff45;background:#63e6ff0d;border-radius:99px;padding:5px 11px;color:var(--cyan);font-size:11px;font-weight:750;letter-spacing:1.4px}
-.hero h1{font-size:clamp(26px,4.8vw,44px);letter-spacing:-1.4px;line-height:1.1;margin:12px 0 8px}
-.grad{background:linear-gradient(100deg,var(--cyan),#b4b8ff 65%,var(--violet));color:transparent;background-clip:text;-webkit-background-clip:text}
-.hero p{max-width:720px;color:var(--muted);margin:0;font-size:14px}
-.layout{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:36px}
-.panel{background:linear-gradient(145deg,#111a2ef2,#0d1324f7);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}
-.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.panel-head h2,.panel-head h3{font-size:15px;margin:0}
-.panel-body{padding:16px}
-.field{margin-bottom:13px}
-.field label{display:flex;justify-content:space-between;gap:8px;color:#dce6fb;font-size:13px;margin-bottom:5px}
-.hint{color:var(--muted);font-size:11px}
-.inputrow{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:8px;align-items:center}
-.inputrow input[type=range]{width:100%;accent-color:var(--cyan)}
-input[type=number],select{width:100%;min-height:38px;padding:6px 9px;color:var(--text);background:#080e1d;border:1px solid #31415f;border-radius:10px;font-variant-numeric:tabular-nums}
-.btn{border:1px solid #34425e;border-radius:10px;background:#141e33;color:var(--text);padding:10px 12px;cursor:pointer;font-size:13px;font-weight:700;min-height:42px}
-.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#07111b}
-.btn:hover{border-color:var(--cyan)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.actions .btn{flex:1}
-.note{padding:10px 12px;border-radius:10px;background:#63e6ff0a;border:1px solid #63e6ff25;color:var(--muted);font-size:12px;margin-top:12px;line-height:1.5}
-.note strong{color:var(--cyan)}
-.maincol{display:grid;gap:14px;min-width:0}
-.canvasbox{padding:12px}
-.canvas-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 4px 8px}
-.canvas-top strong{font-size:14px}
-.canvas-top span{font-size:11px;color:var(--muted)}
-canvas{display:block;width:100%;height:360px;border-radius:12px;background:#080e1c;border:1px solid #24314b;touch-action:pan-y}
-.canvasfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 4px 0;color:var(--muted);font-size:11px}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
-.result{background:#0c1426;border:1px solid #2a3a58;border-radius:11px;padding:11px}
-.result span{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
-.result strong{font-size:17px;font-variant-numeric:tabular-nums}
-.result.highlight{border-color:#63e6ff55;background:#63e6ff0c}
-.result.highlight strong{color:var(--cyan)}
-.formulas{font-size:13px;color:var(--muted);line-height:1.75}
-.formulas code{color:var(--cyan);font-size:12.5px;background:#0a1220;padding:1px 5px;border-radius:4px}
-.formulas .title{color:#dce6fb;font-weight:700;margin:10px 0 4px;font-size:13px}
-.analysis{font-size:13px;color:var(--muted);line-height:1.65}
-.analysis h4{color:#dce6fb;margin:12px 0 6px;font-size:13px}
-.analysis ul{margin:6px 0;padding-left:18px}
-.analysis li{margin-bottom:4px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-@media(max-width:520px){canvas{height:290px}.hero h1{font-size:26px}}
-
-/* Batch 9 · Liquid Flow UI */
-body{position:relative;isolation:isolate}
-#fluid-bg{position:fixed!important;inset:0!important;z-index:-1!important;display:block!important;width:100vw!important;height:100vh!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:.88;pointer-events:none!important;touch-action:none!important}
-.wrap{width:100%;max-width:1600px;margin-inline:auto;padding-inline:12px}
-.control-panel{position:relative;border:1px solid rgba(98,231,255,.24)!important;background:linear-gradient(145deg,rgba(16,24,48,.72),rgba(8,14,28,.68))!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 16px 42px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(98,231,255,.05)}
-.control-panel .ph,.control-panel .panel-head{border-bottom-color:rgba(255,255,255,.12)}
-input[type=range]{accent-color:#00f0ff;filter:drop-shadow(0 0 5px rgba(0,240,255,.35))}
-input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0 17px rgba(0,240,255,.72),inset 0 1px 2px rgba(255,255,255,.9)}
-input[type=range]::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0 17px rgba(0,240,255,.72),inset 0 1px 2px rgba(255,255,255,.9)}
-.simulation-stage{position:relative;isolation:isolate;width:100%;min-width:0;border-radius:16px;overflow:hidden}
-.simulation-stage>canvas{position:relative;z-index:0;display:block;width:100%;max-width:100%}
-.start-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 42%,rgba(14,30,52,.52),rgba(3,7,16,.78));-webkit-backdrop-filter:blur(13px) saturate(145%);backdrop-filter:blur(13px) saturate(145%)}
-.start-overlay[hidden]{display:none!important}
-.start-card{width:min(100%,360px);padding:24px 22px;text-align:center;border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.52);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(12,21,38,.62));box-shadow:0 22px 55px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,240,255,.08)}
-.start-kicker{display:block;margin-bottom:9px;color:#00f0ff;font-size:10px;font-weight:850;letter-spacing:.18em}
-.start-card h2{margin:0 0 7px;color:#f2f7ff;font-size:clamp(18px,3vw,23px)}
-.start-card p{margin:0 0 17px;color:#c0cce0;font-size:12px;line-height:1.6}
-.start-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:11px 16px;border:1px solid rgba(255,255,255,.55);border-radius:13px;color:#041018;background:linear-gradient(120deg,#a5f4ff,#00f0ff 55%,#aaa0ff);box-shadow:0 10px 26px rgba(0,240,255,.22),inset 0 1px 0 rgba(255,255,255,.7);font-weight:900;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
-.start-cta:hover{transform:translateY(-1px);box-shadow:0 13px 32px rgba(0,240,255,.3),inset 0 1px 0 rgba(255,255,255,.8)}
-.start-cta:active{transform:scale(.97)}
-@media(max-width:600px){.start-card{padding:20px 17px}.simulation-stage{border-radius:12px}}
-
-</style>
-<link rel="stylesheet" href="../lab-polish.css?v=2">
+  <!-- STATIC_LAB_SEO_START -->
+  <title>Minimum Speed to Hit a Target | Vinit Simulation Hub</title>
+  <meta name="description" content="Explore minimum projectile launch speed, optimal angle, target reachability and one or two valid trajectories with live graphs and JEE analysis.">
+  <meta property="og:title" content="Minimum Speed to Hit a Target | Vinit Simulation Hub">
+  <meta property="og:description" content="Solve target-hit projectile problems with a stable minimum-speed solver, live trajectory and motion graphs.">
+  <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
+  <meta property="og:image:alt" content="Minimum Speed to Hit a Target physics simulation">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/vsh-responsive-system.css?v=2">
+  <script defer src="/vsh-desktop-guide.js?v=4"></script>
+  <!-- STATIC_LAB_SEO_END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <link rel="stylesheet" href="../lab-polish.css?v=2">
+  <link rel="stylesheet" href="./min-speed-target.css?v=1">
 </head>
-<body>
-<canvas id="fluid-bg" aria-hidden="true"></canvas>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="../index.html">
-      <span class="logo">∑</span>
-      <span>VINIT SIMULATION HUB<small>MIN SPEED TO TARGET</small></span>
-    </a>
-    <a href="../index.html">← Back to Hub</a>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">MECHANICS · PROJECTILE MOTION</div>
-    <h1>Minimum Speed to <span class="grad">Hit a Target</span></h1>
-    <p>Find the smallest launch speed from the origin (0,0) so that the trajectory passes through a given point (x, y). Visualize the optimal angle and both possible trajectories.</p>
-  </section>
-
-  <div class="layout">
-    <aside class="panel control-panel">
-      <div class="panel-head"><h2>Controls</h2></div>
-      <div class="panel-body">
-        <div class="field">
-          <label>Target X <span class="hint" id="txVal">30 m</span></label>
-          <div class="inputrow">
-            <input type="range" id="tx" min="5" max="80" step="1" value="30">
-            <input type="number" id="txNum" min="5" max="80" step="1" value="30">
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Target Y <span class="hint" id="tyVal">40 m</span></label>
-          <div class="inputrow">
-            <input type="range" id="ty" min="0" max="60" step="1" value="40">
-            <input type="number" id="tyNum" min="0" max="60" step="1" value="40">
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Gravity g <span class="hint" id="gVal">9.81 m/s²</span></label>
-          <div class="inputrow">
-            <input type="range" id="g" min="1" max="20" step="0.01" value="9.81">
-            <input type="number" id="gNum" min="1" max="20" step="0.01" value="9.81">
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Launch Speed (manual) <span class="hint" id="uVal">—</span></label>
-          <div class="inputrow">
-            <input type="range" id="u" min="5" max="60" step="0.1" value="35">
-            <input type="number" id="uNum" min="5" max="60" step="0.1" value="35">
-          </div>
-        </div>
-
-        <div class="actions">
-          <button class="btn primary" id="useMinBtn">Use Minimum Speed</button>
-          <button class="btn" id="playBtn">Play</button>
-          <button class="btn" id="resetBtn">Reset</button>
-        </div>
-
-        <div class="note">
-          <strong>Question:</strong> Minimum speed required to project a particle from (0,0) so that its trajectory passes through the target point (30, 40).
-        </div>
-      </div>
-    </aside>
-
-    <div class="maincol">
-      <div class="panel">
-        <div class="canvasbox">
-          <div class="canvas-top">
-            <strong>Trajectory View</strong>
-            <span id="timeLabel">t = 0.00 s</span>
-          </div>
-          <div class="simulation-stage" id="simulation-stage"><canvas id="canvas" width="800" height="360"></canvas><div class="start-overlay" id="startOverlay"><div class="start-card"><span class="start-kicker">VSH · CORE ENGINE</span><h2>Ready to simulate?</h2><p>Launch the lab to begin the interactive canvas experience.</p><button type="button" class="start-cta" id="startSimulationBtn">Start Simulation <span aria-hidden="true">→</span></button></div></div></div>
-          <div class="canvasfoot">
-            <span>Green = min-speed path · Cyan = current speed</span>
-            <span id="scaleLabel">Scale auto</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head"><h3>Calculated Results</h3></div>
-        <div class="panel-body">
-          <div class="results">
-            <div class="result highlight"><span>Minimum Speed u<sub>min</sub></span><strong id="rUmin">—</strong></div>
-            <div class="result"><span>Optimal Angle θ</span><strong id="rTheta">—</strong></div>
-            <div class="result"><span>Distance to Target r</span><strong id="rDist">—</strong></div>
-            <div class="result"><span>Time of Flight (min)</span><strong id="rT">—</strong></div>
-            <div class="result"><span>Current Speed</span><strong id="rU">—</strong></div>
-            <div class="result"><span>Status</span><strong id="rStatus" style="font-size:14px">—</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head"><h3>Key Formulas</h3></div>
-        <div class="panel-body formulas">
-          <div class="title">Trajectory equation</div>
-          <div><code>y = x tanθ − (g x² / 2u²) (1 + tan²θ)</code></div>
-
-          <div class="title">Minimum speed to pass through (x, y)</div>
-          <div><code>u<sub>min</sub> = √[ g ( y + √(x² + y²) ) ]</code></div>
-
-          <div class="title">Corresponding optimal angle</div>
-          <div><code>θ<sub>opt</sub> = arctan( (y + r) / x )</code> where <code>r = √(x² + y²)</code></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head"><h3>Detailed Analysis</h3></div>
-        <div class="panel-body analysis">
-          <h4>1. What does “minimum speed” mean?</h4>
-          <p>For a fixed target (x, y) there is a continuous range of speeds that can hit the point (by choosing suitable angles). The <strong>smallest</strong> of those speeds is called u<sub>min</sub>. Below this speed no real angle exists that makes the trajectory pass through the target.</p>
-
-          <h4>2. Geometric insight</h4>
-          <ul>
-            <li>The point (x, y) lies at a distance <code>r = √(x² + y²)</code> from the origin.</li>
-            <li>The formula <code>u<sub>min</sub> = √[g(y + r)]</code> comes from the condition that the discriminant of the quadratic in tanθ becomes zero.</li>
-            <li>At this critical speed only <strong>one</strong> angle works — the trajectory just “touches” the required condition.</li>
-          </ul>
-
-          <h4>3. Two possible angles (when u > u<sub>min</sub>)</h4>
-          <p>When the launch speed is greater than the minimum, two different angles can hit the same point (high trajectory and low trajectory). The simulation shows the lower-angle path for the current speed.</p>
-
-          <h4>4. Special cases</h4>
-          <ul>
-            <li>If the target is on the ground (y = 0), then <code>u<sub>min</sub> = √(g x)</code> and θ = 45°.</li>
-            <li>If the target is directly above the origin (x → 0), the formula still holds but the angle approaches 90°.</li>
-          </ul>
-
-          <h4>5. How to use this lab</h4>
-          <ul>
-            <li>Move the Target X / Y sliders to any point.</li>
-            <li>Click <strong>Use Minimum Speed</strong> — the speed slider jumps to the exact theoretical minimum and the green path appears.</li>
-            <li>Increase the speed above minimum and press Play to see the actual flight.</li>
-            <li>Watch the Status indicator: it tells you whether the current speed can reach the target or not.</li>
-          </ul>
-        </div>
-      </div>
+<body class="target-lab-page">
+  <header class="target-header">
+    <div class="target-wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Vinit Simulation Hub home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-copy"><strong>VINIT SIMULATION HUB</strong><small>MECHANICS · TARGET SOLVER</small></span>
+      </a>
+      <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Back to Hub</a>
     </div>
-  </div>
-</main>
+  </header>
 
-<script src="../core/CanvasManager.js"></script>
-<script src="../core/SimulationEngine.js"></script>
-<script>
+  <main class="target-wrap page-main">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> KINEMATICS · IDEAL PROJECTILE MOTION</div>
+      <h1>Minimum Speed to <span>Hit a Target</span></h1>
+      <p>Find the least launch speed that reaches a chosen point. Compare the low and high trajectories, inspect the discriminant and watch the target solution update as you change the physics.</p>
+      <div class="hero-chips" aria-label="Lab capabilities">
+        <span>Analytical solver</span><span>Live trajectory</span><span>JEE concept explorer</span>
+      </div>
+    </section>
 
-(function () {
-  const canvas = document.getElementById('canvas');
-  let engine = null;
-  let started = false;
-  const canvasManager = new CanvasManager(canvas, { onResize() { if (engine) engine.renderNow(); } });
-  const ctx = canvasManager.context;
-  const $ = id => document.getElementById(id);
+    <section class="workspace" id="target-workspace" aria-label="Minimum speed target simulation">
+      <aside class="panel control-panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">SETUP</span><h2 id="controls-title">Target conditions</h2></div>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+        <div class="panel-body">
+          <section class="control-section">
+            <div class="section-label"><span class="section-icon">◎</span> Target coordinates</div>
 
-  let t = 0;
+            <div class="field">
+              <label for="target-x-range">Horizontal position <b id="target-x-label">30.0 m</b></label>
+              <div class="range-number">
+                <input id="target-x-range" type="range" min="1" max="150" step="0.1" value="30" aria-label="Target horizontal position">
+                <input id="target-x-number" type="number" min="1" max="150" step="0.1" value="30" aria-label="Target horizontal position in metres">
+              </div>
+            </div>
 
-  const tx = $('tx'), txNum = $('txNum');
-  const ty = $('ty'), tyNum = $('tyNum');
-  const gIn = $('g'), gNum = $('gNum');
-  const uIn = $('u'), uNum = $('uNum');
+            <div class="field">
+              <label for="target-y-range">Vertical position <b id="target-y-label">+40.0 m</b></label>
+              <div class="range-number">
+                <input id="target-y-range" type="range" min="-80" max="120" step="0.1" value="40" aria-label="Target vertical position">
+                <input id="target-y-number" type="number" min="-80" max="120" step="0.1" value="40" aria-label="Target vertical position in metres">
+              </div>
+              <p class="field-hint">Positive = above launch point · Negative = below launch point</p>
+            </div>
+          </section>
 
-  function sync(range, num, label, suffix) {
-    const update = () => {
-      const v = parseFloat(range.value);
-      num.value = v;
-      if (label) label.textContent = v + suffix;
-      resetAnim();
-    };
-    range.addEventListener('input', update);
-    num.addEventListener('input', () => {
-      let v = parseFloat(num.value);
-      if (isNaN(v)) return;
-      v = Math.max(+range.min, Math.min(+range.max, v));
-      range.value = v;
-      num.value = v;
-      if (label) label.textContent = v + suffix;
-      resetAnim();
-    });
-  }
+          <section class="control-section">
+            <div class="section-label"><span class="section-icon">♧</span> Gravity environment</div>
+            <div class="field">
+              <label for="gravity-preset">Preset body</label>
+              <select id="gravity-preset" class="select-control">
+                <option value="earth" selected>Earth · 9.81 m/s²</option>
+                <option value="moon">Moon · 1.62 m/s²</option>
+                <option value="mars">Mars · 3.71 m/s²</option>
+                <option value="jupiter">Jupiter · 24.79 m/s²</option>
+                <option value="custom">Custom gravity</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gravity-range">Gravitational acceleration <b id="gravity-label">9.81 m/s²</b></label>
+              <div class="range-number">
+                <input id="gravity-range" type="range" min="0.5" max="25" step="0.01" value="9.81" aria-label="Gravity">
+                <input id="gravity-number" type="number" min="0.5" max="25" step="0.01" value="9.81" aria-label="Gravity in metres per second squared">
+              </div>
+            </div>
+          </section>
 
-  sync(tx, txNum, $('txVal'), ' m');
-  sync(ty, tyNum, $('tyVal'), ' m');
-  sync(gIn, gNum, $('gVal'), ' m/s²');
-  sync(uIn, uNum, $('uVal'), ' m/s');
+          <section class="control-section">
+            <div class="section-label"><span class="section-icon">↗</span> Launch conditions</div>
+            <div class="field">
+              <label for="launch-speed-range">Manual launch speed <b id="launch-speed-label">35.000 m/s</b></label>
+              <div class="range-number">
+                <input id="launch-speed-range" type="range" min="0.1" max="150" step="0.001" value="35" aria-label="Manual launch speed">
+                <input id="launch-speed-number" type="number" min="0.1" max="150" step="0.001" value="35" aria-label="Manual launch speed in metres per second">
+              </div>
+              <p class="field-hint">Increase speed to reveal the possible launch angles.</p>
+            </div>
 
-  function getP() {
-    return {
-      x: parseFloat(tx.value),
-      y: parseFloat(ty.value),
-      g: parseFloat(gIn.value),
-      u: parseFloat(uIn.value)
-    };
-  }
+            <div class="field">
+              <label for="angle-choice">Trajectory to animate</label>
+              <select id="angle-choice" class="select-control">
+                <option value="low">Low-angle solution</option>
+                <option value="high">High-angle solution</option>
+              </select>
+            </div>
+            <label class="check-row" for="show-both">
+              <input id="show-both" type="checkbox" checked>
+              <span class="check-box" aria-hidden="true"></span>
+              <span>Compare both valid trajectories</span>
+            </label>
+          </section>
 
-  function calcUmin(p) {
-    const r = Math.sqrt(p.x * p.x + p.y * p.y);
-    return Math.sqrt(p.g * (p.y + r));
-  }
+          <div class="primary-actions">
+            <button class="btn btn-primary" id="use-minimum-btn" type="button"><span aria-hidden="true">✦</span> Use minimum speed</button>
+            <div class="button-pair">
+              <button class="btn btn-secondary" id="play-btn" type="button">Play</button>
+              <button class="btn btn-secondary" id="reset-btn" type="button">Reset</button>
+            </div>
+          </div>
 
-  function calcThetaOpt(p) {
-    const r = Math.sqrt(p.x * p.x + p.y * p.y);
-    return Math.atan((p.y + r) / p.x);
-  }
+          <section class="control-section playback-section">
+            <div class="section-label"><span class="section-icon">◷</span> Playback</div>
+            <div class="playback-row">
+              <label for="playback-rate">Speed</label>
+              <select id="playback-rate" class="select-control compact-select">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </div>
+            <div class="step-actions">
+              <button class="btn btn-quiet" id="step-back-btn" type="button" aria-label="Step backwards by 0.1 seconds">− 0.1 s</button>
+              <button class="btn btn-quiet" id="step-forward-btn" type="button" aria-label="Step forwards by 0.1 seconds">+ 0.1 s</button>
+            </div>
+          </section>
 
-  function calcAngles(p) {
-    const A = (p.g * p.x * p.x) / (2 * p.u * p.u);
-    const B = -p.x;
-    const C = A + p.y;
-    const disc = B * B - 4 * A * C;
-    if (disc < 0) return null;
-    const t1 = (-B + Math.sqrt(disc)) / (2 * A);
-    const t2 = (-B - Math.sqrt(disc)) / (2 * A);
-    const angles = [Math.atan(t1), Math.atan(t2)].filter(a => a > 0 && a < Math.PI / 2);
-    angles.sort((a, b) => a - b);
-    return angles.length ? angles : null;
-  }
+          <div class="control-note" role="note">
+            <strong>Model assumption</strong>
+            <span>Ideal projectile motion: constant gravity, no air resistance, and a point target measured from the launch point.</span>
+          </div>
+        </div>
+      </aside>
 
-  function flightTime(p, theta) {
-    return p.x / (p.u * Math.cos(theta));
-  }
+      <div class="main-column">
+        <section class="panel simulation-panel" aria-labelledby="visual-title">
+          <div class="panel-heading simulation-heading">
+            <div><span class="panel-kicker">LIVE SIMULATION</span><h2 id="visual-title">Trajectory visualizer</h2></div>
+            <div class="simulation-state" id="simulation-state" role="status" aria-live="polite"><i></i> Ready</div>
+          </div>
+          <div class="chart-switcher" role="tablist" aria-label="Visualisation mode">
+            <button class="chart-tab is-active" type="button" role="tab" aria-selected="true" data-chart-mode="trajectory">Trajectory</button>
+            <button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart-mode="height-time">Height vs time</button>
+            <button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart-mode="velocity-time">Velocity vs time</button>
+          </div>
+          <div class="canvas-shell">
+            <div class="canvas-caption"><strong id="canvas-title">Target trajectory</strong><span id="canvas-subtitle">Equal spatial scale · target coordinates in metres</span></div>
+            <canvas id="target-canvas" width="1000" height="560" role="img" aria-label="Projectile paths from the launch point to the selected target"></canvas>
+            <div class="canvas-overlay-message" id="canvas-message" hidden></div>
+          </div>
+          <div class="legend" id="trajectory-legend">
+            <span><i class="legend-dot legend-min"></i> Minimum-speed path</span>
+            <span><i class="legend-dot legend-low"></i> Low-angle path</span>
+            <span><i class="legend-dot legend-high"></i> High-angle path</span>
+            <span><i class="legend-dot legend-target"></i> Target</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-head"><label for="time-range">Simulation time</label><strong id="time-readout">0.00 s / 0.00 s</strong></div>
+            <input id="time-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Simulation timeline" disabled>
+            <div class="timeline-foot"><span>Launch · 0 s</span><span id="timeline-end">Target · — s</span></div>
+          </div>
+        </section>
 
-  function updateResults() {
-    const p = getP();
-    const umin = calcUmin(p);
-    const thetaOpt = calcThetaOpt(p);
-    const r = Math.sqrt(p.x * p.x + p.y * p.y);
-    const angles = calcAngles(p);
+        <section class="status-banner status-neutral" id="target-status" aria-live="polite">
+          <span class="status-icon" id="status-icon" aria-hidden="true">◎</span>
+          <div><strong id="status-title">Calculating target condition…</strong><p id="status-description">The solver is checking whether the selected launch speed can reach the target.</p></div>
+        </section>
 
-    $('rUmin').textContent = umin.toFixed(2) + ' m/s';
-    $('rTheta').textContent = (thetaOpt * 180 / Math.PI).toFixed(1) + '°';
-    $('rDist').textContent = r.toFixed(2) + ' m';
-    $('rU').textContent = p.u.toFixed(2) + ' m/s';
+        <section class="results-grid" aria-label="Calculated target results">
+          <article class="metric-card metric-primary"><span>Minimum launch speed</span><strong id="minimum-speed-value">—</strong><small>Theoretical lower bound</small></article>
+          <article class="metric-card"><span>Optimal launch angle</span><strong id="optimal-angle-value">—</strong><small>At minimum speed</small></article>
+          <article class="metric-card"><span>Current launch angle</span><strong id="current-angle-value">—</strong><small>Selected solution</small></article>
+          <article class="metric-card"><span>Time to target</span><strong id="target-time-value">—</strong><small>Selected trajectory</small></article>
+          <article class="metric-card"><span>Target distance</span><strong id="target-distance-value">—</strong><small>From launch point</small></article>
+          <article class="metric-card"><span>Speed at target</span><strong id="target-speed-value">—</strong><small>Selected trajectory</small></article>
+        </section>
 
-    if (angles) {
-      const T = flightTime(p, angles[0]);
-      $('rT').textContent = T.toFixed(2) + ' s';
-      $('rStatus').textContent = p.u >= umin - 0.05 ? 'Can reach' : 'Too slow';
-      $('rStatus').style.color = p.u >= umin - 0.05 ? 'var(--green)' : 'var(--red)';
-    } else {
-      $('rT').textContent = '—';
-      $('rStatus').textContent = 'Impossible';
-      $('rStatus').style.color = 'var(--red)';
-    }
-  }
+        <section class="panel angle-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">SOLUTION COMPARISON</span><h2>Launch-angle solutions</h2></div><span class="solution-count" id="solution-count">0 solutions</span></div>
+          <div class="angle-grid">
+            <article class="angle-card angle-low"><span class="angle-label"><i></i> Low trajectory</span><strong id="low-angle-value">—</strong><small id="low-angle-time">Waiting for solution</small></article>
+            <article class="angle-card angle-high"><span class="angle-label"><i></i> High trajectory</span><strong id="high-angle-value">—</strong><small id="high-angle-time">Waiting for solution</small></article>
+          </div>
+          <p class="angle-explain" id="angle-explanation">At the minimum speed, the two mathematical roots merge into one physical launch angle.</p>
+        </section>
 
-  function draw() {
-    const p = getP();
-    const umin = calcUmin(p);
-    const thetaOpt = calcThetaOpt(p);
-    const angles = calcAngles(p);
+        <section class="panel derivation-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">JEE CONCEPT BUILDER</span><h2>Step-by-step calculation</h2></div></div>
+          <div class="derivation-list" id="derivation-steps" aria-live="polite">
+            <div class="derivation-step"><span>01</span><div><strong>Target distance</strong><code>r = √(x² + y²)</code></div><b id="step-distance">—</b></div>
+            <div class="derivation-step"><span>02</span><div><strong>Minimum speed</strong><code>uₘᵢₙ = √[g(y + r)]</code></div><b id="step-minimum">—</b></div>
+            <div class="derivation-step"><span>03</span><div><strong>Optimal angle</strong><code>tan θ = (y + r) / x</code></div><b id="step-angle">—</b></div>
+            <div class="derivation-step"><span>04</span><div><strong>Reachability test</strong><code>Δ = x² − 4A(A + y), A = gx² / 2u²</code></div><b id="step-discriminant">—</b></div>
+          </div>
+          <div class="formula-note"><strong>Numerical note:</strong> the solver uses an equivalent stable form when the target lies below the launch point, and a stable quadratic-root calculation at high launch speeds.</div>
+        </section>
 
-    updateResults();
+        <section class="panel learning-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">PHYSICS INSIGHT</span><h2>Understand the result</h2></div></div>
+          <div class="learning-grid">
+            <article><h3>Why is there a minimum?</h3><p>For a fixed speed, the trajectory equation becomes a quadratic in tan θ. A real launch angle exists only when its discriminant is non-negative. At the minimum speed, the discriminant is zero.</p></article>
+            <article><h3>Why can two angles work?</h3><p>Above the minimum, the same target can sometimes be reached by a shallow path and a steeper path. Only positive, forward-launch angles are counted as physical solutions.</p></article>
+            <article><h3>What if the target is below launch?</h3><p>Negative target height is valid. Depending on speed, the solver can return two, one or zero physical forward-launch angles. A negative mathematical root is not treated as a launch angle.</p></article>
+            <article><h3>Minimum speed is not minimum time</h3><p>The lowest-speed path is the limiting trajectory for the target. A faster launch can reach the same target with a different angle and a different travel time.</p></article>
+          </div>
+        </section>
+      </div>
+    </section>
 
-    const W = canvasManager.width;
-    const H = canvasManager.height;
-    ctx.clearRect(0, 0, W, H);
+    <section class="keyboard-help" aria-label="Desktop keyboard hints">
+      <strong>Desktop controls</strong><span><kbd>Space</kbd> Play / Pause</span><span><kbd>←</kbd> <kbd>→</kbd> Step time</span><span><kbd>R</kbd> Reset</span>
+    </section>
+  </main>
 
-    const margin = 45;
-    const maxX = Math.max(p.x * 1.25, 20);
-    const maxY = Math.max(p.y * 1.35, 15);
-    const scale = Math.min((W - 2 * margin) / maxX, (H - 2 * margin) / maxY);
+  <footer class="target-footer"><div class="target-wrap"><span>VSH · Physics Lab</span><span>Ideal projectile model · No air resistance</span><a href="../index.html">Back to Simulation Hub ↑</a></div></footer>
 
-    function toS(x, y) {
-      return { sx: margin + x * scale, sy: H - margin - y * scale };
-    }
-
-    ctx.strokeStyle = '#3a4a6a';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    const g0 = toS(0, 0);
-    ctx.moveTo(0, g0.sy);
-    ctx.lineTo(W, g0.sy);
-    ctx.stroke();
-
-    ctx.fillStyle = '#6b7a9a';
-    ctx.font = '11px system-ui';
-    ctx.fillText('0', margin - 12, g0.sy + 14);
-    ctx.fillText('x', W - 20, g0.sy + 14);
-    ctx.fillText('y', margin - 18, 20);
-
-    // Green = minimum speed path
-    ctx.strokeStyle = '#7cf0bd';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    let started = false;
-    const Tmin = flightTime({ ...p, u: umin }, thetaOpt);
-    for (let tt = 0; tt <= Tmin + 0.02; tt += 0.015) {
-      const xx = umin * Math.cos(thetaOpt) * tt;
-      const yy = umin * Math.sin(thetaOpt) * tt - 0.5 * p.g * tt * tt;
-      if (yy < -0.5) break;
-      const s = toS(xx, yy);
-      if (!started) { ctx.moveTo(s.sx, s.sy); started = true; }
-      else ctx.lineTo(s.sx, s.sy);
-    }
-    ctx.stroke();
-
-    // Cyan = current speed path
-    if (angles) {
-      const theta = angles[0];
-      const T = flightTime(p, theta);
-      ctx.strokeStyle = '#63e6ff';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      started = false;
-      for (let tt = 0; tt <= T + 0.02; tt += 0.015) {
-        const xx = p.u * Math.cos(theta) * tt;
-        const yy = p.u * Math.sin(theta) * tt - 0.5 * p.g * tt * tt;
-        if (yy < -0.5) break;
-        const s = toS(xx, yy);
-        if (!started) { ctx.moveTo(s.sx, s.sy); started = true; }
-        else ctx.lineTo(s.sx, s.sy);
-      }
-      ctx.stroke();
-
-      const curT = Math.min(t, T);
-      const cx = p.u * Math.cos(theta) * curT;
-      const cy = p.u * Math.sin(theta) * curT - 0.5 * p.g * curT * curT;
-      const cs = toS(cx, Math.max(0, cy));
-      ctx.fillStyle = '#a78bfa';
-      ctx.beginPath();
-      ctx.arc(cs.sx, cs.sy, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    // Target
-    const ts = toS(p.x, p.y);
-    ctx.fillStyle = '#ff8e9c';
-    ctx.beginPath();
-    ctx.arc(ts.sx, ts.sy, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#ff8e9c99';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(ts.sx, ts.sy, 15, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = '#ff8e9c';
-    ctx.font = '11px system-ui';
-    ctx.fillText('(' + p.x + ', ' + p.y + ')', ts.sx + 12, ts.sy - 8);
-
-    // Origin
-    const os = toS(0, 0);
-    ctx.fillStyle = '#7cf0bd';
-    ctx.beginPath();
-    ctx.arc(os.sx, os.sy, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    $('timeLabel').textContent = 't = ' + t.toFixed(2) + ' s';
-    $('scaleLabel').textContent = 'Scale ≈ ' + scale.toFixed(1) + ' px/m';
-  }
-
-  function resetAnim() {
-    if (engine) engine.reset();
-    else { t = 0; draw(); }
-  }
-
-  $('useMinBtn').addEventListener('click', () => {
-    const p = getP();
-    const umin = calcUmin(p);
-    uIn.value = umin.toFixed(2);
-    uNum.value = umin.toFixed(2);
-    $('uVal').textContent = umin.toFixed(2) + ' m/s';
-    resetAnim();
-  });
-
-  engine = new SimulationEngine({
-    maxDelta: 0.05,
-    update(dt) {
-      const p = getP();
-      const angles = calcAngles(p);
-      if (!angles) return false;
-      const T = flightTime(p, angles[0]);
-      t += dt * 1.1;
-      if (t >= T) { t = T; return false; }
-    },
-    render: draw,
-    onReset() { t = 0; },
-    onStateChange({ running }) { $('playBtn').textContent = running ? 'Pause' : 'Play'; }
-  });
-
-  $('playBtn').addEventListener('click', () => {
-    if (!started) return;
-    if (engine.isRunning) { engine.pause(); return; }
-    const p = getP();
-    if (!calcAngles(p)) return;
-    if (t > 0) engine.reset();
-    engine.resume();
-  });
-
-  $('resetBtn').addEventListener('click', resetAnim);
-  $('startSimulationBtn').addEventListener('click', () => {
-    started = true;
-    $('startOverlay').hidden = true;
-    engine.start();
-  });
-  engine.renderNow();
-})();
-
-</script>
-<script src="../lab-theme.js?v=3"></script>
-<script id="liquid-flow-runtime">
-(function(){
-  const canvas=document.getElementById('fluid-bg');if(!canvas)return;
-  const ctx=canvas.getContext('2d');let width=0,height=0,dpr=1,lastFrame=0,phase=0,rafId=0;
-  function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
-  function frame(timestamp){rafId=requestAnimationFrame(frame);if(timestamp-lastFrame<1000/30)return;const dt=lastFrame?Math.min(0.05,(timestamp-lastFrame)/1000):0;lastFrame=timestamp;phase+=dt*0.22;ctx.clearRect(0,0,width,height);let g=ctx.createRadialGradient(width*(0.16+0.025*Math.sin(phase)),height*0.22,0,width*0.16,height*0.22,Math.max(width,height)*0.72);g.addColorStop(0,'rgba(0,240,255,.12)');g.addColorStop(1,'rgba(0,240,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);g=ctx.createRadialGradient(width*(0.84+0.02*Math.cos(phase*.8)),height*.74,0,width*.84,height*.74,Math.max(width,height)*.62);g.addColorStop(0,'rgba(130,105,255,.11)');g.addColorStop(1,'rgba(130,105,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,width,height);}
-  function stop(){if(rafId)cancelAnimationFrame(rafId);window.removeEventListener('resize',resize);}
-  resize();window.addEventListener('resize',resize,{passive:true});rafId=requestAnimationFrame(frame);window.addEventListener('pagehide',stop,{once:true});
-})();
-</script>
+  <script src="../core/CanvasManager.js"></script>
+  <script src="../core/SimulationEngine.js"></script>
+  <script src="../core/TargetMotionModel.js"></script>
+  <script src="../lab-theme.js?v=3"></script>
+  <script src="./min-speed-target.js?v=1"></script>
 </body>
 </html>
