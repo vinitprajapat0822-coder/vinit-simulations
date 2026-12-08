@@ -24,9 +24,11 @@
           summary: Math.abs(rel) < EPS ? "Both objects keep a constant separation." :
             rel > 0 ? "A moves in the positive direction relative to B." : "A moves in the negative direction relative to B.",
           metrics: [["Relative velocity A/B", fmt(rel, 2, "m/s")],
-            ["Relative speed", fmt(Math.abs(rel), 2, "m/s")],
-            ["Same direction?", Math.sign(p.va) === Math.sign(p.vb) ? "Yes" : "No"],
-            ["Head-on closing speed", fmt(Math.abs(p.va) + Math.abs(p.vb), 2, "m/s")]]
+            ["Relative speed magnitude", fmt(Math.abs(rel), 2, "m/s")],
+            ["Direction relation", p.va === 0 && p.vb === 0 ? "Both at rest" :
+              p.va === 0 || p.vb === 0 ? "One object at rest" :
+              p.va * p.vb < 0 ? "Opposite directions" : "Same direction"],
+            ["Signed velocity difference", fmt(rel, 2, "m/s")]]
         };
       }
     },
@@ -61,13 +63,19 @@
         const v = p.u + p.a * p.T;
         const s = p.u * p.T + .5 * p.a * p.T * p.T;
         const turn = Math.abs(p.a) > EPS ? -p.u / p.a : NaN;
+        const hasTurn = Number.isFinite(turn) && turn > 0 && turn < p.T;
+        const turnPosition = hasTurn ? p.u * turn + .5 * p.a * turn * turn : 0;
+        const distance = hasTurn
+          ? Math.abs(turnPosition) + Math.abs(s - turnPosition)
+          : Math.abs(s);
         return {
           summary: Math.abs(p.a) < EPS ? "Zero acceleration: velocity remains constant." :
             p.u * p.a > 0 ? "Initially speeding up." : p.u * p.a < 0 ? "Initially slowing down." : "Acceleration changes velocity from the initial state.",
           metrics: [["Final velocity", fmt(v, 2, "m/s")],
             ["Displacement", fmt(s, 2, "m")],
+            ["Distance travelled", fmt(distance, 2, "m")],
             ["Average velocity", fmt(s / p.T, 2, "m/s")],
-            ["Turning time", Number.isFinite(turn) && turn > 0 && turn < p.T ? fmt(turn, 2, "s") : "Outside interval"]]
+            ["Turning time", hasTurn ? fmt(turn, 2, "s") : "Outside interval"]]
         };
       }
     },
@@ -158,12 +166,18 @@
         const x = p.u * p.T + .5 * p.a * p.T * p.T;
         const v = p.u + p.a * p.T;
         const turn = Math.abs(p.a) > EPS ? -p.u / p.a : NaN;
+        const hasTurn = Number.isFinite(turn) && turn > 0 && turn < p.T;
+        const turnPosition = hasTurn ? p.u * turn + .5 * p.a * turn * turn : 0;
+        const distance = hasTurn
+          ? Math.abs(turnPosition) + Math.abs(x - turnPosition)
+          : Math.abs(x);
         return {
           summary: Math.abs(p.a) < EPS ? "The position-time graph is a straight line." : p.a > 0 ? "The position-time curve is concave upward." : "The position-time curve is concave downward.",
           metrics: [["Position at T", fmt(x, 2, "m")],
             ["Instantaneous slope at T", fmt(v, 2, "m/s")],
             ["Average velocity", fmt(x / p.T, 2, "m/s")],
-            ["Turning time", Number.isFinite(turn) && turn > 0 && turn < p.T ? fmt(turn, 2, "s") : "Outside interval"]]
+            ["Distance travelled", fmt(distance, 2, "m")],
+            ["Turning time", hasTurn ? fmt(turn, 2, "s") : "Outside interval"]]
         };
       }
     },
@@ -175,11 +189,18 @@
       calculate: p => {
         const v = p.u + p.a * p.T;
         const s = p.u * p.T + .5 * p.a * p.T * p.T;
+        const turn = Math.abs(p.a) > EPS ? -p.u / p.a : NaN;
+        const hasTurn = Number.isFinite(turn) && turn > 0 && turn < p.T;
+        const turnPosition = hasTurn ? p.u * turn + .5 * p.a * turn * turn : 0;
+        const distance = hasTurn
+          ? Math.abs(turnPosition) + Math.abs(s - turnPosition)
+          : Math.abs(s);
         return {
           summary: Math.abs(p.a) < EPS ? "Horizontal v–t line: zero acceleration." : p.a > 0 ? "The v–t graph rises with time." : "The v–t graph falls with time.",
           metrics: [["Velocity at T", fmt(v, 2, "m/s")],
             ["v–t gradient", fmt(p.a, 2, "m/s²")],
             ["Signed area / displacement", fmt(s, 2, "m")],
+            ["Total absolute area / distance", fmt(distance, 2, "m")],
             ["Average velocity", fmt(s / p.T, 2, "m/s")]]
         };
       }
@@ -245,11 +266,21 @@
         const s1 = .5 * p.a1 * p.t1 * p.t1;
         const v2 = v1 + p.a2 * p.t2;
         const s2 = v1 * p.t2 + .5 * p.a2 * p.t2 * p.t2;
+        const turn1 = Math.abs(p.a1) > EPS ? 0 : NaN;
+        const stage1Turn = Math.abs(p.a1) > EPS ? 0 : NaN;
+        const stage2Turn = Math.abs(p.a2) > EPS ? -v1 / p.a2 : NaN;
+        const stage1Distance = Math.abs(s1);
+        const hasStage2Turn = Number.isFinite(stage2Turn) && stage2Turn > 0 && stage2Turn < p.t2;
+        const stage2TurnDisplacement = hasStage2Turn ? v1 * stage2Turn + .5 * p.a2 * stage2Turn * stage2Turn : 0;
+        const stage2Distance = hasStage2Turn
+          ? Math.abs(stage2TurnDisplacement) + Math.abs(s2 - stage2TurnDisplacement)
+          : Math.abs(s2);
         return {
           summary: "Stage 2 starts with the Stage 1 terminal velocity, v₁ = " + fmt(v1, 2, "m/s") + ".",
           metrics: [["Stage 1 displacement", fmt(s1, 2, "m")],
             ["Stage 2 displacement", fmt(s2, 2, "m")],
             ["Total displacement", fmt(s1 + s2, 2, "m")],
+            ["Total distance travelled", fmt(stage1Distance + stage2Distance, 2, "m")],
             ["Final velocity", fmt(v2, 2, "m/s")]]
         };
       }
