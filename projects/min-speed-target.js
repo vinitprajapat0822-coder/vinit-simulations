@@ -3,19 +3,19 @@
 
   const $ = function (id) { return document.getElementById(id); };
   const Model = window.TargetMotionModel;
-  const canvas = $("target-canvas");
-  const canvasManager = new CanvasManager(canvas, {
-    maxDpr: 2,
-    onResize: function () { if (engine) engine.renderNow(); }
-  });
-  const ctx = canvasManager.context;
-
   let engine = null;
   let state = null;
   let elapsedTime = 0;
   let playbackRate = 1;
   let selectedIndex = 0;
   let chartMode = "trajectory";
+
+  const canvas = $("target-canvas");
+  const canvasManager = new CanvasManager(canvas, {
+    maxDpr: 2,
+    onResize: function () { if (engine) engine.renderNow(); }
+  });
+  const ctx = canvasManager.context;
 
   const controls = {
     xRange: $("target-x-range"),
