@@ -165,6 +165,10 @@ check('Projectile Motion uses the Premium UI slider and startup thinking integra
   assert.match(projectile, /id="time-scrubber"/);
   assert.match(projectile, /id="graph-canvas"/);
   assert.match(projectile, /id="custom-object-controls"/);
+  assert.match(projectile, /id="target-solver"/);
+  assert.match(projectile, /id="solve-target"/);
+  assert.match(projectile, /ProjectilePhysics\.minimumSpeedToTarget/);
+  assert.match(projectile, /ProjectilePhysics\.launchAnglesToTarget/);
   assert.equal((projectile.match(/id="motionInsight"/g) || []).length, 1);
   assert.equal((projectile.match(/id="res"/g) || []).length, 1);
   assert.ok(fs.existsSync(path.join(ROOT, 'core/ProjectileModel.js')));
