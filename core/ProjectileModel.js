@@ -162,7 +162,7 @@
     const idealResult=ideal(input,p);
     const estimate=Math.max(idealResult.flightTime,0.02);
     const steps=Math.min(MAX_STEPS,Math.max(240,Math.ceil(estimate*120)));
-    const dt=estimate/steps;
+    const baseDt=estimate/steps;
     let state=Object.assign({},p.initial);
     let time=0;
     const samples=[makeSample(state,0,p,true)];
@@ -180,14 +180,21 @@
         initialVelocity:{x:state.vx,y:state.vy,z:state.vz},
         impactVelocity:{x:state.vx,y:state.vy,z:state.vz,speed:p.speed},
         maxSpeed:p.speed,maxAcceleration:p.gravity,samples,parameters:p,
-        stepSize:dt,idealComparison:idealResult
+        stepSize:baseDt,idealComparison:idealResult
       };
     }
 
-    for(let i=0;i<steps;i++){
+    for(let i=0;i<MAX_STEPS && time<estimate+baseDt;i++){
       const previous=state;
       const previousTime=time;
+      const relativeSpeed=Math.hypot(state.vx-p.wind,state.vy,state.vz);
+      const dragK=.5*p.airDensity*p.cd*p.area/p.mass;
+      const stableDt=dragK*relativeSpeed>0 ? .18/(dragK*relativeSpeed) : baseDt;
+      const dt=Math.max(1e-5,Math.min(baseDt,stableDt));
       let next=rk4(previous,p,dt);
+      if(![next.x,next.y,next.z,next.vx,next.vy,next.vz].every(Number.isFinite)){
+        throw new RangeError("Air-resistance integration became numerically unstable for these settings.");
+      }
       time=previousTime+dt;
       maxSpeed=Math.max(maxSpeed,Math.hypot(next.vx,next.vy,next.vz));
       const accel=acceleration(next,p,true);
