@@ -307,6 +307,32 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     if (mobile) {
       assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), true,
         'mobile two-dot sidebar handle must be visible');
+      const launcherGeometry = await page.locator('.vsh-sidebar-launcher').evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return {
+          position: style.position,
+          left: rect.left,
+          top: rect.top,
+          width: rect.width,
+          height: rect.height,
+          bottom: style.bottom,
+          dots: node.querySelectorAll('span').length
+        };
+      });
+      assert.equal(launcherGeometry.position, 'fixed',
+        'sidebar handle must remain fixed to the viewport');
+      assert.ok(launcherGeometry.left >= -1 && launcherGeometry.left <= 3,
+        'sidebar handle must sit against the safe left edge: ' + JSON.stringify(launcherGeometry));
+      assert.ok(launcherGeometry.top >= 0 && launcherGeometry.top < 80,
+        'sidebar handle must be placed at the top edge below the safe-area inset: ' + JSON.stringify(launcherGeometry));
+      assert.ok(launcherGeometry.width >= 28 && launcherGeometry.width <= 42 &&
+        launcherGeometry.height >= 40 && launcherGeometry.height <= 60,
+        'sidebar handle dimensions must adapt to the device viewport: ' + JSON.stringify(launcherGeometry));
+      assert.equal(launcherGeometry.dots, 2,
+        'sidebar launcher must use exactly two visible dots');
+      assert.equal(launcherGeometry.bottom, 'auto',
+        'sidebar launcher must not be anchored to the bottom of the screen');
     } else {
       assert.equal(await page.locator('.vsh-sidebar-launcher').isVisible(), false,
         'mobile-only launcher must stay hidden on desktop');
@@ -336,23 +362,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       assert.ok(await page.locator('#vsh-sidebar .vsh-side-scroll').evaluate(node => node.scrollTop > 0),
         'mobile sidebar did not scroll independently');
 
-      await page.locator('#vsh-sidebar .vsh-sidebar-grip').evaluate(node => {
-        node.dispatchEvent(new PointerEvent('pointerdown', {
-          bubbles: true, pointerId: 61, pointerType: 'touch', clientY: 76
-        }));
-        node.dispatchEvent(new PointerEvent('pointerup', {
-          bubbles: true, pointerId: 61, pointerType: 'touch', clientY: 24
-        }));
-      });
+      await page.locator('#vsh-sidebar .vsh-sidebar-grip').click();
       await page.waitForFunction(() => document.getElementById('vsh-sidebar').classList.contains('is-expanded'));
-      await page.locator('#vsh-sidebar .vsh-sidebar-grip').evaluate(node => {
-        node.dispatchEvent(new PointerEvent('pointerdown', {
-          bubbles: true, pointerId: 62, pointerType: 'touch', clientY: 24
-        }));
-        node.dispatchEvent(new PointerEvent('pointerup', {
-          bubbles: true, pointerId: 62, pointerType: 'touch', clientY: 76
-        }));
-      });
+      await page.locator('#vsh-sidebar .vsh-sidebar-grip').click();
       await page.waitForFunction(() => !document.getElementById('vsh-sidebar').classList.contains('is-expanded'));
     }
 
@@ -1003,6 +1015,237 @@ async function checkKinematics1D(browser, label, viewport, mobile) {
       turningPoint: "t=4 s, x=24 m, v=0",
       distanceTravelled: "24 m at turning point",
       targetSolverRoots: 2,
+      viewport: viewport.width,
+      documentWidth: finalWidth
+    });
+    console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
+async function checkSidebarResponsiveDrawer(browser) {
+  await withPage(browser, "sidebar-responsive-drawer", {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + "/", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(response && response.status() >= 200 && response.status() < 400,
+      "sidebar responsive test homepage did not load");
+    await page.waitForSelector(".vsh-sidebar-launcher", { state: "visible", timeout: 20000 });
+    await page.waitForFunction(() =>
+      !!document.getElementById("vsh-sidebar") &&
+      !!document.querySelector("#vsh-sidebar .vsh-sidebar-grip"),
+      null, { timeout: 10000 }
+    );
+
+    const viewports = [
+      { width: 320, height: 568 },
+      { width: 360, height: 640 },
+      { width: 390, height: 844 },
+      { width: 430, height: 932 },
+      { width: 760, height: 500 }
+    ];
+    const verified = [];
+
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await page.waitForTimeout(80);
+
+      const handle = await page.locator(".vsh-sidebar-launcher").evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return {
+          position: style.position,
+          left: rect.left,
+          top: rect.top,
+          width: rect.width,
+          height: rect.height,
+          dots: node.querySelectorAll("span").length
+        };
+      });
+      assert.equal(handle.position, "fixed", "sidebar handle lost fixed positioning");
+      assert.ok(handle.left >= -1 && handle.left <= 3,
+        "sidebar handle drifted from the left edge at " + viewport.width + "px: " + JSON.stringify(handle));
+      assert.ok(handle.top >= 0 && handle.top < 80,
+        "sidebar handle overlaps the top safe-area at " + viewport.width + "px: " + JSON.stringify(handle));
+      assert.equal(handle.dots, 2, "two-dot handle markup changed");
+      assert.ok(handle.width >= 28 && handle.width <= 42 && handle.height >= 40 && handle.height <= 60,
+        "two-dot handle did not resize proportionally: " + JSON.stringify({ viewport, handle }));
+
+      await page.locator(".vsh-sidebar-launcher").click();
+      await page.waitForFunction(() => document.body.classList.contains("vsh-sidebar-open"),
+        null, { timeout: 5000 });
+
+      const initialDrawer = await page.locator("#vsh-sidebar").evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+          width: rect.width, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight };
+      });
+      assert.ok(initialDrawer.width <= viewport.width + 1 &&
+        initialDrawer.left >= -1 && initialDrawer.right <= viewport.width + 1,
+        "drawer width does not fit " + viewport.width + "px: " + JSON.stringify(initialDrawer));
+      assert.ok(initialDrawer.height > 0 && initialDrawer.height <= viewport.height + 1 &&
+        initialDrawer.top >= -1 && initialDrawer.bottom <= viewport.height + 1,
+        "drawer height does not fit " + viewport.height + "px: " + JSON.stringify(initialDrawer));
+
+      await page.locator("#vsh-sidebar .vsh-sidebar-grip").evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const y = rect.top + rect.height / 2;
+        node.dispatchEvent(new PointerEvent("pointerdown", {
+          bubbles: true, pointerId: 77, pointerType: "touch", clientY: y
+        }));
+        node.dispatchEvent(new PointerEvent("pointermove", {
+          bubbles: true, pointerId: 77, pointerType: "touch", clientY: y - 42
+        }));
+        node.dispatchEvent(new PointerEvent("pointerup", {
+          bubbles: true, pointerId: 77, pointerType: "touch", clientY: y - 42
+        }));
+        node.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      });
+
+      const resizedDrawer = await page.locator("#vsh-sidebar").evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return { height: rect.height, width: rect.width, viewportHeight: innerHeight,
+          customHeight: node.style.getPropertyValue("--vsh-sidebar-height") };
+      });
+      assert.ok(resizedDrawer.height >= initialDrawer.height + 25,
+        "dragging the grip did not increase drawer height at " + viewport.width + "px: " +
+          JSON.stringify({ initialDrawer, resizedDrawer }));
+      assert.ok(resizedDrawer.height <= viewport.height + 1 && resizedDrawer.width <= viewport.width + 1,
+        "resized drawer escaped the viewport: " + JSON.stringify({ viewport, resizedDrawer }));
+      assert.match(resizedDrawer.customHeight, /dvh$/,
+        "resized drawer height must remain proportional to the dynamic viewport");
+
+      await page.locator("#vsh-sidebar [data-vsh-sidebar-close]").click();
+      await page.waitForFunction(() => !document.body.classList.contains("vsh-sidebar-open"),
+        null, { timeout: 5000 });
+      await page.locator("#vsh-sidebar").evaluate(node => node.style.removeProperty("--vsh-sidebar-height"));
+      verified.push(viewport.width + "×" + viewport.height);
+    }
+
+    await assertRuntimeClean();
+    summaries.push({
+      test: "sidebar-responsive-drawer",
+      result: "PASS",
+      viewports: verified,
+      launcher: "two dots · safe-area-aware top-left edge",
+      resizing: "continuous drag · viewport-relative dvh",
+      maxDrawerWidth: 560
+    });
+    console.log("PASS: sidebar-responsive-drawer", JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
+async function checkFreeFall(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport,
+    isMobile: mobile,
+    hasTouch: mobile,
+    deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const consoleErrors = [];
+    page.on("console", message => {
+      if (message.type() === "error") consoleErrors.push(message.text());
+    });
+    const response = await page.goto(BASE_URL + "/projects/free-fall.html", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(response && response.status() === 200, label + " returned an unsuccessful HTTP response");
+    await page.waitForFunction(() =>
+      !!window.FreeFallModel &&
+      !!window.VSHFreeFall &&
+      window.VSHFreeFall.ready === true,
+      null, { timeout: 12000 }
+    );
+
+    if (mobile) {
+      const dockToggle = page.locator("#vsh-control-dock-toggle");
+      await page.waitForSelector("#vsh-control-dock-toggle", { state: "visible", timeout: 10000 });
+      if (await dockToggle.getAttribute("aria-expanded") !== "true") await dockToggle.click();
+      await page.waitForFunction(() => document.body.classList.contains("vsh-dock-open"),
+        null, { timeout: 7000 });
+    }
+
+    const initial = await page.evaluate(() => ({
+      state: window.VSHFreeFall.getState(),
+      viewport: innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      canvases: ["ff-scene", "ff-height-graph", "ff-velocity-graph", "ff-acceleration-graph"].map(id => {
+        const node = document.getElementById(id);
+        return node ? { id, width: node.clientWidth, height: node.clientHeight } : null;
+      }),
+      responsive: !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]'),
+      labStyles: !!document.querySelector('link[href*="free-fall.css?v=1"]')
+    }));
+    assert.equal(initial.responsive, true, label + " is missing shared responsive styles");
+    assert.equal(initial.labStyles, true, label + " is missing the dedicated lab stylesheet");
+    assert.ok(initial.canvases.every(canvas => canvas && canvas.width > 120 && canvas.height > 100),
+      label + " has a canvas with unusable dimensions: " + JSON.stringify(initial.canvases));
+    assert.ok(initial.documentWidth <= initial.viewport + 2,
+      label + " has horizontal overflow: " + initial.documentWidth + " > " + initial.viewport);
+    assert.equal(initial.state.params.h, 20);
+    assert.equal(initial.state.params.u, 0);
+    assert.ok(Math.abs(initial.state.params.g - 9.8) < 1e-8);
+    assert.ok(Math.abs(initial.state.flightTime - Math.sqrt(40 / 9.8)) < 1e-8,
+      label + " default drop time is incorrect");
+
+    await page.locator("#ff-start").click();
+    await page.waitForFunction(() => window.VSHFreeFall.getState().time > 0.03,
+      null, { timeout: 5000 });
+    await page.locator("#ff-play").click();
+    await page.evaluate(() => window.VSHFreeFall.setTime(0.5));
+    const halfSecond = await page.evaluate(() => window.VSHFreeFall.getState());
+    assert.ok(Math.abs(halfSecond.height - 18.775) < 1e-6,
+      label + " height at t=0.5s does not match the analytical model");
+    assert.ok(Math.abs(halfSecond.velocity + 4.9) < 1e-6,
+      label + " velocity at t=0.5s does not match v=u−gt");
+
+    await page.locator("#ff-preset").selectOption("up");
+    const upward = await page.evaluate(() => window.VSHFreeFall.getState());
+    assert.equal(upward.params.u, 10);
+    assert.ok(upward.apexTime > 0 && upward.maximumHeight > upward.params.h,
+      label + " upward preset did not produce an apex");
+    assert.ok(Math.abs(upward.impactVelocity + Math.sqrt(492)) < 1e-6,
+      label + " signed impact velocity is incorrect");
+    assert.ok(Math.abs(upward.state.mechanicalSpecific - (0.5 * 100 + 9.8 * 20)) < 1e-6,
+      label + " mechanical energy per unit mass is not conserved");
+
+    await page.locator("#ff-target-height").fill("24");
+    await page.locator("#ff-solve").click();
+    const roots = page.locator("#ff-solver-results [data-time]");
+    assert.equal(await roots.count(), 2,
+      label + " upward trajectory should cross 24 m twice");
+    await roots.first().click();
+    const selectedCrossing = await page.evaluate(() => window.VSHFreeFall.getState());
+    assert.ok(Math.abs(selectedCrossing.height - 24) < 1e-6,
+      label + " selecting a height crossing did not synchronize scene and graphs");
+
+    await page.locator("#ff-gravity-preset").selectOption("moon");
+    const moon = await page.evaluate(() => window.VSHFreeFall.getState());
+    assert.ok(Math.abs(moon.params.g - 1.62) < 1e-8,
+      label + " Moon gravity preset did not update the physics model");
+    await page.locator("#ff-reset").click();
+    assert.equal((await page.evaluate(() => window.VSHFreeFall.getState().time)), 0,
+      label + " Reset did not return to launch time");
+
+    const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(finalWidth <= viewport.width + 2,
+      label + " gained horizontal overflow after interactions: " + finalWidth);
+    assert.deepEqual(consoleErrors, [], label + " browser console errors: " + consoleErrors.join("\\n"));
+    await assertRuntimeClean();
+
+    summaries.push({
+      test: label,
+      result: "PASS",
+      renderer: "Canvas 2D",
+      graphs: "height-time, velocity-time, acceleration-time",
+      upwardLaunch: true,
+      energyConservation: true,
+      heightCrossingRoots: 2,
+      gravityPreset: "Moon",
       viewport: viewport.width,
       documentWidth: finalWidth
     });
