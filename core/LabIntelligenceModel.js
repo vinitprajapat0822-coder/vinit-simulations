@@ -266,8 +266,6 @@
         const s1 = .5 * p.a1 * p.t1 * p.t1;
         const v2 = v1 + p.a2 * p.t2;
         const s2 = v1 * p.t2 + .5 * p.a2 * p.t2 * p.t2;
-        const turn1 = Math.abs(p.a1) > EPS ? 0 : NaN;
-        const stage1Turn = Math.abs(p.a1) > EPS ? 0 : NaN;
         const stage2Turn = Math.abs(p.a2) > EPS ? -v1 / p.a2 : NaN;
         const stage1Distance = Math.abs(s1);
         const hasStage2Turn = Number.isFinite(stage2Turn) && stage2Turn > 0 && stage2Turn < p.t2;
