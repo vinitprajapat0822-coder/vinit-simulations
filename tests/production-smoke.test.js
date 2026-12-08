@@ -1073,8 +1073,12 @@ async function checkSidebarResponsiveDrawer(browser) {
         "two-dot handle did not resize proportionally: " + JSON.stringify({ viewport, handle }));
 
       await page.locator(".vsh-sidebar-launcher").click();
-      await page.waitForFunction(() => document.body.classList.contains("vsh-sidebar-open"),
-        null, { timeout: 5000 });
+      await page.waitForFunction(() => {
+        const drawer = document.getElementById("vsh-sidebar");
+        if (!document.body.classList.contains("vsh-sidebar-open") || !drawer) return false;
+        const rect = drawer.getBoundingClientRect();
+        return Math.abs(rect.bottom - window.innerHeight) < 3;
+      }, null, { timeout: 5000 });
 
       const initialDrawer = await page.locator("#vsh-sidebar").evaluate(node => {
         const rect = node.getBoundingClientRect();
