@@ -92,7 +92,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
 (function(){"use strict";
 const canvas=document.getElementById("c"),u=document.getElementById("u"),a=document.getElementById("a"),T=document.getElementById("T");
 const uV=document.getElementById("uV"),aV=document.getElementById("aV"),TV=document.getElementById("TV"),playBtn=document.getElementById("playBtn"),resetBtn=document.getElementById("resetBtn"),res=document.getElementById("res");
-let hasStarted=false;const canvasManager=new CanvasManager(canvas,{maxDpr:2,onResize(){if(engine)engine.renderNow();}}),ctx=canvasManager.context;let engine=null;
+let hasStarted=false,engine=null;const canvasManager=new CanvasManager(canvas,{maxDpr:2,onResize(){if(engine)engine.renderNow();}}),ctx=canvasManager.context;
 function draw(){
   const W=canvasManager.width,H=canvasManager.height;const uu=+u.value,aa=+a.value,TT=+T.value;const pad=50;
   ctx.fillStyle='#0a1220';ctx.fillRect(0,0,W,H);
