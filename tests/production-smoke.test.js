@@ -809,6 +809,56 @@ async function checkRutherford(browser) {
       assert.equal(await page.locator('#detected').innerText(), '0',
         config.label + ' counted the demonstration particle as a measured detection');
 
+      // Rutherford lab redesign: verify both conceptual models and the view controls.
+      await page.locator('#model-thomson').click();
+      assert.equal(await page.locator('#model-value').innerText(), 'Thomson',
+        config.label + ' did not switch to the Thomson prediction');
+      await page.locator('#model-rutherford').click();
+      assert.equal(await page.locator('#model-value').innerText(), 'Rutherford',
+        config.label + ' did not switch back to the Rutherford model');
+
+      await page.locator('#slow-btn').click();
+      assert.equal(await page.locator('#slow-btn').getAttribute('aria-pressed'), 'true',
+        config.label + ' did not enable slow motion');
+      await page.locator('#slow-btn').click();
+      assert.equal(await page.locator('#slow-btn').getAttribute('aria-pressed'), 'false',
+        config.label + ' did not disable slow motion');
+
+      await page.locator('#show-cloud').check();
+      assert.equal(await page.locator('#show-cloud').isChecked(), true,
+        config.label + ' electron-cloud visibility control did not respond');
+      await page.locator('#show-cloud').uncheck();
+      await page.locator('#show-angle').check();
+      await page.locator('#cutaway-lead').check();
+      await page.locator('#show-labels').uncheck();
+      assert.equal(await page.locator('#scene-labels').isHidden(), true,
+        config.label + ' apparatus labels remained visible after the toggle was disabled');
+      await page.locator('#show-labels').check();
+
+      await page.locator('[data-chart-mode="polar"]').click();
+      assert.equal(await page.locator('[data-chart-mode="polar"]').getAttribute('class').then(v => v.includes('is-active')), true,
+        config.label + ' polar graph mode did not activate');
+      await page.locator('[data-chart-mode="angle"]').click();
+
+      await page.locator('[data-analysis-tab="models"]').click();
+      assert.equal(await page.locator('#analysis-models').isVisible(), true,
+        config.label + ' model comparison tab did not open');
+      await page.locator('[data-analysis-tab="findings"]').click();
+      assert.equal(await page.locator('#analysis-findings').isVisible(), true,
+        config.label + ' findings tab did not open');
+      await page.locator('[data-analysis-tab="quiz"]').click();
+      await page.locator('#quiz-options button').first().click();
+      assert.equal(await page.locator('#quiz-next').isEnabled(), true,
+        config.label + ' quiz did not enable its next-question action after an answer');
+      await page.locator('#quiz-next').click();
+      assert.ok((await page.locator('#quiz-counter').innerText()).includes('2'),
+        config.label + ' quiz did not advance to the next question');
+      await page.locator('[data-analysis-tab="scattering"]').click();
+
+      const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      assert.ok(finalWidth <= initial.viewport + 2,
+        config.label + ' gained horizontal overflow after the new interactions');
+
       await assertRuntimeClean();
       summaries.push({
         test: config.label,
