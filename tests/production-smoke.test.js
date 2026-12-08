@@ -115,6 +115,62 @@ async function withPage(browser, label, options, run) {
   }
 }
 
+async function checkBootPersistence(browser) {
+  await withPage(browser, "hub-splash-persistence", {
+    viewport: { width: 1365, height: 900 },
+    deviceScaleFactor: 1
+  }, async (page, assertRuntimeClean) => {
+    const first = await page.goto(BASE_URL + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
+    assert.ok(first && first.status() >= 200 && first.status() < 400,
+      "first hub entry returned an unsuccessful HTTP response");
+    await page.waitForFunction(() =>
+      document.documentElement.classList.contains("vsh-booting"),
+      null, { timeout: 5000 }
+    );
+    await page.waitForSelector("#vsh-splash", { state: "visible", timeout: 5000 });
+    await page.waitForSelector("#vsh-splash", { state: "detached", timeout: 15000 });
+
+    const lab = await page.goto(BASE_URL + "/projects/projectile.html", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(lab && lab.status() >= 200 && lab.status() < 400,
+      "lab navigation returned an unsuccessful HTTP response");
+
+    const returned = await page.goto(BASE_URL + "/", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(returned && returned.status() >= 200 && returned.status() < 400,
+      "return navigation to the hub failed");
+    await page.waitForFunction(() =>
+      document.documentElement.classList.contains("vsh-boot-skip") &&
+      !document.getElementById("vsh-splash"),
+      null, { timeout: 5000 }
+    );
+
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.waitForFunction(() =>
+      document.documentElement.classList.contains("vsh-booting"),
+      null, { timeout: 5000 }
+    );
+    await page.waitForSelector("#vsh-splash", { state: "visible", timeout: 5000 });
+    const splashDisplay = await page.locator("#vsh-splash").evaluate(node =>
+      getComputedStyle(node).display
+    );
+    assert.equal(splashDisplay, "grid",
+      "hard reload should show the hub boot splash again");
+
+    await assertRuntimeClean();
+    summaries.push({
+      test: "hub-splash-persistence",
+      result: "PASS",
+      firstEntry: "splash shown",
+      returnToHub: "splash skipped",
+      hardReload: "splash shown"
+    });
+    console.log("PASS:", "hub-splash-persistence", JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
 async function checkHomeViewport(browser, label, viewport, mobile) {
   await withPage(browser, label, {
     viewport,
@@ -160,8 +216,11 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     }
 
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
+    await page.waitForSelector('#vsh-splash', { state: 'detached', timeout: 15000 });
     await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 15000 });
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
+    assert.ok(await page.locator('script[src*="vsh-desktop-guide.js?v=1"]').count(),
+      'desktop keyboard guide script is missing');
     assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=1"]').count(),
       'shared responsive system stylesheet is missing');
     const layoutMetrics = await page.evaluate(() => ({
@@ -1050,6 +1109,7 @@ async function checkRutherford(browser) {
     browser = await chromium.launch({ headless: true });
     await checkHomeViewport(browser, 'homepage-desktop', { width: 1365, height: 900 }, false);
     await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);
+    await checkBootPersistence(browser);
     await auditAllProductionLinks(browser);
     await checkProjectile(browser);
     await checkChemistry(browser);
