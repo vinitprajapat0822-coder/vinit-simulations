@@ -3,7 +3,7 @@
 <head>
 <!-- STATIC_LAB_SEO_START -->
 <title>Relative Velocity | Vinit Simulation Hub</title>
-<meta name="description" content="Signed relative velocity, head-on closing speed and live JEE interpretation for two moving objects.">
+<meta name="description" content="Interactive 1D and 2D relative motion with vector velocities, closest approach, closing speed, collision-time prediction and JEE analysis.">
 <meta property="og:title" content="Relative Velocity | Vinit Simulation Hub">
 <meta property="og:description" content="Signed relative velocity, head-on closing speed and live JEE interpretation for two moving objects.">
 <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
@@ -95,167 +95,62 @@ canvas:not(#fluid-bg){height:clamp(360px,62vh,720px);min-height:320px}
 }
 </style>
   <link rel="stylesheet" href="../core/lab-intelligence.css?v=1">
+<link rel="stylesheet" href="../projects/relative-motion.css?v=1">
 </head>
 <body data-vsh-jee-lab="relative">
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>KINEMATICS</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">RELATIVE MOTION</div><h1>Relative Velocity Laboratory</h1><p class="lead">Two objects move on a line. Relative velocity of A w.r.t. B is v_A − v_B. Sign tells who is pulling ahead.</p></section>
-<div class="layout">
-<aside>
-<div class="panel liquid-glass-panel control-panel"><div class="ph">Parameters</div><div class="pb"><div class="control-group-title">Object Velocities</div><label class="row">v_A <b id="vaV">6 m/s</b></label><input type="range" id="va" min="-10" max="15" step="0.5" value="6">
-<label class="row">v_B <b id="vbV">2 m/s</b></label><input type="range" id="vb" min="-10" max="15" step="0.5" value="2"><div class="control-group-title">Playback</div><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div></div></div>
-<div class="panel"><div class="ph">What to notice</div><div class="pb explain"><div class="tip">If both move the same way at the same speed, relative velocity is zero — they stay a fixed distance apart.</div>
-<ul><li>Closing speed when approaching head-on is |v_A| + |v_B|.</li>
-<li>Use relative velocity for overtaking and meeting problems.</li></ul></div></div>
-</aside>
-<div>
-<div class="panel"><div class="pb"><div class="liquid-canvas-stage">
-<canvas id="c" width="900" height="400"></canvas>
-<div class="liquid-start-screen" id="liquidStartScreen" role="region" aria-labelledby="liquidStartTitle">
- <div class="liquid-start-card">
-  <span class="liquid-start-kicker">RELATIVE MOTION LAB · 03</span>
-  <h2 id="liquidStartTitle">Relative Velocity</h2>
-  <p>Compare two signed velocities and see how their motion changes relative to one another.</p>
-  <button class="liquid-btn" id="liquidStartButton" type="button">Start Simulation <span aria-hidden="true">→</span></button>
-  <small>Explore the controls after entering the simulation.</small>
- </div>
+<section class="hero"><div class="eyebrow">KINEMATICS · VECTOR ENCOUNTER LAB</div><h1>Relative Velocity & Closest-Approach Laboratory</h1><p class="lead">Study signed 1D relative motion and full 2D encounters. Track two independent bodies, resolve relative velocity, calculate time of closest approach, and predict collision or near-miss geometry.</p></section>
+<div class="rm-layout">
+<aside class="rm-controls">
+<div class="panel liquid-glass-panel rm-panel"><div class="ph">Experiment setup</div><div class="pb">
+<div class="rm-field"><label for="rm-mode">Motion model</label><select id="rm-mode"><option value="1d">1D · Signed motion</option><option value="2d">2D · Vector motion</option></select></div>
+<div class="rm-field"><label for="rm-preset">Initial condition preset</label><select id="rm-preset"><option value="headon">Head-on encounter</option><option value="overtake">Overtaking / catch-up</option><option value="crossing">2D crossing</option><option value="nearmiss">2D near-miss</option><option value="parallel">Equal-velocity pair</option></select><button class="btn primary" id="rm-apply-preset" type="button" style="width:100%;margin-top:8px">Load scenario</button></div>
+<div class="rm-section-label">Body A initial state</div>
+<div class="rm-object-grid">
+<div class="rm-field"><label for="rm-ax">xA <output id="rm-ax-value">−6 m</output></label><input id="rm-ax" type="range" min="-10" max="10" step=".5" value="-6"></div>
+<div class="rm-field rm-2d-field"><label for="rm-ay">yA <output id="rm-ay-value">0 m</output></label><input id="rm-ay" type="range" min="-10" max="10" step=".5" value="0"></div>
+<div class="rm-field"><label for="rm-avx">vAx <output id="rm-avx-value">+3 m/s</output></label><input id="rm-avx" type="range" min="-8" max="8" step=".1" value="3"></div>
+<div class="rm-field rm-2d-field"><label for="rm-avy">vAy <output id="rm-avy-value">0 m/s</output></label><input id="rm-avy" type="range" min="-8" max="8" step=".1" value="0"></div>
 </div>
-</div></div></div>
-<div class="panel"><div class="ph">Live results</div><div class="pb"><div class="results" id="res"></div></div></div>
-<div class="panel"><div class="ph">Theory & formulas</div><div class="pb explain"><h3>1D relative velocity</h3>
-<code>v_{AB} = v_A − v_B</code>
-<h3>Position</h3>
-<code>x_A − x_B</code> changes at rate v_{AB}
-<h3>Problem tip</h3>
-Pick a positive direction once; every velocity is signed.</div></div>
+<div class="rm-section-label">Body B initial state</div>
+<div class="rm-object-grid">
+<div class="rm-field"><label for="rm-bx">xB <output id="rm-bx-value">+6 m</output></label><input id="rm-bx" type="range" min="-10" max="10" step=".5" value="6"></div>
+<div class="rm-field rm-2d-field"><label for="rm-by">yB <output id="rm-by-value">0 m</output></label><input id="rm-by" type="range" min="-10" max="10" step=".5" value="0"></div>
+<div class="rm-field"><label for="rm-bvx">vBx <output id="rm-bvx-value">−1 m/s</output></label><input id="rm-bvx" type="range" min="-8" max="8" step=".1" value="-1"></div>
+<div class="rm-field rm-2d-field"><label for="rm-bvy">vBy <output id="rm-bvy-value">0 m/s</output></label><input id="rm-bvy" type="range" min="-8" max="8" step=".1" value="0"></div>
+</div>
+<div class="rm-field"><label for="rm-radius">Combined contact radius <output id="rm-radius-value">0.55 m</output></label><input id="rm-radius" type="range" min=".1" max="1.5" step=".05" value=".55"></div>
+<div class="rm-field"><label for="rm-timeScale">Playback speed <output id="rm-timeScale-value">1.00×</output></label><input id="rm-timeScale" type="range" min=".25" max="2" step=".25" value="1"></div>
+<div class="rm-actions"><button class="btn primary" id="rm-play" type="button">Play</button><button class="btn" id="rm-reset" type="button">Reset</button><button class="btn rm-wide" id="rm-step" type="button">Advance by 0.1 s</button></div>
 </div></div>
+<div class="panel rm-panel"><div class="ph">Model assumptions</div><div class="pb explain"><div class="tip">The solver uses a relative-position vector and relative-velocity vector. It does not assume both objects move along the same line in 2D mode.</div><ul><li>Constant velocity for each body during the prediction.</li><li>Contact occurs when centre separation reaches the selected combined radius.</li><li>No acceleration, drag or external force unless a later model explicitly adds it.</li></ul></div></div>
+</aside>
+<section>
+<div class="panel rm-panel"><div class="pb">
+<div class="rm-status-line"><span id="rm-status" data-state="neutral">READY TO RUN</span><span class="rm-clock" id="rm-clock">0.00 s</span></div>
+<div class="rm-stage"><canvas id="rm-canvas" width="1000" height="560" aria-label="Two-dimensional relative motion scene with body trails and velocity vectors"></canvas>
+<div id="rm-start-screen"><div class="rm-start-card"><span class="liquid-start-kicker">VECTOR KINEMATICS · INTERACTIVE SOLVER</span><h2>Relative Motion Lab</h2><p>Load a scenario, adjust both bodies independently, then inspect the predicted encounter and closest-approach geometry.</p><button class="liquid-btn" id="rm-start-button" type="button">Start simulation →</button><small>1D and 2D constant-velocity models</small></div></div></div>
+<div class="rm-chart-wrap"><div class="rm-section-label">Separation-time graph</div><canvas id="rm-separation-graph" width="900" height="190" aria-label="Graph of separation between the two bodies over time"></canvas></div>
+</div></div>
+<div class="panel rm-panel"><div class="ph">Live vector & encounter diagnostics</div><div class="pb"><div class="rm-results" id="rm-results"></div><p class="rm-note" id="rm-insight" aria-live="polite">Adjust the initial states to calculate relative motion.</p></div></div>
+<div class="panel rm-panel"><div class="ph">JEE analytical model</div><div class="pb"><div class="rm-formula-grid">
+<div class="rm-formula"><strong>Relative position</strong>rAB = rA − rB</div>
+<div class="rm-formula"><strong>Relative velocity</strong>vAB = vA − vB</div>
+<div class="rm-formula"><strong>Closest approach</strong>tCPA = max(0, −rAB·vAB / |vAB|²)</div>
+<div class="rm-formula"><strong>Minimum separation</strong>dCPA = |rAB + vAB tCPA|</div>
+<div class="rm-formula"><strong>Radial separation rate</strong>dr/dt = (rAB·vAB) / |rAB|</div>
+<div class="rm-formula"><strong>Contact condition</strong>|rAB + vAB t| ≤ Rcombined</div>
+</div><p class="rm-note">The finite-radius contact time is obtained by solving the quadratic encounter equation. A negative radial rate means the separation is decreasing; a positive rate means the pair is separating.</p></div></div>
+</section>
+</div>
 </main>
 <script src="../lab-theme.js?v=3"></script>
 <script src="../core/CanvasManager.js"></script>
 <script src="../core/SimulationEngine.js"></script>
-<script>
-(function () {
-  "use strict";
-
-  const canvas = document.getElementById("c");
-  const va = document.getElementById("va");
-  const vb = document.getElementById("vb");
-  const vaValue = document.getElementById("vaV");
-  const vbValue = document.getElementById("vbV");
-  const playButton = document.getElementById("playBtn");
-  const resetButton = document.getElementById("resetBtn");
-  const results = document.getElementById("res");
-  const startScreen = document.getElementById("liquidStartScreen");
-  const startButton = document.getElementById("liquidStartButton");
-
-  let xa = 60;
-  let xb = 60;
-  let hasStarted = false;
-  let engine = null;
-
-  const canvasManager = new CanvasManager(canvas, {
-    maxDpr: 2,
-    onResize: function () {
-      if (engine) engine.renderNow();
-    }
-  });
-  const ctx = canvasManager.context;
-
-  function syncControls() {
-    vaValue.textContent = va.value + " m/s";
-    vbValue.textContent = vb.value + " m/s";
-  }
-
-  function draw() {
-    const width = canvasManager.width;
-    const height = canvasManager.height;
-    const velocityA = Number(va.value);
-    const velocityB = Number(vb.value);
-
-    ctx.fillStyle = "#0a1220";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#334155";
-    ctx.beginPath();
-    ctx.moveTo(20, height / 2);
-    ctx.lineTo(width - 20, height / 2);
-    ctx.stroke();
-
-    ctx.fillStyle = "#63e6ff";
-    ctx.fillRect(xa, height / 2 - 36, 40, 22);
-    ctx.fillStyle = "#a78bfa";
-    ctx.fillRect(xb, height / 2 + 14, 40, 22);
-
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "12px system-ui";
-    ctx.fillText("A", xa + 14, height / 2 - 42);
-    ctx.fillText("B", xb + 14, height / 2 + 50);
-
-    results.innerHTML =
-      '<div class="result"><span>v_A relative to B</span><strong>' +
-      (velocityA - velocityB).toFixed(1) + " m/s</strong></div>" +
-      '<div class="result"><span>v_B relative to A</span><strong>' +
-      (velocityB - velocityA).toFixed(1) + " m/s</strong></div>" +
-      '<div class="result"><span>|v_AB|</span><strong>' +
-      Math.abs(velocityA - velocityB).toFixed(1) + " m/s</strong></div>";
-  }
-
-  engine = new SimulationEngine({
-    maxDelta: 0.04,
-    update: function (deltaTime) {
-      const width = canvasManager.width;
-      xa = (xa + Number(va.value) * deltaTime * 30 + width) % width;
-      xb = (xb + Number(vb.value) * deltaTime * 30 + width) % width;
-      return true;
-    },
-    render: draw,
-    onReset: function () {
-      xa = 60;
-      xb = 60;
-    },
-    onStateChange: function (state) {
-      playButton.textContent = state.running ? "Pause" : "Play";
-    }
-  });
-
-  syncControls();
-  engine.reset();
-
-  startButton.addEventListener("click", function () {
-    if (hasStarted) return;
-    hasStarted = true;
-    startScreen.classList.add("is-dismissed");
-    startScreen.setAttribute("aria-hidden", "true");
-    startButton.setAttribute("tabindex", "-1");
-    engine.start();
-  });
-
-  playButton.disabled = true;
-  playButton.addEventListener("click", function () {
-    if (!hasStarted) return;
-    if (engine.isRunning) engine.pause();
-    else engine.resume();
-  });
-
-  resetButton.addEventListener("click", function () {
-    engine.reset();
-  });
-
-  [va, vb].forEach(function (input) {
-    input.addEventListener("input", function () {
-      syncControls();
-      engine.renderNow();
-    });
-  });
-
-  window.addEventListener("pagehide", function (event) {
-    if (event.persisted) return;
-    engine.destroy();
-    canvasManager.destroy();
-  });
-})();
-</script>
+<script src="../projects/relative-motion-engine.js?v=1"></script>
+<script src="../projects/relative-motion-app.js?v=1"></script>
 
 <script id="liquid-flow-runtime">
 (function(){
