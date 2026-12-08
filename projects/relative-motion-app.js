@@ -200,7 +200,7 @@
   play.addEventListener("click",function(){if(!state.started){start();return;}if(simulation.isRunning)simulation.pause();else simulation.resume();});
   reset.addEventListener("click",function(){simulation.reset();});
   step.addEventListener("click",function(){if(simulation.isRunning)simulation.pause();state.time=Math.min(60,state.time+.1);simulation.renderNow();});
-  fields && fieldIds.forEach(id=>fields[id].addEventListener("input",function(){labelControls();restartAtZero();}));
+  fieldIds.filter(id=>id!=="timeScale").forEach(id=>fields[id].addEventListener("input",function(){labelControls();restartAtZero();}));
   mode.addEventListener("change",function(){labelControls();restartAtZero();});
   $("rm-apply-preset").addEventListener("click",function(){setScenario(preset.value);});
   fields.timeScale.addEventListener("input",labelControls);
