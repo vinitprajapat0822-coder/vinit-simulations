@@ -60,6 +60,9 @@ jobs:
       - name: Run free-fall physics model tests
         run: node tests/free-fall.test.js
 
+      - name: Run next 20 lab intelligence model tests
+        run: node tests/lab-intelligence.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
