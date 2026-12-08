@@ -580,5 +580,53 @@ check('The next 20 Physics labs are wired to their individual live JEE analysis 
   assert.ok(styles.includes('@media(max-width:760px)'));
   assert.ok(ui.includes('requestAnimationFrame(update)'));
 });
+
+check('The next 20 Physics labs use 20 distinct lab-specific advanced modules, not the shared analysis panel', () => {
+  const labs = [
+    ['work-energy.html', 'work-energy-advanced.js', 'Work Decomposition & Energy Check'],
+    ['potential-energy.html', 'potential-energy-advanced.js', 'Gravitational + Elastic Potential Energy'],
+    ['momentum.html', 'momentum-advanced.js', 'Collision Outcome & Energy Loss'],
+    ['momentum-2d.html', 'momentum-2d-advanced.js', 'Oblique Momentum Components'],
+    ['impulse.html', 'impulse-advanced.js', 'Pulse Shape Laboratory'],
+    ['power.html', 'power-advanced.js', 'Output, Input & Losses'],
+    ['energy-conservation.html', 'energy-conservation-advanced.js', 'Energy Transfer at Any Height'],
+    ['rocket-momentum.html', 'rocket-momentum-advanced.js', 'Burn Duration & Mass-Ratio Analysis'],
+    ['shm.html', 'shm-advanced.js', 'Oscillator State Explorer'],
+    ['pendulum.html', 'pendulum-advanced.js', 'Small-Angle vs Exact Pendulum Period'],
+    ['3d-pendulum.html', '3d-pendulum-advanced.js', 'Finite-Amplitude Bob Diagnostics'],
+    ['wave-on-string.html', 'wave-on-string-advanced.js', 'Wave Speed, Wavelength & Power Flow'],
+    ['superposition.html', 'superposition-advanced.js', 'Resultant Amplitude & Interference Map'],
+    ['standing-waves.html', 'standing-waves-advanced.js', 'Node, Antinode & Mode-Spacing Mapper'],
+    ['beats.html', 'beats-advanced.js', 'Beat Envelope & Listening Window'],
+    ['doppler.html', 'doppler-advanced.js', 'Approach / Recede Direction Audit'],
+    ['sound-waves.html', 'sound-waves-advanced.js', 'Wavelength, Period & Sound-Level Explorer'],
+    ['resonance.html', 'resonance-advanced.js', 'Damped Resonance Response'],
+    ['organ-pipe.html', 'organ-pipe-advanced.js', 'Effective Length & Harmonic Spectrum'],
+    ['string-harmonics.html', 'string-harmonics-advanced.js', 'Harmonic Spectrum & String Tuning']
+  ];
+  const uniqueSources = new Set();
+  for (const [file, moduleFile, heading] of labs) {
+    const page = fs.readFileSync(path.join(ROOT, 'projects', file), 'utf8');
+    const module = fs.readFileSync(path.join(ROOT, 'projects', moduleFile), 'utf8');
+    assert.ok(page.includes('next20-labs.css?v=1'), file + ' missing the responsive advanced-lab style');
+    assert.ok(page.includes(moduleFile + '?v=1'), file + ' missing its dedicated upgrade module');
+    assert.ok(module.includes('next-lab-module'), moduleFile + ' missing its own UI panel');
+    assert.ok(module.includes(heading), moduleFile + ' missing its lab-specific feature heading');
+    assert.ok(module.includes('nlm-grid'), moduleFile + ' missing live numerical outputs');
+    uniqueSources.add(module);
+  }
+  assert.equal(labs.length, 20);
+  assert.equal(uniqueSources.size, 20, 'all 20 source modules must be distinct');
+  const css = fs.readFileSync(path.join(ROOT, 'core/next20-labs.css'), 'utf8');
+  assert.ok(css.includes('@media(max-width:700px)'));
+  assert.ok(css.includes('prefers-reduced-motion'));
+
+  const resonance = fs.readFileSync(path.join(ROOT, 'projects/resonance.html'), 'utf8');
+  assert.ok(resonance.includes('(2*z*r)**2'), 'resonance's main frequency-response plot must include damping');
+  const standing = fs.readFileSync(path.join(ROOT, 'projects/standing-waves.html'), 'utf8');
+  const string = fs.readFileSync(path.join(ROOT, 'projects/string-harmonics.html'), 'utf8');
+  assert.ok(standing.includes('document.getElementById("sw-mu")'), 'standing-wave core must read adjustable linear density');
+  assert.ok(string.includes('document.getElementById("sh-mu")'), 'string-harmonic core must read adjustable linear density');
+});
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
