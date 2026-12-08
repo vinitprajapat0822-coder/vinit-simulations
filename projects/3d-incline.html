@@ -35,8 +35,9 @@ h1{margin:8px 0 5px;font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}.lead{m
 @media(max-width:850px){.layout{grid-template-columns:1fr}.stage{height:56vh;min-height:390px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.side .panel{margin:0}}
 @media(max-width:560px){.page{width:calc(100% - 18px);padding-top:12px}.side{display:block}.side .panel{margin-bottom:10px}.stage{height:48vh;min-height:340px}.hud{top:auto;bottom:12px;right:12px}}
 </style>
+  <link rel="stylesheet" href="../core/lab-intelligence.css?v=1">
 </head>
-<body>
+<body data-vsh-jee-lab="incline3d">
 <main class="page">
 <header><div class="brand">VINIT SIMULATION HUB · REALISM LABS</div><a class="back" href="../index.html">← Back to Hub</a></header>
 <div class="eyebrow">MECHANICS / FORCES / 3D</div>
@@ -334,5 +335,5 @@ window.addEventListener("pagehide", () => {
 syncLabels();
 initialize();
 </script>
-</body>
+\n<script src="../core/LabIntelligenceModel.js?v=1"></script>\n<script src="../core/LabIntelligence.js?v=1"></script>\n</body>
 </html>
