@@ -172,6 +172,23 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
 .mini-note{margin:9px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
 .motion-insight{margin-top:12px}
 .challenge-panel{background:rgba(8,18,34,.72)}
+
+.target-solver{margin-top:14px;padding:13px;border:1px solid rgba(113,216,220,.22);border-radius:10px;background:linear-gradient(145deg,rgba(113,216,220,.055),rgba(8,14,28,.62))}
+.target-solver>.control-group-title{margin-bottom:7px;color:#bfe9e8;font-size:11px}
+.target-solver>.row{margin-top:10px}
+.target-solver>.number-control{width:100%;min-height:37px;margin-top:4px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#0d1724;color:var(--text);font:11px var(--mono)}
+.target-current-speed{margin:10px 0;color:#91c9cd;font:9px var(--mono)}
+.target-solve-button{width:100%;min-height:38px}
+.target-solver-status{margin-top:10px;color:#9eacb9;font-size:10px;line-height:1.55}
+.target-solver-status[data-state="error"]{color:#f1b49c}
+.target-solver-status[data-state="success"]{color:#95dfc3}
+.target-solver-results{display:grid;gap:7px;margin-top:9px}
+.target-solution{padding:10px;border:1px solid rgba(180,198,214,.14);border-radius:7px;background:rgba(4,10,18,.56)}
+.target-solution strong{display:block;color:#e2eff0;font:11px var(--mono)}
+.target-solution small{display:block;margin-top:4px;color:#9cabb8;font-size:9px;line-height:1.45}
+.target-solution .btn{width:100%;margin-top:8px;min-height:32px}
+@media(max-width:650px){.target-solver{padding:11px}.target-solution{padding:9px}}
+
 @media(max-width:960px){.layout{grid-template-columns:1fr}.layout>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.layout>aside>.panel{margin-bottom:0}.control-panel{grid-row:span 2}}
 @media(max-width:650px){.wrap{padding:0 8px}.hero{padding-top:14px}.layout{gap:10px}.layout>aside{grid-template-columns:1fr}.control-panel{grid-row:auto}.simulation-stage{padding:6px;min-height:300px}.simulation-canvas{height:clamp(310px,48vh,460px);min-height:290px}.projectile-3d-host{inset:6px}.scene-hud{top:14px;left:14px;right:14px}.paired-control{grid-template-columns:minmax(0,1fr) 82px}.object-specs{gap:5px}.object-specs span{padding:7px 6px}.graph-canvas{height:220px}.timeline-actions{flex-wrap:wrap}.timeline-actions label{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.view-choice,.physics-toggle i,.physics-toggle i:after{transition:none!important}}
@@ -289,6 +306,26 @@ body[data-theme="control-room"] .simulation-start-card{border-radius:13px}
       <p class="challenge-mission">Mission · reach 100 m horizontally</p>
       <p class="challenge-status" id="challengeStatus" role="status" aria-live="polite">Set your launch conditions and run the simulation.</p>
     </div>
+
+    <div class="target-solver" id="target-solver">
+      <div class="control-group-title">JEE target solver · ideal motion</div>
+      <p class="mini-note">Find the launch angle(s) for a target or calculate the minimum launch speed. Target height is measured relative to the launch point.</p>
+      <label class="row" for="target-mode"><span>Problem type</span></label>
+      <select id="target-mode" class="wide-select">
+        <option value="angles" selected>Given speed · find launch angle(s)</option>
+        <option value="minimum">Find minimum speed and angle</option>
+      </select>
+      <label class="row" for="target-x"><span>Horizontal target x</span><b>metres</b></label>
+      <input class="number-control" id="target-x" type="number" min="0.01" max="100000" step="0.1" value="30">
+      <label class="row" for="target-y"><span>Vertical target Δy</span><b>metres</b></label>
+      <input class="number-control" id="target-y" type="number" min="-2000" max="2000" step="0.1" value="0">
+      <div class="target-current-speed" id="target-current-speed">Current launch speed · 28 m/s</div>
+      <button class="btn primary target-solve-button" id="solve-target" type="button">Solve target</button>
+      <div class="target-solver-status" id="target-solver-status" role="status" aria-live="polite">Enter a target position and solve the ideal trajectory.</div>
+      <div class="target-solver-results" id="target-solver-results"></div>
+      <p class="mini-note">The analytical target solver assumes no air resistance and a constant gravitational field. For drag, switch to the numerical trajectory mode and compare the live path.</p>
+    </div>
+
     <p class="control-limit-note">Speed is adjustable from 0 to 1,000 m/s. The finite ceiling prevents unbounded values and keeps the visual scale stable. High-speed runs automatically zoom out.</p>
   </div>
 </div>
@@ -1245,6 +1282,88 @@ For a target (x,y), eliminate t to get the trajectory equation; solve for θ or 
     challengeBtn.classList.toggle("primary",challengeActive);resetChallengeStatus();
     engine.renderNow();
   });
+
+  function solveTargetProblem(){
+    const status=$("target-solver-status"),results=$("target-solver-results");
+    results.replaceChildren();
+    $("target-current-speed").textContent="Current launch speed · "+readNumber("u").toFixed(1)+" m/s";
+    if($("air-resistance").checked){
+      status.dataset.state="error";
+      status.textContent="The analytical target solver is disabled while air resistance is on. Turn drag off to solve with the exact JEE ideal-motion equations.";
+      return;
+    }
+    try{
+      const x=Number($("target-x").value),y=Number($("target-y").value),g=readNumber("g");
+      if(!Number.isFinite(x)||x<=0||x>100000)throw new RangeError("Horizontal target x must be greater than 0 and no more than 100,000 m.");
+      if(!Number.isFinite(y)||Math.abs(y)>2000)throw new RangeError("Target height difference must be between −2,000 m and +2,000 m.");
+      const mode=$("target-mode").value;
+      let solutions=[];
+      if(mode==="minimum"){
+        const answer=ProjectilePhysics.minimumSpeedToTarget(x,y,g);
+        solutions.push({
+          label:"Minimum-speed solution",
+          speed:answer.speed,
+          angle:answer.angle*180/Math.PI,
+          time:x/(answer.speed*Math.cos(answer.angle)),
+          note:"One limiting trajectory that just reaches the target at the minimum possible speed."
+        });
+      }else{
+        const speed=readNumber("u");
+        if(speed<=0)throw new RangeError("Set a launch speed greater than 0 m/s before solving launch angles.");
+        const angles=ProjectilePhysics.launchAnglesToTarget(x,y,speed,g);
+        solutions=angles.map((angle,index)=>({
+          label:angles.length===1?"Unique solution":index===0?"Low-angle solution":"High-angle solution",
+          speed,
+          angle:angle*180/Math.PI,
+          time:x/(speed*Math.cos(angle)),
+          note:"Target reached with the current launch speed, subject to rounding in the controls."
+        }));
+      }
+      if(!solutions.length){
+        status.dataset.state="error";
+        status.textContent="Target is unreachable at the current speed. Increase speed or use the minimum-speed mode to calculate the required value.";
+        return;
+      }
+      status.dataset.state="success";
+      status.textContent=solutions.length===2
+        ?"Two valid launch angles exist for this target and launch speed."
+        :"One valid limiting trajectory exists for this target.";
+      solutions.forEach((solution,index)=>{
+        const card=document.createElement("article");card.className="target-solution";
+        const title=document.createElement("strong");
+        title.textContent=solution.label+" · "+solution.angle.toFixed(2)+"°";
+        const detail=document.createElement("small");
+        detail.textContent="Speed "+solution.speed.toFixed(2)+" m/s · Time to target "+solution.time.toFixed(3)+" s · "+solution.note;
+        const button=document.createElement("button");button.type="button";button.className="btn";
+        button.textContent="Apply solution to simulation";
+        button.addEventListener("click",()=>{
+          const appliedSpeed=Math.min(MODEL.MAX_SPEED,Math.round(solution.speed*100)/100);
+          if(appliedSpeed<solution.speed-1e-8){
+            status.dataset.state="error";
+            status.textContent="The calculated minimum speed exceeds the lab's 1,000 m/s control ceiling; the displayed result remains valid, but it cannot be applied to the simulator.";
+            return;
+          }
+          $("air-resistance").checked=false;$("drag-controls").hidden=true;
+          $("u").value=String(appliedSpeed);$("uNumber").value=appliedSpeed.toFixed(2);
+          $("th").value=String(solution.angle);$("thNumber").value=solution.angle.toFixed(2);
+          syncInputPairs("u");syncInputPairs("th");
+          updateComputedModel();
+          if(engine)engine.renderNow();
+          status.dataset.state="success";
+          status.textContent="Solution applied. Start or scrub the trajectory to inspect the target path.";
+        });
+        card.append(title,detail,button);results.append(card);
+      });
+    }catch(error){
+      status.dataset.state="error";status.textContent=error.message;
+    }
+  }
+  $("solve-target").addEventListener("click",solveTargetProblem);
+  $("target-mode").addEventListener("change",()=>{
+    $("solve-target").textContent=$("target-mode").value==="minimum"?"Calculate minimum speed":"Solve launch angle(s)";
+  });
+  $("u").addEventListener("input",()=>{$("target-current-speed").textContent="Current launch speed · "+readNumber("u").toFixed(1)+" m/s";});
+  $("uNumber").addEventListener("input",()=>{$("target-current-speed").textContent="Current launch speed · "+readNumber("uNumber").toFixed(1)+" m/s";});
 
   const resizeGraph=()=>drawGraph();
   if(typeof ResizeObserver==="function"){
