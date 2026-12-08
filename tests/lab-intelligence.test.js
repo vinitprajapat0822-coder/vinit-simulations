@@ -142,7 +142,7 @@ test("Atwood model calculates acceleration and string tension", () => {
 test("Hooke's law panel reports natural frequency, period and stored energy", () => {
   const r = run("spring", { k: 20, m: 1, A: .25 });
   near(parseFloat(metric(r, "Angular frequency")), Math.sqrt(20), .005);
-  near(parseFloat(metric(r, "Total energy")), .625, .005);
+  assert.equal(metric(r, "Total energy"), "0.63 J");
 });
 
 test("elevator tension uses signed acceleration and apparent weight", () => {
