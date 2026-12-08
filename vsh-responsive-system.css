@@ -291,7 +291,7 @@ body:not([data-theme]) :where(button, input, select, textarea) {
 /* Desktop hint chip and keyboard guide. */
 .vsh-desktop-hints {
   position: fixed;
-  z-index: 1201;
+  z-index: 1850;
   left: max(18px, env(safe-area-inset-left));
   bottom: max(18px, env(safe-area-inset-bottom));
   display: inline-flex;
