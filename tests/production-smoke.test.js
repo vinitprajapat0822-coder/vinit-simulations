@@ -77,7 +77,7 @@ function attachRuntimeMonitors(page, scope) {
   const pageErrors = [];
   const failedSameOrigin = [];
 
-  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('pageerror', error => pageErrors.push(page.url() + ' :: ' + error.message));
   page.on('requestfailed', request => {
     try {
       if (new URL(request.url()).origin === BASE_ORIGIN) {
