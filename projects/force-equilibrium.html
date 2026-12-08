@@ -65,8 +65,9 @@ input[type=range]::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0
 @media(max-width:600px){.start-card{padding:20px 17px}.simulation-stage{border-radius:12px}}
 
 </style>
+  <link rel="stylesheet" href="../core/lab-intelligence.css?v=1">
 </head>
-<body>
+<body data-vsh-jee-lab="equilibrium">
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
 <header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>FORCES</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
 <main class="wrap">
@@ -158,5 +159,8 @@ sync();engine.renderNow();
   window.addEventListener('pagehide',stop,{once:true});
 })();
 </script>
+
+<script src="../core/LabIntelligenceModel.js?v=1"></script>
+<script src="../core/LabIntelligence.js?v=1"></script>
 </body>
 </html>
