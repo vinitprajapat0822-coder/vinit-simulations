@@ -1486,6 +1486,104 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
   });
 }
 
+async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const labs = [
+      ["work-energy.html", "Work Decomposition & Energy Check", "F"],
+      ["potential-energy.html", "Gravitational + Elastic Potential Energy", "m"],
+      ["momentum.html", "Collision Outcome & Energy Loss", "m1"],
+      ["momentum-2d.html", "Oblique Momentum Components", "u"],
+      ["impulse.html", "Pulse Shape Laboratory", "F"],
+      ["power.html", "Output, Input & Losses", "F"],
+      ["energy-conservation.html", "Energy Transfer at Any Height", "m"],
+      ["rocket-momentum.html", "Burn Duration & Mass-Ratio Analysis", "u"],
+      ["shm.html", "Oscillator State Explorer", "m"],
+      ["pendulum.html", "Small-Angle vs Exact Pendulum Period", "L"],
+      ["3d-pendulum.html", "Finite-Amplitude Bob Diagnostics", "length"],
+      ["wave-on-string.html", "Wave Speed, Wavelength & Power Flow", "T"],
+      ["superposition.html", "Resultant Amplitude & Interference Map", "a1"],
+      ["standing-waves.html", "Node, Antinode & Mode-Spacing Mapper", "n"],
+      ["beats.html", "Beat Envelope & Listening Window", "f1"],
+      ["doppler.html", "Approach / Recede Direction Audit", "f0"],
+      ["sound-waves.html", "Wavelength, Period & Sound-Level Explorer", "f"],
+      ["resonance.html", "Damped Resonance Response", "w0"],
+      ["organ-pipe.html", "Effective Length & Harmonic Spectrum", "L"],
+      ["string-harmonics.html", "Harmonic Spectrum & String Tuning", "n"]
+    ];
+    const visited = [];
+    for (const [file, title, controlId] of labs) {
+      const response = await page.goto(BASE_URL + "/projects/" + file, {
+        waitUntil: "domcontentloaded", timeout: 45000
+      });
+      assert.ok(response && response.status() === 200,
+        label + " failed to load " + file + " (HTTP " + (response && response.status()) + ")");
+      await page.waitForFunction(expected => {
+        const panel = document.querySelector(".next-lab-module");
+        return !!panel && panel.querySelector(".nlm-head h2")?.textContent === expected &&
+          panel.querySelectorAll(".nlm-metric").length >= 4;
+      }, title, { timeout: 12000 });
+
+      const state = await page.evaluate(() => {
+        const panel = document.querySelector(".next-lab-module");
+        const rect = panel.getBoundingClientRect();
+        return {
+          title: panel.querySelector(".nlm-head h2").textContent,
+          metrics: [...panel.querySelectorAll(".nlm-metric strong")].map(node => node.textContent),
+          count: panel.querySelectorAll(".nlm-metric").length,
+          equations: panel.querySelector(".nlm-equations")?.textContent || "",
+          warning: panel.querySelector(".nlm-warning")?.textContent || "",
+          panelWidth: rect.width, panelRight: rect.right,
+          documentWidth: document.documentElement.scrollWidth,
+          viewport: innerWidth,
+          css: !!document.querySelector('link[href*="next20-labs.css?v=1"]')
+        };
+      });
+      assert.equal(state.title, title, label + " opened the wrong lab-specific module in " + file);
+      assert.ok(state.count >= 4 && state.metrics.every(Boolean),
+        label + " has incomplete live metrics in " + file);
+      assert.ok(state.equations.length > 8 && state.warning.length > 15,
+        label + " missing model-specific equations or assumptions in " + file);
+      assert.equal(state.css, true, label + " missing responsive advanced-lab CSS in " + file);
+      assert.ok(state.panelWidth > 180 && state.panelRight <= viewport.width + 2,
+        label + " advanced panel exceeds viewport bounds in " + file);
+      assert.ok(state.documentWidth <= viewport.width + 2,
+        label + " horizontal overflow in " + file + ": " + state.documentWidth);
+
+      const changed = await page.evaluate(id => {
+        const control = document.getElementById(id);
+        if (!control) return { ok: false, message: "missing primary input " + id };
+        const old = [...document.querySelectorAll(".next-lab-module .nlm-metric strong")]
+          .map(node => node.textContent).join("|");
+        const min = Number(control.min || 0), max = Number(control.max || 100);
+        const step = Number(control.step || 1), current = Number(control.value);
+        let next = current + step;
+        if (next > max) next = current - step;
+        if (next < min || next > max || next === current) return { ok: false, message: "input could not change" };
+        control.value = String(next);
+        control.dispatchEvent(new Event("input", { bubbles: true }));
+        const now = [...document.querySelectorAll(".next-lab-module .nlm-metric strong")]
+          .map(node => node.textContent).join("|");
+        return { ok: old !== now, old, now };
+      }, controlId);
+      assert.ok(changed.ok,
+        label + " changing its own physics control did not update the new analysis in " + file + ": " + JSON.stringify(changed));
+      const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      assert.ok(finalWidth <= viewport.width + 2,
+        label + " overflow after interaction in " + file + ": " + finalWidth);
+      visited.push(file);
+    }
+    await assertRuntimeClean();
+    summaries.push({
+      test: label, result: "PASS", labsVerified: visited.length,
+      viewport: viewport.width, mobile, uniqueLabModules: 20,
+      liveControlRecalculation: true, responsivePanels: true
+    });
+    console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
 async function checkProjectile(browser) {
   await withPage(browser, 'projectile-runtime-mobile', {
     viewport: { width: 390, height: 844 },
@@ -1930,6 +2028,8 @@ async function checkRutherford(browser) {
     await checkKinematics1D(browser, "kinematics-1d-mobile", { width: 390, height: 844 }, true);
     await checkLabIntelligenceMatrix(browser, "next-20-labs-desktop", { width: 1365, height: 900 }, false);
     await checkLabIntelligenceMatrix(browser, "next-20-labs-mobile", { width: 390, height: 844 }, true);
+    await checkNext20PhysicsModules(browser, "next-20-physics-deep-desktop", { width: 1365, height: 900 }, false);
+    await checkNext20PhysicsModules(browser, "next-20-physics-deep-mobile", { width: 390, height: 844 }, true);
     await checkNext20PhysicsModules(browser, "next-20-physics-deep-desktop", { width: 1365, height: 900 }, false);
     await checkNext20PhysicsModules(browser, "next-20-physics-deep-mobile", { width: 390, height: 844 }, true);
     await checkFreeFall(browser, "free-fall-desktop", { width: 1365, height: 900 }, false);
