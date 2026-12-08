@@ -1,3 +1,7 @@
+/* Do not flash the hub splash on ordinary in-tab navigation. */
+html.vsh-boot-skip .vsh-splash { display: none !important; }
+html.vsh-booting .vsh-splash { display: grid; }
+
 /* VSH Responsive System — shared viewport, layout and desktop-help refinements. */
 :root {
   --vsh-responsive-gutter: clamp(16px, 3.4vw, 42px);
