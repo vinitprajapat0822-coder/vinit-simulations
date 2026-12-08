@@ -158,9 +158,12 @@
 
   function phaseAt(input, time) {
     const p = normalize(input);
-    const v = velocityAt(p, time);
-    if (Math.abs(v) <= 1e-8 && p.u > 0 && time < timeToGround(p) - EPS) return "turning";
-    return v > 1e-8 ? "ascending" : v < -1e-8 ? "descending" : "impact";
+    const t = checkedTime(p, time);
+    const total = timeToGround(p);
+    if (t >= total - EPS) return "impact";
+    const v = p.u - p.g * t;
+    if (Math.abs(v) <= 1e-8 && p.u > 0) return "turning";
+    return v > 1e-8 ? "ascending" : "descending";
   }
 
   return Object.freeze({
