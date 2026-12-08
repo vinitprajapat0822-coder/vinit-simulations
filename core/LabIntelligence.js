@@ -41,8 +41,9 @@
     (idMap[labId] || []).forEach(id => {
       const node = document.getElementById(id);
       if (!node) return;
-      if (node.tagName === "SELECT") result[id] = node.value;
-      else result[id] = Number(node.value);
+      const key = id === "friction" ? "mu" : id;
+      if (node.tagName === "SELECT") result[key] = node.value;
+      else result[key] = Number(node.value);
     });
     return result;
   }
