@@ -65,6 +65,7 @@ input[type=range]::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,240,255,.13),0 0
 @media(max-width:600px){.start-card{padding:20px 17px}.simulation-stage{border-radius:12px}}
 
 </style>
+  <link rel="stylesheet" href="../core/next20-labs.css?v=1">
 </head>
 <body>
 <canvas id="fluid-bg" aria-hidden="true"></canvas>
@@ -158,5 +159,7 @@ sync();engine.renderNow();
   resize();window.addEventListener('resize',resize,{passive:true});rafId=requestAnimationFrame(frame);window.addEventListener('pagehide',stop,{once:true});
 })();
 </script>
+
+<script src="organ-pipe-advanced.js?v=1"></script>
 </body>
 </html>
