@@ -436,8 +436,8 @@ check('PYQ bank and mobile-first practice module are integrated as text-only Phy
   const module = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.js'), 'utf8');
   const styles = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.css'), 'utf8');
   assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=2'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=2'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=4'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=3'));
   assert.match(bank, /p26a2q28/);
   assert.match(bank, /p25j23-com-disc/);
   assert.match(bank, /p24j31q33-kinematics/);
