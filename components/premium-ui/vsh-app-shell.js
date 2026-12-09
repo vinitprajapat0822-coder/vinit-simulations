@@ -1105,6 +1105,12 @@
         openView(route);
       }
     });
+    document.addEventListener("click", function (event) {
+      var launch = event.target.closest("[data-vsh-view]");
+      if (!launch || (sidebar && sidebar.contains(launch))) return;
+      event.preventDefault();
+      openView(launch.getAttribute("data-vsh-view"));
+    });
     if (menuSearch) {
       menuSearch.addEventListener("input", function () {
         var query = menuSearch.value.trim().toLowerCase();
