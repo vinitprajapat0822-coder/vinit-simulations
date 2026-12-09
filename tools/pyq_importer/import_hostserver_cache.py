@@ -154,19 +154,25 @@ def make_record(q,chapter_key,chapter_subject):
     except (ValueError,TypeError): year=0
     exam_date=parse_date(get(q,"examDate","exam_date"))
     if not year and exam_date: year=exam_date.year
-    if year<2006 or year>2026: return None,"unknown_or_out_of_range_year"
+    if year<2006 or year>2026: year=None
     subject=subject_name(get(q,"subject") or chapter_subject)
     if not subject: return None,"unknown_subject"
     title=clean(get(q,"paperTitle","paper_title"))
-    exam_code,exam_name,organizer=exam_identity(clean(get(q,"exam")),clean(get(q,"examGroup","exam_group")),year,title)
+    exam_code,exam_name,organizer=exam_identity(clean(get(q,"exam")),clean(get(q,"examGroup","exam_group")),year or 0,title)
     chapter=clean(get(q,"chapter") or chapter_key)
-    if not chapter: return None,"unknown_chapter"
-    prompt,prompt_img=plain_text(get(q,"question"))
+    raw_prompt=get(q,"question")
+    prompt,prompt_img=plain_text(raw_prompt)
     options,idmap,options_img=options_list(get(q,"options"))
-    if prompt_img or options_img: return None,"image_question_or_option_requires_figure_review"
+    image_dependent=bool(prompt_img or options_img)
+    if image_dependent:
+        # Retain the source's literal HTML/text in restricted staging, never in
+        # the verified browser feed. This is original source content, not a stub.
+        prompt=clean(raw_prompt)
     if not prompt: return None,"empty_question_text"
     source_id=clean(get(q,"question_id"))
-    if not source_id: return None,"missing_source_question_id"
+    if not source_id:
+        identity_material="|".join((subject,chapter,prompt,json.dumps(options,ensure_ascii=False,sort_keys=True)))
+        source_id="derived-"+hashlib.sha256(identity_material.encode("utf-8")).hexdigest()[:24]
     keys=correct_keys(q,idmap,{o["key"] for o in options})
     rawtype=clean(get(q,"type")).lower()
     if "matrix" in rawtype: qtype="matrix-match"
@@ -174,6 +180,7 @@ def make_record(q,chapter_key,chapter_subject):
     elif "assertion" in rawtype: qtype="assertion-reason"
     elif "comprehension" in rawtype: qtype="comprehension"
     elif "multiple" in rawtype or "multi-correct" in rawtype or "msq" in rawtype: qtype="multiple-correct-mcq"
+    elif "single" in rawtype and options: qtype="single-correct-mcq"
     elif options and len(keys)==1: qtype="single-correct-mcq"
     elif options and len(keys)>1: qtype="multiple-correct-mcq"
     elif options: qtype="other"  # retain options; no verified key means no auto-grading
@@ -182,15 +189,12 @@ def make_record(q,chapter_key,chapter_subject):
         if re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?",rawanswer):
             qtype="integer" if "integer" in rawtype else "numerical-value"
         else: qtype="other"
-    if qtype in ("single-correct-mcq","multiple-correct-mcq") and len(options)<2:
-        return None,"incomplete_mcq_options"
-    if qtype=="single-correct-mcq" and len(keys)!=1: return None,"unmapped_single_answer"
-    if qtype=="multiple-correct-mcq" and len(keys)<2: return None,"unmapped_multiple_answer"
+    # Keep incomplete answer records for restricted manual review. The importer
+    # classifies them as drafts; they are never auto-graded or publicly exposed.
     numeric=""
     if qtype in ("integer","numerical-value"):
         candidate=clean(get(q,"answer")).replace(",","")
         if re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?",candidate): numeric=candidate
-        else: return None,"unmapped_numeric_answer"
     explanation,explanation_img=plain_text(get(q,"explanation"))
     if explanation_img: explanation=""
     difficulty=clean(get(q,"difficulty")).lower()
@@ -198,20 +202,22 @@ def make_record(q,chapter_key,chapter_subject):
     topic=clean(get(q,"topic"))
     question_num="src-"+hashlib.sha256(source_id.encode()).hexdigest()[:20]
     return {
-        "exam_code":exam_code,"exam_name":exam_name,"organizer":organizer,"year":str(year),
+        "exam_code":exam_code,"exam_name":exam_name,"organizer":organizer,"year":str(year) if year else "",
         "session":session_name(title,exam_date),"paper_code":slug(title) or "source-paper-unspecified",
         "paper_name":title or "Source paper details unavailable",
         "paper_type":"Paper 1" if "paper 1" in title.lower() else "Unspecified",
         "shift":shift_name(title),"exam_date":exam_date.isoformat() if exam_date else "",
         "subject":subject,"chapter_name":chapter,"topic_name":topic,
-        "question_type":qtype,"difficulty":difficulty,"question_number":question_num,
+        "question_type":qtype,"is_image_dependent":image_dependent,
+        "difficulty":difficulty,"question_number":question_num,
         "source_question_id":source_id,"prompt":prompt,
         "options_json":json.dumps(options,ensure_ascii=False),
         "correct_option_key":",".join(keys),"numeric_answer":numeric,
         "answer_payload_json":"{}","solution_text":explanation,"language":"English",
         "source_url":SOURCE_URL,"source_authority":SOURCE_AUTHORITY,
         "reuse_rights_status":"not-reviewed","publication_status":"draft",
-        "verification_status":"unverified","answer_source_url":""
+        "verification_status":"unverified",
+        "answer_source_url":clean(get(q,"answerSourceUrl","answer_source_url"))
     },None
 
 def content_hash(row):
