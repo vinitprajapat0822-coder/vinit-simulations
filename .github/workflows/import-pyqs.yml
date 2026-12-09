@@ -1,6 +1,14 @@
 name: Import PYQ candidates to Supabase
 
 on:
+  # Every relevant main push runs an aggregate-only dry run. The write path
+  # remains available only through an explicit workflow_dispatch with dry_run=false.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-pyqs.yml"
+      - "scripts/import_pyqs_to_supabase.py"
+      - "tools/pyq_importer/import_hostserver_cache.py"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -52,7 +60,7 @@ jobs:
             --audit .pyq-work/hostserver-v007-audit.json
 
       - name: Classify candidates without database writes
-        if: inputs.dry_run
+        if: github.event_name == 'push' || inputs.dry_run
         run: |
           python scripts/import_pyqs_to_supabase.py \
             --input .pyq-work/hostserver-v007-questions.jsonl \
@@ -61,7 +69,7 @@ jobs:
             --report .pyq-work/pyq-import-report.json
 
       - name: Upsert into restricted Supabase staging
-        if: ${{ !inputs.dry_run }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
