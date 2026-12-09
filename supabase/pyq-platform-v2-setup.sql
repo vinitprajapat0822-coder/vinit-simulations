@@ -199,12 +199,17 @@ create table if not exists public.pyq_mock_tests (
 create table if not exists public.pyq_mock_test_questions (
   mock_test_id uuid not null references public.pyq_mock_tests(id) on delete cascade,
   question_id uuid not null references public.pyq_questions(id) on delete restrict,
+  appearance_id uuid references public.pyq_question_appearances(id) on delete restrict,
   question_order integer not null,
-  marks numeric(5,2) not null default 4,
-  negative_marks numeric(5,2) not null default 1,
+  marks numeric(5,2) not null,
+  negative_marks numeric(5,2) not null,
   primary key(mock_test_id, question_order),
-  unique(mock_test_id, question_id)
+  unique(mock_test_id, question_id),
+  unique(mock_test_id, appearance_id)
 );
+alter table public.pyq_mock_test_questions
+  add column if not exists appearance_id uuid references public.pyq_question_appearances(id) on delete restrict;
+
 create table if not exists public.pyq_mock_test_sessions (
   id uuid primary key default gen_random_uuid(),
   mock_test_id uuid not null references public.pyq_mock_tests(id) on delete cascade,
@@ -301,6 +306,7 @@ as
 select
   q.id as question_id,
   q.question_code,
+  a.id as appearance_id,
   e.exam_code,
   e.exam_name,
   q.subject,
@@ -367,8 +373,6 @@ drop policy if exists "Test questions readable when test visible" on public.pyq_
 create policy "Test questions readable when test visible" on public.pyq_mock_test_questions for select to authenticated
   using (exists (select 1 from public.pyq_mock_tests t where t.id = mock_test_id and (t.owner_id = (select auth.uid()) or t.is_public)));
 drop policy if exists "Test owners add questions" on public.pyq_mock_test_questions;
-create policy "Test owners add questions" on public.pyq_mock_test_questions for insert to authenticated
-  with check (exists (select 1 from public.pyq_mock_tests t where t.id = mock_test_id and t.owner_id = (select auth.uid())));
 drop policy if exists "Learners read own mock sessions" on public.pyq_mock_test_sessions;
 create policy "Learners read own mock sessions" on public.pyq_mock_test_sessions for select to authenticated
   using ((select auth.uid()) = user_id);
@@ -399,7 +403,7 @@ grant select on public.pyq_user_question_attempts, public.pyq_user_question_prog
   public.pyq_daily_progress, public.pyq_mock_tests, public.pyq_mock_test_questions,
   public.pyq_mock_test_sessions, public.pyq_mock_test_responses to authenticated;
 grant insert, update on public.pyq_mock_tests to authenticated;
-grant insert on public.pyq_mock_test_questions to authenticated;
+revoke insert, update, delete on public.pyq_mock_test_questions from authenticated;
 revoke insert, update, delete on public.pyq_mock_test_sessions from authenticated;
 grant insert (mock_test_id,user_id) on public.pyq_mock_test_sessions to authenticated;
 revoke insert, update, delete on public.pyq_mock_test_responses from authenticated;
@@ -620,6 +624,76 @@ $vsh_pyq_fn$;
 
 revoke all on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) from public, anon;
 grant execute on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) to authenticated;
+
+
+create or replace function public.start_pyq_mock_test(
+  p_title text,
+  p_filters jsonb,
+  p_question_appearance_ids uuid[],
+  p_duration_minutes integer default 60
+)
+returns table (mock_test_id uuid, session_id uuid)
+language plpgsql
+security definer
+set search_path = ''
+as $vsh_start_mock$
+declare
+  v_user uuid := auth.uid();
+  v_count integer;
+  v_test uuid;
+  v_session uuid;
+begin
+  if v_user is null then
+    raise exception 'Sign in first' using errcode = '28000';
+  end if;
+  if p_title is null or char_length(trim(p_title)) not between 2 and 80 then
+    raise exception 'Test title must be 2 to 80 characters' using errcode = '22023';
+  end if;
+  if p_question_appearance_ids is null
+     or cardinality(p_question_appearance_ids) < 1
+     or cardinality(p_question_appearance_ids) > 300 then
+    raise exception 'Select between 1 and 300 questions' using errcode = '22023';
+  end if;
+  if p_question_appearance_ids is distinct from (
+    select array_agg(distinct x order by x) from unnest(p_question_appearance_ids) x
+  ) then
+    raise exception 'Duplicate paper appearance in test selection' using errcode = '22023';
+  end if;
+  if p_duration_minutes is null or p_duration_minutes not between 1 and 360 then
+    raise exception 'Duration must be between 1 and 360 minutes' using errcode = '22023';
+  end if;
+
+  select count(*) into v_count
+  from unnest(p_question_appearance_ids) selected(appearance_id)
+  join public.pyq_question_appearances a on a.id=selected.appearance_id
+  join public.pyq_questions q on q.id=a.question_id and q.publication_status='published'
+  where a.marks is not null and a.negative_marks is not null;
+  if v_count <> cardinality(p_question_appearance_ids) then
+    raise exception 'Every selected question needs a published paper appearance with verified marking metadata' using errcode = '22023';
+  end if;
+
+  insert into public.pyq_mock_tests(owner_id,title,filters,question_count,duration_minutes,is_public)
+  values (v_user,trim(p_title),coalesce(p_filters,'{}'::jsonb),cardinality(p_question_appearance_ids),p_duration_minutes,false)
+  returning id into v_test;
+
+  insert into public.pyq_mock_test_questions(
+    mock_test_id,question_id,appearance_id,question_order,marks,negative_marks
+  )
+  select v_test,a.question_id,a.id,selected.ordinality::integer,a.marks,a.negative_marks
+  from unnest(p_question_appearance_ids) with ordinality selected(appearance_id,ordinality)
+  join public.pyq_question_appearances a on a.id=selected.appearance_id
+  order by selected.ordinality;
+
+  insert into public.pyq_mock_test_sessions(mock_test_id,user_id)
+  values (v_test,v_user)
+  returning id into v_session;
+
+  return query select v_test,v_session;
+end;
+$vsh_start_mock$;
+
+revoke all on function public.start_pyq_mock_test(text,jsonb,uuid[],integer) from public, anon;
+grant execute on function public.start_pyq_mock_test(text,jsonb,uuid[],integer) to authenticated;
 
 create or replace function public.finish_pyq_mock_test(p_session_id uuid)
 returns table (
