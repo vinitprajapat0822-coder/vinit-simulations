@@ -41,6 +41,16 @@ for (const q of bank.questions) {
     assert.equal(q.options.length, 4);
     continue;
   }
+  if (q.id === "p26a2q28") {
+    assert.equal(q.subject, "Physics");
+    assert.equal(q.examId, "jee-main");
+    assert.equal(q.questionId, "69112128");
+    assert.equal(q.answerStatus, "final-key-verified");
+    assert.equal(q.sourceAuthority, "National Testing Agency");
+    assert.equal(q.rightsStatus, "official-public-source-attributed; reuse-rights-review-required");
+    years[q.year] = (years[q.year] || 0) + 1;
+    continue;
+  }
   if (q.id === "nta-jm26-02apr-s1-math-q1") {
     assert.equal(q.subject, "Mathematics");
     assert.equal(q.examId, "jee-main");
