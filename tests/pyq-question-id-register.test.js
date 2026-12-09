@@ -65,6 +65,6 @@ console.log(JSON.stringify({
  officialFinalKeyMappings:75,
  subjectCounts:bySubject,
  formats:byFormat,
- fullQuestionTextAndOptionsImported:1,
- sourcePdfOnlyQuestions:74
+ fullQuestionTextAndOptionsImported:2,
+ sourcePdfOnlyQuestions:73
 },null,2));
