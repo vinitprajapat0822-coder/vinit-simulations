@@ -93,7 +93,7 @@
     var heading = el("div", "vsh-pyq-heading");
     heading.appendChild(el("span", "vsh-pyq-kicker", "IIT-JEE · AIEEE · JEE MAIN · JEE ADVANCED · 2006–2026"));
     heading.appendChild(el("h2", "", "Practice for JEE"));
-    heading.appendChild(el("p", "", "Exam-wise, year-wise and subject-wise practice. Only verified loaded records are counted; historical archive coverage is still in progress."));
+    heading.appendChild(el("p", "", "Practise the question records currently loaded in this build. Historical paper links and extracted source candidates are not counted as searchable questions."));
     header.appendChild(heading);
     var count = el("div", "vsh-pyq-count");
     count.appendChild(el("strong", "vsh-pyq-total", String(Number(savedStats.total || 0))));
@@ -222,7 +222,7 @@
 
     var coverageNotice = el("div", "vsh-pyq-coverage-notice");
     coverageNotice.appendChild(el("strong", "", "Archive coverage is being built"));
-    var coverageDetail = el("p", "vsh-pyq-coverage-detail", "The interactive starter bank has 25 Physics records from 2024–2026. Complete historical question content is not yet imported.");
+    var coverageDetail = el("p", "vsh-pyq-coverage-detail", "The offline starter bank is searchable below. Historical archive links are paper-level references, not imported question records.");
     coverageNotice.appendChild(coverageDetail);
     global.fetch("./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json")
       .then(function (response) { if (!response.ok) throw new Error("Question identity index unavailable."); return response.json(); })
@@ -415,7 +415,7 @@
       all.textContent = "All chapters";
       chapter.appendChild(all);
       multi.textContent = "";
-      chapters.forEach(function (name, index) {
+      chapters.forEach(function (name) {
         var option = document.createElement("option");
         option.value = name;
         option.textContent = name;
@@ -424,8 +424,10 @@
         multiOption.value = name;
         multiOption.textContent = name;
         multi.appendChild(multiOption);
-        if (index === 0) chapter.value = name;
       });
+      // Start with the complete loaded subject bank rather than silently
+      // narrowing the user to the first alphabetic chapter.
+      chapter.value = "all";
       refreshMetadataFilters();
       updatePool();
     }
@@ -960,7 +962,11 @@
     var remoteStatus = el("p","vsh-pyq-remote-status vsh-pyq-dashboard-note","Bundled offline starter questions are ready. Connect the VSH database to load the reviewed online question bank.");
     wrapper.insertBefore(remoteStatus,controls.nextSibling);
     if (!global.VSH_SUPABASE_CONFIG || !global.VSH_SUPABASE_CONFIG.url || !global.VSH_SUPABASE_CONFIG.publishableKey) {
-      remoteStatus.textContent = "Offline mode: bundled questions are available. The online question database is not configured in this build.";
+      var subjectCoverage = ["Physics","Chemistry","Mathematics"].map(function (name) {
+        return name + ": " + filteredBank(name).length;
+      }).join(" · ");
+      remoteStatus.textContent = "Offline bank: " + allQuestionRecords().length +
+        " loaded questions (" + subjectCoverage + "). The 11,899 HostServer001 extraction candidates are not in this live bank: reuse rights remain unreviewed, and this build has no VSH question database connected.";
     } else {
       loadRemoteQuestions();
     }

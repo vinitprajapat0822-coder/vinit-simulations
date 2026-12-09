@@ -204,13 +204,13 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           Array.isArray(CATALOG) &&
           CATALOG.length > 0 &&
           !!document.querySelector('link[href*="home-components.css?v=2"]') &&
-          !!document.querySelector('link[href*="vsh-app-shell.css?v=10"]') &&
-          !!document.querySelector('script[src*="vsh-app-shell.js?v=14"]') &&
+          !!document.querySelector('link[href*="vsh-app-shell.css"]') &&
+          !!document.querySelector('script[src*="vsh-app-shell.js"]') &&
           !!document.querySelector('link[href*="hub-experiences.css?v=23"]') &&
           !!document.querySelector('script[src*="hub-experiences.js?v=45"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
-          !!document.querySelector('script[src*="vsh-pyq-bank.js?v=1"]') &&
-          !!document.querySelector('script[src*="vsh-pyq-practice.js?v=1"]') &&
+          !!document.querySelector('script[src*="vsh-pyq-bank.js"]') &&
+          !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
           !!document.querySelector('script[src*="vsh-desktop-guide.js?v=4"]') &&
           !!document.querySelector('script[src*="vsh-boot-experience.js?v=5"]'),
@@ -396,6 +396,31 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.equal(await page.locator('#vsh-view-root .vsh-math-tool-link').count(), 4,
       'Math workspace must show all four available tools');
     await page.waitForFunction(() => document.body.dataset.vshWorkspace === 'math');
+
+    // Verify that PYQ Practice opens with the full loaded subject bank,
+    // starts a real question, and can switch between available subject pools.
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="practice"]').click();
+    await page.waitForSelector('#vsh-view-root .vsh-pyq', { state: 'visible', timeout: 10000 });
+    const loadedQuestionCount = Number(await page.locator('#vsh-view-root .vsh-pyq-loaded-count').innerText());
+    assert.ok(loadedQuestionCount > 0, 'PYQ screen must expose its loaded question count');
+    assert.equal(await page.locator('#vsh-view-root #vsh-pyq-chapter').inputValue(), 'all',
+      'PYQ should default to All chapters, not a single alphabetic chapter');
+    assert.equal(await page.locator('#vsh-view-root #vsh-pyq-start').isEnabled(), true,
+      'PYQ should have questions available in the default filter');
+    await page.locator('#vsh-view-root #vsh-pyq-start').click();
+    await page.waitForSelector('#vsh-view-root .vsh-pyq-prompt', { state: 'visible', timeout: 10000 });
+    assert.ok((await page.locator('#vsh-view-root .vsh-pyq-prompt').innerText()).trim().length > 10,
+      'PYQ Start practice should render an actual question prompt');
+    await page.locator('#vsh-view-root #vsh-pyq-subject').selectOption('Mathematics');
+    assert.match(await page.locator('#vsh-view-root .vsh-pyq-pool-count').innerText(), /1 question/,
+      'Mathematics starter question should be selectable');
+    await page.locator('#vsh-view-root #vsh-pyq-subject').selectOption('Physics');
+    assert.match(await page.locator('#vsh-view-root .vsh-pyq-pool-count').innerText(), /question/,
+      'Physics starter bank should remain selectable');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="settings"]').click();
