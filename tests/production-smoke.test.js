@@ -2112,11 +2112,131 @@ async function checkRutherford(browser) {
   }
 }
 
+async function checkVerifiedPyqFrontend(browser) {
+  await withPage(browser, "verified-pyq-supabase-frontend", {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2
+  }, async (page, assertRuntimeClean) => {
+    const projectUrl = "https://tnzhdvfsihwspeiuplpl.supabase.co";
+    const supabaseRequests = [];
+    const supabaseResponses = [];
+    const consoleErrors = [];
+    const responseChecks = [];
+
+    page.on("console", message => {
+      if (message.type() === "error") consoleErrors.push(message.text());
+    });
+    page.on("pageerror", error => consoleErrors.push(error.message));
+    page.on("requestfailed", request => {
+      if (request.url().startsWith(projectUrl + "/")) {
+        supabaseRequests.push({
+          url: request.url(),
+          failed: request.failure()?.errorText || "request failed"
+        });
+      }
+    });
+    page.on("response", response => {
+      if (!response.url().startsWith(projectUrl + "/")) return;
+      const request = response.request();
+      const headers = request.headers();
+      const url = new URL(response.url());
+      supabaseResponses.push({
+        path: url.pathname,
+        status: response.status(),
+        method: request.method(),
+        hasApiKey: !!headers.apikey,
+        authorizationHeaderPresent: !!headers.authorization
+      });
+      if (url.pathname === "/rest/v1/pyq_verified_questions") {
+        responseChecks.push((async () => {
+          assert.ok(response.status() >= 200 && response.status() < 300,
+            "Supabase verified-view returned HTTP " + response.status() + " at " + url.pathname);
+          const body = await response.json();
+          const hasAnswerKey = value => {
+            if (Array.isArray(value)) return value.some(hasAnswerKey);
+            if (!value || typeof value !== "object") return false;
+            return Object.keys(value).some(key =>
+              key === "correct_answer" || hasAnswerKey(value[key]));
+          };
+          assert.equal(hasAnswerKey(body), false,
+            "Supabase browser response contains a correct_answer field");
+        })());
+      }
+    });
+
+    const response = await page.goto(BASE_URL + "/pyq-verified.html", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(response && response.status() === 200,
+      "verified PYQ page failed to load (HTTP " + (response && response.status()) + ")");
+    await page.waitForSelector("#bank-status", { timeout: 10000 });
+    await page.waitForFunction(() => {
+      const status = document.getElementById("bank-status");
+      return status && !/Checking the reviewed|Loading verified questions/i.test(status.textContent);
+    }, null, { timeout: 20000 });
+
+    const pageState = await page.evaluate(() => ({
+      title: document.title,
+      configuredUrl: window.VSH_SUPABASE_CONFIG?.url || null,
+      hasPublishableKey: !!String(window.VSH_SUPABASE_CONFIG?.publishableKey || "").trim(),
+      hasFilters: ["#filter-subject", "#filter-year", "#filter-chapter"].every(selector =>
+        !!document.querySelector(selector)),
+      hasQuestionList: !!document.querySelector("#question-list"),
+      status: document.querySelector("#bank-status")?.textContent || "",
+      count: document.querySelector("#bank-count")?.textContent || "",
+      answerKeyFieldsInDom: [...document.querySelectorAll("[*]")].filter(node =>
+        node.hasAttribute("correct_answer") || node.classList.contains("correct-answer")).length,
+      correctAnswerTextVisible: /correct_answer|correct answer key/i.test(document.body.innerText)
+    }));
+    assert.equal(pageState.configuredUrl, projectUrl,
+      "verified PYQ page is not configured for the production Supabase project");
+    assert.equal(pageState.hasPublishableKey, true,
+      "public Supabase publishable key is missing from browser config");
+    assert.equal(pageState.hasFilters, true, "verified PYQ subject/year/chapter filters are missing");
+    assert.equal(pageState.hasQuestionList, true, "verified PYQ question-list container is missing");
+    assert.equal(pageState.answerKeyFieldsInDom, 0, "answer-key field is exposed in the DOM");
+    assert.equal(pageState.correctAnswerTextVisible, false, "answer key text is visible in the browser");
+    assert.ok(!/unavailable|HTTP 4\d\d|HTTP 5\d\d|error/i.test(pageState.status),
+      "verified PYQ frontend reports an API/RLS/runtime failure: " + pageState.status);
+
+    await Promise.all(responseChecks);
+    assert.ok(supabaseResponses.some(item =>
+      item.path === "/rest/v1/pyq_verified_questions"),
+      "browser did not issue a request to the verified Supabase view");
+    assert.ok(supabaseResponses.every(item => item.status >= 200 && item.status < 300),
+      "Supabase request returned a non-success status: " + JSON.stringify(supabaseResponses));
+    assert.ok(supabaseResponses.every(item => item.hasApiKey),
+      "Supabase request is missing the apikey header");
+    assert.deepEqual(supabaseRequests, [],
+      "Supabase browser request failed: " + JSON.stringify(supabaseRequests));
+    assert.deepEqual(consoleErrors, [],
+      "verified PYQ frontend browser console errors: " + consoleErrors.join(" | "));
+    await assertRuntimeClean();
+
+    summaries.push({
+      test: "verified-pyq-supabase-frontend",
+      result: "PASS",
+      project: "tnzhdvfsihwspeiuplpl",
+      requests: supabaseResponses.length,
+      statuses: supabaseResponses.map(item => item.status),
+      publishableKeyConfigured: true,
+      answerKeyReturned: false,
+      browserConsoleErrors: 0,
+      pageStatus: pageState.status
+    });
+    console.log("PASS:", "verified-pyq-supabase-frontend",
+      JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
 (async () => {
   let browser;
   try {
     await verify503RetryLogic();
     browser = await chromium.launch({ headless: true });
+    await checkVerifiedPyqFrontend(browser);
     await checkHomeViewport(browser, 'homepage-desktop', { width: 1365, height: 900 }, false);
     await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);
     await checkSidebarResponsiveDrawer(browser);
