@@ -82,7 +82,8 @@
     var state = {
       mode: "practice", seen: {}, queue: [], queueIndex: 0,
       practiceHistory: [], practiceIndex: -1,
-      answered: new Set(), results: {}, correct: 0, current: null
+      answered: new Set(), results: {}, correct: 0, current: null,
+      testTimer: null, testEndsAt: null, customTestTitle: null
     };
     var wrapper = el("section", "vsh-pyq");
     wrapper.id = "vsh-pyq-root";
@@ -475,6 +476,32 @@
       updatePool();
     }
 
+    function stopTestTimer() {
+      if (state.testTimer) global.clearInterval(state.testTimer);
+      state.testTimer = null;
+      state.testEndsAt = null;
+    }
+    function startTestTimer(minutes) {
+      stopTestTimer();
+      if (!minutes || !Number.isFinite(Number(minutes))) return;
+      state.testEndsAt = Date.now() + Number(minutes) * 60000;
+      function tick() {
+        var remaining = Math.max(0,Math.ceil((state.testEndsAt-Date.now())/1000));
+        var node = card.querySelector(".vsh-pyq-test-timer");
+        if (node) {
+          var mins = Math.floor(remaining/60);
+          var secs = remaining%60;
+          node.textContent = "Time left · " + String(mins).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
+        }
+        if (remaining <= 0) {
+          stopTestTimer();
+          finishTest(true);
+        }
+      }
+      tick();
+      state.testTimer = global.setInterval(tick,1000);
+    }
+
     function showQuestion(question, index, total) {
       state.current = question;
       card.textContent = "";
@@ -483,6 +510,14 @@
       meta.appendChild(el("span", "vsh-pyq-tag vsh-pyq-difficulty", question.difficulty));
       meta.appendChild(el("span", "vsh-pyq-source", (question.examLabel || "JEE") + " · " + question.year + " · " + question.session));
       card.appendChild(meta);
+      if (state.mode === "test" && state.testEndsAt) {
+        var timer = el("span","vsh-pyq-test-timer","Time left");
+        timer.setAttribute("role","timer");
+        card.appendChild(timer);
+      }
+      if (state.mode === "test" && state.customTestTitle) {
+        card.appendChild(el("p","vsh-pyq-custom-test-title",state.customTestTitle));
+      }
       var top = el("div", "vsh-pyq-topline");
       top.appendChild(el("span", "vsh-pyq-index", state.mode === "test" ? "TEST " + index + " / " + total : "PRACTICE"));
       top.appendChild(el("span", "vsh-pyq-date", question.date + " · " + question.shift));
@@ -738,11 +773,13 @@
       });
     }
 
-    function finishTest() {
+    function finishTest(expired) {
+      stopTestTimer();
       card.textContent = "";
       var summary = el("div", "vsh-pyq-summary");
       summary.appendChild(el("span", "vsh-pyq-kicker", "TEST COMPLETE"));
-      summary.appendChild(el("h3", "", "Session summary"));
+      summary.appendChild(el("h3", "", state.customTestTitle || "Session summary"));
+      if (expired) summary.appendChild(el("p","vsh-pyq-test-expired","Time is up. Your submitted answers are saved."));
       summary.appendChild(el("strong", "vsh-pyq-score", state.correct + " / " + state.queue.length));
       summary.appendChild(el("p", "", "Correct answers. " + state.answered.size + " attempted. Your total practice count is saved locally."));
       var restart = el("button", "vsh-pyq-primary", "Start another test");
@@ -773,6 +810,8 @@
     }
 
     function begin(customCount, customTitleValue, durationMinutes) {
+      stopTestTimer();
+      state.customTestTitle = Number(customCount) > 0 ? (String(customTitleValue || "My JEE practice test").slice(0,64)) : null;
       state.answered = new Set();
       state.correct = 0;
       state.seen = {};
@@ -796,6 +835,9 @@
         }
         state.queueIndex = 0;
         showQuestion(state.queue[0], 1, state.queue.length);
+        if (Number.isInteger(Number(customCount)) && Number(customCount) > 0) {
+          startTestTimer(Number(durationMinutes || 30));
+        }
       } else {
         state.practiceHistory = [];
         state.practiceIndex = -1;
@@ -868,7 +910,11 @@
     rebuildChapters();
     var remoteStatus = el("p","vsh-pyq-remote-status vsh-pyq-dashboard-note","Bundled offline starter questions are ready. Connect the VSH database to load the reviewed online question bank.");
     wrapper.insertBefore(remoteStatus,controls.nextSibling);
-    loadRemoteQuestions();
+    if (!global.VSH_SUPABASE_CONFIG || !global.VSH_SUPABASE_CONFIG.url || !global.VSH_SUPABASE_CONFIG.publishableKey) {
+      remoteStatus.textContent = "Offline mode: bundled questions are available. The online question database is not configured in this build.";
+    } else {
+      loadRemoteQuestions();
+    }
     var friendPanel = el("section", "vsh-pyq-friend-panel");
     friendPanel.id = "vsh-pyq-social-root";
     wrapper.appendChild(friendPanel);
