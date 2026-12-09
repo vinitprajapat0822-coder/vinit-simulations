@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastChecked": "2026-12-09",
+  "main2027": {
+    "status": "official-syllabus-available",
+    "officialSyllabusUrl": "https://jeemain.nta.nic.in/documents/",
+    "syllabusPdfUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+    "paper1Units": {
+      "physics": 20,
+      "chemistry": 20,
+      "mathematics": 14,
+      "total": 54
+    },
+    "comparisonTo2026": {
+      "status": "published-reports-say-unchanged",
+      "note": "NTA 2027 syllabus document is the source of truth; no 2026-to-2027 differences are identified in the reviewed release coverage. Store actual topic diff only after machine-readable official PDFs are compared."
+    }
+  },
+  "advanced2027": {
+    "status": "official-syllabus-page-not-yet-published-as-checked",
+    "officialPageUrl": "https://jeeadv.ac.in/syllabus.html",
+    "pageStatusText": "Coming soon ...",
+    "fallbackReference": "Use the latest officially published JEE Advanced syllabus as a temporary reference; do not label it 2027 until the 2027 syllabus page is published."
+  },
+  "trendAnalytics": {
+    "status": "insufficient-complete-question-data",
+    "availableLocalJeeMainLegacyRecords": {
+      "2024": 3,
+      "2025": 7,
+      "2026": 15,
+      "total": 25
+    },
+    "officialTotalQuestionCountsByYear": null,
+    "chapterWeightage": null,
+    "formatDistribution": null,
+    "markingTrend": null,
+    "shiftDistribution": null,
+    "note": "Charts may display counts of locally loaded records, but must not call them full-paper chapter weightage or total annual questions. Trend/weightage charts remain locked until all paper appearances are indexed and deduplicated."
+  },
+  "prediction": {
+    "status": "not-generated",
+    "basisRequired": [
+      "official current syllabus",
+      "multi-year question-to-subtopic mapping",
+      "complete paper/shift coverage",
+      "deduplicated appearances",
+      "year-specific marking scheme"
+    ],
+    "caution": "Any JEE 2027 topic prediction is probabilistic, never a paper guarantee."
+  }
+}
