@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse reviewed, self-contained VSH JEE previous-year questions.">
+  <title>Verified PYQ Bank · Vinit Simulation Hub</title>
+  <link rel="stylesheet" href="./pyq-verified.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">Vinit Simulation Hub</a>
+    <a href="./index.html">Back to Hub</a>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">REVIEWED QUESTION BANK</p>
+      <h1>Verified PYQ Bank</h1>
+      <p>Only self-contained questions with reviewed answer metadata and cleared reuse rights are listed here. Answer keys are never sent to the browser.</p>
+    </section>
+    <section class="filters" aria-label="Question filters">
+      <label>Subject
+        <select id="filter-subject">
+          <option value="">All subjects</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Mathematics">Mathematics</option>
+        </select>
+      </label>
+      <label>Year
+        <select id="filter-year"><option value="">All years</option></select>
+      </label>
+      <label>Chapter
+        <select id="filter-chapter"><option value="">All chapters</option></select>
+      </label>
+      <button id="apply-filters" type="button">Apply filters</button>
+    </section>
+    <div class="results-bar">
+      <p id="bank-status" role="status" aria-live="polite">Checking the reviewed online bank…</p>
+      <p id="bank-count"></p>
+    </div>
+    <section id="question-list" class="question-list" aria-live="polite"></section>
+    <nav class="pagination" aria-label="Question pages">
+      <button id="previous-page" type="button" disabled>Previous</button>
+      <span id="page-label">Page 1</span>
+      <button id="next-page" type="button" disabled>Next</button>
+    </nav>
+    <p class="privacy-note">Question text and formulas are inserted as text, not executable HTML. Missing solutions are labelled, not invented. Image-dependent rows are excluded from this verified feed.</p>
+  </main>
+  <script src="./vsh-pyq-config.js"></script>
+  <script src="./pyq-verified.js"></script>
+</body>
+</html>

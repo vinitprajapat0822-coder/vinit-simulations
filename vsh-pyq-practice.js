@@ -961,8 +961,11 @@
       card.scrollIntoView({behavior:"smooth",block:"start"});
     });
     rebuildChapters();
+    var verifiedBankLink = el("a","vsh-pyq-verified-bank-link","Browse the reviewed online question bank ↗");
+    verifiedBankLink.href = "./pyq-verified.html";
     var remoteStatus = el("p","vsh-pyq-remote-status vsh-pyq-dashboard-note","Bundled offline starter questions are ready. Connect the VSH database to load the reviewed online question bank.");
-    wrapper.insertBefore(remoteStatus,controls.nextSibling);
+    wrapper.insertBefore(verifiedBankLink,controls.nextSibling);
+    wrapper.insertBefore(remoteStatus,verifiedBankLink.nextSibling);
     if (!global.VSH_SUPABASE_CONFIG || !global.VSH_SUPABASE_CONFIG.url || !global.VSH_SUPABASE_CONFIG.publishableKey) {
       var subjectCoverage = ["Physics","Chemistry","Mathematics"].map(function (name) {
         return name + ": " + filteredBank(name).length;
