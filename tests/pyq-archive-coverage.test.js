@@ -89,8 +89,8 @@ assert.equal(syllabus.prediction.status,"not-generated");
 assert.match(sourceRegister,/AIEEE/);
 assert.match(sourceRegister,/IIT-JEE/);
 assert.match(sourceRegister,/JEE Advanced/);
-assert.match(sourceRegister,/NTA's current published copyright policy/i);
-assert.match(archiveDoc,/all four/i);
+assert.match(sourceRegister,/NTA's published copyright policy/i);
+assert.match(archiveDoc,/Four distinct exam tracks/i);
 console.log(JSON.stringify({
   result:"PASS",
   examTracks:tracks.size,
