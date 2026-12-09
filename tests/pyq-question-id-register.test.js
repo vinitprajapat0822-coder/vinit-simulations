@@ -26,6 +26,7 @@ const bySubject = {mathematics:0,physics:0,chemistry:0};
 const byFormat = {"single-correct-mcq":0,"numerical-value":0};
 for (const q of registry.questions) {
   assert.ok(!ids.has(q.questionId),"Duplicate question ID: "+q.questionId);
+  assert.equal(q.questionId,"691121"+String(q.questionNumber),"Question ID sequence must match the NTA PDF: Q"+q.questionNumber);
   ids.add(q.questionId);
   assert.equal(q.answerStatus,"final-key-verified");
   assert.ok(q.questionSourceUrl.includes("cdnbbsr.s3waas.gov.in"));
