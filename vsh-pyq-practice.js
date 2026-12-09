@@ -126,7 +126,7 @@
           "Official NTA 2 Apr 2026 Shift 1: " + stats.questionIdsIndexed +
           " question IDs indexed and " + stats.finalKeyEntriesMapped +
           " final-key entries mapped; complete question text/options imported: " +
-          stats.questionTextImported + "/75. The remaining 74 are source-PDF references, not playable imported questions.";
+          stats.questionTextImported + "/75. Remaining source-PDF-only questions: " + stats.remainingQuestionContent + "; these are not playable imported questions.";
       })
       .catch(function () {
         coverageDetail.textContent = "Historical source links are available, but this device could not load the additional 2026 question-ID/key index.";
