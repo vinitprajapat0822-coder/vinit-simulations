@@ -203,7 +203,7 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         "topic_name": topic_name or None,
         "subtopic_slug": slugify(clean_text(row.get("subtopic_slug") or subtopic_name)) if subtopic_name else None,
         "subtopic_name": subtopic_name or None,
-        "question_code": question_code,
+        "question_code": question_hash[:24],
         "question_hash": question_hash,
         "question_type": question_type,
         "difficulty": difficulty,
@@ -273,7 +273,7 @@ STAGE_COLUMNS = [
     "question_hash","question_type","difficulty","prompt","hint","figure_alt_text","language",
     "publication_status","reuse_rights_status","source_authority","question_number",
     "source_question_id","source_url","marks","negative_marks","options_json","correct_option_key",
-    "numeric_answer","numeric_tolerance","accepted_numeric_values_json","verification_status",
+    "correct_option_keys_json","numeric_answer","numeric_tolerance","accepted_numeric_values_json","verification_status",
     "answer_source_url","solution_text","solution_steps_json",
 ]
 
@@ -392,7 +392,8 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
             ]
             for name, statement in statements:
                 conn.execute(text(statement))
-                inserted[name] = int(conn.execute(text("select count(*) from pyq_import_stage")).scalar_one())
+                result = conn.execute(text(statement))
+                inserted[name] = int(result.rowcount if result.rowcount is not None and result.rowcount >= 0 else 0)
         return {"input_rows": len(records), "distinct_question_hashes": len({r["question_hash"] for r in records}), **inserted}
     finally:
         engine.dispose()
