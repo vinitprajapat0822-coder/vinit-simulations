@@ -52,7 +52,6 @@
     "physics-properties-solids-liquids": [
       "pressure",
       "buoyancy",
-      "floating-ice-buoyancy",
       "continuity",
       "bernoulli",
       "viscosity",
@@ -94,10 +93,6 @@
       "lorentz",
       "magnetic-force"
     ],
-    "physics-electromagnetic-induction-ac": [
-      "emi",
-      "rc-charging"
-    ],
     "physics-electromagnetic-waves": [
       "light-spectrum"
     ],
@@ -128,9 +123,6 @@
       "unit-converter",
       "graphing-tool"
     ],
-    "chemistry-some-basic-concepts": [
-      "chem-physical-mole-concept"
-    ],
     "chemistry-atomic-structure": [
       "atomic-models"
     ],
@@ -140,22 +132,11 @@
     "chemistry-chemical-kinetics": [
       "chem-physical-kinetics"
     ],
-    "chemistry-basic-principles-organic": [
-      "organic-inductive",
-      "organic-resonance",
-      "organic-hyperconjugation",
-      "organic-acidity",
-      "organic-carbocation",
-      "organic-home"
-    ],
     "mathematics-vector-algebra": [
       "vector-draw",
       "vectors-2d"
     ],
     "mathematics-coordinate-geometry": [
-      "graphing-tool"
-    ],
-    "mathematics-limit-continuity-differentiability": [
       "graphing-tool"
     ],
     "mathematics-integral-calculus": [
@@ -171,6 +152,24 @@
       "graphing-tool"
     ],
     "mathematics-matrices-determinants": [
+      "graphing-tool"
+    ],
+    "physics-emi-ac": [
+      "emi",
+      "rc-charging"
+    ],
+    "chemistry-basic-concepts": [
+      "chem-physical-mole-concept"
+    ],
+    "chemistry-basic-organic-principles": [
+      "organic-inductive",
+      "organic-resonance",
+      "organic-hyperconjugation",
+      "organic-acidity",
+      "organic-carbocation",
+      "organic-home"
+    ],
+    "mathematics-limits-continuity-differentiability": [
       "graphing-tool"
     ]
   }
