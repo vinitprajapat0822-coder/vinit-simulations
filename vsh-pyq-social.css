@@ -22,3 +22,12 @@
 .vsh-pyq-social-name small { color:var(--lg-muted,#a9b6cf); font-size:9px; font-weight:500; }
 .vsh-pyq-social-metric { color:var(--lg-muted,#a9b6cf); font-size:10px; text-align:right; }
 @media(max-width:420px) { .vsh-pyq-social-rank { grid-template-columns:28px minmax(60px,1fr); } .vsh-pyq-social-metric { grid-column:2; text-align:left; } }
+
+
+.vsh-pyq-weekly-league { display:grid; gap:10px; margin-top:12px; padding:12px; border:1px solid var(--lg-border,rgba(255,255,255,.12)); border-radius:13px; }
+.vsh-pyq-weekly-league h4 { margin:0; font-size:13px; }
+.vsh-pyq-league-tabs { display:flex; flex-wrap:wrap; gap:7px; }
+.vsh-pyq-leaderboard-optin { display:flex; align-items:center; gap:8px; padding:8px 0; }
+.vsh-pyq-leaderboard-optin input { width:16px; min-height:16px; accent-color:var(--lg-accent,#67e8f9); }
+.vsh-pyq-leaderboard-optin span { color:var(--lg-muted,#a9b6cf); }
+.vsh-pyq-social-button.is-secondary[aria-pressed="true"] { border-color:var(--lg-accent,#67e8f9); color:var(--lg-accent,#67e8f9); }
