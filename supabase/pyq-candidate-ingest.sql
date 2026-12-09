@@ -75,23 +75,25 @@ begin
           and is_image_dependent = false
           and reuse_rights_status in ('verified-permitted','open-license','public-domain','permission-granted')
           and answer_verification_status in ('source-verified','independently-double-checked')
+          and nullif(trim(source_url), '') is not null
+          and nullif(trim(answer_source_url), '') is not null
           and source_authority is not null
           and (
             (exam_type = 'jee-main'
-              and source_url ~* '^https://([a-z0-9-]+\\.)*(nta\\.ac\\.in|nta\\.nic\\.in)(/|[?#]|$)'
-              and answer_source_url ~* '^https://([a-z0-9-]+\\.)*(nta\\.ac\\.in|nta\\.nic\\.in)(/|[?#]|$)')
+              and source_url ~* '^https://([a-z0-9-]+[.])*(nta[.]ac[.]in|nta[.]nic[.]in)(/|[?#]|$)'
+              and answer_source_url ~* '^https://([a-z0-9-]+[.])*(nta[.]ac[.]in|nta[.]nic[.]in)(/|[?#]|$)')
             or
             (exam_type = 'jee-advanced'
-              and source_url ~* '^https://([a-z0-9-]+\\.)*jeeadv\\.ac\\.in(/|[?#]|$)'
-              and answer_source_url ~* '^https://([a-z0-9-]+\\.)*jeeadv\\.ac\\.in(/|[?#]|$)')
+              and source_url ~* '^https://([a-z0-9-]+[.])*jeeadv[.]ac[.]in(/|[?#]|$)'
+              and answer_source_url ~* '^https://([a-z0-9-]+[.])*jeeadv[.]ac[.]in(/|[?#]|$)')
             or
             (exam_type = 'iit-jee'
-              and source_url ~* '^https://([a-z0-9-]+\\.)*jeeadv\\.ac\\.in(/|[?#]|$)'
-              and answer_source_url ~* '^https://([a-z0-9-]+\\.)*jeeadv\\.ac\\.in(/|[?#]|$)')
+              and source_url ~* '^https://([a-z0-9-]+[.])*jeeadv[.]ac[.]in(/|[?#]|$)'
+              and answer_source_url ~* '^https://([a-z0-9-]+[.])*jeeadv[.]ac[.]in(/|[?#]|$)')
             or
             (exam_type = 'aieee'
-              and source_url ~* '^https://([a-z0-9-]+\\.)*(cbse\\.gov\\.in|cbse\\.nic\\.in|cbseacademic\\.nic\\.in)(/|[?#]|$)'
-              and answer_source_url ~* '^https://([a-z0-9-]+\\.)*(cbse\\.gov\\.in|cbse\\.nic\\.in|cbseacademic\\.nic\\.in)(/|[?#]|$)')
+              and source_url ~* '^https://([a-z0-9-]+[.])*(cbse[.]gov[.]in|cbse[.]nic[.]in|cbseacademic[.]nic[.]in)(/|[?#]|$)'
+              and answer_source_url ~* '^https://([a-z0-9-]+[.])*(cbse[.]gov[.]in|cbse[.]nic[.]in|cbseacademic[.]nic[.]in)(/|[?#]|$)')
           )
           and (
             (question_type = 'single-correct-mcq'
