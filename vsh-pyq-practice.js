@@ -390,7 +390,7 @@
     }
 
     function refreshMetadataFilters() {
-      var rows = BANK.questions.filter(function (question) {
+      var rows = allQuestionRecords().filter(function (question) {
         return question.subject === subject.value &&
           (exam.value === "all" || question.examId === exam.value) &&
           (year.value === "all" || String(question.year) === year.value) &&
@@ -779,7 +779,7 @@
       var summary = el("div", "vsh-pyq-summary");
       summary.appendChild(el("span", "vsh-pyq-kicker", "TEST COMPLETE"));
       summary.appendChild(el("h3", "", state.customTestTitle || "Session summary"));
-      if (expired) summary.appendChild(el("p","vsh-pyq-test-expired","Time is up. Your submitted answers are saved."));
+      if (expired) summary.appendChild(el("p","vsh-pyq-test-expired","Time is up. Only questions checked during this session are included in the score."));
       summary.appendChild(el("strong", "vsh-pyq-score", state.correct + " / " + state.queue.length));
       summary.appendChild(el("p", "", "Correct answers. " + state.answered.size + " attempted. Your total practice count is saved locally."));
       var restart = el("button", "vsh-pyq-primary", "Start another test");
