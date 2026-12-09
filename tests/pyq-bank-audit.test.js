@@ -22,6 +22,8 @@ assert.ok(q26a2q28.url.includes("cdnbbsr.s3waas.gov.in"));
 assert.equal(q26a2q28.sourceAuthority, "National Testing Agency");
 assert.equal(q26a2q28.questionId, "69112128");
 assert.equal(q26a2q28.questionNumber, 28);
+assert.equal(q26a2q28.paperId, "jee-main-2026-paper-1");
+assert.ok(q26a2q28.sourceName.includes("NTA JEE Main 2026"));
 assert.equal(q26a2q28.subject, "Physics");
 assert.equal(q26a2q28.rightsStatus, "official-public-source-attributed; reuse-rights-review-required");
 const ids = new Set();
