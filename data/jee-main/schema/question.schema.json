@@ -449,5 +449,98 @@
     "notes": {
       "type": "string"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "contentMode": {
+            "const": "metadata-link"
+          }
+        },
+        "required": [
+          "contentMode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "question": {
+            "required": [
+              "format",
+              "externalQuestionUrl"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "statement"
+                  ]
+                },
+                {
+                  "required": [
+                    "options"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contentMode": {
+            "const": "licensed-reproduction"
+          }
+        },
+        "required": [
+          "contentMode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "rightsStatus": {
+                "enum": [
+                  "verified-license",
+                  "permission-granted"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contentMode": {
+            "const": "vsh-authored"
+          }
+        },
+        "required": [
+          "contentMode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "question": {
+            "required": [
+              "format",
+              "statement"
+            ]
+          },
+          "source": {
+            "properties": {
+              "rightsStatus": {
+                "const": "not-required-vsh-original"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
