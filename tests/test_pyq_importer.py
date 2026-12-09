@@ -45,6 +45,7 @@ class ImporterValidationTests(unittest.TestCase):
         self.assertEqual(q["correct_option_key"], "B")
         self.assertEqual(q["correct_option_keys_json"], '["B"]')
         self.assertEqual(len(q["question_hash"]), 64)
+        self.assertEqual(q["question_code"], q["question_hash"])
         self.assertEqual(q["publication_status"], "draft")
 
     def test_hash_is_repeat_safe_across_paper_appearances(self):
