@@ -9,6 +9,9 @@ on:
       - "**/*.html"
       - "index.html"
       - "**/*.css"
+      - "**/*.py"
+      - "**/*.sql"
+      - "**/*.csv"
       - "catalog.js"
       - ".github/workflows/quality-gate.yml"
   pull_request:
@@ -44,6 +47,21 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install PYQ importer dependencies
+        run: python -m pip install -r tools/pyq_importer/requirements.txt
+
+      - name: Validate PYQ importer syntax
+        run: python -m py_compile tools/pyq_importer/import_pyq.py
+
+      - name: Test CSV/JSON importer, validation and duplicate handling
+        run: python -m unittest discover -s tests -p "test_pyq_importer.py"
+
 
       - name: Run projectile physics unit tests
         run: node tests/projectile-physics.test.js
@@ -95,6 +113,9 @@ jobs:
 
       - name: Validate PYQ friend rooms and leaderboard security
         run: node tests/pyq-social.test.js
+
+      - name: Validate PYQ platform schema, security and bulk importer
+        run: node tests/pyq-platform-schema.test.js
 
       - name: Audit direct historical paper source index
         run: node tests/pyq-paper-index.test.js
