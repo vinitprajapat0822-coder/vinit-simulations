@@ -57,7 +57,7 @@ assert.match(socialSql,/enable row level security/);
 
 console.log(JSON.stringify({
   result:"PASS",
-  normalizedTables:15,
+  normalizedTables:16,
   privateAnswerAndSolutionTables:2,
   security:"RLS, private answer schema, server-side grading, private room Realtime",
   importFormats:["CSV","JSON","JSONL"],
