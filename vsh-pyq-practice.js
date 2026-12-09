@@ -114,6 +114,100 @@
     overview.appendChild(bookmarkCard);
     wrapper.appendChild(overview);
 
+    function localDateKey(date) {
+      var d = date || new Date();
+      return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    }
+    function buildProgressDashboard(stats) {
+      var section = el("section", "vsh-pyq-dashboard");
+      section.appendChild(el("h3", "", "Your JEE progress"));
+      section.appendChild(el("p", "vsh-pyq-dashboard-note", "Progress on this device · based on questions currently loaded in this VSH build, not the full 2006–2026 archive."));
+      var attempts = Array.isArray(stats.attempts) ? stats.attempts : [];
+      var today = localDateKey(new Date());
+      var dayCounts = {};
+      var subjectIds = {Physics:{},Chemistry:{},Mathematics:{}};
+      attempts.forEach(function (attempt) {
+        if (!attempt || !attempt.at) return;
+        var dateKey = localDateKey(new Date(attempt.at));
+        dayCounts[dateKey] = (dayCounts[dateKey] || 0) + 1;
+        if (subjectIds[attempt.subject]) subjectIds[attempt.subject][attempt.questionId] = true;
+      });
+      var todayCount = dayCounts[today] || 0;
+      var goal = 30;
+      var days = [];
+      var current = new Date();
+      var mondayOffset = (current.getDay() + 6) % 7;
+      current.setDate(current.getDate() - mondayOffset);
+      current.setHours(0,0,0,0);
+      var weekCount = 0;
+      for (var i=0;i<7;i++) {
+        var d = new Date(current);
+        d.setDate(current.getDate()+i);
+        var key = localDateKey(d);
+        var countForDay = dayCounts[key] || 0;
+        weekCount += countForDay;
+        days.push({label:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i],date:key,count:countForDay});
+      }
+      var dateSet = Object.keys(dayCounts).filter(function (key) { return dayCounts[key] > 0; }).sort().reverse();
+      var streak = 0;
+      var cursor = new Date();
+      cursor.setHours(0,0,0,0);
+      if (!dayCounts[today]) cursor.setDate(cursor.getDate()-1);
+      while (dateSet.indexOf(localDateKey(cursor)) >= 0) {
+        streak++;
+        cursor.setDate(cursor.getDate()-1);
+      }
+      var daily = el("div", "vsh-pyq-daily-goal");
+      var dailyTop = el("div", "vsh-pyq-dashboard-row");
+      dailyTop.appendChild(el("strong", "", "Daily goal"));
+      dailyTop.appendChild(el("span", "", todayCount + " / " + goal + " questions"));
+      daily.appendChild(dailyTop);
+      var track = el("div", "vsh-pyq-progress-track");
+      var fill = el("span", "vsh-pyq-progress-fill");
+      fill.style.width = Math.min(100,todayCount/goal*100) + "%";
+      track.appendChild(fill);
+      daily.appendChild(track);
+      daily.appendChild(el("small", "", Math.max(0,goal-todayCount) + " questions left to reach today's goal"));
+      section.appendChild(daily);
+
+      var subjects = el("div", "vsh-pyq-subject-progress");
+      ["Physics","Chemistry","Mathematics"].forEach(function (name) {
+        var available = BANK.questions.filter(function(q){return q.subject===name;}).length;
+        var complete = Object.keys(subjectIds[name]).length;
+        var percent = available ? Math.min(100,Math.round(complete/available*100)) : 0;
+        var row = el("div", "vsh-pyq-subject-progress-row");
+        var labels = el("div", "vsh-pyq-dashboard-row");
+        labels.appendChild(el("strong", "", name));
+        labels.appendChild(el("span", "", complete + " / " + available + " loaded questions attempted"));
+        var barTrack = el("div", "vsh-pyq-progress-track");
+        var barFill = el("span", "vsh-pyq-progress-fill");
+        barFill.style.width = percent + "%";
+        barTrack.appendChild(barFill);
+        row.appendChild(labels);
+        row.appendChild(barTrack);
+        subjects.appendChild(row);
+      });
+      section.appendChild(subjects);
+
+      var week = el("div", "vsh-pyq-week");
+      var weekHeader = el("div", "vsh-pyq-dashboard-row");
+      weekHeader.appendChild(el("strong", "", "Study streak"));
+      weekHeader.appendChild(el("span", "", streak + " day" + (streak===1?"":"s") + " · " + weekCount + " this week"));
+      week.appendChild(weekHeader);
+      var daysRow = el("div", "vsh-pyq-week-days");
+      days.forEach(function (day) {
+        var dayNode = el("div", "vsh-pyq-week-day" + (day.count ? " is-active" : ""));
+        dayNode.appendChild(el("strong", "", day.label));
+        dayNode.appendChild(el("span", "", day.count ? String(day.count) : "·"));
+        daysRow.appendChild(dayNode);
+      });
+      week.appendChild(daysRow);
+      section.appendChild(week);
+      return section;
+    }
+    var dashboard = buildProgressDashboard(savedStats);
+    wrapper.appendChild(dashboard);
+
     var coverageNotice = el("div", "vsh-pyq-coverage-notice");
     coverageNotice.appendChild(el("strong", "", "Archive coverage is being built"));
     var coverageDetail = el("p", "vsh-pyq-coverage-detail", "The interactive starter bank has 25 Physics records from 2024–2026. Complete historical question content is not yet imported.");
@@ -224,6 +318,36 @@
     testOptions.appendChild(multiLabel);
     wrapper.appendChild(testOptions);
 
+    var customBuilder = el("section", "vsh-pyq-custom-builder");
+    customBuilder.appendChild(el("h3", "", "Create Your Own Test"));
+    customBuilder.appendChild(el("p", "vsh-pyq-dashboard-note", "Build a timed test from the current exam, year, subject and chapter filters. Your test template is saved on this device for offline use."));
+    var customFields = el("div", "vsh-pyq-controls vsh-pyq-custom-fields");
+    var customTitle = el("label", "vsh-pyq-field");
+    customTitle.appendChild(el("span", "", "Test name"));
+    var customTitleInput = el("input", "vsh-pyq-custom-title");
+    customTitleInput.type = "text";
+    customTitleInput.maxLength = 64;
+    customTitleInput.value = "My JEE practice test";
+    customTitle.appendChild(customTitleInput);
+    customFields.appendChild(customTitle);
+    customFields.appendChild(makeSelect("Question count", "vsh-pyq-custom-count", [
+      {value:"5",label:"5 questions"},{value:"10",label:"10 questions"},
+      {value:"15",label:"15 questions"},{value:"20",label:"20 questions"},
+      {value:"30",label:"30 questions"},{value:"45",label:"45 questions"},
+      {value:"60",label:"60 questions"}
+    ]));
+    customFields.appendChild(makeSelect("Time limit", "vsh-pyq-custom-duration", [
+      {value:"15",label:"15 minutes"},{value:"30",label:"30 minutes"},
+      {value:"45",label:"45 minutes"},{value:"60",label:"60 minutes"},
+      {value:"90",label:"90 minutes"},{value:"120",label:"120 minutes"}
+    ]));
+    customBuilder.appendChild(customFields);
+    var savedTestStatus = el("p", "vsh-pyq-dashboard-note", "");
+    var createCustomTest = el("button", "vsh-pyq-primary", "Create my test");
+    createCustomTest.type = "button";
+    customBuilder.appendChild(createCustomTest);
+    customBuilder.appendChild(savedTestStatus);
+    wrapper.appendChild(customBuilder);
     var startRow = el("div", "vsh-pyq-start-row");
     var start = el("button", "vsh-pyq-primary", "Start practice");
     start.type = "button";
@@ -517,6 +641,9 @@
         stats.total = Number(stats.total || 0) + 1;
         stats.correct = Number(stats.correct || 0) + (correct ? 1 : 0);
         stats.lastPractised = new Date().toISOString();
+        stats.dailyLog = stats.dailyLog && typeof stats.dailyLog === "object" ? stats.dailyLog : {};
+        var localToday = localDateKey(new Date());
+        stats.dailyLog[localToday] = Number(stats.dailyLog[localToday] || 0) + 1;
         stats.attempts = Array.isArray(stats.attempts) ? stats.attempts : [];
         stats.attempts.unshift({
           questionId: question.id,
@@ -528,6 +655,9 @@
         });
         if (stats.attempts.length > 1000) stats.attempts.length = 1000;
         saveStats(stats);
+        var updatedDashboard = buildProgressDashboard(stats);
+        if (dashboard.parentNode) dashboard.parentNode.replaceChild(updatedDashboard,dashboard);
+        dashboard = updatedDashboard;
         if (global.VSHPYQSocial && typeof global.VSHPYQSocial.recordAttempt === "function") {
           global.VSHPYQSocial.recordAttempt(question, correct).catch(function () {});
         }
@@ -597,7 +727,7 @@
       showQuestion(selected, state.practiceIndex + 1, state.practiceHistory.length);
     }
 
-    function begin() {
+    function begin(customCount, customTitleValue, durationMinutes) {
       state.answered = new Set();
       state.correct = 0;
       state.seen = {};
@@ -605,6 +735,20 @@
       if (!pool.length) { updatePool(); return; }
       if (state.mode === "test") {
         state.queue = shuffle(pool);
+        if (Number.isInteger(Number(customCount)) && Number(customCount) > 0) {
+          state.queue = state.queue.slice(0, Number(customCount));
+          var storedTests = [];
+          try { storedTests = JSON.parse(global.localStorage.getItem("vsh-pyq-custom-tests-v1") || "[]"); } catch (error) { storedTests = []; }
+          storedTests.unshift({
+            title: String(customTitleValue || "Custom JEE test").slice(0,64),
+            questionIds: state.queue.map(function(q){return q.id;}),
+            durationMinutes: Number(durationMinutes || 30),
+            createdAt: new Date().toISOString()
+          });
+          if (storedTests.length > 30) storedTests.length = 30;
+          try { global.localStorage.setItem("vsh-pyq-custom-tests-v1", JSON.stringify(storedTests)); } catch (error) {}
+          savedTestStatus.textContent = "Saved this " + state.queue.length + "-question test locally. The starter bank currently has " + pool.length + " matching questions.";
+        }
         state.queueIndex = 0;
         showQuestion(state.queue[0], 1, state.queue.length);
       } else {
@@ -629,6 +773,21 @@
     });
     multiLabel.hidden = true;
     start.addEventListener("click", begin);
+    createCustomTest.addEventListener("click", function () {
+      var countValue = Number(customBuilder.querySelector("#vsh-pyq-custom-count").value);
+      var durationValue = Number(customBuilder.querySelector("#vsh-pyq-custom-duration").value);
+      var pool = questionPool();
+      if (!pool.length) {
+        savedTestStatus.textContent = "No imported questions match the current filters. Choose a subject/chapter with loaded questions.";
+        return;
+      }
+      selectMode("test");
+      begin(countValue, customTitleInput.value.trim() || "My JEE practice test", durationValue);
+      if (state.queue.length < countValue) {
+        savedTestStatus.textContent = "Created a " + state.queue.length + "-question test because only " + pool.length + " matching questions are currently loaded.";
+      }
+      card.scrollIntoView({behavior:"smooth",block:"start"});
+    });
     rebuildChapters();
     var friendPanel = el("section", "vsh-pyq-friend-panel");
     friendPanel.id = "vsh-pyq-social-root";
