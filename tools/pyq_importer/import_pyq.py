@@ -204,7 +204,7 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         "topic_name": topic_name or None,
         "subtopic_slug": slugify(clean_text(row.get("subtopic_slug") or subtopic_name)) if subtopic_name else None,
         "subtopic_name": subtopic_name or None,
-        "question_code": question_hash[:24],
+        "question_code": question_hash,
         "question_hash": question_hash,
         "question_type": question_type,
         "difficulty": difficulty,
@@ -394,6 +394,38 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                 cross join lateral jsonb_array_elements(s.options_json::jsonb) with ordinality as o(option,ordinality)
                 order by q.id,o.option->>'key',o.ordinality
                 on conflict(question_id,option_key) do update set option_text=excluded.option_text,sort_order=excluded.sort_order
+              """),
+              ("answer_key_conflict_guard", """
+                do $pyq_answer_guard$
+                begin
+                  if exists (
+                    select 1
+                    from pyq_import_stage s
+                    join public.pyq_questions q on q.question_hash=s.question_hash
+                    join private.pyq_answer_keys a on a.question_id=q.id
+                    where
+                      case s.verification_status
+                        when 'independently-double-checked' then 1
+                        when 'source-verified' then 2
+                        else 3
+                      end =
+                      case a.verification_status
+                        when 'independently-double-checked' then 1
+                        when 'source-verified' then 2
+                        else 3
+                      end
+                      and (
+                        coalesce(a.correct_option_key,'') <> coalesce(nullif(s.correct_option_key,''),'')
+                        or a.correct_option_keys <> s.correct_option_keys_json::jsonb
+                        or a.numeric_answer is distinct from nullif(s.numeric_answer,'')
+                        or a.accepted_numeric_values <> s.accepted_numeric_values_json::jsonb
+                        or a.answer_payload <> s.answer_payload_json::jsonb
+                      )
+                  ) then
+                    raise exception 'Conflicting answer key for an existing canonical PYQ question. Review source identity and provenance before importing.';
+                  end if;
+                end
+                $pyq_answer_guard$;
               """),
               ("answer_keys", """
                 insert into private.pyq_answer_keys(question_id,correct_option_key,correct_option_keys,answer_payload,numeric_answer,numeric_tolerance,accepted_numeric_values,verification_status,answer_source_url)
