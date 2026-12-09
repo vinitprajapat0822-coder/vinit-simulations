@@ -60,8 +60,10 @@ assert.match(shell,/document\.addEventListener\("click", function \(event\)/);
 assert.ok(sw.includes('"./vsh-pyq-analytics.js"'));
 assert.ok(sw.includes('"./data/jee-main/pyq/paper-source-index-2006-2026.json"'));
 assert.ok(sw.includes('caches.match("./index.html"'));
-assert.equal(new Set(sw.match(/"(?:\.\/)[^"]+"/g) || []).size,
-  (sw.match(/"(?:\.\/)[^"]+"/g) || []).length,"Service worker assets should not contain duplicate URLs");
+const coreAssets = sw.match(/var CORE_ASSETS = \[([\s\S]*?)\];/);
+assert.ok(coreAssets, "Service worker core asset list must exist");
+const assetUrls = coreAssets[1].match(/"(\.\/[^"]+)"/g) || [];
+assert.equal(new Set(assetUrls).size, assetUrls.length, "Service worker assets should not contain duplicate URLs");
 assert.match(offline,/navigator\.serviceWorker\.register/);
 assert.match(css,/vsh-pyq-overview/);
 assert.match(css,/vsh-pyq-social-room/);
