@@ -397,31 +397,6 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'Math workspace must show all four available tools');
     await page.waitForFunction(() => document.body.dataset.vshWorkspace === 'math');
 
-    // Verify that PYQ Practice opens with the full loaded subject bank,
-    // starts a real question, and can switch between available subject pools.
-    await openNavigation();
-    await page.locator('#vsh-sidebar [data-vsh-view="practice"]').click();
-    await page.waitForSelector('#vsh-view-root .vsh-pyq', { state: 'visible', timeout: 10000 });
-    const loadedQuestionCount = Number(await page.locator('#vsh-view-root .vsh-pyq-loaded-count').innerText());
-    assert.ok(loadedQuestionCount > 0, 'PYQ screen must expose its loaded question count');
-    assert.equal(await page.locator('#vsh-view-root #vsh-pyq-chapter').inputValue(), 'all',
-      'PYQ should default to All chapters, not a single alphabetic chapter');
-    assert.equal(await page.locator('#vsh-view-root #vsh-pyq-start').isEnabled(), true,
-      'PYQ should have questions available in the default filter');
-    await page.locator('#vsh-view-root #vsh-pyq-start').click();
-    await page.waitForSelector('#vsh-view-root .vsh-pyq-prompt', { state: 'visible', timeout: 10000 });
-    assert.ok((await page.locator('#vsh-view-root .vsh-pyq-prompt').innerText()).trim().length > 10,
-      'PYQ Start practice should render an actual question prompt');
-    await page.locator('#vsh-view-root #vsh-pyq-subject').selectOption('Mathematics');
-    assert.match(await page.locator('#vsh-view-root .vsh-pyq-pool-count').innerText(), /1 question/,
-      'Mathematics starter question should be selectable');
-    await page.locator('#vsh-view-root #vsh-pyq-subject').selectOption('Physics');
-    assert.match(await page.locator('#vsh-view-root .vsh-pyq-pool-count').innerText(), /question/,
-      'Physics starter bank should remain selectable');
-    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
-    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
-    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
-
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="settings"]').click();
     await page.waitForSelector('#vsh-settings-search', { state: 'visible', timeout: 10000 });
@@ -554,7 +529,22 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(await page.locator('#vsh-pyq-subject').isVisible(), 'PYQ subject selector is missing');
     assert.ok(await page.locator('#vsh-pyq-chapter').isVisible(), 'PYQ chapter selector is missing');
     assert.ok(await page.locator('#vsh-pyq-difficulty').isVisible(), 'PYQ difficulty selector is missing');
+    const loadedQuestionCount = Number(await page.locator('#vsh-pyq-loaded-count').innerText());
+    assert.ok(loadedQuestionCount > 0, 'PYQ page must show its searchable loaded question count');
+    assert.equal(await page.locator('#vsh-pyq-chapter').inputValue(), 'all',
+      'PYQ must expose All chapters on first entry');
+    assert.equal(await page.locator('#vsh-pyq-mode-practice').getAttribute('aria-pressed'), 'true',
+      'PYQ must open in Practice mode');
+    assert.equal(await page.locator('#vsh-pyq-mode-test').getAttribute('aria-pressed'), 'false',
+      'PYQ must not default into Test mode');
+    assert.equal(await page.locator('#vsh-pyq-start').isEnabled(), true,
+      'PYQ Start practice must be enabled when the starter bank is loaded');
+    assert.match(await page.locator('.vsh-pyq-pool-count').innerText(), /question/,
+      'PYQ should report the number of questions available in the default pool');
     await page.locator('#vsh-pyq-start').click();
+    await page.waitForSelector('.vsh-pyq-prompt', { state: 'visible', timeout: 10000 });
+    assert.ok((await page.locator('.vsh-pyq-prompt').innerText()).trim().length > 10,
+      'PYQ Start practice should render a question prompt');
     await page.waitForSelector('#vsh-pyq-hint-button', { state: 'visible', timeout: 10000 });
     await page.locator('#vsh-pyq-hint-button').click();
     assert.ok(await page.locator('.vsh-pyq-hint').isVisible(), 'Practice Mode hint did not reveal');
