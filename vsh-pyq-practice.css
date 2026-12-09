@@ -123,3 +123,10 @@
 .vsh-pyq-social-name small { color:var(--lg-muted,#a9b6cf); font-size:9px; font-weight:500; }
 .vsh-pyq-social-metric { color:var(--lg-muted,#a9b6cf); font-size:10px; text-align:right; }
 @media(max-width:420px) { .vsh-pyq-social-rank { grid-template-columns:28px minmax(60px,1fr); } .vsh-pyq-social-metric { grid-column:2; text-align:left; } }
+
+.vsh-pyq-archive-filters { margin:10px 0; }
+.vsh-pyq-archive-list { display:grid; gap:5px; max-height:480px; overflow:auto; overscroll-behavior:contain; padding-right:3px; }
+.vsh-pyq-archive-row { display:grid; gap:2px; padding:8px 9px; border:1px solid var(--lg-border,rgba(255,255,255,.1)); border-radius:9px; }
+.vsh-pyq-archive-row .vsh-pyq-source-link { font-size:11px; }
+.vsh-pyq-archive-authority { color:var(--lg-muted,#a9b6cf); font-size:9px; line-height:1.35; }
+@media(max-width:680px) { .vsh-pyq-archive-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
