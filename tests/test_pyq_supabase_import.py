@@ -29,8 +29,9 @@ def candidate(**changes):
         "session": "January",
         "paper_code": "test-only-paper",
         "shift": "Shift 1",
-        "source_url": "https://example.invalid/test-fixture",
-        "source_authority": "test fixture only",
+        "source_url": "https://jeemain.nta.nic.in/test-fixture-question",
+        "answer_source_url": "https://nta.ac.in/test-fixture-answer-key",
+        "source_authority": "TEST FIXTURE ONLY; not a real PYQ source",
         "reuse_rights_status": "not-reviewed",
         "verification_status": "unverified",
     }
@@ -79,6 +80,41 @@ class SupabaseCandidateImportTests(unittest.TestCase):
         self.assertEqual(status, "draft")
         self.assertIsNone(row["year"])
         self.assertIn("unknown_or_out_of_range_year", reason)
+
+    def test_non_official_source_cannot_be_verified(self):
+        row, status, reason = MODULE.normalize_candidate(
+            candidate(
+                reuse_rights_status="open-license",
+                verification_status="independently-double-checked",
+                source_url="https://example.invalid/not-official",
+            ),
+            "reviewed-test.jsonl", 1,
+        )
+        self.assertEqual(status, "draft")
+        self.assertTrue(row["needs_manual_review"])
+        self.assertIn("source_url_not_official_for_exam", reason)
+
+    def test_missing_official_answer_source_cannot_be_verified(self):
+        row, status, reason = MODULE.normalize_candidate(
+            candidate(
+                reuse_rights_status="open-license",
+                verification_status="independently-double-checked",
+                answer_source_url="",
+            ),
+            "reviewed-test.jsonl", 1,
+        )
+        self.assertEqual(status, "draft")
+        self.assertTrue(row["needs_manual_review"])
+        self.assertIn("answer_source_url_missing_or_not_official", reason)
+
+    def test_explicit_image_dependency_flag_stays_draft(self):
+        row, status, reason = MODULE.normalize_candidate(
+            candidate(is_image_dependent=True),
+            "test.jsonl", 1,
+        )
+        self.assertEqual(status, "draft")
+        self.assertTrue(row["is_image_dependent"])
+        self.assertIn("image_or_diagram_reference", reason)
 
     def test_empty_prompt_is_rejected(self):
         row, status, reason = MODULE.normalize_candidate(candidate(prompt=""), "test.jsonl", 1)
