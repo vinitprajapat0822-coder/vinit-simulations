@@ -245,6 +245,24 @@ def normalize_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
             raise ImportValidationError(f"Row {index}: {exc}") from exc
     if not normalized:
         raise ImportValidationError("Input contains no question records.")
+    answers_by_hash: dict[str, dict[str, str]] = {}
+    answer_fields = ("correct_option_keys_json","numeric_answer","accepted_numeric_values_json","answer_payload_json")
+    for record in normalized:
+        values = {field: record[field] for field in answer_fields}
+        existing = answers_by_hash.get(record["question_hash"])
+        if existing:
+            for field in answer_fields:
+                left = existing[field]
+                right = values[field]
+                if left not in ("", "[]", "{}") and right not in ("", "[]", "{}") and left != right:
+                    raise ImportValidationError(
+                        "Conflicting verified answer payloads for repeated question content. "
+                        "Check source question identity and answer-key provenance."
+                    )
+                if left in ("", "[]", "{}") and right not in ("", "[]", "{}"):
+                    existing[field] = right
+        else:
+            answers_by_hash[record["question_hash"]] = values
     return normalized
 
 
@@ -392,6 +410,10 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                   answer_payload=excluded.answer_payload,numeric_answer=excluded.numeric_answer,
                   numeric_tolerance=excluded.numeric_tolerance,accepted_numeric_values=excluded.accepted_numeric_values,
                   verification_status=excluded.verification_status,answer_source_url=excluded.answer_source_url,updated_at=now()
+                where case excluded.verification_status
+                  when 'independently-double-checked' then 1 when 'source-verified' then 2 else 3 end
+                  <= case private.pyq_answer_keys.verification_status
+                  when 'independently-double-checked' then 1 when 'source-verified' then 2 else 3 end
               """),
               ("solutions", """
                 insert into private.pyq_solutions(question_id,solution_text,solution_steps,published)
