@@ -163,7 +163,8 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
     subtopic_name = clean_text(row.get("subtopic_name"))
     steps = parse_json_value(row.get("solution_steps_json"), [])
     accepted = parse_json_value(row.get("accepted_numeric_values_json"), [])
-    if not isinstance(steps, list) or not isinstance(accepted, list):
+    answer_payload = parse_json_value(row.get("answer_payload_json"), {})
+    if not isinstance(steps, list) or not isinstance(accepted, list) or not isinstance(answer_payload, dict):
         raise ImportValidationError(f"Row {row_number}: solution_steps_json and accepted_numeric_values_json must be arrays")
 
     try:
@@ -225,6 +226,7 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         "numeric_answer": numeric_answer,
         "numeric_tolerance": numeric_tolerance,
         "accepted_numeric_values_json": json.dumps(accepted, ensure_ascii=False),
+        "answer_payload_json": json.dumps(answer_payload, ensure_ascii=False),
         "verification_status": verification,
         "answer_source_url": clean_text(row.get("answer_source_url")) or None,
         "solution_text": clean_text(row.get("solution_text")) or None,
@@ -273,7 +275,7 @@ STAGE_COLUMNS = [
     "question_hash","question_type","difficulty","prompt","hint","figure_alt_text","language",
     "publication_status","reuse_rights_status","source_authority","question_number",
     "source_question_id","source_url","marks","negative_marks","options_json","correct_option_key",
-    "correct_option_keys_json","numeric_answer","numeric_tolerance","accepted_numeric_values_json","verification_status",
+    "correct_option_keys_json","numeric_answer","numeric_tolerance","accepted_numeric_values_json","answer_payload_json","verification_status",
     "answer_source_url","solution_text","solution_steps_json",
 ]
 
@@ -298,7 +300,7 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                 language text, publication_status text, reuse_rights_status text, source_authority text,
                 question_number text, source_question_id text, source_url text, marks numeric,
                 negative_marks numeric, options_json text, correct_option_key text, correct_option_keys_json text,
-                numeric_answer text, numeric_tolerance numeric, accepted_numeric_values_json text, verification_status text,
+                numeric_answer text, numeric_tolerance numeric, accepted_numeric_values_json text, answer_payload_json text, verification_status text,
                 answer_source_url text, solution_text text, solution_steps_json text
               ) on commit drop
             """))
@@ -372,12 +374,14 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                 on conflict(question_id,option_key) do update set option_text=excluded.option_text,sort_order=excluded.sort_order
               """),
               ("answer_keys", """
-                insert into private.pyq_answer_keys(question_id,correct_option_key,correct_option_keys,numeric_answer,numeric_tolerance,accepted_numeric_values,verification_status,answer_source_url)
-                select distinct q.id,nullif(s.correct_option_key,''),s.correct_option_keys_json::jsonb,nullif(s.numeric_answer,''),s.numeric_tolerance,
+                insert into private.pyq_answer_keys(question_id,correct_option_key,correct_option_keys,answer_payload,numeric_answer,numeric_tolerance,accepted_numeric_values,verification_status,answer_source_url)
+                select distinct q.id,nullif(s.correct_option_key,''),s.correct_option_keys_json::jsonb,
+                  s.answer_payload_json::jsonb,nullif(s.numeric_answer,''),s.numeric_tolerance,
                   s.accepted_numeric_values_json::jsonb,s.verification_status,nullif(s.answer_source_url,'')
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
                 on conflict(question_id) do update set
-                  correct_option_key=excluded.correct_option_key,correct_option_keys=excluded.correct_option_keys,numeric_answer=excluded.numeric_answer,
+                  correct_option_key=excluded.correct_option_key,correct_option_keys=excluded.correct_option_keys,
+                  answer_payload=excluded.answer_payload,numeric_answer=excluded.numeric_answer,
                   numeric_tolerance=excluded.numeric_tolerance,accepted_numeric_values=excluded.accepted_numeric_values,
                   verification_status=excluded.verification_status,answer_source_url=excluded.answer_source_url,updated_at=now()
               """),
