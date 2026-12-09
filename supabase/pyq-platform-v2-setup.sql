@@ -134,6 +134,7 @@ create table if not exists private.pyq_answer_keys (
 );
 alter table private.pyq_answer_keys
   add column if not exists answer_payload jsonb not null default '{}'::jsonb;
+alter table private.pyq_answer_keys drop constraint if exists pyq_answer_keys_check;
 alter table private.pyq_answer_keys drop constraint if exists pyq_answer_keys_answer_check;
 alter table private.pyq_answer_keys add constraint pyq_answer_keys_answer_check check (
   verification_status='unverified'
