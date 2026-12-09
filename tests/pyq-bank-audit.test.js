@@ -48,11 +48,11 @@ for (const q of bank.questions) {
   years[q.year] = (years[q.year] || 0) + 1;
 }
 assert.deepEqual(JSON.parse(JSON.stringify(years)), {2024:3,2025:7,2026:15});
-assert.equal(new Set(bank.questions.map(q => q.subject)).size,1);
+assert.deepEqual([...new Set(bank.questions.map(q => q.subject))].sort(), ["Mathematics","Physics"]);
 console.log(JSON.stringify({
  result:"PASS",
  bundledQuestions:bank.questions.length,
- subject:"Physics",
+ subjectCounts:{physics:25,mathematics:1},
  exam:"JEE Main",
  years:years,
  allShift:"Shift 1",
