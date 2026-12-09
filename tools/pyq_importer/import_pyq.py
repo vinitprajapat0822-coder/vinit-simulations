@@ -139,11 +139,14 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         raise ImportValidationError(f"Row {row_number}: MCQ requires at least two real options")
 
     correct_key = clean_text(row.get("correct_option_key")).upper() or None
+    correct_keys = [item.strip().upper() for item in (correct_key or "").split(",") if item.strip()]
     numeric_answer = clean_text(row.get("numeric_answer")) or None
-    if correct_key and correct_key not in seen_keys:
-        raise ImportValidationError(f"Row {row_number}: correct_option_key is not present in options_json")
-    if question_type in {"single-correct-mcq", "multiple-correct-mcq"} and not correct_key:
-        raise ImportValidationError(f"Row {row_number}: MCQ needs correct_option_key")
+    if any(key not in seen_keys for key in correct_keys):
+        raise ImportValidationError(f"Row {row_number}: correct_option_key contains a key not present in options_json")
+    if question_type == "single-correct-mcq" and len(correct_keys) != 1:
+        raise ImportValidationError(f"Row {row_number}: single-correct-mcq needs exactly one correct option key")
+    if question_type == "multiple-correct-mcq" and len(correct_keys) < 2:
+        raise ImportValidationError(f"Row {row_number}: multiple-correct-mcq needs at least two comma-separated correct option keys")
     if question_type in {"numerical-value", "integer"} and not numeric_answer:
         raise ImportValidationError(f"Row {row_number}: numerical/integer question needs numeric_answer")
 
@@ -218,6 +221,7 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         "negative_marks": negative_marks or None,
         "options_json": json.dumps(normalized_options, ensure_ascii=False),
         "correct_option_key": correct_key,
+        "correct_option_keys_json": json.dumps(correct_keys, ensure_ascii=False),
         "numeric_answer": numeric_answer,
         "numeric_tolerance": numeric_tolerance,
         "accepted_numeric_values_json": json.dumps(accepted, ensure_ascii=False),
@@ -293,8 +297,8 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                 question_type text, difficulty text, prompt text, hint text, figure_alt_text text,
                 language text, publication_status text, reuse_rights_status text, source_authority text,
                 question_number text, source_question_id text, source_url text, marks numeric,
-                negative_marks numeric, options_json text, correct_option_key text, numeric_answer text,
-                numeric_tolerance numeric, accepted_numeric_values_json text, verification_status text,
+                negative_marks numeric, options_json text, correct_option_key text, correct_option_keys_json text,
+                numeric_answer text, numeric_tolerance numeric, accepted_numeric_values_json text, verification_status text,
                 answer_source_url text, solution_text text, solution_steps_json text
               ) on commit drop
             """))
@@ -362,18 +366,18 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
               """),
               ("options", """
                 insert into public.pyq_question_options(question_id,option_key,option_text,sort_order)
-                select q.id,o.option_key,o.option_text,o.ordinality::smallint
+                select q.id,o.option->>'key',o.option->>'text',o.ordinality::smallint
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
-                cross join lateral jsonb_to_recordset(s.options_json::jsonb) with ordinality as o(option_key text,option_text text,ordinality bigint)
+                cross join lateral jsonb_array_elements(s.options_json::jsonb) with ordinality as o(option,ordinality)
                 on conflict(question_id,option_key) do update set option_text=excluded.option_text,sort_order=excluded.sort_order
               """),
               ("answer_keys", """
-                insert into private.pyq_answer_keys(question_id,correct_option_key,numeric_answer,numeric_tolerance,accepted_numeric_values,verification_status,answer_source_url)
-                select distinct q.id,nullif(s.correct_option_key,''),nullif(s.numeric_answer,''),s.numeric_tolerance,
+                insert into private.pyq_answer_keys(question_id,correct_option_key,correct_option_keys,numeric_answer,numeric_tolerance,accepted_numeric_values,verification_status,answer_source_url)
+                select distinct q.id,nullif(s.correct_option_key,''),s.correct_option_keys_json::jsonb,nullif(s.numeric_answer,''),s.numeric_tolerance,
                   s.accepted_numeric_values_json::jsonb,s.verification_status,nullif(s.answer_source_url,'')
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
                 on conflict(question_id) do update set
-                  correct_option_key=excluded.correct_option_key,numeric_answer=excluded.numeric_answer,
+                  correct_option_key=excluded.correct_option_key,correct_option_keys=excluded.correct_option_keys,numeric_answer=excluded.numeric_answer,
                   numeric_tolerance=excluded.numeric_tolerance,accepted_numeric_values=excluded.accepted_numeric_values,
                   verification_status=excluded.verification_status,answer_source_url=excluded.answer_source_url,updated_at=now()
               """),
