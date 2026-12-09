@@ -1,53 +1,56 @@
-# Canonical PYQ Data Contract
+# Canonical Historical PYQ Data Contract
 
-## Identity hierarchy
+## Exam identity hierarchy
 
-`exam → paper → year → session → date → shift/set → question → subject → chapter → topic → subtopic`
+`exam family → organiser → year → session/date → paper → shift/set/code → question → subject → chapter → topic → subtopic`
 
-- IDs are stable, lowercase and URL-safe. Each question references the controlled taxonomy.
-- AIEEE and JEE Main are distinct exam IDs; preserve AIEEE 2006–2012 and JEE Main 2013 onward.
-- Historical-only or outside-current-syllabus tags never erase original exam identity.
-- Store each shift, date, set/code and language variant as a distinct paper record.
-- Do not infer date, shift, question number, format or marking rules from a third-party filename alone.
+Exam identity is preserved as:
+- IIT-JEE (2006–2012)
+- AIEEE (2006–2012)
+- JEE Main (2013–2026): CBSE 2013–2018; NTA 2019–2026
+- JEE Advanced (2013–2026), Paper 1 and Paper 2
 
-## Canonical record
+AIEEE and IIT-JEE are separate exams in the same period. AIEEE is not the old name of JEE Advanced. CBSE Class 12 papers are not automatically part of a JEE entrance archive.
 
-See `data/jee-main/schema/question.schema.json`.
-- Identity: schema version, question ID, exam metadata, subject and primary chapter/topic/subtopic IDs.
-- Question format and statement/options/figures, or an external question link.
-- **Additional topic mappings:** optional `additionalTopicMappings[]` supports multi-concept questions that genuinely test more than one topic/subtopic. Keep one primary mapping and use secondary mappings for related concepts; do not duplicate the question record.
-- Answer variants: choice, numeric or matching. This replaces mixed legacy `answerIndex` and `answer` fields.
-- Difficulty, current-syllabus status and controlled taxonomy identifiers.
-- Content mode: VSH-authored, licensed reproduction or metadata-only link.
-- Provenance: paper/question/answer-key URLs, publisher, rights state and retrieval date.
-- Verification: NTA final/provisional key, independently double-checked, unverified, disputed or dropped.
-- Publication status: draft, review-needed, verified, published or retired.
+## One canonical question, many appearances
 
-## Historical coverage policy
+The canonical question record contains one question statement, one answer and its reviewed taxonomy mapping. When a genuine repeat is verified, the record's `appearances[]` lists every occurrence. Appearance metadata includes exam, organiser, year, paper, date, shift/set, language, question number, source PDF and answer-key URL. Never collapse merely similar questions.
 
-- Inventory years 2006–2026 inclusive (21 year slots).
-- AIEEE 2006–2012 must remain AIEEE; JEE Main begins in 2013.
-- Keep historical topic taxonomy separate from the pinned JEE Main 2027 syllabus. A topic absent from 2027 may still be tagged `historical-only` or `removed-from-current`.
-- Preserve all actual formats found in the year: single/multiple-correct MCQ, numerical/integer, matching, comprehension, assertion-reason and other verified formats.
-- Never assume all papers in a year used the same question count, marking scheme, session model or CBT structure.
+## Question formats
+
+Support all verified source formats: single-correct MCQ, multiple-correct, numerical/integer, matching, comprehension/paragraph, assertion-reason, matrix/multiple-select and other year-specific formats. Scoring must be versioned by exam + year + paper. Never apply JEE Main 2027 marks to older JEE Main, AIEEE, IIT-JEE or JEE Advanced.
+
+## Topic mapping
+
+- Every canonical question gets one primary subject/chapter/topic/subtopic mapping.
+- Multi-concept questions may use `additionalTopicMappings[]` with mapping role.
+- Keep historical-only and removed-from-current syllabus topics; do not delete them because they are absent from JEE Main 2027.
+- Pin the syllabus edition used for each mapping. JEE Main 2027 taxonomy and JEE Advanced historical syllabus taxonomies remain separate.
+- If a mapping cannot be supported, use an explicit pending-review state rather than guessing.
+
+## Duplicate detection
+
+Use a normalized content fingerprint only as a candidate detector. A match is not automatically a duplicate: options, values, diagrams, required reasoning and final answer may differ. Confirmed repeats share a duplicate group and list every appearance; variants remain separate canonical records.
 
 ## Publication gate
 
-Publish only after source resolution, valid primary/secondary taxonomy mapping, verified answer, documented content rights, review of wording/options/units/signs/tolerance, schema validation and duplicate-ID checks. Unknown rights means metadata-link only.
+Require source provenance, question number, paper/date/shift, verified answer key or independent double-check, historical taxonomy, rights status, diagram/asset rights, duplicate review, schema validation and original VSH explanation. A missing key or uncertain source must be shown as unverified.
 
-## Legacy bank migration — required later
+## Offline-first data
 
-- Map subject labels to subject IDs and free-text chapter names to taxonomy IDs.
-- Add topic/subtopic IDs only after human review.
-- Convert MCQ answer indexes to stable option IDs; convert numeric answers/tolerance to numeric answer variant.
-- Split paper, question and answer-key links into separate provenance fields.
-- Keep rights and verification unknown/unverified until evidence is recorded.
-- Preserve old IDs in a migration crosswalk so past attempts are not misattributed.
+- Bundle only the small shell, taxonomy and starter question shard.
+- Shard papers/questions by exam/year/subject/chapter and lazy-load on demand.
+- Cache visited shards and the core Practice screen using a service worker.
+- Save attempts, bookmarks and notes locally first; sync only when an authenticated backend exists.
+- Never require a network request just to move between already-cached questions.
+- No question text, selected answers, notes or scores go to analytics by default.
 
-## Later storage/performance contract
+## Trend analytics
 
-- Keep the homepage payload small; do not inline the PYQ corpus in `index.html`.
-- Shard immutable question data by exam/year/subject/chapter and lazy-load the selected shard.
-- Use IndexedDB for bookmarks, attempts and revision state; localStorage only for small preferences.
-- Give every attempt a unique ID and one final lifecycle state to prevent double-counting.
-- Do not send question text, selected answers, notes or scores to analytics by default.
+Chapter weightage, question-format graphs, marks trend and repeated-question counts are computed from verified question appearances—not an archive list or a publisher's estimated total. Local starter-bank counts may be shown only with the label "currently loaded records", never as total yearly exam question counts.
+
+## JEE 2027 syllabus and prediction
+
+- JEE Main 2027 official Paper 1 taxonomy is pinned to its published NTA syllabus.
+- JEE Advanced 2027 syllabus page still displayed "Coming soon" on 9 Dec 2026; do not present a previous-year syllabus as the official 2027 edition.
+- Prediction remains disabled until topic mapping and question/appearance coverage are sufficiently complete. Any future prediction must display uncertainty and evidence, not certainty.
