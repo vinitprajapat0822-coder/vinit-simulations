@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
 const taxonomy = readJson("data/jee-main/taxonomy/jee-main-2027-paper1.json");
 const blueprint = readJson("data/jee-main/learn/learn-blueprint.json");
+const lessonSchema = readJson("data/jee-main/learn/lesson.schema.json");
 const labMap = readJson("data/jee-main/learn/chapter-lab-map.json");
 const catalog = fs.readFileSync(path.join(root, "catalog.js"), "utf8");
 const shell = fs.readFileSync(path.join(root, "components/premium-ui/vsh-app-shell.js"), "utf8");
@@ -35,6 +36,11 @@ function findCatalogObject(source, id) {
 }
 assert.equal(blueprint.syllabusVersion, "JEE Main 2027");
 assert.equal(blueprint.delivery.architecture, "static-first");
+assert.equal(blueprint.lessonRecordSchema, "data/jee-main/learn/lesson.schema.json");
+assert.equal(lessonSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+for (const key of ["schemaVersion","id","syllabusVersion","taxonomyRef","title","language","status","learningObjectives","prerequisites","sections","review"]) assert.ok(lessonSchema.required.includes(key), "Missing lesson record field: " + key);
+assert.equal(lessonSchema.properties.sections.items.properties.sectionId.enum.length, 12);
+assert.equal(blueprint.contentGovernance.publicationGate.length, 8);
 assert.equal(blueprint.learnerFlow.length, 10, "Learning path must have ten ordered stages");
 assert.equal(blueprint.lessonSections.length, 12, "Lesson template section count mismatch");
 const requiredSections = ["learning-outcomes","prerequisites","intuition","definitions-assumptions","formula-bank","worked-examples","pyq-practice","common-mistakes","quick-revision","mastery-check"];
