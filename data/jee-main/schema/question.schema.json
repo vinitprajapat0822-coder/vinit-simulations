@@ -44,7 +44,9 @@
         "examId": {
           "enum": [
             "jee-main",
+            "jee-advanced",
             "aieee",
+            "iit-jee",
             "other"
           ]
         },
@@ -89,6 +91,20 @@
         },
         "language": {
           "type": "string"
+        },
+        "organizer": {
+          "enum": [
+            "CBSE",
+            "NTA",
+            "IIT",
+            "other"
+          ]
+        },
+        "paperSection": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -491,6 +507,125 @@
           }
         }
       }
+    },
+    "appearances": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Every verified paper occurrence for this canonical question. Keep one question body for genuine repeats across years/exams/papers.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "examId",
+          "year",
+          "paperId",
+          "questionNumber",
+          "organizer",
+          "sourceUrl"
+        ],
+        "properties": {
+          "examId": {
+            "enum": [
+              "jee-main",
+              "jee-advanced",
+              "aieee",
+              "iit-jee",
+              "other"
+            ]
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2002,
+            "maximum": 2100
+          },
+          "paperId": {
+            "type": "string",
+            "minLength": 3
+          },
+          "organizer": {
+            "enum": [
+              "CBSE",
+              "NTA",
+              "IIT",
+              "other"
+            ]
+          },
+          "questionNumber": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "shift": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paperCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "answerKeyUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "answerStatus": {
+            "enum": [
+              "final-key-verified",
+              "provisional-key",
+              "independently-double-checked",
+              "unverified",
+              "disputed",
+              "dropped"
+            ]
+          }
+        }
+      }
+    },
+    "duplicateGroupId": {
+      "type": "string",
+      "minLength": 6
+    },
+    "contentFingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "deduplicationStatus": {
+      "enum": [
+        "unique",
+        "verified-repeat",
+        "possible-repeat-needs-review",
+        "not-reviewed"
+      ]
     }
   },
   "allOf": [
