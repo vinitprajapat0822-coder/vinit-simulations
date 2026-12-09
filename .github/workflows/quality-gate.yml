@@ -84,5 +84,11 @@ jobs:
       - name: Validate historical PYQ archive inventory (2006-2026)
         run: node tests/pyq-archive-coverage.test.js
 
+      - name: Validate PYQ practice interface and offline wiring
+        run: node tests/pyq-ui-enhancement.test.js
+
+      - name: Audit bundled PYQ starter records
+        run: node tests/pyq-bank-audit.test.js
+
       - name: Validate Learn module architecture, taxonomy mapping and live lab links
         run: node tests/learn-module.test.js
