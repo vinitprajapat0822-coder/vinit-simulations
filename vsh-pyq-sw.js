@@ -22,6 +22,7 @@ var CORE_ASSETS = [
   "./data/jee-main/learn/learn-blueprint.json",
   "./data/jee-main/pyq/archive-manifest-2006-2026.json",
   "./data/jee-main/pyq/paper-source-index-2006-2026.json",
+  "./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json",
   "./data/jee-main/analytics/syllabus-edition-2027.json"
 ];
 
