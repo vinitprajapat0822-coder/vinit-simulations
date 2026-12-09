@@ -514,6 +514,9 @@
         });
         if (stats.attempts.length > 1000) stats.attempts.length = 1000;
         saveStats(stats);
+        if (global.VSHPYQSocial && typeof global.VSHPYQSocial.recordAttempt === "function") {
+          global.VSHPYQSocial.recordAttempt(question, correct).catch(function () {});
+        }
         attemptedValue.textContent = String(Number(stats.total || 0));
         accuracyValue.textContent = (Number(stats.total || 0) ? Math.round((Number(stats.correct || 0) / Number(stats.total || 1)) * 100) : 0) + "%";
         var totalNode = wrapper.querySelector(".vsh-pyq-total");
@@ -614,30 +617,14 @@
     start.addEventListener("click", begin);
     rebuildChapters();
     var friendPanel = el("section", "vsh-pyq-friend-panel");
-    friendPanel.appendChild(el("h3", "", "Study with a friend"));
-    friendPanel.appendChild(el("p", "", "Share the VSH practice workspace. The shared link opens the same question practice screen; it does not sync scores or create a live multiplayer room."));
-    var friendStatus = el("p", "vsh-pyq-friend-status", "Live friend leaderboard is not connected because this repository has no dedicated VSH backend yet. Your profile, attempts and scores remain on this device.");
-    friendStatus.setAttribute("role", "status");
-    var invite = el("button", "vsh-pyq-secondary", "Share practice link");
-    invite.type = "button";
-    invite.addEventListener("click", function () {
-      var url = global.location.origin + global.location.pathname + "#vsh-practice";
-      var payload = { title: "VSH PYQ Practice", text: "Join me in the VSH PYQ Practice workspace.", url: url };
-      if (global.navigator && typeof global.navigator.share === "function") {
-        global.navigator.share(payload).catch(function () { friendStatus.textContent = "Share cancelled. You can copy the page URL from the browser address bar."; });
-      } else if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
-        global.navigator.clipboard.writeText(url).then(function () {
-          friendStatus.textContent = "Practice link copied. This is a workspace link, not a live score-sharing invite.";
-        }).catch(function () {
-          friendStatus.textContent = "Copy is unavailable here. Copy the page URL from your browser address bar.";
-        });
-      } else {
-        friendStatus.textContent = "Copy is unavailable here. Copy the page URL from your browser address bar.";
-      }
-    });
-    friendPanel.appendChild(invite);
-    friendPanel.appendChild(friendStatus);
+    friendPanel.id = "vsh-pyq-social-root";
     wrapper.appendChild(friendPanel);
+    if (global.VSHPYQSocial && typeof global.VSHPYQSocial.render === "function") {
+      global.VSHPYQSocial.render(friendPanel);
+    } else {
+      friendPanel.appendChild(el("h3", "", "Study with a friend"));
+      friendPanel.appendChild(el("p", "vsh-pyq-social-muted", "The online room module is loading. Local question practice remains available."));
+    }
 
     var loadedYearCounts = {};
     BANK.questions.forEach(function (question) { loadedYearCounts[question.year] = (loadedYearCounts[question.year] || 0) + 1; });
