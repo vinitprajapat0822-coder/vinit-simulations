@@ -267,6 +267,56 @@ create policy "Options for published questions are readable" on public.pyq_quest
     select 1 from public.pyq_questions q where q.id = question_id and q.publication_status = 'published'
   ));
 
+
+-- Browser-safe catalogue view. Answers remain in the private schema.
+-- security_invoker makes the underlying RLS policies apply to the caller.
+create or replace view public.pyq_practice_questions
+with (security_invoker = true)
+as
+select
+  q.id as question_id,
+  q.question_code,
+  e.exam_code,
+  e.exam_name,
+  q.subject,
+  c.chapter_name,
+  t.topic_name,
+  st.subtopic_name,
+  q.question_type,
+  q.difficulty,
+  q.prompt,
+  q.hint,
+  q.language,
+  p.year,
+  p.session,
+  p.shift,
+  p.paper_name,
+  p.paper_type,
+  a.question_number,
+  a.source_url,
+  coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'option_key', o.option_key,
+        'option_text', o.option_text,
+        'sort_order', o.sort_order
+      ) order by o.sort_order
+    ) filter (where o.id is not null),
+    '[]'::jsonb
+  ) as options
+from public.pyq_questions q
+join public.pyq_question_appearances a on a.question_id=q.id
+join public.pyq_papers p on p.id=a.paper_id
+join public.pyq_exams e on e.id=p.exam_id
+left join public.pyq_chapters c on c.id=q.chapter_id
+left join public.pyq_topics t on t.id=q.topic_id
+left join public.pyq_subtopics st on st.id=q.subtopic_id
+left join public.pyq_question_options o on o.question_id=q.id
+where q.publication_status='published'
+group by q.id,e.id,c.id,t.id,st.id,p.id,a.id;
+
+grant select on public.pyq_practice_questions to anon, authenticated;
+
 -- User-owned progress, attempts, tests and mock sessions.
 drop policy if exists "Learners read own PYQ attempts" on public.pyq_user_question_attempts;
 create policy "Learners read own PYQ attempts" on public.pyq_user_question_attempts for select to authenticated
@@ -450,6 +500,18 @@ begin
     where m.room_id = p_room_id and m.user_id = v_user
   ) then
     raise exception 'You are not a member of this study room' using errcode = '42501';
+  end if;
+
+  if p_mock_session_id is not null and not exists (
+    select 1
+    from public.pyq_mock_test_sessions s
+    join public.pyq_mock_test_questions tq on tq.mock_test_id=s.mock_test_id
+    where s.id=p_mock_session_id
+      and s.user_id=v_user
+      and s.status='in-progress'
+      and tq.question_id=p_question_id
+  ) then
+    raise exception 'Mock-test session is invalid or does not contain this question' using errcode = '42501';
   end if;
 
   select s.solution_text into v_solution
