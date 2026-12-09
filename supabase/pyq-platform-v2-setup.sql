@@ -654,8 +654,8 @@ begin
      or cardinality(p_question_appearance_ids) > 300 then
     raise exception 'Select between 1 and 300 questions' using errcode = '22023';
   end if;
-  if p_question_appearance_ids is distinct from (
-    select array_agg(distinct x order by x) from unnest(p_question_appearance_ids) x
+  if cardinality(p_question_appearance_ids) <> (
+    select count(distinct x) from unnest(p_question_appearance_ids) x
   ) then
     raise exception 'Duplicate paper appearance in test selection' using errcode = '22023';
   end if;
