@@ -68,6 +68,7 @@
     if (!root || !BANK || !Array.isArray(BANK.questions)) return;
     root.textContent = "";
     root.appendChild(build());
+    document.dispatchEvent(new Event("vsh-pyq-rendered"));
   }
   function build() {
     var state = {
@@ -140,6 +141,11 @@
       {value:"Mathematics",label:"Mathematics"}
     ]));
     controls.appendChild(makeSelect("Chapter", "vsh-pyq-chapter", []));
+    controls.appendChild(makeSelect("Topic", "vsh-pyq-topic", [{value:"all",label:"All mapped topics"}]));
+    controls.appendChild(makeSelect("Subtopic", "vsh-pyq-subtopic", [{value:"all",label:"All mapped subtopics"}]));
+    controls.appendChild(makeSelect("Paper", "vsh-pyq-paper", [{value:"all",label:"All papers"}]));
+    controls.appendChild(makeSelect("Session", "vsh-pyq-session", [{value:"all",label:"All sessions"}]));
+    controls.appendChild(makeSelect("Shift", "vsh-pyq-shift", [{value:"all",label:"All shifts"}]));
     controls.appendChild(makeSelect("Format", "vsh-pyq-format", [
       {value:"all",label:"All formats"},
       {value:"mcq",label:"MCQ"},
@@ -158,6 +164,11 @@
     var year = controls.querySelector("#vsh-pyq-year");
     var subject = controls.querySelector("#vsh-pyq-subject");
     var chapter = controls.querySelector("#vsh-pyq-chapter");
+    var topic = controls.querySelector("#vsh-pyq-topic");
+    var subtopic = controls.querySelector("#vsh-pyq-subtopic");
+    var paper = controls.querySelector("#vsh-pyq-paper");
+    var session = controls.querySelector("#vsh-pyq-session");
+    var shift = controls.querySelector("#vsh-pyq-shift");
     var format = controls.querySelector("#vsh-pyq-format");
     var difficulty = controls.querySelector("#vsh-pyq-difficulty");
     var modebar = el("div", "vsh-pyq-modebar");
@@ -213,6 +224,39 @@
     wrapper.appendChild(card);
     wrapper.appendChild(el("p", "vsh-pyq-note", "Question text and data are paraphrased from public shift papers. No screenshots or question images are used. Practice count is stored on this device."));
 
+    function fillDynamicSelect(select, values, allLabel) {
+      var current = select.value;
+      select.textContent = "";
+      var all = document.createElement("option");
+      all.value = "all";
+      all.textContent = allLabel;
+      select.appendChild(all);
+      values.filter(Boolean).sort().forEach(function (value) {
+        var option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = String(value);
+        select.appendChild(option);
+      });
+      select.value = Array.prototype.some.call(select.options, function (option) { return option.value === current; }) ? current : "all";
+    }
+
+    function refreshMetadataFilters() {
+      var rows = BANK.questions.filter(function (question) {
+        return question.subject === subject.value &&
+          (exam.value === "all" || question.examId === exam.value) &&
+          (year.value === "all" || String(question.year) === year.value) &&
+          (chapter.value === "all" || question.chapter === chapter.value);
+      });
+      var unique = function (key) {
+        return Array.from(new Set(rows.map(function (question) { return question[key]; }).filter(Boolean)));
+      };
+      fillDynamicSelect(topic, unique("topicId"), "All mapped topics");
+      fillDynamicSelect(subtopic, unique("subtopicId"), "All mapped subtopics");
+      fillDynamicSelect(paper, unique("paperType"), "All papers");
+      fillDynamicSelect(session, unique("session"), "All sessions");
+      fillDynamicSelect(shift, unique("shift"), "All shifts");
+    }
+
     function rebuildChapters() {
       var chapters = chaptersFor(subject.value);
       chapter.textContent = "";
@@ -232,6 +276,7 @@
         multi.appendChild(multiOption);
         if (index === 0) chapter.value = name;
       });
+      refreshMetadataFilters();
       updatePool();
     }
 
@@ -241,6 +286,11 @@
         if (question.subject !== subject.value) return false;
         if (exam.value !== "all" && question.examId !== exam.value) return false;
         if (year.value !== "all" && String(question.year) !== year.value) return false;
+        if (topic.value !== "all" && question.topicId !== topic.value) return false;
+        if (subtopic.value !== "all" && question.subtopicId !== subtopic.value) return false;
+        if (paper.value !== "all" && question.paperType !== paper.value) return false;
+        if (session.value !== "all" && question.session !== session.value) return false;
+        if (shift.value !== "all" && question.shift !== shift.value) return false;
         if (format.value !== "all" && question.type !== format.value) return false;
         if (difficulty.value !== "all" && question.difficulty !== difficulty.value) return false;
         if (state.mode !== "test") {
@@ -548,8 +598,11 @@
     }
 
     subject.addEventListener("change", rebuildChapters);
-    [exam, year, chapter, format, difficulty, scope, multi].forEach(function (node) {
-      node.addEventListener("change", updatePool);
+    [exam, year, chapter, topic, subtopic, paper, session, shift, format, difficulty, scope, multi].forEach(function (node) {
+      node.addEventListener("change", function () {
+        if (node === exam || node === year || node === chapter || node === topic) refreshMetadataFilters();
+        updatePool();
+      });
     });
     practiceMode.addEventListener("click", function () { selectMode("practice"); });
     testMode.addEventListener("click", function () { selectMode("test"); });
