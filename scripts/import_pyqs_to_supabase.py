@@ -286,12 +286,25 @@ def classify_records(records: list[dict[str, Any]], source_file: str):
     counts = Counter()
     reasons = Counter()
     seen = set()
+    seen_content = set()
+    content_duplicates = 0
     for number, raw in enumerate(records, start=1):
         row, status, reason = normalize_candidate(raw, source_file, number)
         if status == "rejected" or row is None:
             counts["rejected"] += 1
             reasons[reason] += 1
             continue
+        content_identity = {
+            "subject": row["subject"],
+            "question_type": row["question_type"],
+            "prompt": row["question_text"].casefold(),
+            "options": sorted(row["options"], key=lambda item: (item["key"], item["text"].casefold())),
+        }
+        content_fingerprint = hashlib.sha256(canonical(content_identity).encode("utf-8")).hexdigest()
+        if content_fingerprint in seen_content:
+            content_duplicates += 1
+        else:
+            seen_content.add(content_fingerprint)
         key = row["source_record_key"]
         if key in seen:
             counts["skipped"] += 1
@@ -316,7 +329,8 @@ def classify_records(records: list[dict[str, Any]], source_file: str):
         "clean_text_math_candidates": clean_text_math,
         "image_dependent_candidates": sum(1 for row in rows if row["is_image_dependent"]),
         "unknown_year_candidates": sum(1 for row in rows if row["year"] is None),
-        "duplicate_candidates": counts["skipped"],
+        "duplicate_candidates": content_duplicates,
+        "duplicate_source_appearance_skips": counts["skipped"],
         "missing_answer_candidates": reasons["missing_or_invalid_answer"],
         "verified": counts["verified"],
         "draft": counts["draft"],
