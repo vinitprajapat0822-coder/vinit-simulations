@@ -418,7 +418,7 @@ returns table (is_correct boolean, verification_status text, solution_text text)
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $vsh_pyq_fn$
 declare
   v_user uuid := auth.uid();
   v_question_type text;
@@ -562,7 +562,7 @@ begin
 
   return query select v_correct,v_verified,v_solution;
 end;
-$;
+$vsh_pyq_fn$;
 
 revoke all on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) from public, anon;
 grant execute on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) to authenticated;
