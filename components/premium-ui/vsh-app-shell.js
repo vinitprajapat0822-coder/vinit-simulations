@@ -720,9 +720,14 @@
   }
 
   function renderMathWorkspace() {
+    if (window.VSHLearn && typeof window.VSHLearn.render === "function") {
+      window.VSHLearn.render(viewContent, { subject: "mathematics" });
+    } else {
+      addEmptyState(viewContent, "The Learn module is unavailable in this page build.");
+    }
     viewContent.appendChild(createIntro(
-      "Mathematics Workspace",
-      "Open the interactive graphing, vector and numerical tools available in the hub."
+      "Interactive Mathematics Tools",
+      "Use these live tools alongside the syllabus-mapped lessons above."
     ));
     var grid = element("div", "vsh-math-tool-grid");
     var tools = [
@@ -805,6 +810,11 @@
     if (key === "dashboard") {
       moveNode(document.getElementById("learning-dashboard"));
     } else if (key === "physics" || key === "chemistry") {
+      if (window.VSHLearn && typeof window.VSHLearn.render === "function") {
+        window.VSHLearn.render(viewContent, { subject: key });
+      } else {
+        addEmptyState(viewContent, "The Learn module is unavailable in this page build.");
+      }
       moveNode(document.getElementById("simulations"));
       setSubjectWorkspaceHeading(key);
       var subjectButton = document.querySelector('#subject-seg button[data-subject="' + key + '"]');
