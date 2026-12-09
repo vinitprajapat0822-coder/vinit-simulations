@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vinit-simulation.is-a.dev/data/jee-main/learn/lesson.schema.json",
+  "title": "VSH Learn Lesson Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "syllabusVersion",
+    "taxonomyRef",
+    "title",
+    "language",
+    "status",
+    "learningObjectives",
+    "prerequisites",
+    "sections",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{5,120}$"
+    },
+    "syllabusVersion": {
+      "const": "JEE Main 2027"
+    },
+    "taxonomyRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subjectId",
+        "chapterId",
+        "topicId",
+        "subtopicId"
+      ],
+      "properties": {
+        "subjectId": {
+          "enum": [
+            "physics",
+            "chemistry",
+            "mathematics"
+          ]
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 3
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 3
+        },
+        "subtopicId": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "hinglish"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "foundation",
+        "standard",
+        "advanced",
+        "mixed"
+      ]
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "draft",
+        "academic-review",
+        "verified",
+        "published",
+        "retired"
+      ]
+    },
+    "learningObjectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subjectId",
+          "chapterId",
+          "topicId"
+        ],
+        "properties": {
+          "subjectId": {
+            "enum": [
+              "physics",
+              "chemistry",
+              "mathematics"
+            ]
+          },
+          "chapterId": {
+            "type": "string"
+          },
+          "topicId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sectionId",
+          "status",
+          "blocks"
+        ],
+        "properties": {
+          "sectionId": {
+            "enum": [
+              "learning-outcomes",
+              "prerequisites",
+              "intuition",
+              "definitions-assumptions",
+              "formula-bank",
+              "derivations",
+              "worked-examples",
+              "visual-learning",
+              "pyq-practice",
+              "common-mistakes",
+              "quick-revision",
+              "mastery-check"
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "draft",
+              "academic-review",
+              "verified",
+              "published"
+            ]
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "content"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "text",
+                    "formula",
+                    "derivation",
+                    "worked-example",
+                    "simulation-reference",
+                    "pyq-reference",
+                    "mistake",
+                    "revision-list",
+                    "mastery-check"
+                  ]
+                },
+                "content": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "syllabusChecked",
+        "calculationChecked",
+        "answerKeyChecked",
+        "reviewer"
+      ],
+      "properties": {
+        "syllabusChecked": {
+          "type": "boolean"
+        },
+        "calculationChecked": {
+          "type": "boolean"
+        },
+        "answerKeyChecked": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "relatedLessonIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
