@@ -114,6 +114,13 @@ class ImporterValidationTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(len({r["question_hash"] for r in rows}), 1)
 
+    def test_rejects_conflicting_answer_keys_for_identical_question_content(self):
+        with self.assertRaises(IMPORTER.ImportValidationError):
+            IMPORTER.normalize_records([
+                base_row(question_number="26", correct_option_key="B"),
+                base_row(question_number="27", shift="Shift 2", correct_option_key="C"),
+            ])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
