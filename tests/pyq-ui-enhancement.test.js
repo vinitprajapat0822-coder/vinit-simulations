@@ -79,6 +79,7 @@ assert.ok(coreAssets, "Service worker core asset list must exist");
 const assetUrls = coreAssets[1].match(/"(\.\/[^"]+)"/g) || [];
 assert.equal(new Set(assetUrls).size, assetUrls.length, "Service worker assets should not contain duplicate URLs");
 assert.match(offline,/navigator\.serviceWorker\.register/);
+assert.match(sw,/CACHE_NAME = "vsh-pyq-core-v3"/,"A changed PYQ asset set must advance the offline cache version");
 assert.match(css,/vsh-pyq-overview/);
 assert.match(css,/vsh-pyq-social-room/);
 assert.match(css,/max-width:680px/);
