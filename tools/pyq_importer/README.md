@@ -57,3 +57,12 @@ Core columns: exam/paper identity, subject, chapter/topic taxonomy, question typ
 ## Important boundary
 
 No 17,000-question source dataset was supplied with this request. The importer does not manufacture questions and this repository currently does not contain 17,000 imported questions. A successful run requires a real, validated CSV/JSON source and a dedicated VSH database.
+
+
+## HostServer001 v007 source intake
+
+A restricted adapter is available at \`import_hostserver_cache.py\`. It reads the pinned v007 release cache without importing the source repository's Python package, rejects unexpected pickle globals, converts text-only records to temporary JSONL, and leaves every candidate as a draft with unreviewed rights and unverified answers.
+
+The \`.github/workflows/pyq-source-intake.yml\` workflow downloads the cache, runs the adapter, validates all rows with this importer, and exposes only an aggregate audit artifact. It does not write question content to Git, publish a question shard, or write to Supabase. The audited result is documented in \`docs/HOSTSERVER_V007_IMPORT_AUDIT.md\`.
+
+The source intake count must not be treated as complete 2006–2026 coverage: v007 contains 2006–2025 records only, includes AIEEE/JEE Main but not JEE Advanced, and has image-bearing and unknown-year records held back.
