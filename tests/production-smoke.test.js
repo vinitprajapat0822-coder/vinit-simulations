@@ -1379,6 +1379,11 @@ async function checkLabIntelligenceMatrix(browser, label, viewport, mobile) {
         }, null, { timeout: 4000 });
       }
       if (file === "relative-motion.html") {
+        const controlDockToggle = page.locator("#vsh-control-dock-toggle");
+        if (await controlDockToggle.isVisible()) {
+          await controlDockToggle.click();
+          await page.locator("#rm-mode").waitFor({ state: "visible", timeout: 5000 });
+        }
         await page.locator("#rm-mode").selectOption("2d");
         await page.locator("#rm-preset").selectOption("crossing");
         await page.locator("#rm-apply-preset").click();
