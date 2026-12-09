@@ -14,7 +14,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const learnJs = fs.readFileSync(path.join(root, "vsh-learn.js"), "utf8");
 const learnCss = fs.readFileSync(path.join(root, "vsh-learn.css"), "utf8");
 function findCatalogObject(source, id) {
-  const matchAt = source.indexOf('id: "' + id + '" ');
+  const matchAt = source.indexOf('id: "' + id + '"');
   if (matchAt < 0) return null;
   const start = source.lastIndexOf("{", matchAt);
   if (start < 0) return null;
