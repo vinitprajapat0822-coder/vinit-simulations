@@ -27,8 +27,9 @@
   }
   function requestHeaders(range) {
     return {
+      // Publishable keys are API keys, not JWT bearer tokens.
+      // PostgREST receives the key through apikey and maps it to the anon role.
       apikey: config.publishableKey,
-      Authorization: "Bearer " + config.publishableKey,
       Prefer: "count=exact",
       "Range-Unit": "items",
       Range: range
