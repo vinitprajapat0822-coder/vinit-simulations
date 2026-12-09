@@ -28,7 +28,6 @@ ALLOWED_RIGHTS = {"verified-permitted", "open-license", "public-domain", "permis
 ANSWER_VERIFICATION = {"unverified", "source-verified", "independently-double-checked"}
 EXAM_TYPES = {"jee-main", "jee-advanced", "aieee", "iit-jee", "other"}
 VERIFIABLE_EXAM_TYPES = {"jee-main", "jee-advanced", "aieee", "iit-jee"}
-VERIFIABLE_QUESTION_TYPES = MCQ_TYPES | NUMERIC_TYPES
 OFFICIAL_DOMAINS = {
     "jee-main": ("nta.ac.in", "nta.nic.in"),
     "jee-advanced": ("jeeadv.ac.in",),
@@ -59,6 +58,7 @@ SUBJECT_ALIASES = {
 }
 MCQ_TYPES = {"single-correct-mcq", "multiple-correct-mcq"}
 NUMERIC_TYPES = {"numerical-value", "integer"}
+VERIFIABLE_QUESTION_TYPES = MCQ_TYPES | NUMERIC_TYPES
 NUMERIC_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
 IMAGE_RE = re.compile(r"\b(?:figure|fig\.|diagram|image|graph|plot|circuit|shown below|given below)\b", re.I)
 RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
