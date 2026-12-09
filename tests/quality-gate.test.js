@@ -438,6 +438,8 @@ check('PYQ bank and mobile-first practice module retain per-question subjects', 
   assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=2'));
   assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=5'));
   assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=4'));
+  assert.ok(indexHtml.includes('vsh-pyq-social.js?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-social.css?v=2'));
   assert.match(bank, /p26a2q28/);
   assert.match(bank, /p25j23-com-disc/);
   assert.match(bank, /p24j31q33-kinematics/);
