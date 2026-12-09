@@ -116,13 +116,33 @@ create table if not exists private.pyq_answer_keys (
   question_id uuid primary key references public.pyq_questions(id) on delete cascade,
   correct_option_key text,
   correct_option_keys jsonb not null default '[]'::jsonb,
+  answer_payload jsonb not null default '{}'::jsonb,
   numeric_answer text,
   numeric_tolerance numeric(20,10),
   accepted_numeric_values jsonb not null default '[]'::jsonb,
+  answer_payload jsonb not null default '{}'::jsonb,
   verification_status text not null default 'unverified' check (verification_status in ('unverified','source-verified','independently-double-checked')),
   answer_source_url text,
   updated_at timestamptz not null default now(),
-  check (correct_option_key is not null or jsonb_array_length(correct_option_keys) > 0 or numeric_answer is not null or jsonb_array_length(accepted_numeric_values) > 0)
+  constraint pyq_answer_keys_answer_check check (
+    verification_status='unverified'
+    or correct_option_key is not null
+    or jsonb_array_length(correct_option_keys) > 0
+    or numeric_answer is not null
+    or jsonb_array_length(accepted_numeric_values) > 0
+    or answer_payload <> '{}'::jsonb
+  )
+);
+alter table private.pyq_answer_keys
+  add column if not exists answer_payload jsonb not null default '{}'::jsonb;
+alter table private.pyq_answer_keys drop constraint if exists pyq_answer_keys_answer_check;
+alter table private.pyq_answer_keys add constraint pyq_answer_keys_answer_check check (
+  verification_status='unverified'
+  or correct_option_key is not null
+  or jsonb_array_length(correct_option_keys) > 0
+  or numeric_answer is not null
+  or jsonb_array_length(accepted_numeric_values) > 0
+  or answer_payload <> '{}'::jsonb
 );
 create table if not exists private.pyq_solutions (
   question_id uuid primary key references public.pyq_questions(id) on delete cascade,
