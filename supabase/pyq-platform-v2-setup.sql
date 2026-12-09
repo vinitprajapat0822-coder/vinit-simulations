@@ -533,13 +533,15 @@ begin
   if p_mock_session_id is not null and not exists (
     select 1
     from public.pyq_mock_test_sessions s
+    join public.pyq_mock_tests mt on mt.id=s.mock_test_id
     join public.pyq_mock_test_questions tq on tq.mock_test_id=s.mock_test_id
     where s.id=p_mock_session_id
       and s.user_id=v_user
       and s.status='in-progress'
+      and s.started_at + make_interval(mins => coalesce(mt.duration_minutes,360)) >= now()
       and tq.question_id=p_question_id
   ) then
-    raise exception 'Mock-test session is invalid or does not contain this question' using errcode = '42501';
+    raise exception 'Mock-test session is invalid, expired or does not contain this question' using errcode = '42501';
   end if;
 
   select s.solution_text into v_solution
