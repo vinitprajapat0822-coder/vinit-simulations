@@ -147,7 +147,8 @@ def normalize_candidate(raw: dict[str, Any], source_file: str, row_number: int):
     if qtype in MCQ_TYPES and len(options) < 2:
         reasons.append("incomplete_mcq_options")
 
-    image_dependent = bool(IMAGE_RE.search(question + " " + " ".join(o["text"] for o in options)))
+    image_url = clean(raw.get("image_url") or raw.get("figure_url") or raw.get("diagram_url"))
+    image_dependent = bool(IMAGE_RE.search(question + " " + " ".join(o["text"] for o in options)) or image_url)
     if image_dependent:
         reasons.append("image_or_diagram_reference")
 
