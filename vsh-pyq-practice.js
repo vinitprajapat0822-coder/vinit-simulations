@@ -646,6 +646,14 @@
     });
     wrapper.insertBefore(trend, controls.nextSibling);
 
+    var analyticsPanel = el("section", "vsh-pyq-trend vsh-pyq-analytics-panel");
+    if (global.VSHPYQAnalytics && typeof global.VSHPYQAnalytics.render === "function") {
+      global.VSHPYQAnalytics.render(analyticsPanel, BANK.questions, []);
+    } else {
+      analyticsPanel.appendChild(el("p", "vsh-pyq-empty", "Verified chapter weightage analytics module is unavailable in this build."));
+    }
+    wrapper.insertBefore(analyticsPanel, controls.nextSibling);
+
     // Keep the historical archive discoverable without implying that linked PDFs
     // have been imported into the searchable, offline question bank.
     var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
