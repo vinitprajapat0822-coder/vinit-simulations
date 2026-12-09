@@ -1589,6 +1589,34 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
           rect: { width: rect.width, right: rect.right },
           documentWidth: document.documentElement.scrollWidth,
           viewport: innerWidth,
+          bodyMetrics: {
+            width: document.body.getBoundingClientRect().width,
+            scrollWidth: document.body.scrollWidth,
+            clientWidth: document.body.clientWidth
+          },
+          overflowingElements: [...document.body.querySelectorAll("*")].map(node => {
+            const itemRect = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            return {
+              tag: node.tagName.toLowerCase(),
+              id: node.id || null,
+              className: typeof node.className === "string" ? node.className.slice(0, 90) : "",
+              left: Number(itemRect.left.toFixed(1)),
+              right: Number(itemRect.right.toFixed(1)),
+              width: Number(itemRect.width.toFixed(1)),
+              scrollWidth: node.scrollWidth,
+              clientWidth: node.clientWidth,
+              position: style.position,
+              overflowX: style.overflowX
+            };
+          }).filter(item =>
+            item.right > innerWidth + 0.5 ||
+            item.left < -0.5 ||
+            item.scrollWidth > item.clientWidth + 1
+          ).sort((a, b) =>
+            Math.max(b.right - innerWidth, b.scrollWidth - b.clientWidth) -
+            Math.max(a.right - innerWidth, a.scrollWidth - a.clientWidth)
+          ).slice(0, 15),
           stylesheet: !!document.querySelector('link[href*="next20-labs.css?v=1"]'),
           moduleScript: [...document.scripts].some(script =>
             script.src.includes("-advanced.js?v=1"))
@@ -1603,7 +1631,14 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
       assert.ok(before.rect.width > 180 && before.rect.right <= viewport.width + 2,
         label + " module exceeds viewport bounds on " + file + ": " + JSON.stringify(before.rect));
       assert.ok(before.documentWidth <= viewport.width + 2,
-        label + " horizontal overflow on " + file + ": " + before.documentWidth);
+        label + " horizontal overflow on " + file + ": " +
+        JSON.stringify({
+          documentWidth: before.documentWidth,
+          viewport: before.viewport,
+          body: before.bodyMetrics,
+          moduleRect: before.rect,
+          offenders: before.overflowingElements
+        }));
 
       const changed = await page.evaluate(id => {
         const node = document.getElementById(id);
