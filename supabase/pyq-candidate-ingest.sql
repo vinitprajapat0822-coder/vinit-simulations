@@ -61,6 +61,7 @@ alter table public.pyq_candidate_staging
     verification_status <> 'verified'
     or (
       exam_type in ('jee-main','jee-advanced','aieee','iit-jee')
+      and year is not null
       and year between 2006 and 2026
       and subject in ('Physics','Chemistry','Mathematics')
       and nullif(trim(chapter), '') is not null
@@ -106,11 +107,7 @@ alter table public.pyq_candidate_staging
         (question_type in ('numerical-value','integer')
           and correct_answer->>'kind' = 'numeric'
           and nullif(trim(correct_answer->>'value'), '') is not null
-          and (correct_answer->>'value') !~ '[^0-9.+eE-]'
-          and (
-            (correct_answer->>'value') ~ '^[+-]?[0-9]+([.][0-9]*)?([eE][+-]?[0-9]+)?'
-            or (correct_answer->>'value') ~ '^[+-]?[.][0-9]+([eE][+-]?[0-9]+)?'
-          ))
+          and regexp_replace(correct_answer->>'value', '^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?', '') = '')
       )
     )
   );
