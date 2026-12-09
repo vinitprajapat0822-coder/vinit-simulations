@@ -116,7 +116,21 @@
 
     var coverageNotice = el("div", "vsh-pyq-coverage-notice");
     coverageNotice.appendChild(el("strong", "", "Archive coverage is being built"));
-    coverageNotice.appendChild(el("p", "", "The current interactive bank contains 25 paraphrased Physics records from JEE Main 2024–2026 Shift 1 only. Other exam/year filters are available for navigation, but their complete question sets have not been imported."));
+    var coverageDetail = el("p", "vsh-pyq-coverage-detail", "The interactive starter bank has 25 Physics records from 2024–2026. Complete historical question content is not yet imported.");
+    coverageNotice.appendChild(coverageDetail);
+    global.fetch("./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json")
+      .then(function (response) { if (!response.ok) throw new Error("Question identity index unavailable."); return response.json(); })
+      .then(function (data) {
+        var stats = data.extraction || {};
+        coverageDetail.textContent =
+          "Official NTA 2 Apr 2026 Shift 1: " + stats.questionIdsIndexed +
+          " question IDs indexed and " + stats.finalKeyEntriesMapped +
+          " final-key entries mapped; complete question text/options imported: " +
+          stats.questionTextImported + "/75. The remaining 74 are source-PDF references, not playable imported questions.";
+      })
+      .catch(function () {
+        coverageDetail.textContent = "Historical source links are available, but this device could not load the additional 2026 question-ID/key index.";
+      });
     var offlineState = el("span", "vsh-pyq-offline-state", "Offline cache: preparing on first visit");
     offlineState.id = "vsh-pyq-offline-state";
     offlineState.setAttribute("role", "status");
