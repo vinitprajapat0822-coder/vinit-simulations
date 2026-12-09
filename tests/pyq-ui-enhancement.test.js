@@ -21,7 +21,7 @@ assert.match(html,/vsh-pyq-home-launch/);
 assert.match(html,/data-vsh-view="practice"/);
 assert.match(html,/vsh-pyq-offline\.js\?v=1/);
 assert.match(html,/vsh-pyq-bank\.js\?v=2/);
-assert.match(html,/vsh-pyq-practice\.js\?v=5/);
+assert.match(html,/vsh-pyq-practice\.js\?v=6/);
 assert.match(html,/vsh-pyq-analytics\.js\?v=1/);
 assert.match(html,/vsh-pyq-social\.js\?v=2/);
 assert.match(practice,/vsh-pyq-exam/);
