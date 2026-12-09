@@ -125,7 +125,7 @@ class SupabaseCandidateImportTests(unittest.TestCase):
     def test_classification_report_includes_safety_counts(self):
         records = [
             candidate(),
-            candidate(question_text="TEST FIXTURE ONLY: see the diagram.", source_question_id="TEST-IMAGE"),
+            candidate(prompt="TEST FIXTURE ONLY: see the diagram.", source_question_id="TEST-IMAGE"),
             candidate(year="", source_question_id="TEST-UNKNOWN-YEAR"),
             candidate(correct_option_key="", source_question_id="TEST-MISSING-ANSWER"),
         ]
