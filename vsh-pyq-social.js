@@ -26,6 +26,65 @@
     return !!(/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url || "")) &&
       String(config.publishableKey || "").length > 20);
   }
+  var QUESTION_CACHE_DB = "vsh-pyq-question-cache-v1";
+  var QUESTION_CACHE_STORE = "filter-pages";
+  function openQuestionCache() {
+    if (!global.indexedDB) return Promise.resolve(null);
+    return new Promise(function(resolve){
+      try {
+        var request=global.indexedDB.open(QUESTION_CACHE_DB,1);
+        request.onupgradeneeded=function(){
+          var db=request.result;
+          if(!db.objectStoreNames.contains(QUESTION_CACHE_STORE)){
+            db.createObjectStore(QUESTION_CACHE_STORE,{keyPath:"key"});
+          }
+        };
+        request.onsuccess=function(){resolve(request.result);};
+        request.onerror=function(){resolve(null);};
+      } catch(error) { resolve(null); }
+    });
+  }
+  async function readQuestionCache(key) {
+    var db=await openQuestionCache();
+    if(!db) return [];
+    return new Promise(function(resolve){
+      try {
+        var tx=db.transaction(QUESTION_CACHE_STORE,"readonly");
+        var request=tx.objectStore(QUESTION_CACHE_STORE).get(key);
+        request.onsuccess=function(){
+          var row=request.result;
+          resolve(row && Array.isArray(row.questions) ? row.questions : []);
+        };
+        request.onerror=function(){resolve([]);};
+      } catch(error) { resolve([]); }
+    });
+  }
+  async function writeQuestionCache(key,questions) {
+    var db=await openQuestionCache();
+    if(!db) return;
+    await new Promise(function(resolve){
+      try {
+        var tx=db.transaction(QUESTION_CACHE_STORE,"readwrite");
+        tx.objectStore(QUESTION_CACHE_STORE).put({key:key,questions:questions,updatedAt:Date.now()});
+        tx.oncomplete=function(){resolve();};
+        tx.onerror=function(){resolve();};
+        tx.onabort=function(){resolve();};
+      } catch(error){resolve();}
+    });
+    await new Promise(function(resolve){
+      try {
+        var tx=db.transaction(QUESTION_CACHE_STORE,"readwrite");
+        var store=tx.objectStore(QUESTION_CACHE_STORE);
+        var request=store.getAll();
+        request.onsuccess=function(){
+          var rows=(request.result||[]).sort(function(a,b){return Number(b.updatedAt||0)-Number(a.updatedAt||0);});
+          rows.slice(50).forEach(function(row){store.delete(row.key);});
+        };
+        tx.oncomplete=function(){resolve();};
+        tx.onerror=function(){resolve();};
+      } catch(error){resolve();}
+    });
+  }
   var sdkPromise = null;
   function loadSdk() {
     if (global.supabase && typeof global.supabase.createClient === "function") return Promise.resolve();
@@ -465,52 +524,63 @@
     render: render,
     recordAttempt: recordAttempt,
     loadPublishedQuestionPool: async function (filters) {
-      if (!hasConfig()) return [];
-      await loadSdk();
-      var client=getClient();
-      if(!client) return [];
-      var query=client.from("pyq_practice_questions")
-        .select("question_id,question_code,exam_code,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,source_url,options")
-        .in("question_type",["single-correct-mcq","numerical-value","integer"])
-        .order("year",{ascending:false})
-        .range(0,499);
       filters=filters||{};
-      if(filters.subject) query=query.eq("subject",filters.subject);
-      if(filters.year) query=query.eq("year",Number(filters.year));
-      if(filters.examCode) query=query.eq("exam_code",filters.examCode);
-      if(filters.shift) query=query.eq("shift",filters.shift);
-      var result=await query;
-      if(result.error) throw result.error;
-      return (result.data||[]).map(function(row){
-        var opts=Array.isArray(row.options)?row.options:[];
-        return {
-          id:row.question_code||row.question_id,
-          remoteQuestionId:row.question_id,
-          subject:row.subject,
-          examId:row.exam_code,
-          chapter:row.chapter_name,
-          topicId:row.topic_name,
-          subtopicId:row.subtopic_name,
-          difficulty:row.difficulty||"unclassified",
-          year:row.year,
-          session:row.session,
-          shift:row.shift,
-          paper:row.paper_name||row.paper_type,
-          paperType:row.paper_type,
-          type:row.question_type==="single-correct-mcq"?"mcq":
-            (row.question_type==="numerical-value"||row.question_type==="integer"?"numeric":"other"),
-          prompt:row.prompt,
-          hint:row.hint||"Identify the governing relation before substituting values.",
-          options:opts.map(function(o){return o.option_text;}),
-          optionKeys:opts.map(function(o){return o.option_key;}),
-          answerStatus:"server-verified-on-submit",
-          explanation:"The answer and worked solution are released after server-side checking.",
-          url:row.source_url||"#",
-          date:"",
-          examLabel:"JEE",
-          questionNumber:row.question_number
-        };
-      });
+      var cacheKey=[
+        filters.subject||"all",filters.examCode||"all",
+        filters.year||"all",filters.shift||"all"
+      ].join("|");
+      var cached = await readQuestionCache(cacheKey);
+      if (!global.navigator || !global.navigator.onLine) return cached;
+      if (!hasConfig()) return cached;
+      try {
+        await loadSdk();
+        var client=getClient();
+        if(!client) return cached;
+        var query=client.from("pyq_practice_questions")
+          .select("question_id,question_code,exam_code,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,source_url,options")
+          .in("question_type",["single-correct-mcq","numerical-value","integer"])
+          .order("year",{ascending:false})
+          .range(0,499);
+        if(filters.subject) query=query.eq("subject",filters.subject);
+        if(filters.year) query=query.eq("year",Number(filters.year));
+        if(filters.examCode) query=query.eq("exam_code",filters.examCode);
+        if(filters.shift) query=query.eq("shift",filters.shift);
+        var result=await query;
+        if(result.error) throw result.error;
+        var questions=(result.data||[]).map(function(row){
+          var opts=Array.isArray(row.options)?row.options:[];
+          return {
+            id:row.question_code||row.question_id,
+            remoteQuestionId:row.question_id,
+            subject:row.subject,
+            examId:row.exam_code,
+            chapter:row.chapter_name,
+            topicId:row.topic_name,
+            subtopicId:row.subtopic_name,
+            difficulty:row.difficulty||"unclassified",
+            year:row.year,
+            session:row.session,
+            shift:row.shift,
+            paper:row.paper_name||row.paper_type,
+            paperType:row.paper_type,
+            type:row.question_type==="single-correct-mcq"?"mcq":"numeric",
+            prompt:row.prompt,
+            hint:row.hint||"Identify the governing relation before substituting values.",
+            options:opts.map(function(o){return o.option_text;}),
+            optionKeys:opts.map(function(o){return o.option_key;}),
+            answerStatus:"server-verified-on-submit",
+            explanation:"The answer and worked solution are released after server-side checking.",
+            url:row.source_url||"#",
+            date:"",
+            examLabel:row.exam_name||row.exam_code||"JEE",
+            questionNumber:row.question_number
+          };
+        });
+        await writeQuestionCache(cacheKey,questions);
+        return questions;
+      } catch(error) {
+        return cached;
+      }
     }
   };
 })(window, document);
