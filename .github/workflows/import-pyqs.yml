@@ -1,0 +1,88 @@
+name: Import PYQ candidates to Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Audit/classify only (recommended first run). Turn off to write rows to Supabase."
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vsh-pyq-supabase-import
+  cancel-in-progress: false
+
+jobs:
+  import-pyq-candidates:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install existing importer dependencies
+        run: python -m pip install -r tools/pyq_importer/requirements.txt
+
+      - name: Download pinned HostServer001 v007 cache
+        run: |
+          mkdir -p .pyq-work
+          curl --fail --location --retry 4 --retry-all-errors \
+            --output .pyq-work/DataBaseChapters-v007.pkl \
+            https://github.com/HostServer001/jee_mains_pyqs_data_base/releases/download/v007/1762787474-DataBaseChapters-v007.pkl
+          test "$(wc -c < .pyq-work/DataBaseChapters-v007.pkl)" -gt 1000000
+          echo "7f6ac2edccbaf9d7c23bfc8c214e0cc658ebbb8f25a78280e250bf7ceb5b4a9a  .pyq-work/DataBaseChapters-v007.pkl" | sha256sum --check -
+
+      - name: Extract with the restricted unpickler
+        run: |
+          python tools/pyq_importer/import_hostserver_cache.py \
+            --input-cache .pyq-work/DataBaseChapters-v007.pkl \
+            --output .pyq-work/hostserver-v007-questions.jsonl \
+            --audit .pyq-work/hostserver-v007-audit.json
+
+      - name: Classify candidates without database writes
+        if: inputs.dry_run
+        run: |
+          python scripts/import_pyqs_to_supabase.py \
+            --input .pyq-work/hostserver-v007-questions.jsonl \
+            --chunk-size 250 \
+            --dry-run \
+            --report .pyq-work/pyq-import-report.json
+
+      - name: Upsert into restricted Supabase staging
+        if: ${{ !inputs.dry_run }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          test -n "$SUPABASE_URL" || (echo "Missing repository secret SUPABASE_URL" && exit 1)
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || (echo "Missing repository secret SUPABASE_SERVICE_ROLE_KEY" && exit 1)
+          python scripts/import_pyqs_to_supabase.py \
+            --input .pyq-work/hostserver-v007-questions.jsonl \
+            --chunk-size 250 \
+            --report .pyq-work/pyq-import-report.json
+
+      - name: Upload aggregate reports only
+        uses: actions/upload-artifact@v4
+        with:
+          name: hostserver-v007-pyq-import-audit
+          path: |
+            .pyq-work/hostserver-v007-audit.json
+            .pyq-work/pyq-import-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove temporary source cache and question rows
+        if: always()
+        run: rm -rf .pyq-work

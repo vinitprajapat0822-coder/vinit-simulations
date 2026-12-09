@@ -163,3 +163,6 @@
  .vsh-pyq-subject-progress-row .vsh-pyq-dashboard-row { align-items:flex-start; }
  .vsh-pyq-subject-progress-row .vsh-pyq-dashboard-row span { max-width:62%; }
 }
+
+.vsh-pyq-verified-bank-link{display:inline-flex;align-items:center;justify-content:center;margin:8px 0;padding:9px 12px;border:1px solid var(--lg-border,rgba(255,255,255,.16));border-radius:10px;color:var(--lg-text,#edf4ff);font-size:11px;font-weight:800;text-decoration:none;background:rgba(32,115,145,.12)}
+.vsh-pyq-verified-bank-link:hover{border-color:var(--lg-accent,#63e6ff);color:var(--lg-accent,#63e6ff)}
