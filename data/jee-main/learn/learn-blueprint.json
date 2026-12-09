@@ -184,6 +184,16 @@
       "text alternatives for diagrams",
       "math readable by screen readers",
       "reduced-motion support"
+    ],
+    "publicationGate": [
+      "taxonomy reference exists in pinned syllabus version",
+      "all required sections contain reviewed content",
+      "equations include conditions, assumptions and units",
+      "worked examples are independently recalculated with unit checks",
+      "PYQ references resolve to verified canonical question records",
+      "simulation references resolve to currently live catalog entries",
+      "language, accessibility and mobile rendering checks pass",
+      "review metadata records named reviewer and review date"
     ]
   },
   "sequencing": {
@@ -195,5 +205,7 @@
   "limits": {
     "currentAuthoredLessons": 0,
     "reason": "This phase establishes structure and navigation. Full lesson content is authored and academically verified in a dedicated content-authoring phase."
-  }
+  },
+  "lessonRecordSchema": "data/jee-main/learn/lesson.schema.json",
+  "recommendedLessonPath": "data/jee-main/learn/lessons/{subjectId}/{chapterId}/{topicId}/{subtopicId}.json"
 }
