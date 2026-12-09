@@ -328,6 +328,7 @@ def classify_records(records: list[dict[str, Any]], source_file: str):
         "updated_rows": 0,
         "upserted_rows": 0,
     }
+    return rows, report
 
 
 def rest_request(url: str, method: str, headers: dict[str, str], payload: Any = None, attempts: int = 4):
