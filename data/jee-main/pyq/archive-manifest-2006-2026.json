@@ -1,118 +1,35 @@
 {
-  "schemaVersion": "1.0.0",
-  "title": "VSH Historical Engineering Entrance Paper 1 Archive Inventory",
+  "schemaVersion": "2.0.0",
+  "title": "VSH Multi-exam Historical Engineering Entrance PYQ Archive",
   "capturedAt": "2026-12-09",
   "scope": {
     "fromYear": 2006,
     "toYear": 2026,
     "yearCount": 21,
-    "paperScope": "Paper I / Paper 1 B.E./B.Tech only (Physics, Chemistry, Mathematics)",
-    "excludedPaperScope": "AIEEE Paper II and JEE Main Paper 2A/2B are outside this PCM Learn/PYQ inventory.",
+    "coverageTracks": [
+      "iit-jee",
+      "aieee",
+      "jee-main",
+      "jee-advanced"
+    ],
     "subjectIds": [
       "physics",
       "chemistry",
       "mathematics"
     ],
-    "historicalIdentity": [
-      {
-        "examId": "aieee",
-        "fromYear": 2006,
-        "toYear": 2012,
-        "label": "AIEEE"
-      },
-      {
-        "examId": "jee-main",
-        "fromYear": 2013,
-        "toYear": 2026,
-        "label": "JEE Main"
-      }
-    ]
+    "included": "Engineering entrance examinations with PCM papers: IIT-JEE, AIEEE, JEE Main Paper 1 and JEE Advanced Papers 1/2.",
+    "organizerPolicy": "CBSE appears as organiser for AIEEE and JEE Main 2013–2018; NTA for JEE Main 2019 onward; IITs for IIT-JEE/JEE Advanced.",
+    "excluded": "CBSE Class 12 board papers and JEE Main Paper 2A/2B/AAT are not in the PCM engineering-entrance PYQ bank. They can be added as separate exam collections if explicitly scoped.",
+    "deduplication": "One canonical question record per genuinely repeated question; preserve every source occurrence in appearances[] with exam/year/paper/date/shift/number. Similar wording alone is not enough to deduplicate."
   },
   "sourceRegistry": [
     {
-      "id": "nta-documents-index",
+      "id": "nta-jee-main-documents",
       "publisher": "National Testing Agency",
-      "sourceType": "official-primary",
+      "authority": "official",
       "url": "https://jeemain.nta.nic.in/documents/",
-      "covers": [
-        2025,
-        2026
-      ],
-      "use": "Official notices, final answer keys, question/response-sheet discovery. Pair each paper with its final key."
-    },
-    {
-      "id": "nta-2026-question-papers",
-      "publisher": "National Testing Agency",
-      "sourceType": "official-primary",
-      "url": "https://jeemain.nta.nic.in/sitemap/",
-      "covers": [
-        2026
-      ],
-      "use": "NTA sitemap lists individual 2026 Paper 1 Session 2 shift PDFs; follow the listed official PDF links."
-    },
-    {
-      "id": "cbse-aieee-2012-admission-notice",
-      "publisher": "Central Board of Secondary Education",
-      "sourceType": "official-primary",
-      "url": "https://www.cbse.gov.in/Admission%20Notice%20%28AIEEE%202012%29_new.pdf",
-      "covers": [
-        2012
-      ],
-      "use": "Confirms AIEEE Paper I subject scope and 2012 examination modes/dates; not a question paper."
-    },
-    {
-      "id": "aieee-2012-archive-index",
-      "publisher": "CBSE Exam Portal (independent archive)",
-      "sourceType": "secondary-discovery",
-      "url": "https://cbseportal.com/aieee/exam-papers-2012",
-      "covers": [
-        2012
-      ],
-      "use": "Discovery index lists 2012 Paper I variants/codes. Not CBSE itself; verify paper files and rights independently."
-    },
-    {
-      "id": "resonance-eduzone-index",
-      "publisher": "Resonance EduZone",
-      "sourceType": "secondary-publisher-index",
-      "url": "https://www.resonance.ac.in/eduzone/edu-products.aspx",
-      "covers": [
-        2006,
-        2007,
-        2008,
-        2009,
-        2010,
-        2011,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "use": "Reviewed index lists AIEEE 2006–2011 and JEE Main 2013–2019 paper/solution entries. Index listing does not establish complete shifts or redistribution rights."
-    },
-    {
-      "id": "exammaster-archived-papers",
-      "publisher": "ExamMaster",
-      "sourceType": "secondary-archive-index",
-      "url": "https://exammaster.smartailabs.in/previous-year-papers/jee_main/",
-      "covers": [
-        2014,
-        2015,
-        2016,
-        2017,
+      "years": [
         2019,
-        2026
-      ],
-      "use": "States 72 reviewed papers and identifies 63 archived official-site papers across 2014–2019; page visibly lists 2014–2017 and 2019, plus official NTA links for selected 2026 shifts. Discovery only."
-    },
-    {
-      "id": "prepwiser-2020-2026-mirror-index",
-      "publisher": "PrepWiser",
-      "sourceType": "secondary-mirror-index",
-      "url": "https://prepwiser.in/pyq-pdfs/jee-main/question-papers/",
-      "covers": [
         2020,
         2021,
         2022,
@@ -121,502 +38,1274 @@
         2025,
         2026
       ],
-      "use": "Reports 147 Paper 1 shifts and 12,420 questions asked across 2020–2026, but says its PDFs print 11,614 questions (~94%); therefore not a complete corpus and not a publication source without rights review."
+      "use": "Official notices, syllabus, papers, response-sheet and answer-key discovery."
+    },
+    {
+      "id": "nta-jee-main-sitemap",
+      "publisher": "National Testing Agency",
+      "authority": "official",
+      "url": "https://jeemain.nta.nic.in/sitemap/",
+      "years": [
+        2026
+      ],
+      "use": "Lists current 2026 Paper 1 date/shift PDFs; each listed paper needs question count and key reconciliation."
+    },
+    {
+      "id": "cbse-aieee-index",
+      "publisher": "CBSE Exam Portal (independent archive)",
+      "authority": "secondary",
+      "url": "https://cbseportal.com/aieee/previous-years-paper",
+      "years": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "use": "AIEEE past-paper and solution discovery. This portal states it is not associated with CBSE."
+    },
+    {
+      "id": "cbse-aieee-2012-notice",
+      "publisher": "Central Board of Secondary Education",
+      "authority": "official",
+      "url": "https://www.cbse.gov.in/Admission%20Notice%20%28AIEEE%202012%29_new.pdf",
+      "years": [
+        2012
+      ],
+      "use": "Official AIEEE 2012 examination context and paper scope; not a question-paper file."
+    },
+    {
+      "id": "iit-jee-legacy-index",
+      "publisher": "iCBSE",
+      "authority": "secondary",
+      "url": "https://www.icbse.com/entrance/iitjee/papers",
+      "years": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "use": "Discovery of historical IIT-JEE papers; non-official index. 2006 reconstruction source explicitly notes memory-based reconstruction, not complete verbatim paper."
+    },
+    {
+      "id": "jee-advanced-official-archive",
+      "publisher": "Joint Entrance Examination (Advanced) official organising institutes",
+      "authority": "official",
+      "url": "https://jeeadv.ac.in/archive.html",
+      "years": [
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "use": "Official archive exposes two papers per year from 2007–2026. For 2007–2012 retain historical name IIT-JEE even if archive labels the collection JEE Advanced."
+    },
+    {
+      "id": "resonance-eduzone-index",
+      "publisher": "Resonance EduZone",
+      "authority": "secondary",
+      "url": "https://www.resonance.ac.in/eduzone/edu-products.aspx",
+      "years": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "use": "Secondary discovery index for AIEEE and JEE Main papers/solutions; not evidence of complete variants or reproduction rights."
+    },
+    {
+      "id": "exammaster-jee-main-index",
+      "publisher": "ExamMaster",
+      "authority": "secondary",
+      "url": "https://exammaster.smartailabs.in/previous-year-papers/jee_main/",
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2019,
+        2026
+      ],
+      "use": "Secondary archive/discovery source for historic CBSE-era JEE Main and selected current official links."
+    },
+    {
+      "id": "prepwiser-main-index",
+      "publisher": "PrepWiser",
+      "authority": "secondary-mirror",
+      "url": "https://prepwiser.in/pyq-pdfs/jee-main/question-papers/",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "use": "Secondary discovery only. Reports 11,614/12,420 questions across 147 shifts (~94%); visibly incomplete, must not be labelled complete."
+    },
+    {
+      "id": "iitb-2006-memory-reference",
+      "publisher": "IIT Bombay faculty-hosted academic commentary",
+      "authority": "secondary-memory-based",
+      "url": "https://www.math.iitb.ac.in/~kdjoshi/jee2006.pdf",
+      "years": [
+        2006
+      ],
+      "use": "Academic commentary notes 2006 IIT-JEE booklet was not released to candidates and its commentary relies on memory-based question reconstruction; not a canonical full paper."
     }
   ],
   "legacyBankSnapshot": {
     "source": "docs/PYQ_PHASE_0_AUDIT.md",
-    "legacyRecords": 25,
-    "subjectIds": [
-      "physics"
-    ],
-    "years": [
-      2024,
-      2025,
-      2026
-    ],
+    "totalLegacyRecords": 25,
+    "subjectCounts": {
+      "physics": 25,
+      "chemistry": 0,
+      "mathematics": 0
+    },
+    "byYear": {
+      "2024": 3,
+      "2025": 7,
+      "2026": 15
+    },
     "shiftCoverage": "Shift 1 only",
-    "chemistryRecords": 0,
-    "mathematicsRecords": 0,
     "migrationStatus": "not-migrated-to-canonical-archive",
-    "note": "Keep this legacy bank separate until per-question provenance, answer key, rights and subtopic mappings are reviewed."
+    "note": "These remain legacy Physics-only JEE Main paraphrased records. No AIEEE/IIT-JEE/JEE Advanced questions have been added by this inventory."
   },
   "yearCoverage": [
     {
+      "examId": "iit-jee",
       "year": 2006,
-      "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "iit-jee-legacy-index",
+        "iitb-2006-memory-reference"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE Paper I year entry is listed in the reviewed Resonance EduZone index. Individual set/code inventory, page counts and completeness are not verified."
+      "locatorStatus": "memory-based-secondary-reference-only",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "aieee",
+      "year": 2006,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "iit-jee",
       "year": 2007,
-      "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE Paper I year entry is listed in the reviewed Resonance EduZone index. Individual set/code inventory, page counts and completeness are not verified."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "aieee",
+      "year": 2007,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "iit-jee",
       "year": 2008,
-      "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE Paper I year entry is listed in the reviewed Resonance EduZone index. Individual set/code inventory, page counts and completeness are not verified."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "aieee",
+      "year": 2008,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "iit-jee",
       "year": 2009,
-      "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE Paper I year entry is listed in the reviewed Resonance EduZone index. Individual set/code inventory, page counts and completeness are not verified."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "aieee",
+      "year": 2009,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "iit-jee",
       "year": 2010,
-      "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE Paper I year entry is listed in the reviewed Resonance EduZone index. Individual set/code inventory, page counts and completeness are not verified."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "aieee",
+      "year": 2010,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "iit-jee",
       "year": 2011,
-      "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE Paper I year entry is listed in the reviewed Resonance EduZone index. Individual set/code inventory, page counts and completeness are not verified."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "aieee",
+      "year": 2011,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "iit-jee",
       "year": 2012,
+      "organizer": "IITs",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
+      ],
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
       "examId": "aieee",
-      "paperId": "aieee-paper-1-be-btech",
-      "paperLabel": "AIEEE Paper I (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "year": 2012,
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "aieee-2012-archive-index",
-        "cbse-aieee-2012-admission-notice"
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "AIEEE 2012 included Paper I in offline and multiple online CBT dates. The third-party index lists several paper codes; inventory every code/date before claiming completeness."
+      "locatorStatus": "offline-and-cbt-archive-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-main",
       "year": 2013,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "JEE Main 2013 entry is listed in the reviewed Resonance EduZone index; exact paper/set variants are not inventoried."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2013,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2014,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
         "resonance-eduzone-index",
-        "exammaster-archived-papers"
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "Year entries are present in secondary archive indexes; ExamMaster describes the 2014–2017 copies as archived from the former official jeemain.nic.in site. Individual variants still require verification."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2014,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2015,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
         "resonance-eduzone-index",
-        "exammaster-archived-papers"
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "Year entries are present in secondary archive indexes; ExamMaster describes the 2014–2017 copies as archived from the former official jeemain.nic.in site. Individual variants still require verification."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2015,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2016,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
         "resonance-eduzone-index",
-        "exammaster-archived-papers"
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "Year entries are present in secondary archive indexes; ExamMaster describes the 2014–2017 copies as archived from the former official jeemain.nic.in site. Individual variants still require verification."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2016,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2017,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
         "resonance-eduzone-index",
-        "exammaster-archived-papers"
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "Year entries are present in secondary archive indexes; ExamMaster describes the 2014–2017 copies as archived from the former official jeemain.nic.in site. Individual variants still require verification."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2017,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2018,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "CBSE",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "resonance-eduzone-index"
-      ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "JEE Main 2018 paper and solution entries are listed in the reviewed Resonance EduZone index; exact paper variant coverage is not inventoried."
-    },
-    {
-      "year": 2019,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
-        "physics",
-        "chemistry",
-        "mathematics"
-      ],
-      "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
         "resonance-eduzone-index",
-        "exammaster-archived-papers"
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "locator-found",
-      "reportedShiftCount": null,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "ExamMaster lists 2019 papers as archived copies of the official site; reconcile all dates/shifts against original official notices and final keys."
+      "locatorStatus": "secondary-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2018,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
+      "year": 2019,
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
+      ],
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-advanced",
+      "year": 2019,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2020,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "prepwiser-2020-2026-mirror-index",
-        "nta-documents-index"
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "mirror-locator-only",
-      "reportedShiftCount": 16,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "A secondary archive reports shift-wise papers. Its aggregate says the PDFs include 11,614 of 12,420 questions across 2020–2026 (about 94%), so it explicitly is not a complete question corpus. Treat as discovery only and verify against NTA."
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2020,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2021,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "prepwiser-2020-2026-mirror-index",
-        "nta-documents-index"
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "mirror-locator-only",
-      "reportedShiftCount": 26,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "A secondary archive reports shift-wise papers. Its aggregate says the PDFs include 11,614 of 12,420 questions across 2020–2026 (about 94%), so it explicitly is not a complete question corpus. Treat as discovery only and verify against NTA."
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2021,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2022,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "prepwiser-2020-2026-mirror-index",
-        "nta-documents-index"
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "mirror-locator-only",
-      "reportedShiftCount": 23,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "A secondary archive reports shift-wise papers. Its aggregate says the PDFs include 11,614 of 12,420 questions across 2020–2026 (about 94%), so it explicitly is not a complete question corpus. Treat as discovery only and verify against NTA."
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2022,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2023,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "prepwiser-2020-2026-mirror-index",
-        "nta-documents-index"
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "mirror-locator-only",
-      "reportedShiftCount": 24,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "A secondary archive reports shift-wise papers. Its aggregate says the PDFs include 11,614 of 12,420 questions across 2020–2026 (about 94%), so it explicitly is not a complete question corpus. Treat as discovery only and verify against NTA."
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2023,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2024,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "prepwiser-2020-2026-mirror-index",
-        "nta-documents-index"
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "mirror-locator-only",
-      "reportedShiftCount": 20,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "A secondary archive reports shift-wise papers. Its aggregate says the PDFs include 11,614 of 12,420 questions across 2020–2026 (about 94%), so it explicitly is not a complete question corpus. Treat as discovery only and verify against NTA."
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 3,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
+      "examId": "jee-advanced",
+      "year": 2024,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
       "year": 2025,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "prepwiser-2020-2026-mirror-index",
-        "nta-documents-index"
+        "nta-jee-main-documents",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
       ],
-      "locatorStatus": "mirror-locator-only",
-      "reportedShiftCount": 19,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "A secondary archive reports shift-wise papers. Its aggregate says the PDFs include 11,614 of 12,420 questions across 2020–2026 (about 94%), so it explicitly is not a complete question corpus. Treat as discovery only and verify against NTA."
+      "locatorStatus": "official-document-index-plus-secondary-paper-index",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 7,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     },
     {
-      "year": 2026,
-      "examId": "jee-main",
-      "paperId": "jee-main-paper-1-be-btech",
-      "paperLabel": "JEE Main Paper 1 (B.E./B.Tech)",
-      "expectedSubjectIds": [
+      "examId": "jee-advanced",
+      "year": 2025,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
         "physics",
         "chemistry",
         "mathematics"
       ],
       "sourceIds": [
-        "nta-2026-question-papers",
-        "nta-documents-index",
-        "prepwiser-2020-2026-mirror-index"
+        "jee-advanced-official-archive"
       ],
-      "locatorStatus": "official-paper-index-found",
-      "reportedShiftCount": 19,
-      "canonicalQuestionRecordsImported": 0,
-      "questionCompleteness": "not-verified",
-      "answerKeyCompleteness": "not-verified",
-      "topicMappingCompleteness": "not-imported",
-      "rightsStatus": "metadata-link-only-until-rights-verified",
-      "notes": "NTA sitemap lists Session 2 Paper 1 shift PDFs and NTA documents include 2026 answer-key/response-sheet notices. The secondary archive reports 19 Paper 1 shifts overall; reconcile every Session 1 and Session 2 paper and question ID."
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-main",
+      "year": 2026,
+      "organizer": "NTA",
+      "paperFamilies": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
+        "prepwiser-main-index"
+      ],
+      "locatorStatus": "official-shift-paper-index-found",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 15,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
+    },
+    {
+      "examId": "jee-advanced",
+      "year": 2026,
+      "organizer": "IIT organising institutes",
+      "paperFamilies": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjectIds": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "locatorStatus": "official-archive-year-listed",
+      "paperVariantsEnumerated": 0,
+      "questionRecordsImported": 0,
+      "legacyUnmigratedRecordsObserved": 0,
+      "officialFinalKeyCoverage": "not-verified",
+      "topicMappingCoverage": "not-imported",
+      "contentRights": "source-specific-review-required",
+      "completeness": "not-verified"
     }
   ],
   "publicationRules": [
@@ -628,5 +1317,116 @@
     "Apply only the exam-year's verified marking scheme; never apply the 2027 pattern to historical AIEEE/JEE Main records.",
     "Unknown reuse rights means metadata/link-only. No third-party scraping, PDF mirroring, question-image copying or solution copying.",
     "Each answer must record the official final-key state or independent double-check; disputed/dropped questions remain flagged."
+  ],
+  "examTracks": [
+    {
+      "examId": "iit-jee",
+      "label": "IIT-JEE",
+      "fromYear": 2006,
+      "toYear": 2012,
+      "organizer": "IITs",
+      "papers": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjects": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "iit-jee-legacy-index",
+        "jee-advanced-official-archive",
+        "iitb-2006-memory-reference"
+      ],
+      "historicalNote": "Pre-2013 name of the IIT entrance examination; do not relabel these sittings as JEE Advanced."
+    },
+    {
+      "examId": "aieee",
+      "label": "AIEEE",
+      "fromYear": 2006,
+      "toYear": 2012,
+      "organizer": "CBSE",
+      "papers": [
+        "Paper I (B.E./B.Tech)"
+      ],
+      "subjects": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "cbse-aieee-index",
+        "cbse-aieee-2012-notice",
+        "resonance-eduzone-index"
+      ],
+      "historicalNote": "CBSE-administered All India Engineering Entrance Examination; 2012 had offline and online CBT schedules, so enumerate each actual paper/code separately."
+    },
+    {
+      "examId": "jee-main",
+      "label": "JEE Main",
+      "fromYear": 2013,
+      "toYear": 2026,
+      "organizerHistory": [
+        {
+          "fromYear": 2013,
+          "toYear": 2018,
+          "organizer": "CBSE"
+        },
+        {
+          "fromYear": 2019,
+          "toYear": 2026,
+          "organizer": "NTA"
+        }
+      ],
+      "papers": [
+        "Paper 1 (B.E./B.Tech)"
+      ],
+      "subjects": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "nta-jee-main-documents",
+        "nta-jee-main-sitemap",
+        "resonance-eduzone-index",
+        "exammaster-jee-main-index",
+        "prepwiser-main-index"
+      ],
+      "historicalNote": "Paper 1 PCM archive. CBSE is retained as organizer for 2013–2018; NTA from 2019."
+    },
+    {
+      "examId": "jee-advanced",
+      "label": "JEE Advanced",
+      "fromYear": 2013,
+      "toYear": 2026,
+      "organizer": "IIT organising institutes",
+      "papers": [
+        "Paper 1",
+        "Paper 2"
+      ],
+      "subjects": [
+        "physics",
+        "chemistry",
+        "mathematics"
+      ],
+      "sourceIds": [
+        "jee-advanced-official-archive"
+      ],
+      "historicalNote": "Two-paper IIT admission examination; paper patterns and marking rules vary by year."
+    }
+  ],
+  "policy": [
+    "Never mark a year/exam track complete until every official paper/set/date/shift/language version and every question number is reconciled.",
+    "Preserve historical exam names: IIT-JEE (2006–2012), AIEEE (2006–2012), JEE Main (2013–2026), JEE Advanced (2013–2026).",
+    "Preserve organizer metadata: CBSE administered AIEEE and JEE Main through 2018; NTA conducts JEE Main from 2019; IITs organize IIT-JEE/JEE Advanced.",
+    "Question number, date, shift, paper code, question count and year-specific marking are never inferred from filename or third-party counts.",
+    "A genuinely repeated question appears once canonically and accumulates all verified appearances; near-duplicates are not collapsed without manual review.",
+    "All formats are supported: single/multiple-correct MCQ, numerical/integer, matching, comprehension, assertion-reason, matrix/multiple-select, paragraph and other source-verified formats.",
+    "A question may have one primary subject/chapter/topic/subtopic path and multiple reviewed additional topic mappings.",
+    "Topics removed from the 2027 syllabus remain available under the correct historical taxonomy and are marked historical-only or removed-from-current.",
+    "Apply only the verified marking profile from the specific exam, year and paper; never retro-apply current JEE Main rules to historical papers or JEE Advanced.",
+    "Question-paper use is source-specific. NTA's current published policy permits its question papers and keys to be reproduced for study, but not sold or presented as current NTA material; third-party content, CBSE materials and IIT-owned papers need their own rights review."
   ]
 }
