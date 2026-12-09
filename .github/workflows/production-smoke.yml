@@ -1,4 +1,5 @@
 name: Production Runtime Smoke
+# Keep the production browser audit cross-platform and exercise the live deployed origin.
 
 on:
   push:
