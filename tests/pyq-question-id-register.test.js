@@ -64,6 +64,9 @@ const bankQ28 = bank.questions.find(q=>q.id==="p26a2q28");
 assert.ok(bankQ28);
 assert.equal(bankQ28.answerStatus,"final-key-verified");
 assert.equal(bankQ28.answerIndex,1);
+assert.equal(bankQ28.questionId,"69112128");
+assert.equal(bankQ28.questionNumber,28);
+assert.equal(bankQ28.subject,"Physics");
 console.log(JSON.stringify({
  result:"PASS",
  questionIds:ids.size,
