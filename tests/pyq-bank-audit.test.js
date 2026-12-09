@@ -11,6 +11,13 @@ vm.runInNewContext(source, context, { timeout: 1000 });
 const bank = context.window.VSH_PYQ_BANK;
 assert.ok(bank && Array.isArray(bank.questions));
 assert.equal(bank.questions.length, 25);
+const q26a2q28 = bank.questions.find(q => q.id === "p26a2q28");
+assert.ok(q26a2q28, "2026 NTA 2-April Shift 1 Q28 must exist");
+assert.equal(q26a2q28.type, "mcq", "Official source shows Q28 is an MCQ, not a numerical-entry question");
+assert.deepEqual(Array.from(q26a2q28.options), ["√6", "9", "√33", "0"]);
+assert.equal(q26a2q28.answerIndex, 1);
+assert.match(q26a2q28.url, /cdnbbsr\\.s3waas\\.gov\\.in/);
+assert.equal(q26a2q28.sourceAuthority, "National Testing Agency");
 const ids = new Set();
 const years = {};
 for (const q of bank.questions) {
