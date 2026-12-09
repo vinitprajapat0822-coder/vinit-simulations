@@ -249,6 +249,7 @@
     var back = append(root, "button", "vsh-learn-back");
     back.type = "button";
     back.setAttribute("data-action", "back-chapter");
+    back.setAttribute("data-chapter-id", chapter.id);
     back.textContent = "← " + chapter.name;
 
     var hero = append(root, "header", "vsh-learn-detail-hero");
