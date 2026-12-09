@@ -20,6 +20,10 @@ assert.equal(q26a2q28.answerStatus, "final-key-verified");
 assert.ok(q26a2q28.answerKeyUrl.includes("Notice_20260420132025.pdf"));
 assert.ok(q26a2q28.url.includes("cdnbbsr.s3waas.gov.in"));
 assert.equal(q26a2q28.sourceAuthority, "National Testing Agency");
+assert.equal(q26a2q28.questionId, "69112128");
+assert.equal(q26a2q28.questionNumber, 28);
+assert.equal(q26a2q28.subject, "Physics");
+assert.equal(q26a2q28.rightsStatus, "official-public-source-attributed; reuse-rights-review-required");
 const ids = new Set();
 const years = {};
 for (const q of bank.questions) {
