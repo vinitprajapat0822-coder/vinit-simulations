@@ -616,8 +616,24 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForSelector('.vsh-pyq-prompt', { state: 'visible', timeout: 10000 });
     assert.ok((await page.locator('.vsh-pyq-prompt').innerText()).trim().length > 10,
       'PYQ Start practice should render a question prompt');
-    await page.waitForSelector('#vsh-pyq-hint-button', { state: 'visible', timeout: 10000 });
-    await page.locator('#vsh-pyq-hint-button').click();
+    await page.waitForFunction(() => {
+      const button = document.getElementById('vsh-pyq-hint-button');
+      return !!button && button.isConnected && !button.hidden &&
+        !!document.querySelector('.vsh-pyq-prompt');
+    }, null, { timeout: 10000 });
+    // Click the live DOM node in a single browser task. The view can refresh its
+    // question card when an asynchronous remote-bank request finishes.
+    await page.evaluate(() => {
+      const button = document.getElementById('vsh-pyq-hint-button');
+      if (!button || !button.isConnected || button.hidden) {
+        throw new Error('Practice hint control was replaced before click');
+      }
+      button.click();
+    });
+    await page.waitForFunction(() => {
+      const hint = document.querySelector('.vsh-pyq-hint');
+      return !!hint && !hint.hidden;
+    }, null, { timeout: 5000 });
     assert.ok(await page.locator('.vsh-pyq-hint').isVisible(), 'Practice Mode hint did not reveal');
     await page.locator('#vsh-pyq-mode-test').click();
     assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
@@ -1610,12 +1626,12 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
               overflowX: style.overflowX
             };
           }).filter(item =>
-            item.right > innerWidth + 0.5 ||
+            item.right > document.body.clientWidth + 0.5 ||
             item.left < -0.5 ||
             item.scrollWidth > item.clientWidth + 1
           ).sort((a, b) =>
-            Math.max(b.right - innerWidth, b.scrollWidth - b.clientWidth) -
-            Math.max(a.right - innerWidth, a.scrollWidth - a.clientWidth)
+            Math.max(b.right - document.body.clientWidth, b.scrollWidth - b.clientWidth) -
+            Math.max(a.right - document.body.clientWidth, a.scrollWidth - a.clientWidth)
           ).slice(0, 15),
           stylesheet: !!document.querySelector('link[href*="next20-labs.css?v=1"]'),
           moduleScript: [...document.scripts].some(script =>
