@@ -431,7 +431,7 @@ check('duplicate Hero mastery injection is removed while completion and streak s
   assert.ok(indexHtml.includes('class="dashboard-card mastery-card"'));
 });
 
-check('PYQ bank and mobile-first practice module are integrated as text-only Physics questions', () => {
+check('PYQ bank and mobile-first practice module retain per-question subjects', () => {
   const bank = fs.readFileSync(path.join(ROOT, 'vsh-pyq-bank.js'), 'utf8');
   const module = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.js'), 'utf8');
   const styles = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.css'), 'utf8');
@@ -441,7 +441,8 @@ check('PYQ bank and mobile-first practice module are integrated as text-only Phy
   assert.match(bank, /p26a2q28/);
   assert.match(bank, /p25j23-com-disc/);
   assert.match(bank, /p24j31q33-kinematics/);
-  assert.match(bank, /question\.subject = "Physics"/);
+  assert.match(bank, /question\.subject = question\.subject \|\| "Physics"/);
+  assert.match(bank, /nta-jm26-02apr-s1-math-q1/);
   assert.ok((bank.match(/"id":"p/g) || []).length >= 20, 'expected at least 20 stable Physics question IDs');
   assert.doesNotMatch(bank, /<img|data:image|https?:\/\/[^\s"']+\.(?:png|jpe?g|webp)/i);
   assert.match(module, /questionPool/);
