@@ -274,7 +274,7 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=11'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=16'));
   assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
   assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
@@ -316,7 +316,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shellCss.includes('body.vsh-view-open > main'), 'legacy landing surface must be hidden beneath active workspaces');
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=11'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=16'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
@@ -436,8 +436,8 @@ check('PYQ bank and mobile-first practice module are integrated as text-only Phy
   const module = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.js'), 'utf8');
   const styles = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.css'), 'utf8');
   assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=2'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=1'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=1'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=2'));
   assert.match(bank, /p26a2q28/);
   assert.match(bank, /p25j23-com-disc/);
   assert.match(bank, /p24j31q33-kinematics/);
