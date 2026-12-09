@@ -38,6 +38,8 @@ assert.match(bank,/question\.examId = "jee-main"/);
 assert.match(bank,/question\.answerStatus = "unverified-secondary-source"/);
 assert.match(shell,/renderLocalPYQSummary/);
 assert.match(shell,/vsh-profile-pyq-summary/);
+assert.match(shell,/vsh-profile-pyq-daily-progress/);
+assert.match(shell,/Current streak/);
 assert.match(shell,/document\.addEventListener\("click", function \(event\)/);
 assert.match(sw,/CORE_ASSETS/);
 assert.match(sw,/request\.mode === "navigate"/);
