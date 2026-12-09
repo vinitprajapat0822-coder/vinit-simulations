@@ -43,7 +43,7 @@ def is_official_source_url(value: str, exam_type: str) -> bool:
         port = parsed.port
     except ValueError:
         return False
-    if parsed.scheme.lower() != "https" or not host or parsed.username or parsed.password:
+    if parsed.scheme.lower() != "https" or not host or not parsed.path.startswith("/") or parsed.username or parsed.password:
         return False
     if port not in (None, 443):
         return False
