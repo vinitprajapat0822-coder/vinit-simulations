@@ -448,6 +448,49 @@
     },
     "notes": {
       "type": "string"
+    },
+    "additionalTopicMappings": {
+      "type": "array",
+      "description": "Optional additional taxonomy locations for multi-concept questions; the required subjectId/chapterId/topicId/subtopicId fields remain the primary mapping.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subjectId",
+          "chapterId",
+          "topicId",
+          "subtopicId"
+        ],
+        "properties": {
+          "subjectId": {
+            "enum": [
+              "physics",
+              "chemistry",
+              "mathematics"
+            ]
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 3
+          },
+          "topicId": {
+            "type": "string",
+            "minLength": 3
+          },
+          "subtopicId": {
+            "type": "string",
+            "minLength": 3
+          },
+          "mappingRole": {
+            "enum": [
+              "secondary-concept",
+              "prerequisite",
+              "application",
+              "cross-link"
+            ]
+          }
+        }
+      }
     }
   },
   "allOf": [
