@@ -1,0 +1,176 @@
+{
+  "version": "1.0.0",
+  "description": "Optional links from official-syllabus chapters to existing VSH live simulations. Only catalog IDs are stored; the runtime resolves current title and URL from CATALOG.",
+  "chapters": {
+    "physics-kinematics": [
+      "kinematics-1d",
+      "uniform-accel",
+      "free-fall",
+      "relative-motion",
+      "vectors-2d",
+      "projectile",
+      "min-speed-target",
+      "position-time",
+      "velocity-time",
+      "river-boat",
+      "multi-stage",
+      "circular-motion-intro"
+    ],
+    "physics-laws-motion": [
+      "newtons-laws",
+      "friction-lab",
+      "inclined-plane-force",
+      "atwood",
+      "tension-systems",
+      "pseudo-force",
+      "force-equilibrium"
+    ],
+    "physics-work-energy-power": [
+      "work-energy",
+      "potential-energy",
+      "energy-conservation",
+      "power",
+      "impulse",
+      "momentum-1d",
+      "momentum-2d",
+      "rocket-momentum"
+    ],
+    "physics-rotational-motion": [
+      "centre-of-mass",
+      "torque",
+      "moment-of-inertia",
+      "angular-momentum",
+      "rolling",
+      "rotational-ke",
+      "angular-accel"
+    ],
+    "physics-gravitation": [
+      "solar-system",
+      "gravity-sandbox",
+      "free-fall"
+    ],
+    "physics-properties-solids-liquids": [
+      "pressure",
+      "buoyancy",
+      "continuity",
+      "bernoulli",
+      "viscosity",
+      "sound-resonance"
+    ],
+    "physics-thermodynamics": [
+      "energy-conservation",
+      "work-energy"
+    ],
+    "physics-kinetic-theory-gases": [
+      "sound-waves"
+    ],
+    "physics-oscillations-waves": [
+      "shm-basic",
+      "pendulum",
+      "wave-on-string",
+      "superposition",
+      "standing-waves",
+      "beats",
+      "doppler",
+      "sound-waves",
+      "resonance",
+      "organ-pipe"
+    ],
+    "physics-electrostatics": [
+      "coulomb",
+      "electric-field",
+      "potential",
+      "capacitors"
+    ],
+    "physics-current-electricity": [
+      "current-electricity",
+      "kirchhoff",
+      "ohm-live",
+      "rc-charging"
+    ],
+    "physics-magnetic-effects-current-magnetism": [
+      "magnetic-field",
+      "lorentz",
+      "magnetic-force"
+    ],
+    "physics-electromagnetic-waves": [
+      "light-spectrum"
+    ],
+    "physics-optics": [
+      "plane-mirror",
+      "spherical-mirrors",
+      "mirror-formula",
+      "refraction-plane",
+      "lenses",
+      "lens-formula",
+      "prism",
+      "total-internal",
+      "interference-young",
+      "diffraction",
+      "polarization-optics",
+      "optical-instruments"
+    ],
+    "physics-dual-nature": [
+      "photoelectric",
+      "debroglie"
+    ],
+    "physics-atoms-nuclei": [
+      "atomic-models",
+      "radioactivity",
+      "chem-inorganic-rutherford-gold-foil"
+    ],
+    "physics-experimental-skills": [
+      "unit-converter",
+      "graphing-tool"
+    ],
+    "chemistry-atomic-structure": [
+      "atomic-models"
+    ],
+    "chemistry-equilibrium": [
+      "chem-physical-equilibrium"
+    ],
+    "chemistry-chemical-kinetics": [
+      "chem-physical-kinetics"
+    ],
+    "mathematics-vector-algebra": [
+      "vector-draw",
+      "vectors-2d"
+    ],
+    "mathematics-coordinate-geometry": [
+      "graphing-tool"
+    ],
+    "mathematics-integral-calculus": [
+      "graphing-tool"
+    ],
+    "mathematics-three-dimensional-geometry": [
+      "graphing-tool"
+    ],
+    "mathematics-sets-relations-functions": [
+      "graphing-tool"
+    ],
+    "mathematics-statistics-probability": [
+      "graphing-tool"
+    ],
+    "mathematics-matrices-determinants": [
+      "graphing-tool"
+    ],
+    "physics-emi-ac": [
+      "emi",
+      "rc-charging"
+    ],
+    "chemistry-basic-concepts": [
+      "chem-physical-mole-concept"
+    ],
+    "chemistry-basic-organic-principles": [
+      "organic-inductive",
+      "organic-resonance",
+      "organic-hyperconjugation",
+      "organic-acidity",
+      "organic-carbocation",
+      "organic-home"
+    ],
+    "mathematics-limits-continuity-differentiability": [
+      "graphing-tool"
+    ]
+  }
+}

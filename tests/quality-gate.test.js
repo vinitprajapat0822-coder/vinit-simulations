@@ -274,8 +274,11 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=10'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=14'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=16'));
+  assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
+  assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
+  assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=16"'), 'Learn runtime must load before the app shell');
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -313,8 +316,8 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shellCss.includes('body.vsh-view-open > main'), 'legacy landing surface must be hidden beneath active workspaces');
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=10'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=14'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=16'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
 });
@@ -428,17 +431,20 @@ check('duplicate Hero mastery injection is removed while completion and streak s
   assert.ok(indexHtml.includes('class="dashboard-card mastery-card"'));
 });
 
-check('PYQ bank and mobile-first practice module are integrated as text-only Physics questions', () => {
+check('PYQ bank and mobile-first practice module retain per-question subjects', () => {
   const bank = fs.readFileSync(path.join(ROOT, 'vsh-pyq-bank.js'), 'utf8');
   const module = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.js'), 'utf8');
   const styles = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.css'), 'utf8');
-  assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=1'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=1'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=1'));
+  assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=5'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=4'));
+  assert.ok(indexHtml.includes('vsh-pyq-social.js?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-social.css?v=2'));
   assert.match(bank, /p26a2q28/);
   assert.match(bank, /p25j23-com-disc/);
   assert.match(bank, /p24j31q33-kinematics/);
-  assert.match(bank, /question\.subject = "Physics"/);
+  assert.match(bank, /question\.subject = question\.subject \|\| "Physics"/);
+  assert.match(bank, /nta-jm26-02apr-s1-math-q1/);
   assert.ok((bank.match(/"id":"p/g) || []).length >= 20, 'expected at least 20 stable Physics question IDs');
   assert.doesNotMatch(bank, /<img|data:image|https?:\/\/[^\s"']+\.(?:png|jpe?g|webp)/i);
   assert.match(module, /questionPool/);

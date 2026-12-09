@@ -2,13 +2,31 @@
 (function (global, document) {
   "use strict";
   var BANK = global.VSH_PYQ_BANK;
+  var REMOTE_BANK = [];
+  var REMOTE_LOADS = Object.create(null);
+  function allQuestionRecords() {
+    var byId = new Map();
+    (BANK && Array.isArray(BANK.questions) ? BANK.questions : []).forEach(function(q){byId.set(q.id,q);});
+    REMOTE_BANK.forEach(function(q){byId.set(q.id,q);});
+    return Array.from(byId.values());
+  }
   var STATS_KEY = "vsh-pyq-practiced-v1";
+  var BOOKMARK_KEY = "vsh-pyq-bookmarks-v1";
 
   function readStats() {
     try {
       var value = JSON.parse(global.localStorage.getItem(STATS_KEY) || "{}");
       return value && typeof value === "object" ? value : {};
     } catch (error) { return {}; }
+  }
+  function readBookmarks() {
+    try {
+      var value = JSON.parse(global.localStorage.getItem(BOOKMARK_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (error) { return []; }
+  }
+  function saveBookmarks(value) {
+    try { global.localStorage.setItem(BOOKMARK_KEY, JSON.stringify(value)); } catch (error) {}
   }
   function saveStats(value) {
     try { global.localStorage.setItem(STATS_KEY, JSON.stringify(value)); } catch (error) {}
@@ -42,7 +60,7 @@
     return values;
   }
   function filteredBank(subject) {
-    return BANK.questions.filter(function (question) { return question.subject === subject; });
+    return allQuestionRecords().filter(function (question) { return question.subject === subject; });
   }
   function chaptersFor(subject) {
     return Array.from(new Set(filteredBank(subject).map(function (question) { return question.chapter; }))).sort();
@@ -58,20 +76,24 @@
     if (!root || !BANK || !Array.isArray(BANK.questions)) return;
     root.textContent = "";
     root.appendChild(build());
+    document.dispatchEvent(new Event("vsh-pyq-rendered"));
   }
   function build() {
     var state = {
       mode: "practice", seen: {}, queue: [], queueIndex: 0,
-      answered: new Set(), correct: 0, current: null
+      practiceHistory: [], practiceIndex: -1,
+      answered: new Set(), results: {}, correct: 0, current: null,
+      testTimer: null, testEndsAt: null, customTestTitle: null,
+      mockSessionId: null, finishing: false
     };
     var wrapper = el("section", "vsh-pyq");
     wrapper.id = "vsh-pyq-root";
     var savedStats = readStats();
     var header = el("header", "vsh-pyq-header");
     var heading = el("div", "vsh-pyq-heading");
-    heading.appendChild(el("span", "vsh-pyq-kicker", "JEE MAIN 2027 · JAN + APR SESSIONS"));
-    heading.appendChild(el("h2", "", "Previous Year Questions"));
-    heading.appendChild(el("p", "", "Physics starter bank · shift-tagged · rewritten as text"));
+    heading.appendChild(el("span", "vsh-pyq-kicker", "IIT-JEE · AIEEE · JEE MAIN · JEE ADVANCED · 2006–2026"));
+    heading.appendChild(el("h2", "", "Practice for JEE"));
+    heading.appendChild(el("p", "", "Exam-wise, year-wise and subject-wise practice. Only verified loaded records are counted; historical archive coverage is still in progress."));
     header.appendChild(heading);
     var count = el("div", "vsh-pyq-count");
     count.appendChild(el("strong", "vsh-pyq-total", String(Number(savedStats.total || 0))));
@@ -79,13 +101,176 @@
     header.appendChild(count);
     wrapper.appendChild(header);
 
+    var overview = el("section", "vsh-pyq-overview");
+    overview.setAttribute("aria-label", "PYQ practice progress summary");
+    var availableCard = el("article", "vsh-pyq-overview-card");
+    var loadedCountValue = el("strong", "vsh-pyq-loaded-count", String(allQuestionRecords().length));
+    availableCard.appendChild(loadedCountValue);
+    availableCard.appendChild(el("span", "", "Loaded questions"));
+    var attemptedCard = el("article", "vsh-pyq-overview-card");
+    var attemptedValue = el("strong", "", String(Number(savedStats.total || 0)));
+    attemptedCard.appendChild(attemptedValue);
+    attemptedCard.appendChild(el("span", "", "Solved on this device"));
+    var accuracyCard = el("article", "vsh-pyq-overview-card");
+    var accuracyValue = el("strong", "", (Number(savedStats.total || 0) ? Math.round((Number(savedStats.correct || 0) / Number(savedStats.total || 1)) * 100) : 0) + "%");
+    accuracyCard.appendChild(accuracyValue);
+    accuracyCard.appendChild(el("span", "", "Local accuracy"));
+    var bookmarkCard = el("article", "vsh-pyq-overview-card");
+    var bookmarkValue = el("strong", "", String(readBookmarks().length));
+    bookmarkCard.appendChild(bookmarkValue);
+    bookmarkCard.appendChild(el("span", "", "Saved questions"));
+    overview.appendChild(availableCard);
+    overview.appendChild(attemptedCard);
+    overview.appendChild(accuracyCard);
+    overview.appendChild(bookmarkCard);
+    wrapper.appendChild(overview);
+
+    function localDateKey(date) {
+      var d = date || new Date();
+      return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    }
+    function buildProgressDashboard(stats) {
+      var section = el("section", "vsh-pyq-dashboard");
+      section.appendChild(el("h3", "", "Your JEE progress"));
+      section.appendChild(el("p", "vsh-pyq-dashboard-note", "Progress on this device · based on questions currently loaded in this VSH build, not the full 2006–2026 archive."));
+      var attempts = Array.isArray(stats.attempts) ? stats.attempts : [];
+      var allRows = allQuestionRecords();
+      var today = localDateKey(new Date());
+      var dayCounts = {};
+      var subjectIds = {Physics:{},Chemistry:{},Mathematics:{}};
+      attempts.forEach(function (attempt) {
+        if (!attempt || !attempt.at) return;
+        var dateKey = localDateKey(new Date(attempt.at));
+        dayCounts[dateKey] = (dayCounts[dateKey] || 0) + 1;
+        if (subjectIds[attempt.subject]) subjectIds[attempt.subject][attempt.questionId] = true;
+      });
+      var todayCount = dayCounts[today] || 0;
+      var goal = 30;
+      var days = [];
+      var current = new Date();
+      var mondayOffset = (current.getDay() + 6) % 7;
+      current.setDate(current.getDate() - mondayOffset);
+      current.setHours(0,0,0,0);
+      var weekCount = 0;
+      for (var i=0;i<7;i++) {
+        var d = new Date(current);
+        d.setDate(current.getDate()+i);
+        var key = localDateKey(d);
+        var countForDay = dayCounts[key] || 0;
+        weekCount += countForDay;
+        days.push({label:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i],date:key,count:countForDay});
+      }
+      var dateSet = Object.keys(dayCounts).filter(function (key) { return dayCounts[key] > 0; }).sort().reverse();
+      var streak = 0;
+      var cursor = new Date();
+      cursor.setHours(0,0,0,0);
+      if (!dayCounts[today]) cursor.setDate(cursor.getDate()-1);
+      while (dateSet.indexOf(localDateKey(cursor)) >= 0) {
+        streak++;
+        cursor.setDate(cursor.getDate()-1);
+      }
+      var daily = el("div", "vsh-pyq-daily-goal");
+      var dailyTop = el("div", "vsh-pyq-dashboard-row");
+      dailyTop.appendChild(el("strong", "", "Daily goal"));
+      dailyTop.appendChild(el("span", "", todayCount + " / " + goal + " questions"));
+      daily.appendChild(dailyTop);
+      var track = el("div", "vsh-pyq-progress-track");
+      var fill = el("span", "vsh-pyq-progress-fill");
+      fill.style.width = Math.min(100,todayCount/goal*100) + "%";
+      track.appendChild(fill);
+      daily.appendChild(track);
+      daily.appendChild(el("small", "", Math.max(0,goal-todayCount) + " questions left to reach today's goal"));
+      section.appendChild(daily);
+
+      var subjects = el("div", "vsh-pyq-subject-progress");
+      ["Physics","Chemistry","Mathematics"].forEach(function (name) {
+        var available = allRows.filter(function(q){return q.subject===name;}).length;
+        var complete = Object.keys(subjectIds[name]).length;
+        var percent = available ? Math.min(100,Math.round(complete/available*100)) : 0;
+        var row = el("div", "vsh-pyq-subject-progress-row");
+        var labels = el("div", "vsh-pyq-dashboard-row");
+        labels.appendChild(el("strong", "", name));
+        labels.appendChild(el("span", "", complete + " / " + available + " loaded questions attempted"));
+        var barTrack = el("div", "vsh-pyq-progress-track");
+        var barFill = el("span", "vsh-pyq-progress-fill");
+        barFill.style.width = percent + "%";
+        barTrack.appendChild(barFill);
+        row.appendChild(labels);
+        row.appendChild(barTrack);
+        subjects.appendChild(row);
+      });
+      section.appendChild(subjects);
+
+      var week = el("div", "vsh-pyq-week");
+      var weekHeader = el("div", "vsh-pyq-dashboard-row");
+      weekHeader.appendChild(el("strong", "", "Study streak"));
+      weekHeader.appendChild(el("span", "", streak + " day" + (streak===1?"":"s") + " · " + weekCount + " this week"));
+      week.appendChild(weekHeader);
+      var daysRow = el("div", "vsh-pyq-week-days");
+      days.forEach(function (day) {
+        var dayNode = el("div", "vsh-pyq-week-day" + (day.count ? " is-active" : ""));
+        dayNode.appendChild(el("strong", "", day.label));
+        dayNode.appendChild(el("span", "", day.count ? String(day.count) : "·"));
+        daysRow.appendChild(dayNode);
+      });
+      week.appendChild(daysRow);
+      section.appendChild(week);
+      return section;
+    }
+    var dashboard = buildProgressDashboard(savedStats);
+    wrapper.appendChild(dashboard);
+
+    var coverageNotice = el("div", "vsh-pyq-coverage-notice");
+    coverageNotice.appendChild(el("strong", "", "Archive coverage is being built"));
+    var coverageDetail = el("p", "vsh-pyq-coverage-detail", "The interactive starter bank has 25 Physics records from 2024–2026. Complete historical question content is not yet imported.");
+    coverageNotice.appendChild(coverageDetail);
+    global.fetch("./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json")
+      .then(function (response) { if (!response.ok) throw new Error("Question identity index unavailable."); return response.json(); })
+      .then(function (data) {
+        var stats = data.extraction || {};
+        coverageDetail.textContent =
+          "Official NTA 2 Apr 2026 Shift 1: " + stats.questionIdsIndexed +
+          " question IDs indexed and " + stats.finalKeyEntriesMapped +
+          " final-key entries mapped; complete question text/options imported: " +
+          stats.questionTextImported + "/75. Remaining source-PDF-only questions: " + stats.remainingQuestionContent + "; these are not playable imported questions.";
+      })
+      .catch(function () {
+        coverageDetail.textContent = "Historical source links are available, but this device could not load the additional 2026 question-ID/key index.";
+      });
+    var offlineState = el("span", "vsh-pyq-offline-state", "Offline cache: preparing on first visit");
+    offlineState.id = "vsh-pyq-offline-state";
+    offlineState.setAttribute("role", "status");
+    offlineState.setAttribute("aria-live", "polite");
+    coverageNotice.appendChild(offlineState);
+    wrapper.appendChild(coverageNotice);
+
     var controls = el("div", "vsh-pyq-controls");
+    controls.appendChild(makeSelect("Exam", "vsh-pyq-exam", [
+      {value:"all",label:"All exam tracks"},
+      {value:"jee-main",label:"JEE Main"},
+      {value:"jee-advanced",label:"JEE Advanced"},
+      {value:"aieee",label:"AIEEE"},
+      {value:"iit-jee",label:"IIT-JEE"}
+    ]));
+    var yearRows = [{value:"all",label:"All years"}];
+    for (var archiveYear = 2026; archiveYear >= 2006; archiveYear--) yearRows.push({value:String(archiveYear),label:String(archiveYear)});
+    controls.appendChild(makeSelect("Year", "vsh-pyq-year", yearRows));
     controls.appendChild(makeSelect("Subject", "vsh-pyq-subject", [
       {value:"Physics",label:"Physics"},
       {value:"Chemistry",label:"Chemistry"},
       {value:"Mathematics",label:"Mathematics"}
     ]));
     controls.appendChild(makeSelect("Chapter", "vsh-pyq-chapter", []));
+    controls.appendChild(makeSelect("Topic", "vsh-pyq-topic", [{value:"all",label:"All mapped topics"}]));
+    controls.appendChild(makeSelect("Subtopic", "vsh-pyq-subtopic", [{value:"all",label:"All mapped subtopics"}]));
+    controls.appendChild(makeSelect("Paper", "vsh-pyq-paper", [{value:"all",label:"All papers"}]));
+    controls.appendChild(makeSelect("Session", "vsh-pyq-session", [{value:"all",label:"All sessions"}]));
+    controls.appendChild(makeSelect("Shift", "vsh-pyq-shift", [{value:"all",label:"All shifts"}]));
+    controls.appendChild(makeSelect("Format", "vsh-pyq-format", [
+      {value:"all",label:"All formats"},
+      {value:"mcq",label:"MCQ"},
+      {value:"numeric",label:"Numerical"}
+    ]));
     controls.appendChild(makeSelect("Difficulty", "vsh-pyq-difficulty", [
       {value:"all",label:"All difficulties"},
       {value:"Easy",label:"Easy"},
@@ -95,8 +280,16 @@
     ]));
     wrapper.appendChild(controls);
 
+    var exam = controls.querySelector("#vsh-pyq-exam");
+    var year = controls.querySelector("#vsh-pyq-year");
     var subject = controls.querySelector("#vsh-pyq-subject");
     var chapter = controls.querySelector("#vsh-pyq-chapter");
+    var topic = controls.querySelector("#vsh-pyq-topic");
+    var subtopic = controls.querySelector("#vsh-pyq-subtopic");
+    var paper = controls.querySelector("#vsh-pyq-paper");
+    var session = controls.querySelector("#vsh-pyq-session");
+    var shift = controls.querySelector("#vsh-pyq-shift");
+    var format = controls.querySelector("#vsh-pyq-format");
     var difficulty = controls.querySelector("#vsh-pyq-difficulty");
     var modebar = el("div", "vsh-pyq-modebar");
     var modecopy = el("div", "vsh-pyq-mode-copy");
@@ -137,6 +330,36 @@
     testOptions.appendChild(multiLabel);
     wrapper.appendChild(testOptions);
 
+    var customBuilder = el("section", "vsh-pyq-custom-builder");
+    customBuilder.appendChild(el("h3", "", "Create Your Own Test"));
+    customBuilder.appendChild(el("p", "vsh-pyq-dashboard-note", "Build a timed test from the current exam, year, subject and chapter filters. Your test template is saved on this device for offline use."));
+    var customFields = el("div", "vsh-pyq-controls vsh-pyq-custom-fields");
+    var customTitle = el("label", "vsh-pyq-field");
+    customTitle.appendChild(el("span", "", "Test name"));
+    var customTitleInput = el("input", "vsh-pyq-custom-title");
+    customTitleInput.type = "text";
+    customTitleInput.maxLength = 64;
+    customTitleInput.value = "My JEE practice test";
+    customTitle.appendChild(customTitleInput);
+    customFields.appendChild(customTitle);
+    customFields.appendChild(makeSelect("Question count", "vsh-pyq-custom-count", [
+      {value:"5",label:"5 questions"},{value:"10",label:"10 questions"},
+      {value:"15",label:"15 questions"},{value:"20",label:"20 questions"},
+      {value:"30",label:"30 questions"},{value:"45",label:"45 questions"},
+      {value:"60",label:"60 questions"}
+    ]));
+    customFields.appendChild(makeSelect("Time limit", "vsh-pyq-custom-duration", [
+      {value:"15",label:"15 minutes"},{value:"30",label:"30 minutes"},
+      {value:"45",label:"45 minutes"},{value:"60",label:"60 minutes"},
+      {value:"90",label:"90 minutes"},{value:"120",label:"120 minutes"}
+    ]));
+    customBuilder.appendChild(customFields);
+    var savedTestStatus = el("p", "vsh-pyq-dashboard-note", "");
+    var createCustomTest = el("button", "vsh-pyq-primary", "Create my test");
+    createCustomTest.type = "button";
+    customBuilder.appendChild(createCustomTest);
+    customBuilder.appendChild(savedTestStatus);
+    wrapper.appendChild(customBuilder);
     var startRow = el("div", "vsh-pyq-start-row");
     var start = el("button", "vsh-pyq-primary", "Start practice");
     start.type = "button";
@@ -150,6 +373,39 @@
     card.id = "vsh-pyq-question-card";
     wrapper.appendChild(card);
     wrapper.appendChild(el("p", "vsh-pyq-note", "Question text and data are paraphrased from public shift papers. No screenshots or question images are used. Practice count is stored on this device."));
+
+    function fillDynamicSelect(select, values, allLabel) {
+      var current = select.value;
+      select.textContent = "";
+      var all = document.createElement("option");
+      all.value = "all";
+      all.textContent = allLabel;
+      select.appendChild(all);
+      values.filter(Boolean).sort().forEach(function (value) {
+        var option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = String(value);
+        select.appendChild(option);
+      });
+      select.value = Array.prototype.some.call(select.options, function (option) { return option.value === current; }) ? current : "all";
+    }
+
+    function refreshMetadataFilters() {
+      var rows = allQuestionRecords().filter(function (question) {
+        return question.subject === subject.value &&
+          (exam.value === "all" || question.examId === exam.value) &&
+          (year.value === "all" || String(question.year) === year.value) &&
+          (chapter.value === "all" || question.chapter === chapter.value);
+      });
+      var unique = function (key) {
+        return Array.from(new Set(rows.map(function (question) { return question[key]; }).filter(Boolean)));
+      };
+      fillDynamicSelect(topic, unique("topicId"), "All mapped topics");
+      fillDynamicSelect(subtopic, unique("subtopicId"), "All mapped subtopics");
+      fillDynamicSelect(paper, unique("paperType"), "All papers");
+      fillDynamicSelect(session, unique("session"), "All sessions");
+      fillDynamicSelect(shift, unique("shift"), "All shifts");
+    }
 
     function rebuildChapters() {
       var chapters = chaptersFor(subject.value);
@@ -170,13 +426,22 @@
         multi.appendChild(multiOption);
         if (index === 0) chapter.value = name;
       });
+      refreshMetadataFilters();
       updatePool();
     }
 
     function questionPool() {
       var selected = Array.prototype.map.call(multi.selectedOptions, function (option) { return option.value; });
-      return BANK.questions.filter(function (question) {
+      return allQuestionRecords().filter(function (question) {
         if (question.subject !== subject.value) return false;
+        if (exam.value !== "all" && question.examId !== exam.value) return false;
+        if (year.value !== "all" && String(question.year) !== year.value) return false;
+        if (topic.value !== "all" && question.topicId !== topic.value) return false;
+        if (subtopic.value !== "all" && question.subtopicId !== subtopic.value) return false;
+        if (paper.value !== "all" && question.paperType !== paper.value) return false;
+        if (session.value !== "all" && question.session !== session.value) return false;
+        if (shift.value !== "all" && question.shift !== shift.value) return false;
+        if (format.value !== "all" && question.type !== format.value) return false;
         if (difficulty.value !== "all" && question.difficulty !== difficulty.value) return false;
         if (state.mode !== "test") {
           return chapter.value === "all" || question.chapter === chapter.value;
@@ -193,11 +458,9 @@
       start.disabled = !pool.length;
       card.textContent = "";
       if (!pool.length) {
-        var text = subject.value !== "Physics"
-          ? subject.value + " bank is not loaded in this Physics-first release."
-          : state.mode === "test" && scope.value === "chapter" && chapter.value === "all"
-            ? "Choose a specific chapter for this test, or select Entire subject."
-            : "No questions match this chapter and difficulty. Change the filters.";
+        var text = state.mode === "test" && scope.value === "chapter" && chapter.value === "all"
+          ? "Choose a specific chapter for this test, or select Entire subject."
+          : "No imported question records match this exam, year, subject and chapter yet. This does not mean the exam had zero questions.";
         card.appendChild(el("div", "vsh-pyq-empty", text));
       } else {
         card.appendChild(el("div", "vsh-pyq-empty",
@@ -214,14 +477,48 @@
       updatePool();
     }
 
+    function stopTestTimer() {
+      if (state.testTimer) global.clearInterval(state.testTimer);
+      state.testTimer = null;
+      state.testEndsAt = null;
+    }
+    function startTestTimer(minutes) {
+      stopTestTimer();
+      if (!minutes || !Number.isFinite(Number(minutes))) return;
+      state.testEndsAt = Date.now() + Number(minutes) * 60000;
+      function tick() {
+        var remaining = Math.max(0,Math.ceil((state.testEndsAt-Date.now())/1000));
+        var node = card.querySelector(".vsh-pyq-test-timer");
+        if (node) {
+          var mins = Math.floor(remaining/60);
+          var secs = remaining%60;
+          node.textContent = "Time left · " + String(mins).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
+        }
+        if (remaining <= 0) {
+          stopTestTimer();
+          finishTest(true);
+        }
+      }
+      tick();
+      state.testTimer = global.setInterval(tick,1000);
+    }
+
     function showQuestion(question, index, total) {
       state.current = question;
       card.textContent = "";
       var meta = el("div", "vsh-pyq-meta");
       meta.appendChild(el("span", "vsh-pyq-tag", question.chapter));
       meta.appendChild(el("span", "vsh-pyq-tag vsh-pyq-difficulty", question.difficulty));
-      meta.appendChild(el("span", "vsh-pyq-source", question.year + " · " + question.session));
+      meta.appendChild(el("span", "vsh-pyq-source", (question.examLabel || "JEE") + " · " + question.year + " · " + question.session));
       card.appendChild(meta);
+      if (state.mode === "test" && state.testEndsAt) {
+        var timer = el("span","vsh-pyq-test-timer","Time left");
+        timer.setAttribute("role","timer");
+        card.appendChild(timer);
+      }
+      if (state.mode === "test" && state.customTestTitle) {
+        card.appendChild(el("p","vsh-pyq-custom-test-title",state.customTestTitle));
+      }
       var top = el("div", "vsh-pyq-topline");
       top.appendChild(el("span", "vsh-pyq-index", state.mode === "test" ? "TEST " + index + " / " + total : "PRACTICE"));
       top.appendChild(el("span", "vsh-pyq-date", question.date + " · " + question.shift));
@@ -281,19 +578,76 @@
       card.appendChild(hintRow);
 
       var actions = el("div", "vsh-pyq-actions");
+      var previous = el("button", "vsh-pyq-secondary", "Previous");
+      previous.type = "button";
+      previous.hidden = state.mode === "test" ? state.queueIndex <= 0 : state.practiceIndex <= 0;
+      var bookmark = el("button", "vsh-pyq-secondary", "☆ Save");
+      bookmark.type = "button";
+      var savedIds = readBookmarks();
+      var isBookmarked = savedIds.indexOf(question.id) >= 0;
+      bookmark.textContent = isBookmarked ? "★ Saved" : "☆ Save";
+      bookmark.setAttribute("aria-pressed", isBookmarked ? "true" : "false");
       var check = el("button", "vsh-pyq-primary", "Check answer");
       check.type = "button";
       var next = el("button", "vsh-pyq-secondary", "Next question");
       next.type = "button";
       next.hidden = true;
+      actions.appendChild(previous);
+      actions.appendChild(bookmark);
       actions.appendChild(check);
       actions.appendChild(next);
       card.appendChild(actions);
+      bookmark.addEventListener("click", function () {
+        var currentBookmarks = readBookmarks();
+        var at = currentBookmarks.indexOf(question.id);
+        if (at >= 0) currentBookmarks.splice(at, 1);
+        else currentBookmarks.push(question.id);
+        saveBookmarks(currentBookmarks);
+        var nowSaved = currentBookmarks.indexOf(question.id) >= 0;
+        bookmark.textContent = nowSaved ? "★ Saved" : "☆ Save";
+        bookmark.setAttribute("aria-pressed", nowSaved ? "true" : "false");
+        bookmarkValue.textContent = String(currentBookmarks.length);
+      });
+      previous.addEventListener("click", function () {
+        if (state.mode === "test") {
+          if (state.queueIndex <= 0) return;
+          state.queueIndex--;
+          showQuestion(state.queue[state.queueIndex], state.queueIndex + 1, state.queue.length);
+        } else {
+          if (state.practiceIndex <= 0) return;
+          state.practiceIndex--;
+          showQuestion(state.practiceHistory[state.practiceIndex], state.practiceIndex + 1, state.practiceHistory.length);
+        }
+      });
+      card.appendChild(el("p", "vsh-pyq-review-note", "Question mapping and answer verification status must be reviewed before this record is marked as an official, fully verified PYQ."));
       var feedback = el("div", "vsh-pyq-feedback");
       feedback.hidden = true;
       feedback.setAttribute("role", "status");
       feedback.setAttribute("aria-live", "polite");
       card.appendChild(feedback);
+      var priorResult = state.results[question.id];
+      if (priorResult) {
+        check.disabled = true;
+        next.hidden = false;
+        feedback.hidden = false;
+        feedback.className = "vsh-pyq-feedback " + (priorResult.correct ? "is-correct" : "is-wrong");
+        feedback.appendChild(el("strong", "", priorResult.correct ? "Already answered · Correct" : "Already answered · Review"));
+        feedback.appendChild(el("p", "", question.explanation));
+        if (question.type === "numeric") {
+          selected.value = priorResult.selectedValue;
+          selected.disabled = true;
+          feedback.appendChild(el("small", "", "Answer: " + question.answer));
+        } else if (options) {
+          selected = priorResult.selectedValue;
+          options.querySelectorAll("button").forEach(function (button) {
+            var optionIndex = Number(button.dataset.index);
+            button.disabled = true;
+            if (optionIndex === selected) button.classList.add("is-selected");
+            if (optionIndex === question.answerIndex) button.classList.add("is-correct");
+            else if (optionIndex === selected) button.classList.add("is-wrong");
+          });
+        }
+      }
 
       var sourceLink = el("a", "vsh-pyq-source-link", "Source: " + question.paper + " ↗");
       sourceLink.href = question.url;
@@ -301,35 +655,93 @@
       sourceLink.rel = "noopener noreferrer";
       card.appendChild(sourceLink);
 
-      check.addEventListener("click", function () {
-        if (state.answered.has(question.id)) return;
+      check.addEventListener("click", async function () {
+        if (state.answered.has(question.id) || check.disabled) return;
+        var selectedValue = question.type === "mcq" ? selected : String(selected.value || "").trim();
+        if (question.type === "mcq" && selected === null) {
+          feedback.hidden = false;
+          feedback.textContent = "Select one option first.";
+          feedback.className = "vsh-pyq-feedback is-neutral";
+          return;
+        }
+        if (question.type !== "mcq" && !selectedValue) {
+          feedback.hidden = false;
+          feedback.textContent = "Enter a numerical answer first.";
+          feedback.className = "vsh-pyq-feedback is-neutral";
+          return;
+        }
+
         var correct = false;
-        if (question.type === "mcq") {
-          if (selected === null) {
+        var explanation = question.explanation || "";
+        var answerWasServerVerified = false;
+        if (question.remoteQuestionId) {
+          if (!global.VSHPYQSocial || typeof global.VSHPYQSocial.recordAttempt !== "function") {
             feedback.hidden = false;
-            feedback.textContent = "Select one option first.";
+            feedback.textContent = "Online answer checking is not connected. Try the bundled offline questions or connect to the VSH database.";
             feedback.className = "vsh-pyq-feedback is-neutral";
             return;
           }
-          correct = selected === question.answerIndex;
+          check.disabled = true;
+          check.textContent = "Checking…";
+          feedback.hidden = false;
+          feedback.textContent = "Verifying your answer securely…";
+          feedback.className = "vsh-pyq-feedback is-neutral";
+          var serverResponse = await global.VSHPYQSocial.recordAttempt(
+            question,
+            null,
+            question.type === "mcq"
+              ? { selectedOptionKeys: [question.optionKeys[selected]] }
+              : { numericResponse: selectedValue },
+            state.mode,
+            state.mockSessionId
+          );
+          if (!serverResponse || serverResponse.error || serverResponse.is_correct === undefined) {
+            check.disabled = false;
+            check.textContent = "Check answer";
+            feedback.textContent = serverResponse && serverResponse.error && serverResponse.error.message
+              ? String(serverResponse.error.message)
+              : "Server-side answer verification failed. Your attempt was not counted.";
+            feedback.className = "vsh-pyq-feedback is-neutral";
+            return;
+          }
+          correct = Boolean(serverResponse.is_correct);
+          explanation = serverResponse.solution_text || (serverResponse.verification_status
+            ? "Answer checked using the verified answer key (" + serverResponse.verification_status + ")."
+            : "Answer checked using the VSH answer service.");
+          answerWasServerVerified = true;
         } else {
-          var value = String(selected.value || "").trim();
-          if (!value) {
-            feedback.hidden = false;
-            feedback.textContent = "Enter a numerical answer first.";
-            feedback.className = "vsh-pyq-feedback is-neutral";
-            return;
-          }
-          correct = numericMatch(value, question);
+          correct = question.type === "mcq"
+            ? selected === question.answerIndex
+            : numericMatch(selectedValue, question);
         }
 
         state.answered.add(question.id);
+        state.results[question.id] = { correct: correct, selectedValue: selectedValue };
         if (correct) state.correct++;
         var stats = readStats();
         stats.total = Number(stats.total || 0) + 1;
         stats.correct = Number(stats.correct || 0) + (correct ? 1 : 0);
         stats.lastPractised = new Date().toISOString();
+        stats.dailyLog = stats.dailyLog && typeof stats.dailyLog === "object" ? stats.dailyLog : {};
+        var localToday = localDateKey(new Date());
+        stats.dailyLog[localToday] = Number(stats.dailyLog[localToday] || 0) + 1;
+        stats.attempts = Array.isArray(stats.attempts) ? stats.attempts : [];
+        stats.attempts.unshift({
+          questionId: question.id,
+          examId: question.examId || "jee-main",
+          year: question.year,
+          subject: question.subject,
+          correct: correct,
+          verifiedByServer: answerWasServerVerified,
+          at: stats.lastPractised
+        });
+        if (stats.attempts.length > 1000) stats.attempts.length = 1000;
         saveStats(stats);
+        var updatedDashboard = buildProgressDashboard(stats);
+        if (dashboard.parentNode) dashboard.parentNode.replaceChild(updatedDashboard,dashboard);
+        dashboard = updatedDashboard;
+        attemptedValue.textContent = String(Number(stats.total || 0));
+        accuracyValue.textContent = (Number(stats.total || 0) ? Math.round((Number(stats.correct || 0) / Number(stats.total || 1)) * 100) : 0) + "%";
         var totalNode = wrapper.querySelector(".vsh-pyq-total");
         if (totalNode) totalNode.textContent = String(stats.total);
 
@@ -337,14 +749,17 @@
         feedback.className = "vsh-pyq-feedback " + (correct ? "is-correct" : "is-wrong");
         feedback.hidden = false;
         feedback.appendChild(el("strong", "", correct ? "Correct" : "Not quite"));
-        feedback.appendChild(el("p", "", question.explanation));
-        if (question.type === "numeric") feedback.appendChild(el("small", "", "Answer: " + question.answer));
+        feedback.appendChild(el("p", "", explanation));
+        if (question.type === "numeric" && !question.remoteQuestionId) {
+          feedback.appendChild(el("small", "", "Answer: " + question.answer));
+        }
         check.disabled = true;
+        check.textContent = "Checked";
         if (options) {
           options.querySelectorAll("button").forEach(function (button) {
             var optionIndex = Number(button.dataset.index);
-            if (optionIndex === question.answerIndex) button.classList.add("is-correct");
-            else if (button.classList.contains("is-selected")) button.classList.add("is-wrong");
+            if (!question.remoteQuestionId && optionIndex === question.answerIndex) button.classList.add("is-correct");
+            else if (button.classList.contains("is-selected") && !correct) button.classList.add("is-wrong");
             button.disabled = true;
           });
         } else selected.disabled = true;
@@ -360,16 +775,37 @@
       });
     }
 
-    function finishTest() {
+    async function finishTest(expired) {
+      if (state.finishing) return;
+      state.finishing = true;
+      stopTestTimer();
+      var serverSummary = null;
+      var serverError = null;
+      if (state.mockSessionId && global.VSHPYQSocial && typeof global.VSHPYQSocial.finishMockTestSession === "function") {
+        var finalized = await global.VSHPYQSocial.finishMockTestSession(state.mockSessionId);
+        if (finalized && finalized.error) serverError = finalized.error;
+        else serverSummary = finalized;
+      }
       card.textContent = "";
       var summary = el("div", "vsh-pyq-summary");
       summary.appendChild(el("span", "vsh-pyq-kicker", "TEST COMPLETE"));
-      summary.appendChild(el("h3", "", "Session summary"));
-      summary.appendChild(el("strong", "vsh-pyq-score", state.correct + " / " + state.queue.length));
-      summary.appendChild(el("p", "", "Correct answers. " + state.answered.size + " attempted. Your total practice count is saved locally."));
+      summary.appendChild(el("h3", "", state.customTestTitle || "Session summary"));
+      if (expired) summary.appendChild(el("p","vsh-pyq-test-expired","Time is up. Only questions checked during this session are included in the score."));
+      if (serverSummary) {
+        summary.appendChild(el("strong","vsh-pyq-score",String(serverSummary.correct_count || 0)+" correct · "+String(serverSummary.score || 0)+" marks"));
+        summary.appendChild(el("p","","Server-finalized score · "+String(serverSummary.incorrect_count || 0)+" incorrect · "+String(serverSummary.unattempted_count || 0)+" unattempted."));
+      } else {
+        summary.appendChild(el("strong", "vsh-pyq-score", state.correct + " / " + state.queue.length));
+        summary.appendChild(el("p", "", "Local test score. " + state.answered.size + " attempted. This test was not server-finalized."));
+      }
+      if (serverError) summary.appendChild(el("p","vsh-pyq-test-expired","Online test score could not be finalized: "+String(serverError.message||serverError)));
       var restart = el("button", "vsh-pyq-primary", "Start another test");
       restart.type = "button";
-      restart.addEventListener("click", begin);
+      restart.addEventListener("click", function () {
+        state.finishing = false;
+        state.mockSessionId = null;
+        begin();
+      });
       summary.appendChild(restart);
       card.appendChild(summary);
     }
@@ -377,17 +813,28 @@
     function showPracticeQuestion() {
       var pool = questionPool();
       if (!pool.length) { updatePool(); return; }
-      var seenKey = subject.value + "|" + chapter.value + "|" + difficulty.value;
+      if (state.practiceIndex < state.practiceHistory.length - 1) {
+        state.practiceIndex++;
+        showQuestion(state.practiceHistory[state.practiceIndex], state.practiceIndex + 1, state.practiceHistory.length);
+        return;
+      }
+      var seenKey = exam.value + "|" + year.value + "|" + subject.value + "|" + chapter.value + "|" + format.value + "|" + difficulty.value;
       var seen = state.seen[seenKey] || [];
       var remaining = pool.filter(function (question) { return seen.indexOf(question.id) < 0; });
       if (!remaining.length) { seen = []; remaining = pool.slice(); }
       var selected = remaining[Math.floor(Math.random() * remaining.length)];
       seen.push(selected.id);
       state.seen[seenKey] = seen;
-      showQuestion(selected, 1, pool.length);
+      state.practiceHistory.push(selected);
+      state.practiceIndex = state.practiceHistory.length - 1;
+      showQuestion(selected, state.practiceIndex + 1, state.practiceHistory.length);
     }
 
-    function begin() {
+    async function begin(customCount, customTitleValue, durationMinutes) {
+      if (state.finishing) state.finishing = false;
+      state.mockSessionId = null;
+      stopTestTimer();
+      state.customTestTitle = Number(customCount) > 0 ? (String(customTitleValue || "My JEE practice test").slice(0,64)) : null;
       state.answered = new Set();
       state.correct = 0;
       state.seen = {};
@@ -395,14 +842,96 @@
       if (!pool.length) { updatePool(); return; }
       if (state.mode === "test") {
         state.queue = shuffle(pool);
+        if (Number.isInteger(Number(customCount)) && Number(customCount) > 0) {
+          state.queue = state.queue.slice(0, Number(customCount));
+          var storedTests = [];
+          try { storedTests = JSON.parse(global.localStorage.getItem("vsh-pyq-custom-tests-v1") || "[]"); } catch (error) { storedTests = []; }
+          storedTests.unshift({
+            title: String(customTitleValue || "Custom JEE test").slice(0,64),
+            questionIds: state.queue.map(function(q){return q.id;}),
+            durationMinutes: Number(durationMinutes || 30),
+            createdAt: new Date().toISOString()
+          });
+          if (storedTests.length > 30) storedTests.length = 30;
+          try { global.localStorage.setItem("vsh-pyq-custom-tests-v1", JSON.stringify(storedTests)); } catch (error) {}
+          savedTestStatus.textContent = "Saved this " + state.queue.length + "-question test locally. The starter bank currently has " + pool.length + " matching questions.";
+          var allRemote = state.queue.length > 0 && state.queue.every(function(q){
+            return !!q.remoteQuestionId && !!q.appearanceId &&
+              q.marks !== null && q.marks !== undefined &&
+              q.negativeMarks !== null && q.negativeMarks !== undefined;
+          });
+          if (allRemote && global.VSHPYQSocial && typeof global.VSHPYQSocial.createMockTestSession === "function") {
+            savedTestStatus.textContent = "Creating a secure, server-scored mock-test session…";
+            var createdSession = await global.VSHPYQSocial.createMockTestSession({
+              title: state.customTestTitle,
+              questions: state.queue,
+              durationMinutes: Number(durationMinutes || 30),
+              filters: {
+                exam: exam.value, year: year.value, subject: subject.value,
+                chapter: chapter.value, shift: shift.value
+              }
+            });
+            if (createdSession && createdSession.sessionId) {
+              state.mockSessionId = createdSession.sessionId;
+              savedTestStatus.textContent = "Online mock test created. Answers and final score are server-verified.";
+            } else {
+              savedTestStatus.textContent = "Timed practice test created locally. Online scoring unavailable: " +
+                String(createdSession && createdSession.error && createdSession.error.message || "missing database or marking metadata.");
+            }
+          } else {
+            savedTestStatus.textContent = "Timed test saved locally. Online scoring requires approved database questions with paper-specific marks and an account.";
+          }
+        }
         state.queueIndex = 0;
         showQuestion(state.queue[0], 1, state.queue.length);
-      } else showPracticeQuestion();
+        if (Number.isInteger(Number(customCount)) && Number(customCount) > 0) {
+          startTestTimer(Number(durationMinutes || 30));
+        }
+      } else {
+        state.practiceHistory = [];
+        state.practiceIndex = -1;
+        showPracticeQuestion();
+      }
     }
 
-    subject.addEventListener("change", rebuildChapters);
-    [chapter, difficulty, scope, multi].forEach(function (node) {
-      node.addEventListener("change", updatePool);
+    async function loadRemoteQuestions() {
+      if (!global.VSHPYQSocial || typeof global.VSHPYQSocial.loadPublishedQuestionPool !== "function") return;
+      var filters = {
+        subject: subject.value,
+        examCode: exam.value === "all" ? null : exam.value,
+        year: year.value === "all" ? null : year.value,
+        shift: shift.value === "all" ? null : shift.value
+      };
+      var key = [filters.subject,filters.examCode||"all",filters.year||"all",filters.shift||"all"].join("|");
+      if (REMOTE_LOADS[key]) return REMOTE_LOADS[key];
+      var status = wrapper.querySelector(".vsh-pyq-remote-status");
+      if (status) status.textContent = "Loading approved questions from the online bank…";
+      REMOTE_LOADS[key] = global.VSHPYQSocial.loadPublishedQuestionPool(filters)
+        .then(function(rows){
+          var existing = new Set(REMOTE_BANK.map(function(q){return q.id;}));
+          rows.forEach(function(q){if(!existing.has(q.id)){REMOTE_BANK.push(q);existing.add(q.id);}});
+          var count = wrapper.querySelector(".vsh-pyq-loaded-count");
+          if(count) count.textContent = String(allQuestionRecords().length);
+          if(status) status.textContent = rows.length
+            ? rows.length + " approved database questions loaded for these filters. They require sign-in for server-side answer checking."
+            : "No additional published database questions match these filters yet.";
+          rebuildChapters();
+          return rows;
+        })
+        .catch(function(error){
+          delete REMOTE_LOADS[key];
+          if(status) status.textContent = "Online bank unavailable. Previously loaded and bundled questions remain available offline.";
+          return [];
+        });
+      return REMOTE_LOADS[key];
+    }
+    subject.addEventListener("change", function () { rebuildChapters(); loadRemoteQuestions(); });
+    [exam, year, chapter, topic, subtopic, paper, session, shift, format, difficulty, scope, multi].forEach(function (node) {
+      node.addEventListener("change", function () {
+        if (node === exam || node === year || node === chapter || node === topic) refreshMetadataFilters();
+        updatePool();
+        if (node === exam || node === year || node === shift) loadRemoteQuestions();
+      });
     });
     practiceMode.addEventListener("click", function () { selectMode("practice"); });
     testMode.addEventListener("click", function () { selectMode("test"); });
@@ -412,7 +941,136 @@
     });
     multiLabel.hidden = true;
     start.addEventListener("click", begin);
+    createCustomTest.addEventListener("click", function () {
+      var countValue = Number(customBuilder.querySelector("#vsh-pyq-custom-count").value);
+      var durationValue = Number(customBuilder.querySelector("#vsh-pyq-custom-duration").value);
+      var pool = questionPool();
+      if (!pool.length) {
+        savedTestStatus.textContent = "No imported questions match the current filters. Choose a subject/chapter with loaded questions.";
+        return;
+      }
+      selectMode("test");
+      begin(countValue, customTitleInput.value.trim() || "My JEE practice test", durationValue);
+      if (state.queue.length < countValue) {
+        savedTestStatus.textContent = "Created a " + state.queue.length + "-question test because only " + pool.length + " matching questions are currently loaded.";
+      }
+      card.scrollIntoView({behavior:"smooth",block:"start"});
+    });
     rebuildChapters();
+    var remoteStatus = el("p","vsh-pyq-remote-status vsh-pyq-dashboard-note","Bundled offline starter questions are ready. Connect the VSH database to load the reviewed online question bank.");
+    wrapper.insertBefore(remoteStatus,controls.nextSibling);
+    if (!global.VSH_SUPABASE_CONFIG || !global.VSH_SUPABASE_CONFIG.url || !global.VSH_SUPABASE_CONFIG.publishableKey) {
+      remoteStatus.textContent = "Offline mode: bundled questions are available. The online question database is not configured in this build.";
+    } else {
+      loadRemoteQuestions();
+    }
+    var friendPanel = el("section", "vsh-pyq-friend-panel");
+    friendPanel.id = "vsh-pyq-social-root";
+    wrapper.appendChild(friendPanel);
+    if (global.VSHPYQSocial && typeof global.VSHPYQSocial.render === "function") {
+      global.VSHPYQSocial.render(friendPanel);
+    } else {
+      friendPanel.appendChild(el("h3", "", "Study with a friend"));
+      friendPanel.appendChild(el("p", "vsh-pyq-social-muted", "The online room module is loading. Local question practice remains available."));
+    }
+
+    var loadedYearCounts = {};
+    BANK.questions.forEach(function (question) { loadedYearCounts[question.year] = (loadedYearCounts[question.year] || 0) + 1; });
+    var trend = el("section", "vsh-pyq-trend");
+    trend.appendChild(el("h3", "", "Year-wise loaded question records"));
+    trend.appendChild(el("p", "", "This chart counts only records currently bundled in VSH, not the total questions asked in each year's exam."));
+    var years = Object.keys(loadedYearCounts).map(Number).sort(function (a,b) { return a-b; });
+    var maxYearCount = Math.max.apply(Math, years.map(function (y) { return loadedYearCounts[y]; }).concat([1]));
+    years.forEach(function (y) {
+      var row = el("div", "vsh-pyq-trend-row");
+      row.appendChild(el("span", "vsh-pyq-trend-year", String(y)));
+      var track = el("span", "vsh-pyq-trend-track");
+      var bar = el("span", "vsh-pyq-trend-bar");
+      bar.style.width = (loadedYearCounts[y] / maxYearCount * 100) + "%";
+      track.appendChild(bar);
+      row.appendChild(track);
+      row.appendChild(el("strong", "vsh-pyq-trend-value", String(loadedYearCounts[y])));
+      trend.appendChild(row);
+    });
+    wrapper.insertBefore(trend, controls.nextSibling);
+
+    var analyticsPanel = el("section", "vsh-pyq-trend vsh-pyq-analytics-panel");
+    if (global.VSHPYQAnalytics && typeof global.VSHPYQAnalytics.render === "function") {
+      global.VSHPYQAnalytics.render(analyticsPanel, BANK.questions, []);
+    } else {
+      analyticsPanel.appendChild(el("p", "vsh-pyq-empty", "Verified chapter weightage analytics module is unavailable in this build."));
+    }
+    wrapper.insertBefore(analyticsPanel, controls.nextSibling);
+
+    // Keep the historical archive discoverable without implying that linked PDFs
+    // have been imported into the searchable, offline question bank.
+    var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
+    archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
+    archive.appendChild(el("p", "", "Paper-level source links with exam, year, paper and language metadata. These links do not mean each question has been imported into the searchable bank."));
+    var archiveFilters = el("div", "vsh-pyq-controls vsh-pyq-archive-filters");
+    archiveFilters.appendChild(makeSelect("Exam track", "vsh-pyq-archive-exam", [
+      {value:"all",label:"All tracks"},
+      {value:"iit-jee",label:"IIT-JEE"},
+      {value:"aieee",label:"AIEEE"},
+      {value:"jee-main",label:"JEE Main"},
+      {value:"jee-advanced",label:"JEE Advanced"}
+    ]));
+    var archiveYearOptions = [{value:"all",label:"All years"}];
+    for (var sourceYear = 2026; sourceYear >= 2006; sourceYear--) archiveYearOptions.push({value:String(sourceYear),label:String(sourceYear)});
+    archiveFilters.appendChild(makeSelect("Year", "vsh-pyq-archive-year", archiveYearOptions));
+    archive.appendChild(archiveFilters);
+    var archiveStatus = el("p", "vsh-pyq-social-muted", "Loading official and secondary archive references…");
+    archiveStatus.setAttribute("role", "status");
+    var archiveList = el("div", "vsh-pyq-archive-list");
+    archiveList.setAttribute("aria-live", "polite");
+    archive.appendChild(archiveStatus);
+    archive.appendChild(archiveList);
+    function drawArchive(records, locators) {
+      archiveList.textContent = "";
+      var selectedExam = archiveFilters.querySelector("#vsh-pyq-archive-exam").value;
+      var selectedYear = archiveFilters.querySelector("#vsh-pyq-archive-year").value;
+      var items = records.filter(function (record) {
+        return (selectedExam === "all" || record.examId === selectedExam) &&
+          (selectedYear === "all" || String(record.year) === selectedYear);
+      }).concat(locators.filter(function (record) {
+        return (selectedExam === "all" || record.examId === selectedExam) &&
+          (selectedYear === "all" || String(record.year) === selectedYear);
+      }));
+      items.sort(function (a,b) {
+        return b.year-a.year || String(a.examId).localeCompare(String(b.examId)) || String(a.paper || a.resourceType).localeCompare(String(b.paper || b.resourceType));
+      });
+      archiveStatus.textContent = items.length
+        ? items.length + " source record(s) · imported question records from this index: 0"
+        : "No paper-source record is listed for these filters. This is not proof that the exam had no paper.";
+      items.forEach(function (record) {
+        var row = el("div", "vsh-pyq-archive-row");
+        var title = [record.year, record.examId.toUpperCase(), record.paper || record.resourceType, record.language && record.language !== "source language not labelled in archive" ? record.language : ""].filter(Boolean).join(" · ");
+        var link = el("a", "vsh-pyq-source-link", title + " ↗");
+        link.href = record.sourceUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        row.appendChild(link);
+        var type = record.sourceAuthority || record.status || "source index";
+        row.appendChild(el("small", "vsh-pyq-archive-authority", type + " · link only"));
+        archiveList.appendChild(row);
+      });
+    }
+    var archiveExam = archiveFilters.querySelector("#vsh-pyq-archive-exam");
+    var archiveYear = archiveFilters.querySelector("#vsh-pyq-archive-year");
+    function refreshArchive() { if (window.VSHPYQ_PAPER_SOURCES) drawArchive(window.VSHPYQ_PAPER_SOURCES.papers, window.VSHPYQ_PAPER_SOURCES.yearLevelLocators); }
+    archiveExam.addEventListener("change", refreshArchive);
+    archiveYear.addEventListener("change", refreshArchive);
+    global.fetch("./data/jee-main/pyq/paper-source-index-2006-2026.json")
+      .then(function (response) { if (!response.ok) throw new Error("Paper-source index request failed."); return response.json(); })
+      .then(function (data) {
+        global.VSHPYQ_PAPER_SOURCES = data;
+        refreshArchive();
+      })
+      .catch(function () {
+        archiveStatus.textContent = "The paper-source index could not be loaded. Local starter questions remain available.";
+      });
+    wrapper.insertBefore(archive, friendPanel);
+
     return wrapper;
   }
 

@@ -9,6 +9,9 @@ on:
       - "**/*.html"
       - "index.html"
       - "**/*.css"
+      - "**/*.py"
+      - "**/*.sql"
+      - "**/*.csv"
       - "catalog.js"
       - ".github/workflows/quality-gate.yml"
   pull_request:
@@ -45,6 +48,21 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install PYQ importer dependencies
+        run: python -m pip install -r tools/pyq_importer/requirements.txt
+
+      - name: Validate PYQ importer syntax
+        run: python -m py_compile tools/pyq_importer/import_pyq.py tools/pyq_importer/import_hostserver_cache.py
+
+      - name: Test CSV/JSON importer, validation and duplicate handling
+        run: python -m unittest discover -s tests -p "test_pyq*.py"
+
+
       - name: Run projectile physics unit tests
         run: node tests/projectile-physics.test.js
 
@@ -77,3 +95,33 @@ jobs:
 
       - name: Audit all live simulation pages and runtime dependencies
         run: node tests/simulation-audit.test.js
+
+      - name: Validate PYQ taxonomy, schema and exam-pattern foundation
+        run: node tests/pyq-foundation.test.js
+
+      - name: Validate historical PYQ archive inventory (2006-2026)
+        run: node tests/pyq-archive-coverage.test.js
+
+      - name: Validate PYQ practice interface and offline wiring
+        run: node tests/pyq-ui-enhancement.test.js
+
+      - name: Audit bundled PYQ starter records
+        run: node tests/pyq-bank-audit.test.js
+
+      - name: Validate Learn module architecture, taxonomy mapping and live lab links
+        run: node tests/learn-module.test.js
+
+      - name: Validate PYQ friend rooms and leaderboard security
+        run: node tests/pyq-social.test.js
+
+      - name: Validate PYQ platform schema, security and bulk importer
+        run: node tests/pyq-platform-schema.test.js
+
+      - name: Audit direct historical paper source index
+        run: node tests/pyq-paper-index.test.js
+
+      - name: Validate NTA 2026 question ID and final answer-key register
+        run: node tests/pyq-question-id-register.test.js
+
+      - name: Validate verified question trend aggregation
+        run: node tests/pyq-analytics.test.js

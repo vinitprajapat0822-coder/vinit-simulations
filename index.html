@@ -301,7 +301,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="hub-home-themes.css?v=24">
+  <link rel="stylesheet" href="hub-home-themes.css?v=25">
   <link rel="stylesheet" href="hub-features.css?v=2">
   <link rel="stylesheet" href="hub-experiences.css?v=23">
   
@@ -1479,8 +1479,10 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
     .vsh-back-to-top { width: 44px; height: 44px; right: 14px; bottom: 14px; }
   }
 </style>
-<link rel="stylesheet" href="components/premium-ui/vsh-app-shell.css?v=10">
-<link rel="stylesheet" href="vsh-pyq-practice.css?v=1">
+<link rel="stylesheet" href="components/premium-ui/vsh-app-shell.css?v=12">
+<link rel="stylesheet" href="vsh-pyq-practice.css?v=4">
+<link rel="stylesheet" href="vsh-pyq-social.css?v=2">
+<link rel="stylesheet" href="vsh-learn.css?v=1">
 <body data-theme="holographic" data-appearance="evening" data-ambient="on" data-vsh-default-view="dashboard" data-vsh-workspace="physics">
 <canvas id="homepage-fluid-canvas" aria-hidden="true"></canvas>
 <div id="vsh-scroll-progress" aria-hidden="true"><span></span></div>
@@ -1826,6 +1828,16 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           <span class="subject-pill" aria-hidden="true"></span>
         </div>
       </div>
+
+      <section class="vsh-pyq-home-launch" aria-labelledby="vsh-pyq-home-title">
+        <div class="vsh-pyq-home-copy">
+          <span class="eyebrow">JEE PRACTICE · HISTORICAL PAPERS</span>
+          <h2 id="vsh-pyq-home-title">PYQ Practice</h2>
+          <p>IIT-JEE · AIEEE · JEE Main · JEE Advanced · 2006–2026. Filter by exam, year and subject, practise loaded questions, and review your local progress.</p>
+          <small>Archive inventory is available; full question-by-question ingestion is still in progress.</small>
+        </div>
+        <button class="vsh-pyq-home-open" type="button" data-vsh-view="practice">Open PYQ Practice <span aria-hidden="true">→</span></button>
+      </section>
 
       <section id="experience-deck" class="vsh-four-theme-catalog" aria-label="Four-theme interactive simulation catalog">
         <div class="exp-shell">
@@ -3404,9 +3416,14 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
   <script src="components/premium-ui/hold-to-confirm-button.js?v=1"></script>
   <script src="components/premium-ui/index.js?v=1"></script>
   <script src="components/premium-ui/home-integration.js?v=2"></script>
-  <script src="vsh-pyq-bank.js?v=1"></script>
-  <script src="vsh-pyq-practice.js?v=1"></script>
-  <script src="components/premium-ui/vsh-app-shell.js?v=14"></script>
+  <script src="vsh-pyq-bank.js?v=2"></script>
+  <script src="vsh-pyq-analytics.js?v=1"></script>
+  <script src="vsh-pyq-practice.js?v=5"></script>
+  <script src="vsh-pyq-config.js?v=1"></script>
+  <script src="vsh-pyq-social.js?v=2"></script>
+  <script src="vsh-pyq-offline.js?v=1" defer></script>
+  <script src="vsh-learn.js?v=1"></script>
+  <script src="components/premium-ui/vsh-app-shell.js?v=16"></script>
   <script src="components/premium-ui/vsh-liquid-physics.js?v=1"></script>
 <script src="vsh-desktop-guide.js?v=4"></script>
 </body>

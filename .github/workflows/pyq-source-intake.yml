@@ -1,0 +1,55 @@
+name: HostServer001 PYQ source intake
+on:
+  push:
+    branches:
+      - "feat/pyq-phase-0-1-foundation"
+    paths:
+      - "tools/pyq_importer/import_hostserver_cache.py"
+      - "tools/pyq_importer/import_pyq.py"
+      - ".github/workflows/pyq-source-intake.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout VSH
+        uses: actions/checkout@v7
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install PYQ importer dependencies
+        run: python -m pip install -r tools/pyq_importer/requirements.txt
+      - name: Download pinned v007 question cache
+        run: |
+          mkdir -p .pyq-work
+          curl --fail --location --retry 3 --retry-all-errors \
+            --output .pyq-work/DataBaseChapters-v007.pkl \
+            https://github.com/HostServer001/jee_mains_pyqs_data_base/releases/download/v007/1762787474-DataBaseChapters-v007.pkl
+          test "$(wc -c < .pyq-work/DataBaseChapters-v007.pkl)" -gt 1000000
+          echo "7f6ac2edccbaf9d7c23bfc8c214e0cc658ebbb8f25a78280e250bf7ceb5b4a9a  .pyq-work/DataBaseChapters-v007.pkl" | sha256sum --check -
+      - name: Extract cache with restricted unpickler
+        run: |
+          python tools/pyq_importer/import_hostserver_cache.py \
+            --input-cache .pyq-work/DataBaseChapters-v007.pkl \
+            --output .pyq-work/hostserver-v007-questions.jsonl \
+            --audit .pyq-work/hostserver-v007-audit.json
+      - name: Validate extracted rows against VSH data contract
+        run: |
+          python tools/pyq_importer/import_pyq.py \
+            --input .pyq-work/hostserver-v007-questions.jsonl \
+            --validate-only
+      - name: Print aggregate audit
+        run: cat .pyq-work/hostserver-v007-audit.json
+      - name: Upload aggregate audit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: hostserver-v007-aggregate-audit
+          path: .pyq-work/hostserver-v007-audit.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "syllabusVersion": "JEE Main 2027",
+  "audience": "JEE Main Paper 1 (B.E./B.Tech.)",
+  "delivery": {
+    "architecture": "static-first",
+    "renderer": "vanilla-html-css-javascript",
+    "sourceOfTruth": "NTA 2027 Paper 1 taxonomy",
+    "urlPattern": "Subject workspace → Chapter → Topic → Lesson blueprint",
+    "offlineFallback": "show retry state; do not silently show empty syllabus"
+  },
+  "learnerFlow": [
+    {
+      "id": "orient",
+      "label": "Orient",
+      "description": "What the topic covers and why it matters."
+    },
+    {
+      "id": "understand",
+      "label": "Understand",
+      "description": "Build an intuitive mental model before equations."
+    },
+    {
+      "id": "formalise",
+      "label": "Formalise",
+      "description": "Definitions, assumptions, sign conventions and notation."
+    },
+    {
+      "id": "derive",
+      "label": "Derive",
+      "description": "Derivations with each mathematical transition explained."
+    },
+    {
+      "id": "apply",
+      "label": "Apply",
+      "description": "Worked examples from direct to multi-concept applications."
+    },
+    {
+      "id": "visualise",
+      "label": "Visualise",
+      "description": "A linked VSH simulation or an authored diagram where useful."
+    },
+    {
+      "id": "practise",
+      "label": "Practise",
+      "description": "Mapped PYQs and original practice with verified answer keys."
+    },
+    {
+      "id": "debug",
+      "label": "Debug mistakes",
+      "description": "Common traps, boundary conditions and misconception checks."
+    },
+    {
+      "id": "revise",
+      "label": "Revise",
+      "description": "Compact formula sheet, summary and retrieval prompts."
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "description": "A short mastery check and spaced-revision recommendation."
+    }
+  ],
+  "lessonSections": [
+    {
+      "id": "learning-outcomes",
+      "title": "Learning outcomes",
+      "required": true,
+      "order": 1
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "required": true,
+      "order": 2
+    },
+    {
+      "id": "intuition",
+      "title": "Concept and intuition",
+      "required": true,
+      "order": 3
+    },
+    {
+      "id": "definitions-assumptions",
+      "title": "Definitions and assumptions",
+      "required": true,
+      "order": 4
+    },
+    {
+      "id": "formula-bank",
+      "title": "Formula bank and conditions",
+      "required": true,
+      "order": 5
+    },
+    {
+      "id": "derivations",
+      "title": "Derivations and proof logic",
+      "required": false,
+      "order": 6
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked examples",
+      "required": true,
+      "order": 7
+    },
+    {
+      "id": "visual-learning",
+      "title": "Visual learning and simulation",
+      "required": false,
+      "order": 8
+    },
+    {
+      "id": "pyq-practice",
+      "title": "Previous-year questions",
+      "required": true,
+      "order": 9
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes and exam traps",
+      "required": true,
+      "order": 10
+    },
+    {
+      "id": "quick-revision",
+      "title": "Quick revision sheet",
+      "required": true,
+      "order": 11
+    },
+    {
+      "id": "mastery-check",
+      "title": "Mastery check",
+      "required": true,
+      "order": 12
+    }
+  ],
+  "contentGovernance": {
+    "publicationStates": [
+      "planned",
+      "draft",
+      "academic-review",
+      "verified",
+      "published",
+      "retired"
+    ],
+    "requiredReview": [
+      "syllabus alignment",
+      "equation and unit check",
+      "worked-example recalculation",
+      "answer-key verification",
+      "language and accessibility review"
+    ],
+    "formulaRecord": [
+      "latex",
+      "plainText",
+      "symbols",
+      "validityConditions",
+      "assumptions",
+      "units",
+      "commonMisuse"
+    ],
+    "exampleRecord": [
+      "problem",
+      "knowns",
+      "target",
+      "conceptChoice",
+      "stepwiseSolution",
+      "finalAnswer",
+      "unitCheck",
+      "alternativeMethod",
+      "difficulty"
+    ],
+    "pyqRecord": "Reference canonical PYQ question IDs; do not duplicate question text in lesson content.",
+    "simulationRecord": "Reference live catalog IDs; no raw unverified URLs.",
+    "languagePolicy": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "accessibility": [
+      "semantic headings",
+      "keyboard-operable controls",
+      "text alternatives for diagrams",
+      "math readable by screen readers",
+      "reduced-motion support"
+    ],
+    "publicationGate": [
+      "taxonomy reference exists in pinned syllabus version",
+      "all required sections contain reviewed content",
+      "equations include conditions, assumptions and units",
+      "worked examples are independently recalculated with unit checks",
+      "PYQ references resolve to verified canonical question records",
+      "simulation references resolve to currently live catalog entries",
+      "language, accessibility and mobile rendering checks pass",
+      "review metadata records named reviewer and review date"
+    ]
+  },
+  "sequencing": {
+    "chapterOrder": "official NTA syllabus order",
+    "topicOrder": "curated prerequisite-first order; preserve official topic coverage",
+    "subtopicOrder": "concept-before-application",
+    "crossChapterPrerequisites": "explicit IDs only; no hidden inferred dependencies"
+  },
+  "limits": {
+    "currentAuthoredLessons": 0,
+    "reason": "This phase establishes structure and navigation. Full lesson content is authored and academically verified in a dedicated content-authoring phase."
+  },
+  "lessonRecordSchema": "data/jee-main/learn/lesson.schema.json",
+  "recommendedLessonPath": "data/jee-main/learn/lessons/{subjectId}/{chapterId}/{topicId}/{subtopicId}.json"
+}
