@@ -81,5 +81,8 @@ jobs:
       - name: Validate PYQ taxonomy, schema and exam-pattern foundation
         run: node tests/pyq-foundation.test.js
 
+      - name: Validate historical PYQ archive inventory (2006-2026)
+        run: node tests/pyq-archive-coverage.test.js
+
       - name: Validate Learn module architecture, taxonomy mapping and live lab links
         run: node tests/learn-module.test.js
