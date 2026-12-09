@@ -658,6 +658,32 @@
       trend.appendChild(row);
     });
     wrapper.insertBefore(trend, controls.nextSibling);
+
+    // Keep the historical archive discoverable without implying that linked PDFs
+    // have been imported into the searchable, offline question bank.
+    var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
+    archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
+    archive.appendChild(el("p", "", "These are source indexes, not imported question records. Open the original paper source; only questions verified and licensed for reuse will appear in the searchable bank."));
+    var archiveTracks = [
+      { id: "IIT-JEE", start: 2006, end: 2012, url: "https://jeeadv.ac.in/archive.html", label: "Official IIT-JEE / JEE Advanced archive" },
+      { id: "AIEEE", start: 2006, end: 2012, url: "https://cbseportal.com/aieee/previous-years-paper", label: "AIEEE paper index · secondary archive" },
+      { id: "JEE Main", start: 2013, end: 2018, url: "https://exammaster.smartailabs.in/previous-year-papers/jee_main/", label: "CBSE-era JEE Main paper index · secondary archive" },
+      { id: "JEE Main", start: 2019, end: 2026, url: "https://jeemain.nta.nic.in/sitemap/", label: "NTA JEE Main official question-paper index" },
+      { id: "JEE Advanced", start: 2013, end: 2026, url: "https://jeeadv.ac.in/archive.html", label: "Official JEE Advanced archive" }
+    ];
+    archiveTracks.forEach(function (track) {
+      var row = el("div", "vsh-pyq-trend-row");
+      row.appendChild(el("span", "vsh-pyq-trend-year", track.id + " · " + track.start + "–" + track.end));
+      var link = el("a", "vsh-pyq-source-link", track.label + " ↗");
+      link.href = track.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      row.appendChild(link);
+      row.appendChild(el("strong", "vsh-pyq-trend-value", "Source only"));
+      archive.appendChild(row);
+    });
+    wrapper.insertBefore(archive, friendPanel);
+
     return wrapper;
   }
 
