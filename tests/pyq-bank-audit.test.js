@@ -18,7 +18,7 @@ assert.deepEqual(Array.from(q26a2q28.options), ["√6", "9", "√33", "0"]);
 assert.equal(q26a2q28.answerIndex, 1);
 assert.equal(q26a2q28.answerStatus, "final-key-verified");
 assert.ok(q26a2q28.answerKeyUrl.includes("Notice_20260420132025.pdf"));
-assert.match(q26a2q28.url, /cdnbbsr\\.s3waas\\.gov\\.in/);
+assert.ok(q26a2q28.url.includes("cdnbbsr.s3waas.gov.in"));
 assert.equal(q26a2q28.sourceAuthority, "National Testing Agency");
 const ids = new Set();
 const years = {};
