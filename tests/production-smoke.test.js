@@ -1603,6 +1603,42 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
           equations: panel.querySelector(".nlm-equations")?.textContent || "",
           warning: panel.querySelector(".nlm-warning")?.textContent || "",
           rect: { width: rect.width, right: rect.right },
+          panelStyle: {
+            display: getComputedStyle(panel).display,
+            visibility: getComputedStyle(panel).visibility,
+            position: getComputedStyle(panel).position,
+            width: getComputedStyle(panel).width,
+            minWidth: getComputedStyle(panel).minWidth,
+            maxWidth: getComputedStyle(panel).maxWidth,
+            opacity: getComputedStyle(panel).opacity
+          },
+          ancestorLayout: (() => {
+            const chain = [];
+            let node = panel;
+            for (let depth = 0; node && depth < 6; depth++, node = node.parentElement) {
+              const style = getComputedStyle(node);
+              const bounds = node.getBoundingClientRect();
+              chain.push({
+                tag: node.tagName.toLowerCase(),
+                id: node.id || null,
+                className: typeof node.className === "string" ? node.className.slice(0, 100) : "",
+                display: style.display,
+                visibility: style.visibility,
+                position: style.position,
+                width: style.width,
+                minWidth: style.minWidth,
+                maxWidth: style.maxWidth,
+                rect: { width: Number(bounds.width.toFixed(1)), height: Number(bounds.height.toFixed(1)), right: Number(bounds.right.toFixed(1)) }
+              });
+            }
+            return chain;
+          })(),
+          nextLabsStylesheet: [...document.styleSheets].filter(sheet =>
+            sheet.href && sheet.href.includes("next20-labs.css")).map(sheet => ({
+              href: sheet.href,
+              disabled: sheet.disabled,
+              rulesAccessible: (() => { try { return sheet.cssRules.length; } catch { return -1; } })()
+            })),
           documentWidth: document.documentElement.scrollWidth,
           viewport: innerWidth,
           bodyMetrics: {
@@ -1645,7 +1681,14 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
       assert.equal(before.stylesheet, true, label + " missing mobile-responsive stylesheet in " + file);
       assert.equal(before.moduleScript, true, label + " missing unique script file in " + file);
       assert.ok(before.rect.width > 180 && before.rect.right <= viewport.width + 2,
-        label + " module exceeds viewport bounds on " + file + ": " + JSON.stringify(before.rect));
+        label + " module exceeds viewport bounds on " + file + ": " + JSON.stringify({
+          rect: before.rect,
+          panelStyle: before.panelStyle,
+          ancestorLayout: before.ancestorLayout,
+          nextLabsStylesheet: before.nextLabsStylesheet,
+          documentWidth: before.documentWidth,
+          viewport: before.viewport
+        }));
       assert.ok(before.documentWidth <= viewport.width + 2,
         label + " horizontal overflow on " + file + ": " +
         JSON.stringify({
