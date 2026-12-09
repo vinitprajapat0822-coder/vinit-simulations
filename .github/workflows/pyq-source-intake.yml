@@ -32,7 +32,7 @@ jobs:
             --output .pyq-work/DataBaseChapters-v007.pkl \
             https://github.com/HostServer001/jee_mains_pyqs_data_base/releases/download/v007/1762787474-DataBaseChapters-v007.pkl
           test "$(wc -c < .pyq-work/DataBaseChapters-v007.pkl)" -gt 1000000
-          sha256sum .pyq-work/DataBaseChapters-v007.pkl
+          echo "7f6ac2edccbaf9d7c23bfc8c214e0cc658ebbb8f25a78280e250bf7ceb5b4a9a  .pyq-work/DataBaseChapters-v007.pkl" | sha256sum --check -
       - name: Extract cache with restricted unpickler
         run: |
           python tools/pyq_importer/import_hostserver_cache.py \
