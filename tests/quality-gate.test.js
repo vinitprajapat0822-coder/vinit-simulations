@@ -275,7 +275,10 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=10'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=14'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=15'));
+  assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
+  assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
+  assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=15"'), 'Learn runtime must load before the app shell');
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -314,7 +317,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=10'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=14'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=15'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
 });
