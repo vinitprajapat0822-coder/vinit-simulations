@@ -140,7 +140,9 @@ where verification_status = 'verified'
   and reuse_rights_status in ('verified-permitted','open-license','public-domain','permission-granted')
   and answer_verification_status in ('source-verified','independently-double-checked');
 
-revoke all on public.pyq_verified_questions from public;
+-- Views can inherit broad default grants in Supabase projects. Revoke
+-- every write privilege explicitly; browser roles receive SELECT only.
+revoke all on public.pyq_verified_questions from public, anon, authenticated, service_role;
 grant select on public.pyq_verified_questions to anon, authenticated;
 
 comment on table public.pyq_candidate_staging is
