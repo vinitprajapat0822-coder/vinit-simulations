@@ -1400,3 +1400,13 @@ body.vsh-view-open > main { display: none !important; }
     pointer-events: auto !important;
   }
 }
+
+.vsh-profile-pyq-summary { margin:18px 0; padding:16px; border:1px solid var(--lg-border,rgba(255,255,255,.13)); border-radius:18px; background:var(--lg-panel,rgba(255,255,255,.04)); color:var(--lg-text,#f4f7ff); }
+.vsh-profile-pyq-summary h2 { margin:0 0 5px; font-size:17px; }
+.vsh-profile-pyq-summary > p { margin:0 0 12px; color:var(--lg-muted,#a9b6cf); font-size:11px; line-height:1.5; }
+.vsh-profile-pyq-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.vsh-profile-pyq-metric { padding:10px; border:1px solid var(--lg-border,rgba(255,255,255,.1)); border-radius:12px; }
+.vsh-profile-pyq-metric strong { display:block; color:var(--lg-accent,#67e8f9); font-size:20px; }
+.vsh-profile-pyq-metric span { display:block; color:var(--lg-muted,#a9b6cf); font-size:9px; }
+.vsh-profile-pyq-open { margin-top:12px; min-height:42px; padding:9px 14px; border:1px solid var(--lg-border,rgba(255,255,255,.15)); border-radius:11px; background:transparent; color:var(--lg-text,#fff); cursor:pointer; }
+@media(max-width:520px) { .vsh-profile-pyq-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
