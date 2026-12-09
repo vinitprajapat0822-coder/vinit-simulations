@@ -63,6 +63,16 @@ class ImporterValidationTests(unittest.TestCase):
         with self.assertRaises(IMPORTER.ImportValidationError):
             IMPORTER.normalize_record(base_row(correct_option_key="E"), 2)
 
+    def test_normalizes_structured_answer_payload_for_other_question_formats(self):
+        q = IMPORTER.normalize_record(base_row(
+            question_type="match-list",
+            correct_option_key="",
+            options_json="[]",
+            answer_payload_json='{"pairs":{"A":"2","B":"1"}}',
+            verification_status="source-verified",
+        ), 2)
+        self.assertEqual(q["answer_payload_json"], '{"pairs": {"A": "2", "B": "1"}}')
+
     def test_rejects_published_content_without_reuse_review(self):
         with self.assertRaises(IMPORTER.ImportValidationError):
             IMPORTER.normalize_record(base_row(publication_status="published"), 2)
