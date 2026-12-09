@@ -10,7 +10,7 @@ const context = { window: {} };
 vm.runInNewContext(source, context, { timeout: 1000 });
 const bank = context.window.VSH_PYQ_BANK;
 assert.ok(bank && Array.isArray(bank.questions));
-assert.equal(bank.questions.length, 26);
+assert.equal(bank.questions.length, 27);
 const q26a2q28 = bank.questions.find(q => q.id === "p26a2q28");
 assert.ok(q26a2q28, "2026 NTA 2-April Shift 1 Q28 must exist");
 assert.equal(q26a2q28.type, "mcq", "Official source shows Q28 is an MCQ, not a numerical-entry question");
@@ -25,6 +25,16 @@ const years = {};
 for (const q of bank.questions) {
   assert.ok(q.id && !ids.has(q.id), "Missing/duplicate question ID: " + q.id);
   ids.add(q.id);
+  if (q.id === "nta-jm26-02apr-s1-physics-q26") {
+    assert.equal(q.subject, "Physics");
+    assert.equal(q.examId, "jee-main");
+    assert.equal(q.questionId, "69112126");
+    assert.equal(q.answerIndex, 1);
+    assert.equal(q.answer, "1");
+    assert.equal(q.answerStatus, "final-key-verified");
+    assert.equal(q.options.length, 4);
+    continue;
+  }
   if (q.id === "nta-jm26-02apr-s1-math-q1") {
     assert.equal(q.subject, "Mathematics");
     assert.equal(q.examId, "jee-main");
@@ -56,6 +66,6 @@ console.log(JSON.stringify({
  exam:"JEE Main",
  years:years,
  allShift:"Shift 1",
- verifiedOfficialAnswers:2,
+ verifiedOfficialAnswers:3,
  mappedTopics:0
 },null,2));
