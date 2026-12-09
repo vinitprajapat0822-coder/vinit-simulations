@@ -51,7 +51,7 @@ assert.match(social,/Study with a friend/);
 assert.match(social,/navigator\.share/);
 assert.match(social,/does not sync scores|Room leaderboard|practice points/);
 assert.match(bank,/question\.examId = "jee-main"/);
-assert.match(bank,/question\.answerStatus = "unverified-secondary-source"/);
+assert.match(bank,/question\.answerStatus = question\.answerStatus \|\| "unverified-secondary-source"/);
 assert.match(shell,/renderLocalPYQSummary/);
 assert.match(shell,/vsh-profile-pyq-summary/);
 assert.match(shell,/vsh-profile-pyq-daily-progress/);
