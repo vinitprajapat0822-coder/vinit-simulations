@@ -95,3 +95,9 @@ jobs:
 
       - name: Validate PYQ friend rooms and leaderboard security
         run: node tests/pyq-social.test.js
+
+      - name: Audit direct historical paper source index
+        run: node tests/pyq-paper-index.test.js
+
+      - name: Validate verified question trend aggregation
+        run: node tests/pyq-analytics.test.js
