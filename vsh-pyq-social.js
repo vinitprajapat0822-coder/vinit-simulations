@@ -159,6 +159,7 @@
   }
   function renderSignedOut(body) {
     stopPolling();
+    stopRealtime();
     body.textContent = "";
     body.appendChild(el("p", "vsh-pyq-social-muted", "Sign in with email to create or join a private two-person practice room. Your email is not displayed to your friend."));
     var form = el("form", "vsh-pyq-social-form");
@@ -421,7 +422,9 @@
     });
   }
   async function recordAttempt(question, correct, response, mode) {
-    if (!state.client || !state.user || !state.room || !question || !question.id) return;
+    if (!state.client || !state.user || !question || !question.id) {
+      return { error: new Error("Sign in to verify and save database question attempts.") };
+    }
     if (question.remoteQuestionId) {
       var graded = await state.client.rpc("submit_pyq_answer", {
         p_question_id: question.remoteQuestionId,
@@ -432,16 +435,17 @@
       });
       if (graded.error) {
         showStatus(messageOf(graded.error,"Server-side grading/sync failed."),true);
-        return;
+        return { error: graded.error };
       }
       if (graded.data && graded.data[0] && Boolean(graded.data[0].is_correct)!==Boolean(correct)) {
         showStatus("The verified server score differs from the local calculation. The server score was saved.",true);
       } else {
         showStatus("Verified attempt synced to your friend room.",false);
       }
-      refreshScoreboard();
-      return;
+      if (state.room) refreshScoreboard();
+      return graded.data && graded.data[0] ? graded.data[0] : { error: new Error("No grading result returned.") };
     }
+    if (!state.room) return { localOnly: true };
     var result = await state.client.from("pyq_room_attempts").upsert({
       room_id: state.room.id,
       user_id: state.user.id,
@@ -449,11 +453,13 @@
       is_correct: !!correct,
       answered_at: new Date().toISOString()
     }, { onConflict: "room_id,user_id,question_id" });
-    if (result.error) showStatus(messageOf(result.error, "Could not sync this starter-bank attempt."), true);
-    else {
-      showStatus("Starter-bank attempt synced. This local sample is browser-reported, not server-verified.",false);
-      refreshScoreboard();
+    if (result.error) {
+      showStatus(messageOf(result.error, "Could not sync this starter-bank attempt."), true);
+      return { error: result.error };
     }
+    showStatus("Starter-bank attempt synced. This local sample is browser-reported, not server-verified.",false);
+    refreshScoreboard();
+    return { localOnly: true };
   }
   global.VSHPYQSocial = {
     render: render,
@@ -464,7 +470,8 @@
       var client=getClient();
       if(!client) return [];
       var query=client.from("pyq_practice_questions")
-        .select("question_id,question_code,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,source_url,options")
+        .select("question_id,question_code,exam_code,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,source_url,options")
+        .in("question_type",["single-correct-mcq","numerical-value","integer"])
         .order("year",{ascending:false})
         .range(0,499);
       filters=filters||{};
@@ -480,6 +487,7 @@
           id:row.question_code||row.question_id,
           remoteQuestionId:row.question_id,
           subject:row.subject,
+          examId:row.exam_code,
           chapter:row.chapter_name,
           topicId:row.topic_name,
           subtopicId:row.subtopic_name,
