@@ -318,6 +318,8 @@ select
   p.paper_name,
   p.paper_type,
   a.question_number,
+  a.marks,
+  a.negative_marks,
   a.source_url,
   coalesce(
     jsonb_agg(
