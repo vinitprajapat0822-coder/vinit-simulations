@@ -1,7 +1,7 @@
 (function (global, document) {
   "use strict";
   var config = global.VSH_SUPABASE_CONFIG || {};
-  var state = { client: null, user: null, root: null, room: null, polling: null, busy: false };
+  var state = { client: null, user: null, root: null, room: null, polling: null, channel: null, busy: false };
   var roomKey = "vsh-pyq-active-room-v1";
 
   function el(tag, cls, text) {
@@ -84,6 +84,42 @@
     if (state.polling) global.clearInterval(state.polling);
     state.polling = null;
   }
+  function stopRealtime() {
+    if (state.channel && state.client) {
+      try { state.client.removeChannel(state.channel); } catch (error) {}
+    }
+    state.channel = null;
+  }
+  function startPollingFallback() {
+    if (state.polling || !state.room) return;
+    state.polling = global.setInterval(function () {
+      if (!document.hidden) refreshScoreboard();
+    }, 20000);
+  }
+  function subscribeToRoom() {
+    stopRealtime();
+    stopPolling();
+    if (!state.client || !state.room || !state.user) return;
+    state.channel = state.client
+      .channel("vsh-pyq-room-" + state.room.id)
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "pyq_room_attempts",
+        filter: "room_id=eq." + state.room.id
+      }, function () {
+        refreshScoreboard();
+      })
+      .subscribe(function (status) {
+        if (status === "SUBSCRIBED") {
+          stopPolling();
+          showStatus("Live WebSocket score sync connected.", false);
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          showStatus("Realtime is unavailable; using a 20-second scoreboard refresh.", true);
+          startPollingFallback();
+        }
+      });
+  }
   function inviteLink(inviteCode) {
     var url = new URL(global.location.href);
     url.searchParams.set("pyq-room", inviteCode);
@@ -151,10 +187,15 @@
     if (params.get("pyq-room")) body.appendChild(el("p", "vsh-pyq-social-muted", "Your friend’s invite code is ready in the page URL. Sign in first, then use it in Join room."));
   }
   async function ensureProfile() {
-    return state.client.from("pyq_profiles").upsert(
+    var created = await state.client.from("pyq_profiles").upsert(
       { user_id: state.user.id, display_name: "Learner" },
       { onConflict: "user_id", ignoreDuplicates: true }
     );
+    if (created.error) return created;
+    return state.client.from("pyq_profiles")
+      .select("display_name,leaderboard_opt_in")
+      .eq("user_id", state.user.id)
+      .maybeSingle();
   }
   async function renderSignedIn() {
     if (!state.root || !state.root.isConnected || !state.user) {
@@ -162,6 +203,7 @@
       return;
     }
     stopPolling();
+    stopRealtime();
     var body = state.root.querySelector(".vsh-pyq-social-body");
     if (!body) return;
     body.textContent = "";
@@ -183,19 +225,30 @@
     nameLabel.appendChild(el("span", "", "Scoreboard display name"));
     var nameInput = el("input");
     nameInput.required = true; nameInput.minLength = 2; nameInput.maxLength = 32;
-    nameInput.value = "Learner";
+    nameInput.value = profileResult.data && profileResult.data.display_name ? profileResult.data.display_name : "Learner";
     nameLabel.appendChild(nameInput);
-    var saveName = el("button", "vsh-pyq-social-button is-secondary", "Save name");
+    var optInLabel = el("label", "vsh-pyq-social-field vsh-pyq-leaderboard-optin");
+    var optIn = el("input");
+    optIn.type = "checkbox";
+    optIn.checked = !!(profileResult.data && profileResult.data.leaderboard_opt_in);
+    optInLabel.appendChild(optIn);
+    optInLabel.appendChild(el("span", "", "Show my chosen display name on the weekly public leaderboard"));
+    var saveName = el("button", "vsh-pyq-social-button is-secondary", "Save profile");
     saveName.type = "submit";
-    nameForm.appendChild(nameLabel); nameForm.appendChild(saveName);
+    nameForm.appendChild(nameLabel);
+    nameForm.appendChild(optInLabel);
+    nameForm.appendChild(saveName);
     nameForm.addEventListener("submit", async function (event) {
       event.preventDefault();
       var result = await state.client.from("pyq_profiles").upsert(
-        { user_id: state.user.id, display_name: nameInput.value.trim() },
+        { user_id: state.user.id, display_name: nameInput.value.trim(), leaderboard_opt_in: optIn.checked },
         { onConflict: "user_id" }
       );
       showStatus(result.error ? messageOf(result.error, "Name save failed.") : "Display name saved.", !!result.error);
-      if (!result.error) refreshScoreboard();
+      if (!result.error) {
+        refreshScoreboard();
+        renderWeeklyLeague(body);
+      }
     });
     body.appendChild(nameForm);
 
@@ -247,16 +300,72 @@
 
     var room = await roomFromStorage();
     state.room = room;
+    renderWeeklyLeague(body);
     if (room) {
       renderRoom(body, room);
       refreshScoreboard();
-      state.polling = global.setInterval(function () {
-        if (!document.hidden) refreshScoreboard();
-      }, 20000);
+      subscribeToRoom();
     } else {
       body.appendChild(el("p", "vsh-pyq-social-muted", "Create a room or enter a friend’s invite code. Rooms allow two learners and expire after 14 days."));
       showStatus("Online social practice is connected.", false);
     }
+  }
+  function mondayKey() {
+    var d = new Date();
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate()-((d.getDay()+6)%7));
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function renderWeeklyLeague(body) {
+    var panel = el("section", "vsh-pyq-weekly-league");
+    panel.appendChild(el("h4", "", "Weekly League"));
+    panel.appendChild(el("p", "vsh-pyq-social-muted", "Opt-in learners only · 10 practice points per server-verified correct answer. Beginner: 0–99 points · Bronze: 100–499 points."));
+    var tabs = el("div", "vsh-pyq-league-tabs");
+    var beginner = button("Beginner League", false, function(){draw("beginner");});
+    var bronze = button("Bronze League", true, function(){draw("bronze");});
+    tabs.appendChild(beginner); tabs.appendChild(bronze); panel.appendChild(tabs);
+    var board = el("div", "vsh-pyq-social-leaderboard");
+    var status = el("p", "vsh-pyq-social-muted", "Loading this week's opt-in leaderboard…");
+    panel.appendChild(status); panel.appendChild(board); body.appendChild(panel);
+    var allRows = [];
+    function draw(league) {
+      beginner.classList.toggle("is-secondary",league!=="beginner");
+      bronze.classList.toggle("is-secondary",league!=="bronze");
+      board.textContent = "";
+      var rows = allRows.filter(function(row){
+        var points=Number(row.practice_points||0);
+        return league==="beginner" ? points<100 : points>=100 && points<500;
+      });
+      if(!rows.length){
+        board.appendChild(el("p","vsh-pyq-social-muted",league==="beginner"
+          ? "No opted-in Beginner League scores this week yet."
+          : "No Bronze League scores this week yet."));
+        return;
+      }
+      rows.forEach(function(row,index){
+        var line=el("div","vsh-pyq-social-rank");
+        line.appendChild(el("strong","vsh-pyq-social-place","#"+(index+1)));
+        line.appendChild(el("span","vsh-pyq-social-name",row.display_name||"Learner"));
+        line.appendChild(el("span","vsh-pyq-social-metric",String(row.practice_points||0)+" pts · "+String(row.solved_count||0)+" solved"));
+        board.appendChild(line);
+      });
+    }
+    state.client.from("pyq_weekly_scores")
+      .select("user_id,display_name,practice_points,solved_count,correct_count")
+      .eq("week_start",mondayKey())
+      .order("practice_points",{ascending:false})
+      .limit(100)
+      .then(function(result){
+        if(result.error){
+          status.textContent="Weekly leaderboard is unavailable until the v2 schema is applied.";
+          return;
+        }
+        allRows=Array.isArray(result.data)?result.data:[];
+        status.textContent=allRows.length
+          ? "This week's opt-in scores · "+allRows.length+" learner(s)"
+          : "No scores yet. Opt in and complete server-verified questions to appear.";
+        draw("beginner");
+      });
   }
   function renderRoom(body, room) {
     var panel = el("section", "vsh-pyq-social-room");
@@ -272,7 +381,7 @@
       } catch (error) { showStatus("Invite share cancelled.", false); }
     }));
     panel.appendChild(invite);
-    panel.appendChild(el("p", "vsh-pyq-social-muted", "Friendly practice points: 10 per correct answer. These are not official JEE marks; correctness is currently reported by the browser."));
+    panel.appendChild(el("p", "vsh-pyq-social-muted", "Friendly practice points: 10 per correct answer. Local starter-bank attempts are browser-reported; database-linked imported questions use server-side answer verification. These are not official JEE marks."));
     panel.appendChild(el("h4", "", "Room leaderboard"));
     panel.appendChild(el("div", "vsh-pyq-social-leaderboard"));
     panel.appendChild(button("Refresh scoreboard", true, refreshScoreboard));
@@ -280,6 +389,7 @@
       setRoomId("");
       state.room = null;
       stopPolling();
+      stopRealtime();
       renderSignedIn();
       showStatus("Room hidden on this device. Server membership remains until the room expires.", false);
     }));
@@ -310,8 +420,28 @@
       showStatus(messageOf(error, "Cloud rooms could not connect. Local practice remains available."), true);
     });
   }
-  async function recordAttempt(question, correct) {
+  async function recordAttempt(question, correct, response, mode) {
     if (!state.client || !state.user || !state.room || !question || !question.id) return;
+    if (question.remoteQuestionId) {
+      var graded = await state.client.rpc("submit_pyq_answer", {
+        p_question_id: question.remoteQuestionId,
+        p_selected_option_keys: response && response.selectedOptionKeys ? response.selectedOptionKeys : null,
+        p_numeric_response: response && response.numericResponse ? response.numericResponse : null,
+        p_mode: mode || "practice",
+        p_room_id: state.room.id
+      });
+      if (graded.error) {
+        showStatus(messageOf(graded.error,"Server-side grading/sync failed."),true);
+        return;
+      }
+      if (graded.data && graded.data[0] && Boolean(graded.data[0].is_correct)!==Boolean(correct)) {
+        showStatus("The verified server score differs from the local calculation. The server score was saved.",true);
+      } else {
+        showStatus("Verified attempt synced to your friend room.",false);
+      }
+      refreshScoreboard();
+      return;
+    }
     var result = await state.client.from("pyq_room_attempts").upsert({
       room_id: state.room.id,
       user_id: state.user.id,
@@ -319,8 +449,60 @@
       is_correct: !!correct,
       answered_at: new Date().toISOString()
     }, { onConflict: "room_id,user_id,question_id" });
-    if (result.error) showStatus(messageOf(result.error, "Could not sync this attempt."), true);
-    else refreshScoreboard();
+    if (result.error) showStatus(messageOf(result.error, "Could not sync this starter-bank attempt."), true);
+    else {
+      showStatus("Starter-bank attempt synced. This local sample is browser-reported, not server-verified.",false);
+      refreshScoreboard();
+    }
   }
-  global.VSHPYQSocial = { render: render, recordAttempt: recordAttempt };
+  global.VSHPYQSocial = {
+    render: render,
+    recordAttempt: recordAttempt,
+    loadPublishedQuestionPool: async function (filters) {
+      if (!hasConfig()) return [];
+      await loadSdk();
+      var client=getClient();
+      if(!client) return [];
+      var query=client.from("pyq_practice_questions")
+        .select("question_id,question_code,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,source_url,options")
+        .order("year",{ascending:false})
+        .range(0,499);
+      filters=filters||{};
+      if(filters.subject) query=query.eq("subject",filters.subject);
+      if(filters.year) query=query.eq("year",Number(filters.year));
+      if(filters.examCode) query=query.eq("exam_code",filters.examCode);
+      if(filters.shift) query=query.eq("shift",filters.shift);
+      var result=await query;
+      if(result.error) throw result.error;
+      return (result.data||[]).map(function(row){
+        var opts=Array.isArray(row.options)?row.options:[];
+        return {
+          id:row.question_code||row.question_id,
+          remoteQuestionId:row.question_id,
+          subject:row.subject,
+          chapter:row.chapter_name,
+          topicId:row.topic_name,
+          subtopicId:row.subtopic_name,
+          difficulty:row.difficulty||"unclassified",
+          year:row.year,
+          session:row.session,
+          shift:row.shift,
+          paper:row.paper_name||row.paper_type,
+          paperType:row.paper_type,
+          type:row.question_type==="single-correct-mcq"?"mcq":
+            (row.question_type==="numerical-value"||row.question_type==="integer"?"numeric":"other"),
+          prompt:row.prompt,
+          hint:row.hint||"Identify the governing relation before substituting values.",
+          options:opts.map(function(o){return o.option_text;}),
+          optionKeys:opts.map(function(o){return o.option_key;}),
+          answerStatus:"server-verified-on-submit",
+          explanation:"The answer and worked solution are released after server-side checking.",
+          url:row.source_url||"#",
+          date:"",
+          examLabel:"JEE",
+          questionNumber:row.question_number
+        };
+      });
+    }
+  };
 })(window, document);
