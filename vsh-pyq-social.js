@@ -22,13 +22,29 @@
     n.textContent = message;
     n.classList.toggle("is-error", !!error);
   }
-  function isConfigured() {
-    return !!(global.supabase && typeof global.supabase.createClient === "function" &&
-      /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url || "")) &&
+  function hasConfig() {
+    return !!(/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url || "")) &&
       String(config.publishableKey || "").length > 20);
   }
+  var sdkPromise = null;
+  function loadSdk() {
+    if (global.supabase && typeof global.supabase.createClient === "function") return Promise.resolve();
+    if (sdkPromise) return sdkPromise;
+    sdkPromise = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0";
+      script.async = true;
+      script.onload = function () {
+        if (global.supabase && typeof global.supabase.createClient === "function") resolve();
+        else reject(new Error("Supabase JavaScript SDK did not initialise."));
+      };
+      script.onerror = function () { reject(new Error("Supabase SDK could not load. Check your connection.")); };
+      document.head.appendChild(script);
+    });
+    return sdkPromise;
+  }
   function getClient() {
-    if (!isConfigured()) return null;
+    if (!hasConfig() || !global.supabase || typeof global.supabase.createClient !== "function") return null;
     if (!state.client) {
       state.client = global.supabase.createClient(config.url, config.publishableKey, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -280,14 +296,19 @@
     liveStatus.setAttribute("role", "status");
     liveStatus.setAttribute("aria-live", "polite");
     panel.appendChild(body); panel.appendChild(liveStatus); root.appendChild(panel);
-    if (!isConfigured()) {
+    if (!hasConfig()) {
       body.appendChild(el("p", "vsh-pyq-social-muted", "Cloud rooms are not connected in this build. Configure a dedicated VSH Supabase project and apply supabase/pyq-social-setup.sql. Local practice and offline access continue to work."));
       showStatus("Cloud sync is not connected yet.", false);
       return;
     }
-    getClient();
-    if (state.user) renderSignedIn();
-    else renderSignedOut(body);
+    showStatus("Connecting to the VSH practice backend…", false);
+    loadSdk().then(function () {
+      if (!getClient()) throw new Error("Supabase client configuration is invalid.");
+      if (state.user) renderSignedIn();
+      else renderSignedOut(body);
+    }).catch(function (error) {
+      showStatus(messageOf(error, "Cloud rooms could not connect. Local practice remains available."), true);
+    });
   }
   async function recordAttempt(question, correct) {
     if (!state.client || !state.user || !state.room || !question || !question.id) return;
