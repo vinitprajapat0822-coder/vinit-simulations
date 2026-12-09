@@ -320,6 +320,8 @@
       {value:"selected",label:"Selected chapters"}
     ]));
     var scope = testOptions.querySelector("#vsh-pyq-scope");
+    // Start tests with the full subject pool; chapter scope requires a specific chapter.
+    scope.value = "subject";
     var multiLabel = el("label", "vsh-pyq-field vsh-pyq-multi-wrap");
     multiLabel.appendChild(el("span", "", "Selected chapters (multi-select)"));
     var multi = el("select", "vsh-pyq-multi");

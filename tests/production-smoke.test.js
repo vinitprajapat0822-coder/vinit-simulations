@@ -551,6 +551,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-pyq-mode-test').click();
     assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
       'switching to Test Mode must immediately clear any Practice hint');
+    assert.equal(await page.locator('#vsh-pyq-scope').inputValue(), 'subject',
+      'Test mode should default to the entire subject when chapter is All');
+    assert.equal(await page.locator('#vsh-pyq-start').isEnabled(), true,
+      'Test mode must remain startable with the default All chapters filter');
+    assert.match(await page.locator('.vsh-pyq-pool-count').innerText(), /question/,
+      'Test mode should show the available subject question pool');
     await page.locator('#vsh-pyq-start').click();
     assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
       'Test Mode must not render hints');
