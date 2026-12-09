@@ -274,7 +274,7 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=10'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=11'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=15'));
   assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
   assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
@@ -316,7 +316,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shellCss.includes('body.vsh-view-open > main'), 'legacy landing surface must be hidden beneath active workspaces');
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=10'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=11'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=15'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
