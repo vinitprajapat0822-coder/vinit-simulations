@@ -70,3 +70,31 @@
   .vsh-pyq-count strong { font-size:19px; }
   .vsh-pyq-start-row { align-items:flex-start; flex-direction:column; }
 }
+
+/* PYQ archive overview, coverage disclosure and offline-first status */
+.vsh-pyq-overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 14px; }
+.vsh-pyq-overview-card { min-width:0; padding:12px; border:1px solid var(--lg-border,rgba(255,255,255,.13)); border-radius:14px; background:var(--lg-panel,rgba(255,255,255,.04)); }
+.vsh-pyq-overview-card strong { display:block; color:var(--lg-accent,#67e8f9); font-size:clamp(18px,3vw,24px); line-height:1.2; }
+.vsh-pyq-overview-card span { display:block; margin-top:4px; color:var(--lg-muted,#a9b6cf); font-size:10px; line-height:1.35; }
+.vsh-pyq-coverage-notice,.vsh-pyq-friend-panel,.vsh-pyq-trend { margin:12px 0; padding:14px; border:1px solid var(--lg-border,rgba(255,255,255,.13)); border-radius:16px; background:var(--lg-panel,rgba(255,255,255,.035)); }
+.vsh-pyq-coverage-notice strong,.vsh-pyq-friend-panel h3,.vsh-pyq-trend h3 { display:block; margin:0 0 6px; font-size:13px; }
+.vsh-pyq-coverage-notice p,.vsh-pyq-friend-panel p,.vsh-pyq-trend p { margin:5px 0 9px; color:var(--lg-muted,#a9b6cf); font-size:11px; line-height:1.55; }
+.vsh-pyq-offline-state { display:inline-block; color:var(--lg-accent,#67e8f9); font-size:10px; font-weight:750; }
+.vsh-pyq-review-note { margin:10px 0 0; color:var(--lg-muted,#a9b6cf); font-size:10px; line-height:1.45; }
+.vsh-pyq-trend-row { display:grid; grid-template-columns:42px minmax(0,1fr) 30px; align-items:center; gap:9px; margin:9px 0; color:var(--lg-muted,#a9b6cf); font-size:10px; }
+.vsh-pyq-trend-track { height:8px; overflow:hidden; border-radius:99px; background:var(--lg-border,rgba(255,255,255,.12)); }
+.vsh-pyq-trend-bar { display:block; height:100%; border-radius:99px; background:var(--lg-accent,#67e8f9); }
+.vsh-pyq-trend-value { color:var(--lg-text,#f4f7ff); text-align:right; }
+.vsh-pyq-friend-panel { display:grid; justify-items:start; gap:8px; }
+.vsh-pyq-friend-panel h3 { margin-bottom:0; }
+.vsh-pyq-friend-status { border-left:2px solid var(--lg-border,rgba(255,255,255,.18)); padding-left:9px; }
+.vsh-pyq-actions { flex-wrap:wrap; }
+.vsh-pyq-actions button { min-width:88px; }
+@media(max-width:680px) {
+  .vsh-pyq-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vsh-pyq-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:380px) {
+  .vsh-pyq-overview-card { padding:9px; }
+  .vsh-pyq-coverage-notice,.vsh-pyq-friend-panel,.vsh-pyq-trend { padding:11px; }
+}
