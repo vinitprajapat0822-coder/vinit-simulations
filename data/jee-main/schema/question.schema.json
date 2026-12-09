@@ -1,1 +1,453 @@
-{"schemaVersion":"1.0.0","type":"object"}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vinit-simulation.is-a.dev/data/jee-main/schema/question.schema.json",
+  "title": "VSH PYQ Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "exam",
+    "subjectId",
+    "chapterId",
+    "topicId",
+    "subtopicId",
+    "question",
+    "answer",
+    "difficulty",
+    "syllabusStatus",
+    "contentMode",
+    "source",
+    "verification",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{5,100}$"
+    },
+    "exam": {
+      "type": "object",
+      "required": [
+        "examId",
+        "paperId",
+        "year",
+        "session",
+        "date",
+        "shift",
+        "questionNumber"
+      ],
+      "properties": {
+        "examId": {
+          "enum": [
+            "jee-main",
+            "aieee",
+            "other"
+          ]
+        },
+        "paperId": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 2002,
+          "maximum": 2100
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "shift": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "questionNumber": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "paperCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": "string"
+        }
+      }
+    },
+    "subjectId": {
+      "enum": [
+        "physics",
+        "chemistry",
+        "mathematics",
+        "other"
+      ]
+    },
+    "chapterId": {
+      "type": "string"
+    },
+    "topicId": {
+      "type": "string"
+    },
+    "subtopicId": {
+      "type": "string"
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "format"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "single-correct-mcq",
+            "multiple-correct-mcq",
+            "numerical-value",
+            "matching",
+            "comprehension",
+            "assertion-reason",
+            "integer-type",
+            "other"
+          ]
+        },
+        "statement": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "externalQuestionUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "assetId",
+              "altText",
+              "rightsStatus"
+            ],
+            "properties": {
+              "assetId": {
+                "type": "string"
+              },
+              "altText": {
+                "type": "string"
+              },
+              "rightsStatus": {
+                "enum": [
+                  "vsh-created",
+                  "licensed",
+                  "link-only",
+                  "pending-review"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "answer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "correctOptionIds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "choice"
+            },
+            "correctOptionIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "acceptedValues"
+          ],
+          "properties": {
+            "kind": {
+              "const": "numeric"
+            },
+            "acceptedValues": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string"
+            },
+            "rounding": {
+              "enum": [
+                "nearest-integer",
+                "decimal-places",
+                "significant-figures",
+                "none"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "pairs"
+          ],
+          "properties": {
+            "kind": {
+              "const": "matching"
+            },
+            "pairs": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard",
+        "multi-conceptual",
+        "unrated"
+      ]
+    },
+    "syllabusStatus": {
+      "enum": [
+        "current-2027",
+        "historical-only",
+        "removed-from-current",
+        "outside-syllabus",
+        "pending-review"
+      ]
+    },
+    "contentMode": {
+      "enum": [
+        "vsh-authored",
+        "licensed-reproduction",
+        "metadata-link"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "sourceType",
+        "publisher",
+        "paperUrl",
+        "questionUrl",
+        "rightsStatus"
+      ],
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "official-nta",
+            "official-answer-key",
+            "official-archive",
+            "publisher",
+            "coaching-institute",
+            "community",
+            "other"
+          ]
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "paperUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "questionUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "answerKeyUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "documentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rightsStatus": {
+          "enum": [
+            "verified-license",
+            "permission-granted",
+            "official-link-only",
+            "unknown",
+            "not-required-vsh-original"
+          ]
+        },
+        "retrievedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "answerStatus",
+        "verifiedAt",
+        "verifiedBy"
+      ],
+      "properties": {
+        "answerStatus": {
+          "enum": [
+            "nta-final-key",
+            "nta-provisional-key",
+            "independently-double-checked",
+            "unverified",
+            "disputed",
+            "dropped"
+          ]
+        },
+        "verifiedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "verifiedBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewNote": {
+          "type": "string"
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "required": [
+        "authorType",
+        "language",
+        "steps"
+      ],
+      "properties": {
+        "authorType": {
+          "const": "vsh-original"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "hi",
+            "hinglish"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conceptTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commonTrap": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review-needed",
+        "verified",
+        "published",
+        "retired"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
