@@ -480,7 +480,7 @@
       showStatus(messageOf(error, "Cloud rooms could not connect. Local practice remains available."), true);
     });
   }
-  async function recordAttempt(question, correct, response, mode) {
+  async function recordAttempt(question, correct, response, mode, mockSessionId) {
     if (!state.client || !state.user || !question || !question.id) {
       return { error: new Error("Sign in to verify and save database question attempts.") };
     }
@@ -490,7 +490,8 @@
         p_selected_option_keys: response && response.selectedOptionKeys ? response.selectedOptionKeys : null,
         p_numeric_response: response && response.numericResponse ? response.numericResponse : null,
         p_mode: mode || "practice",
-        p_room_id: state.room.id
+        p_room_id: state.room ? state.room.id : null,
+        p_mock_session_id: mockSessionId || null
       });
       if (graded.error) {
         showStatus(messageOf(graded.error,"Server-side grading/sync failed."),true);
@@ -520,9 +521,58 @@
     refreshScoreboard();
     return { localOnly: true };
   }
+  async function createMockTestSession(options) {
+    options=options||{};
+    if(!hasConfig()) return {error:new Error("Online database is not configured.")};
+    try {
+      await loadSdk();
+      var client=getClient();
+      if(!client) return {error:new Error("Supabase client unavailable.")};
+      var session=await client.auth.getSession();
+      var user=session && session.data && session.data.session && session.data.session.user;
+      if(!user) return {error:new Error("Sign in to start a server-scored mock test.")};
+      var questions=Array.isArray(options.questions)?options.questions:[];
+      if(!questions.length || questions.some(function(q){return !q.remoteQuestionId || !q.appearanceId || q.marks===null || q.marks===undefined || q.negativeMarks===null || q.negativeMarks===undefined;})) {
+        return {error:new Error("Every online mock question must have a published paper appearance and exact marking metadata.")};
+      }
+      var appearanceIds=questions.map(function(q){return q.appearanceId;});
+      if(new Set(appearanceIds).size!==appearanceIds.length) return {error:new Error("A paper appearance was selected more than once.")};
+      var result=await client.rpc("start_pyq_mock_test",{
+        p_title:String(options.title||"My JEE mock test").slice(0,80),
+        p_filters:options.filters||{},
+        p_question_appearance_ids:appearanceIds,
+        p_duration_minutes:Number(options.durationMinutes||60)
+      });
+      if(result.error) return {error:result.error};
+      var row=Array.isArray(result.data)?result.data[0]:result.data;
+      if(!row || !row.session_id) return {error:new Error("The server did not create a mock-test session.")};
+      showStatus("Secure online mock-test session created. Answers and final score are checked on the server.",false);
+      return {mockTestId:row.mock_test_id,sessionId:row.session_id};
+    } catch(error) {
+      return {error:error};
+    }
+  }
+  async function finishMockTestSession(sessionId) {
+    if(!sessionId) return {error:new Error("Mock-test session ID is missing.")};
+    if(!hasConfig()) return {error:new Error("Online database is not configured.")};
+    try {
+      await loadSdk();
+      var client=getClient();
+      if(!client) return {error:new Error("Supabase client unavailable.")};
+      var result=await client.rpc("finish_pyq_mock_test",{p_session_id:sessionId});
+      if(result.error) return {error:result.error};
+      var row=Array.isArray(result.data)?result.data[0]:result.data;
+      if(!row) return {error:new Error("The server did not return a final mock-test score.")};
+      return row;
+    } catch(error) {
+      return {error:error};
+    }
+  }
   global.VSHPYQSocial = {
     render: render,
     recordAttempt: recordAttempt,
+    createMockTestSession: createMockTestSession,
+    finishMockTestSession: finishMockTestSession,
     loadPublishedQuestionPool: async function (filters) {
       filters=filters||{};
       var cacheKey=[
@@ -537,7 +587,7 @@
         var client=getClient();
         if(!client) return cached;
         var query=client.from("pyq_practice_questions")
-          .select("question_id,question_code,exam_code,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,source_url,options")
+          .select("question_id,question_code,appearance_id,exam_code,exam_name,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,marks,negative_marks,source_url,options")
           .in("question_type",["single-correct-mcq","numerical-value","integer"])
           .order("year",{ascending:false})
           .range(0,499);
@@ -552,6 +602,9 @@
           return {
             id:row.question_code||row.question_id,
             remoteQuestionId:row.question_id,
+            appearanceId:row.appearance_id,
+            marks:row.marks,
+            negativeMarks:row.negative_marks,
             subject:row.subject,
             examId:row.exam_code,
             chapter:row.chapter_name,
