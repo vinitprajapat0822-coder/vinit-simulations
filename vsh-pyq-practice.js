@@ -391,6 +391,29 @@
       feedback.setAttribute("role", "status");
       feedback.setAttribute("aria-live", "polite");
       card.appendChild(feedback);
+      var priorResult = state.results[question.id];
+      if (priorResult) {
+        check.disabled = true;
+        next.hidden = false;
+        feedback.hidden = false;
+        feedback.className = "vsh-pyq-feedback " + (priorResult.correct ? "is-correct" : "is-wrong");
+        feedback.appendChild(el("strong", "", priorResult.correct ? "Already answered · Correct" : "Already answered · Review"));
+        feedback.appendChild(el("p", "", question.explanation));
+        if (question.type === "numeric") {
+          selected.value = priorResult.selectedValue;
+          selected.disabled = true;
+          feedback.appendChild(el("small", "", "Answer: " + question.answer));
+        } else if (options) {
+          selected = priorResult.selectedValue;
+          options.querySelectorAll("button").forEach(function (button) {
+            var optionIndex = Number(button.dataset.index);
+            button.disabled = true;
+            if (optionIndex === selected) button.classList.add("is-selected");
+            if (optionIndex === question.answerIndex) button.classList.add("is-correct");
+            else if (optionIndex === selected) button.classList.add("is-wrong");
+          });
+        }
+      }
 
       var sourceLink = el("a", "vsh-pyq-source-link", "Source: " + question.paper + " ↗");
       sourceLink.href = question.url;
@@ -421,6 +444,10 @@
         }
 
         state.answered.add(question.id);
+        state.results[question.id] = {
+          correct: correct,
+          selectedValue: question.type === "mcq" ? selected : String(selected.value || "")
+        };
         if (correct) state.correct++;
         var stats = readStats();
         stats.total = Number(stats.total || 0) + 1;
@@ -533,6 +560,32 @@
     multiLabel.hidden = true;
     start.addEventListener("click", begin);
     rebuildChapters();
+    var friendPanel = el("section", "vsh-pyq-friend-panel");
+    friendPanel.appendChild(el("h3", "", "Study with a friend"));
+    friendPanel.appendChild(el("p", "", "Share the VSH practice workspace. The shared link opens the same question practice screen; it does not sync scores or create a live multiplayer room."));
+    var friendStatus = el("p", "vsh-pyq-friend-status", "Live friend leaderboard is not connected because this repository has no dedicated VSH backend yet. Your profile, attempts and scores remain on this device.");
+    friendStatus.setAttribute("role", "status");
+    var invite = el("button", "vsh-pyq-secondary", "Share practice link");
+    invite.type = "button";
+    invite.addEventListener("click", function () {
+      var url = global.location.origin + global.location.pathname + "#vsh-practice";
+      var payload = { title: "VSH PYQ Practice", text: "Join me in the VSH PYQ Practice workspace.", url: url };
+      if (global.navigator && typeof global.navigator.share === "function") {
+        global.navigator.share(payload).catch(function () { friendStatus.textContent = "Share cancelled. You can copy the page URL from the browser address bar."; });
+      } else if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
+        global.navigator.clipboard.writeText(url).then(function () {
+          friendStatus.textContent = "Practice link copied. This is a workspace link, not a live score-sharing invite.";
+        }).catch(function () {
+          friendStatus.textContent = "Copy is unavailable here. Copy the page URL from your browser address bar.";
+        });
+      } else {
+        friendStatus.textContent = "Copy is unavailable here. Copy the page URL from your browser address bar.";
+      }
+    });
+    friendPanel.appendChild(invite);
+    friendPanel.appendChild(friendStatus);
+    wrapper.appendChild(friendPanel);
+
     var loadedYearCounts = {};
     BANK.questions.forEach(function (question) { loadedYearCounts[question.year] = (loadedYearCounts[question.year] || 0) + 1; });
     var trend = el("section", "vsh-pyq-trend");
