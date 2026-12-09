@@ -120,7 +120,6 @@ create table if not exists private.pyq_answer_keys (
   numeric_answer text,
   numeric_tolerance numeric(20,10),
   accepted_numeric_values jsonb not null default '[]'::jsonb,
-  answer_payload jsonb not null default '{}'::jsonb,
   verification_status text not null default 'unverified' check (verification_status in ('unverified','source-verified','independently-double-checked')),
   answer_source_url text,
   updated_at timestamptz not null default now(),
