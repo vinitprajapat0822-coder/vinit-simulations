@@ -38,6 +38,8 @@ assert.match(client,/Weekly League/);
 assert.match(client,/leaderboard_opt_in/);
 assert.match(client,/submit_pyq_answer/);
 assert.match(client,/loadPublishedQuestionPool/);
+assert.match(client,/indexedDB/);
+assert.match(client,/vsh-pyq-question-cache-v1/);
 assert.match(client,/20\);/);
 assert.doesNotMatch(client,/(?:service_role|secret_key)\\s*[:=]\\s*["\']/i);
 assert.match(config,/publishableKey/);
