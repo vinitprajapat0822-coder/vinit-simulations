@@ -650,26 +650,69 @@
     // have been imported into the searchable, offline question bank.
     var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
     archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
-    archive.appendChild(el("p", "", "These are source indexes, not imported question records. Open the original paper source; only questions verified and licensed for reuse will appear in the searchable bank."));
-    var archiveTracks = [
-      { id: "IIT-JEE", start: 2007, end: 2012, url: "https://jeeadv.ac.in/archive.html", label: "Official archive · IIT-JEE papers listed under JEE Advanced" },
-      { id: "IIT-JEE", start: 2006, end: 2006, url: "https://www.math.iitb.ac.in/~kdjoshi/jee2006.pdf", label: "2006 memory-based academic reconstruction · not an official full paper" },
-      { id: "AIEEE", start: 2006, end: 2012, url: "https://cbseportal.com/aieee/previous-years-paper", label: "AIEEE paper index · secondary archive" },
-      { id: "JEE Main", start: 2013, end: 2018, url: "https://exammaster.smartailabs.in/previous-year-papers/jee_main/", label: "CBSE-era JEE Main paper index · secondary archive" },
-      { id: "JEE Main", start: 2019, end: 2026, url: "https://jeemain.nta.nic.in/sitemap/", label: "NTA JEE Main official question-paper index" },
-      { id: "JEE Advanced", start: 2013, end: 2026, url: "https://jeeadv.ac.in/archive.html", label: "Official JEE Advanced archive" }
-    ];
-    archiveTracks.forEach(function (track) {
-      var row = el("div", "vsh-pyq-trend-row");
-      row.appendChild(el("span", "vsh-pyq-trend-year", track.id + " · " + track.start + "–" + track.end));
-      var link = el("a", "vsh-pyq-source-link", track.label + " ↗");
-      link.href = track.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      row.appendChild(link);
-      row.appendChild(el("strong", "vsh-pyq-trend-value", "Source only"));
-      archive.appendChild(row);
-    });
+    archive.appendChild(el("p", "", "Paper-level source links with exam, year, paper and language metadata. These links do not mean each question has been imported into the searchable bank."));
+    var archiveFilters = el("div", "vsh-pyq-controls vsh-pyq-archive-filters");
+    archiveFilters.appendChild(makeSelect("Exam track", "vsh-pyq-archive-exam", [
+      {value:"all",label:"All tracks"},
+      {value:"iit-jee",label:"IIT-JEE"},
+      {value:"aieee",label:"AIEEE"},
+      {value:"jee-main",label:"JEE Main"},
+      {value:"jee-advanced",label:"JEE Advanced"}
+    ]));
+    var archiveYearOptions = [{value:"all",label:"All years"}];
+    for (var sourceYear = 2026; sourceYear >= 2006; sourceYear--) archiveYearOptions.push({value:String(sourceYear),label:String(sourceYear)});
+    archiveFilters.appendChild(makeSelect("Year", "vsh-pyq-archive-year", archiveYearOptions));
+    archive.appendChild(archiveFilters);
+    var archiveStatus = el("p", "vsh-pyq-social-muted", "Loading official and secondary archive references…");
+    archiveStatus.setAttribute("role", "status");
+    var archiveList = el("div", "vsh-pyq-archive-list");
+    archiveList.setAttribute("aria-live", "polite");
+    archive.appendChild(archiveStatus);
+    archive.appendChild(archiveList);
+    function drawArchive(records, locators) {
+      archiveList.textContent = "";
+      var selectedExam = archiveFilters.querySelector("#vsh-pyq-archive-exam").value;
+      var selectedYear = archiveFilters.querySelector("#vsh-pyq-archive-year").value;
+      var items = records.filter(function (record) {
+        return (selectedExam === "all" || record.examId === selectedExam) &&
+          (selectedYear === "all" || String(record.year) === selectedYear);
+      }).concat(locators.filter(function (record) {
+        return (selectedExam === "all" || record.examId === selectedExam) &&
+          (selectedYear === "all" || String(record.year) === selectedYear);
+      }));
+      items.sort(function (a,b) {
+        return b.year-a.year || String(a.examId).localeCompare(String(b.examId)) || String(a.paper || a.resourceType).localeCompare(String(b.paper || b.resourceType));
+      });
+      archiveStatus.textContent = items.length
+        ? items.length + " source record(s) · imported question records from this index: 0"
+        : "No paper-source record is listed for these filters. This is not proof that the exam had no paper.";
+      items.forEach(function (record) {
+        var row = el("div", "vsh-pyq-archive-row");
+        var title = [record.year, record.examId.toUpperCase(), record.paper || record.resourceType, record.language && record.language !== "source language not labelled in archive" ? record.language : ""].filter(Boolean).join(" · ");
+        var link = el("a", "vsh-pyq-source-link", title + " ↗");
+        link.href = record.sourceUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        row.appendChild(link);
+        var type = record.sourceAuthority || record.status || "source index";
+        row.appendChild(el("small", "vsh-pyq-archive-authority", type + " · link only"));
+        archiveList.appendChild(row);
+      });
+    }
+    var archiveExam = archiveFilters.querySelector("#vsh-pyq-archive-exam");
+    var archiveYear = archiveFilters.querySelector("#vsh-pyq-archive-year");
+    function refreshArchive() { if (window.VSHPYQ_PAPER_SOURCES) drawArchive(window.VSHPYQ_PAPER_SOURCES.papers, window.VSHPYQ_PAPER_SOURCES.yearLevelLocators); }
+    archiveExam.addEventListener("change", refreshArchive);
+    archiveYear.addEventListener("change", refreshArchive);
+    global.fetch("./data/jee-main/pyq/paper-source-index-2006-2026.json")
+      .then(function (response) { if (!response.ok) throw new Error("Paper-source index request failed."); return response.json(); })
+      .then(function (data) {
+        global.VSHPYQ_PAPER_SOURCES = data;
+        refreshArchive();
+      })
+      .catch(function () {
+        archiveStatus.textContent = "The paper-source index could not be loaded. Local starter questions remain available.";
+      });
     wrapper.insertBefore(archive, friendPanel);
 
     return wrapper;
