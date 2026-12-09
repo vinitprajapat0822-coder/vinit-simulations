@@ -83,7 +83,8 @@
       mode: "practice", seen: {}, queue: [], queueIndex: 0,
       practiceHistory: [], practiceIndex: -1,
       answered: new Set(), results: {}, correct: 0, current: null,
-      testTimer: null, testEndsAt: null, customTestTitle: null
+      testTimer: null, testEndsAt: null, customTestTitle: null,
+      mockSessionId: null, finishing: false
     };
     var wrapper = el("section", "vsh-pyq");
     wrapper.id = "vsh-pyq-root";
@@ -691,7 +692,8 @@
             question.type === "mcq"
               ? { selectedOptionKeys: [question.optionKeys[selected]] }
               : { numericResponse: selectedValue },
-            state.mode
+            state.mode,
+            state.mockSessionId
           );
           if (!serverResponse || serverResponse.error || serverResponse.is_correct === undefined) {
             check.disabled = false;
@@ -773,18 +775,37 @@
       });
     }
 
-    function finishTest(expired) {
+    async function finishTest(expired) {
+      if (state.finishing) return;
+      state.finishing = true;
       stopTestTimer();
+      var serverSummary = null;
+      var serverError = null;
+      if (state.mockSessionId && global.VSHPYQSocial && typeof global.VSHPYQSocial.finishMockTestSession === "function") {
+        var finalized = await global.VSHPYQSocial.finishMockTestSession(state.mockSessionId);
+        if (finalized && finalized.error) serverError = finalized.error;
+        else serverSummary = finalized;
+      }
       card.textContent = "";
       var summary = el("div", "vsh-pyq-summary");
       summary.appendChild(el("span", "vsh-pyq-kicker", "TEST COMPLETE"));
       summary.appendChild(el("h3", "", state.customTestTitle || "Session summary"));
       if (expired) summary.appendChild(el("p","vsh-pyq-test-expired","Time is up. Only questions checked during this session are included in the score."));
-      summary.appendChild(el("strong", "vsh-pyq-score", state.correct + " / " + state.queue.length));
-      summary.appendChild(el("p", "", "Correct answers. " + state.answered.size + " attempted. Your total practice count is saved locally."));
+      if (serverSummary) {
+        summary.appendChild(el("strong","vsh-pyq-score",String(serverSummary.correct_count || 0)+" correct · "+String(serverSummary.score || 0)+" marks"));
+        summary.appendChild(el("p","","Server-finalized score · "+String(serverSummary.incorrect_count || 0)+" incorrect · "+String(serverSummary.unattempted_count || 0)+" unattempted."));
+      } else {
+        summary.appendChild(el("strong", "vsh-pyq-score", state.correct + " / " + state.queue.length));
+        summary.appendChild(el("p", "", "Local test score. " + state.answered.size + " attempted. This test was not server-finalized."));
+      }
+      if (serverError) summary.appendChild(el("p","vsh-pyq-test-expired","Online test score could not be finalized: "+String(serverError.message||serverError)));
       var restart = el("button", "vsh-pyq-primary", "Start another test");
       restart.type = "button";
-      restart.addEventListener("click", begin);
+      restart.addEventListener("click", function () {
+        state.finishing = false;
+        state.mockSessionId = null;
+        begin();
+      });
       summary.appendChild(restart);
       card.appendChild(summary);
     }
@@ -809,7 +830,9 @@
       showQuestion(selected, state.practiceIndex + 1, state.practiceHistory.length);
     }
 
-    function begin(customCount, customTitleValue, durationMinutes) {
+    async function begin(customCount, customTitleValue, durationMinutes) {
+      if (state.finishing) state.finishing = false;
+      state.mockSessionId = null;
       stopTestTimer();
       state.customTestTitle = Number(customCount) > 0 ? (String(customTitleValue || "My JEE practice test").slice(0,64)) : null;
       state.answered = new Set();
@@ -832,6 +855,32 @@
           if (storedTests.length > 30) storedTests.length = 30;
           try { global.localStorage.setItem("vsh-pyq-custom-tests-v1", JSON.stringify(storedTests)); } catch (error) {}
           savedTestStatus.textContent = "Saved this " + state.queue.length + "-question test locally. The starter bank currently has " + pool.length + " matching questions.";
+          var allRemote = state.queue.length > 0 && state.queue.every(function(q){
+            return !!q.remoteQuestionId && !!q.appearanceId &&
+              q.marks !== null && q.marks !== undefined &&
+              q.negativeMarks !== null && q.negativeMarks !== undefined;
+          });
+          if (allRemote && global.VSHPYQSocial && typeof global.VSHPYQSocial.createMockTestSession === "function") {
+            savedTestStatus.textContent = "Creating a secure, server-scored mock-test session…";
+            var createdSession = await global.VSHPYQSocial.createMockTestSession({
+              title: state.customTestTitle,
+              questions: state.queue,
+              durationMinutes: Number(durationMinutes || 30),
+              filters: {
+                exam: exam.value, year: year.value, subject: subject.value,
+                chapter: chapter.value, shift: shift.value
+              }
+            });
+            if (createdSession && createdSession.sessionId) {
+              state.mockSessionId = createdSession.sessionId;
+              savedTestStatus.textContent = "Online mock test created. Answers and final score are server-verified.";
+            } else {
+              savedTestStatus.textContent = "Timed practice test created locally. Online scoring unavailable: " +
+                String(createdSession && createdSession.error && createdSession.error.message || "missing database or marking metadata.");
+            }
+          } else {
+            savedTestStatus.textContent = "Timed test saved locally. Online scoring requires approved database questions with paper-specific marks and an account.";
+          }
         }
         state.queueIndex = 0;
         showQuestion(state.queue[0], 1, state.queue.length);
