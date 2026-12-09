@@ -52,7 +52,7 @@
     "physics-properties-solids-liquids": [
       "pressure",
       "buoyancy",
-      "floating-ice",
+      "floating-ice-buoyancy",
       "continuity",
       "bernoulli",
       "viscosity",
@@ -122,7 +122,7 @@
     "physics-atoms-nuclei": [
       "atomic-models",
       "radioactivity",
-      "rutherford-gold-foil"
+      "chem-inorganic-rutherford-gold-foil"
     ],
     "physics-experimental-skills": [
       "unit-converter",
