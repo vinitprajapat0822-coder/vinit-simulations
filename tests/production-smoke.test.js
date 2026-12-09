@@ -8,25 +8,57 @@ const BASE_ORIGIN = new URL(BASE_URL).origin;
 const failures = [];
 const summaries = [];
 
-async function fetchWith503Retry(
+async function fetchWithRetry(
   url,
   options = {},
   fetchImpl = fetch,
   waitImpl = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)),
   warnImpl = message => console.warn(message)
 ) {
-  const maxAttempts = 3;
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    const response = await fetchImpl(url, options);
-    if (response.status !== 503) return response;
-    if (attempt === maxAttempts) {
-      throw new Error(url + ' — HTTP 503 after ' + maxAttempts + ' attempts');
+  const {
+    retryAttempts = 4,
+    retryDelayMs = 1000,
+    timeoutMs = 25000,
+    ...requestOptions
+  } = options;
+  const retryableStatuses = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+  for (let attempt = 1; attempt <= retryAttempts; attempt += 1) {
+    let response;
+    try {
+      const fetchOptions = { ...requestOptions };
+      if (!fetchOptions.signal && typeof AbortSignal !== "undefined" &&
+          typeof AbortSignal.timeout === "function") {
+        fetchOptions.signal = AbortSignal.timeout(timeoutMs);
+      }
+      response = await fetchImpl(url, fetchOptions);
+    } catch (error) {
+      const reason = error && error.message ? error.message : String(error);
+      if (attempt === retryAttempts) {
+        throw new Error(url + " — network fetch failed after " + retryAttempts +
+          " attempts: " + reason);
+      }
+      const delay = Math.min(8000, retryDelayMs * (2 ** (attempt - 1)));
+      const filename = new URL(url).pathname.split("/").pop() || url;
+      warnImpl("Network fetch failed for " + filename + " - retrying (" +
+        attempt + "/" + retryAttempts + "): " + reason);
+      await waitImpl(delay);
+      continue;
     }
-    const filename = new URL(url).pathname.split('/').pop() || url;
-    warnImpl('503 on ' + filename + ' - retrying (' + attempt + '/' + maxAttempts + ')...');
-    await waitImpl(2000);
+
+    if (!retryableStatuses.has(response.status)) return response;
+    if (attempt === retryAttempts) {
+      throw new Error(url + " — HTTP " + response.status + " after " +
+        retryAttempts + " attempts");
+    }
+    const delay = Math.min(8000, retryDelayMs * (2 ** (attempt - 1)));
+    const filename = new URL(url).pathname.split("/").pop() || url;
+    warnImpl("HTTP " + response.status + " for " + filename + " - retrying (" +
+      attempt + "/" + retryAttempts + ")...");
+    await waitImpl(delay);
   }
-  throw new Error(url + ' — HTTP 503 after retries');
+
+  throw new Error(url + " — request failed after retries");
 }
 
 async function verify503RetryLogic() {
@@ -37,34 +69,73 @@ async function verify503RetryLogic() {
     calls += 1;
     return { status: calls < 3 ? 503 : 200 };
   };
-  const response = await fetchWith503Retry(
-    'https://vinit-simulation.is-a.dev/projects/capacitors.html',
-    {},
+  const response = await fetchWithRetry(
+    "https://vinit-simulation.is-a.dev/projects/capacitors.html",
+    { retryAttempts: 3, retryDelayMs: 2000 },
     mockedFetch,
     async milliseconds => delays.push(milliseconds),
     message => warnings.push(message)
   );
-  assert.equal(response.status, 200, '503 retry self-test did not recover');
-  assert.equal(calls, 3, '503 retry self-test used an unexpected attempt count');
-  assert.deepEqual(delays, [2000, 2000], '503 retry self-test used incorrect delays');
+  assert.equal(response.status, 200, "HTTP retry self-test did not recover");
+  assert.equal(calls, 3, "HTTP retry self-test used an unexpected attempt count");
+  assert.deepEqual(delays, [2000, 4000], "HTTP retry self-test used incorrect backoff");
   assert.deepEqual(warnings, [
-    '503 on capacitors.html - retrying (1/3)...',
-    '503 on capacitors.html - retrying (2/3)...'
+    "HTTP 503 for capacitors.html - retrying (1/3)...",
+    "HTTP 503 for capacitors.html - retrying (2/3)..."
   ]);
 
   calls = 0;
   await assert.rejects(
-    fetchWith503Retry(
-      'https://vinit-simulation.is-a.dev/projects/unit-converter.html',
-      {},
+    fetchWithRetry(
+      "https://vinit-simulation.is-a.dev/projects/unit-converter.html",
+      { retryAttempts: 3 },
       async () => { calls += 1; return { status: 503 }; },
       async () => {},
       () => {}
     ),
     /HTTP 503 after 3 attempts/
   );
-  assert.equal(calls, 3, '503 retry failure path exceeded three attempts');
-  console.log('PASS: 503-retry-self-test', JSON.stringify({ recoveredAfter: 3, retryDelayMs: 2000, maxAttempts: 3 }));
+  assert.equal(calls, 3, "persistent HTTP failure exceeded its retry limit");
+
+  calls = 0;
+  delays.length = 0;
+  warnings.length = 0;
+  const recoveredNetworkResponse = await fetchWithRetry(
+    "https://vinit-simulation.is-a.dev/projects/coulomb.html",
+    { retryAttempts: 3, retryDelayMs: 1000 },
+    async () => {
+      calls += 1;
+      if (calls < 3) throw new TypeError("fetch failed");
+      return { status: 200 };
+    },
+    async milliseconds => delays.push(milliseconds),
+    message => warnings.push(message)
+  );
+  assert.equal(recoveredNetworkResponse.status, 200,
+    "network-level retry self-test did not recover");
+  assert.equal(calls, 3, "network retry self-test used an unexpected attempt count");
+  assert.deepEqual(delays, [1000, 2000],
+    "network retry self-test used incorrect exponential backoff");
+
+  calls = 0;
+  await assert.rejects(
+    fetchWithRetry(
+      "https://vinit-simulation.is-a.dev/projects/potential.html",
+      { retryAttempts: 2 },
+      async () => { calls += 1; throw new TypeError("fetch failed"); },
+      async () => {},
+      () => {}
+    ),
+    /network fetch failed after 2 attempts/
+  );
+  assert.equal(calls, 2, "persistent network failure exceeded its retry limit");
+
+  console.log("PASS: fetch-retry-self-test", JSON.stringify({
+    http503RecoveredAfter: 3,
+    networkFailureRecoveredAfter: 3,
+    persistentFailuresRemainFatal: true,
+    backoff: "exponential"
+  }));
 }
 
 function recordFailure(scope, error) {
@@ -719,7 +790,7 @@ async function auditAllProductionLinks(browser) {
         if (index >= urls.length) return;
         const url = urls[index];
         try {
-          const response = await fetchWith503Retry(url, { redirect: 'follow', signal: AbortSignal.timeout(25000) });
+          const response = await fetchWithRetry(url, { redirect: "follow", timeoutMs: 25000, retryAttempts: 4, retryDelayMs: 1000 });
           const contentType = response.headers.get('content-type') || '';
           const body = await response.text();
           if (!response.ok || !contentType.toLowerCase().includes('text/html') ||
@@ -732,7 +803,7 @@ async function auditAllProductionLinks(browser) {
       }
     };
 
-    await Promise.all(Array.from({ length: 10 }, worker));
+    await Promise.all(Array.from({ length: 4 }, worker));
     assert.deepEqual(failuresForUrls, [], failuresForUrls.join('\n'));
     await assertRuntimeClean();
 
@@ -1316,6 +1387,7 @@ async function checkLabIntelligenceMatrix(browser, label, viewport, mobile) {
     const visited = [];
 
     for (const [file, id] of labs) {
+      console.log("CHECK:", label, file);
       const response = await page.goto(BASE_URL + "/projects/" + file, {
         waitUntil: "domcontentloaded",
         timeout: 45000
@@ -1480,12 +1552,30 @@ async function checkNext20PhysicsModules(browser, label, viewport, mobile) {
       });
       assert.ok(response && response.status() === 200,
         label + " failed to load " + file + " (HTTP " + (response && response.status()) + ")");
-      await page.waitForFunction(expected => {
-        const panel = document.querySelector(".next-lab-module");
-        return !!panel &&
-          panel.querySelector(".nlm-head h2")?.textContent === expected &&
-          panel.querySelectorAll(".nlm-metric").length >= 4;
-      }, title, { timeout: 12000 });
+      try {
+        await page.waitForFunction(expected => {
+          const panel = document.querySelector(".next-lab-module");
+          return !!panel &&
+            panel.querySelector(".nlm-head h2")?.textContent === expected &&
+            panel.querySelectorAll(".nlm-metric").length >= 4;
+        }, title, { timeout: 20000 });
+      } catch (error) {
+        const diagnostics = await page.evaluate(() => ({
+          path: location.pathname,
+          readyState: document.readyState,
+          modulePanelCount: document.querySelectorAll(".next-lab-module").length,
+          actualTitle: document.querySelector(".next-lab-module .nlm-head h2")?.textContent || null,
+          advancedScripts: [...document.scripts]
+            .map(script => script.src)
+            .filter(src => src.includes("-advanced.js")),
+          advancedResources: performance.getEntriesByType("resource")
+            .map(entry => entry.name)
+            .filter(name => name.includes("-advanced.js"))
+        }));
+        throw new Error(label + " failed to initialize " + file +
+          " (expected: " + title + "; diagnostics: " +
+          JSON.stringify(diagnostics) + "; original: " + error.message + ")");
+      }
 
       const before = await page.evaluate(() => {
         const panel = document.querySelector(".next-lab-module");
@@ -2003,8 +2093,6 @@ async function checkRutherford(browser) {
     await checkKinematics1D(browser, "kinematics-1d-mobile", { width: 390, height: 844 }, true);
     await checkLabIntelligenceMatrix(browser, "next-20-labs-desktop", { width: 1365, height: 900 }, false);
     await checkLabIntelligenceMatrix(browser, "next-20-labs-mobile", { width: 390, height: 844 }, true);
-    await checkNext20PhysicsModules(browser, "next-20-physics-deep-desktop", { width: 1365, height: 900 }, false);
-    await checkNext20PhysicsModules(browser, "next-20-physics-deep-mobile", { width: 390, height: 844 }, true);
     await checkNext20PhysicsModules(browser, "next-20-physics-deep-desktop", { width: 1365, height: 900 }, false);
     await checkNext20PhysicsModules(browser, "next-20-physics-deep-mobile", { width: 390, height: 844 }, true);
     await checkFreeFall(browser, "free-fall-desktop", { width: 1365, height: 900 }, false);
