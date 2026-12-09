@@ -10,6 +10,7 @@ with eligible_candidates as (
     and c.needs_manual_review = true
     and c.is_image_dependent = false
     and c.exam_type in ('jee-main','jee-advanced','aieee','iit-jee')
+    and c.year is not null
     and c.year between 2006 and 2026
     and c.subject in ('Physics','Chemistry','Mathematics')
     and nullif(trim(c.chapter), '') is not null
@@ -49,11 +50,7 @@ with eligible_candidates as (
       (c.question_type in ('numerical-value','integer')
         and c.correct_answer->>'kind' = 'numeric'
         and nullif(trim(c.correct_answer->>'value'), '') is not null
-        and (c.correct_answer->>'value') !~ '[^0-9.+eE-]'
-        and (
-          (c.correct_answer->>'value') ~ '^[+-]?[0-9]+([.][0-9]*)?([eE][+-]?[0-9]+)?'
-          or (c.correct_answer->>'value') ~ '^[+-]?[.][0-9]+([eE][+-]?[0-9]+)?'
-        ))
+        and regexp_replace(c.correct_answer->>'value', '^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?', '') = '')
     )
     and not exists (
       select 1
