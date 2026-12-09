@@ -39,13 +39,43 @@ with eligible_candidates as (
         and c.correct_answer->>'kind' = 'option_keys'
         and jsonb_typeof(c.correct_answer->'keys') = 'array'
         and jsonb_array_length(c.correct_answer->'keys') = 1
-        and jsonb_array_length(c.options) >= 2)
+        and jsonb_array_length(c.options) >= 2
+        and not exists (
+          select 1
+          from jsonb_array_elements(c.options) as option_item(value)
+          where jsonb_typeof(option_item.value) <> 'object'
+             or nullif(trim(option_item.value->>'key'), '') is null
+             or nullif(trim(option_item.value->>'text'), '') is null
+        )
+        and (
+          select count(distinct upper(trim(option_item.value->>'key')))
+          from jsonb_array_elements(c.options) as option_item(value)
+        ) = jsonb_array_length(c.options)
+        and (
+          select count(distinct upper(trim(answer_key.value)))
+          from jsonb_array_elements_text(c.correct_answer->'keys') as answer_key(value)
+        ) = jsonb_array_length(c.correct_answer->'keys'))
       or
       (c.question_type = 'multiple-correct-mcq'
         and c.correct_answer->>'kind' = 'option_keys'
         and jsonb_typeof(c.correct_answer->'keys') = 'array'
         and jsonb_array_length(c.correct_answer->'keys') >= 2
-        and jsonb_array_length(c.options) >= 2)
+        and jsonb_array_length(c.options) >= 2
+        and not exists (
+          select 1
+          from jsonb_array_elements(c.options) as option_item(value)
+          where jsonb_typeof(option_item.value) <> 'object'
+             or nullif(trim(option_item.value->>'key'), '') is null
+             or nullif(trim(option_item.value->>'text'), '') is null
+        )
+        and (
+          select count(distinct upper(trim(option_item.value->>'key')))
+          from jsonb_array_elements(c.options) as option_item(value)
+        ) = jsonb_array_length(c.options)
+        and (
+          select count(distinct upper(trim(answer_key.value)))
+          from jsonb_array_elements_text(c.correct_answer->'keys') as answer_key(value)
+        ) = jsonb_array_length(c.correct_answer->'keys'))
       or
       (c.question_type in ('numerical-value','integer')
         and c.correct_answer->>'kind' = 'numeric'
