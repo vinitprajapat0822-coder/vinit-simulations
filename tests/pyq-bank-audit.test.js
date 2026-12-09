@@ -56,6 +56,6 @@ console.log(JSON.stringify({
  exam:"JEE Main",
  years:years,
  allShift:"Shift 1",
- verifiedOfficialAnswers:0,
+ verifiedOfficialAnswers:2,
  mappedTopics:0
 },null,2));
