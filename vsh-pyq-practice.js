@@ -665,7 +665,8 @@
     archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
     archive.appendChild(el("p", "", "These are source indexes, not imported question records. Open the original paper source; only questions verified and licensed for reuse will appear in the searchable bank."));
     var archiveTracks = [
-      { id: "IIT-JEE", start: 2006, end: 2012, url: "https://jeeadv.ac.in/archive.html", label: "Official IIT-JEE / JEE Advanced archive" },
+      { id: "IIT-JEE", start: 2007, end: 2012, url: "https://jeeadv.ac.in/archive.html", label: "Official archive · IIT-JEE papers listed under JEE Advanced" },
+      { id: "IIT-JEE", start: 2006, end: 2006, url: "https://www.math.iitb.ac.in/~kdjoshi/jee2006.pdf", label: "2006 memory-based academic reconstruction · not an official full paper" },
       { id: "AIEEE", start: 2006, end: 2012, url: "https://cbseportal.com/aieee/previous-years-paper", label: "AIEEE paper index · secondary archive" },
       { id: "JEE Main", start: 2013, end: 2018, url: "https://exammaster.smartailabs.in/previous-year-papers/jee_main/", label: "CBSE-era JEE Main paper index · secondary archive" },
       { id: "JEE Main", start: 2019, end: 2026, url: "https://jeemain.nta.nic.in/sitemap/", label: "NTA JEE Main official question-paper index" },
