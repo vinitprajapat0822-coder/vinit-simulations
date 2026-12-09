@@ -16,6 +16,8 @@ assert.ok(q26a2q28, "2026 NTA 2-April Shift 1 Q28 must exist");
 assert.equal(q26a2q28.type, "mcq", "Official source shows Q28 is an MCQ, not a numerical-entry question");
 assert.deepEqual(Array.from(q26a2q28.options), ["√6", "9", "√33", "0"]);
 assert.equal(q26a2q28.answerIndex, 1);
+assert.equal(q26a2q28.answerStatus, "final-key-verified");
+assert.match(q26a2q28.answerKeyUrl, /Notice_20260420132025\\.pdf/);
 assert.match(q26a2q28.url, /cdnbbsr\\.s3waas\\.gov\\.in/);
 assert.equal(q26a2q28.sourceAuthority, "National Testing Agency");
 const ids = new Set();
