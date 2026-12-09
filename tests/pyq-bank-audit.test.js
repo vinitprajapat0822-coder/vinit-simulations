@@ -33,7 +33,7 @@ for (const q of bank.questions) {
   assert.equal(q.shift, "Shift 1");
   assert.ok(q.prompt && q.hint && q.explanation && q.url);
   assert.equal(q.taxonomyStatus, "pending-academic-review");
-  assert.equal(q.answerStatus, "unverified-secondary-source");
+  assert.ok(["unverified-secondary-source", "final-key-verified"].includes(q.answerStatus));
   assert.equal(q.rightsStatus, "paraphrased-reference-review");
   years[q.year] = (years[q.year] || 0) + 1;
 }
