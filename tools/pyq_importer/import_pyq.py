@@ -352,7 +352,9 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                 left join public.pyq_chapters c on c.subject=s.subject and c.chapter_slug=s.chapter_slug
                 left join public.pyq_topics t on t.chapter_id=c.id and t.topic_slug=s.topic_slug
                 left join public.pyq_subtopics st on st.topic_id=t.id and st.subtopic_slug=s.subtopic_slug
-                order by s.question_hash,s.publication_status desc
+                order by s.question_hash,
+                  case s.publication_status when 'published' then 1 when 'review' then 2 when 'draft' then 3 else 4 end,
+                  case s.verification_status when 'independently-double-checked' then 1 when 'source-verified' then 2 else 3 end
                 on conflict(question_hash) do update set updated_at=now()
               """),
               ("appearances", """
@@ -368,17 +370,23 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
               """),
               ("options", """
                 insert into public.pyq_question_options(question_id,option_key,option_text,sort_order)
-                select q.id,o.option->>'key',o.option->>'text',o.ordinality::smallint
+                select distinct on (q.id,o.option->>'key')
+                  q.id,o.option->>'key',o.option->>'text',o.ordinality::smallint
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
                 cross join lateral jsonb_array_elements(s.options_json::jsonb) with ordinality as o(option,ordinality)
+                order by q.id,o.option->>'key',o.ordinality
                 on conflict(question_id,option_key) do update set option_text=excluded.option_text,sort_order=excluded.sort_order
               """),
               ("answer_keys", """
                 insert into private.pyq_answer_keys(question_id,correct_option_key,correct_option_keys,answer_payload,numeric_answer,numeric_tolerance,accepted_numeric_values,verification_status,answer_source_url)
-                select distinct q.id,nullif(s.correct_option_key,''),s.correct_option_keys_json::jsonb,
+                select distinct on (q.id)
+                  q.id,nullif(s.correct_option_key,''),s.correct_option_keys_json::jsonb,
                   s.answer_payload_json::jsonb,nullif(s.numeric_answer,''),s.numeric_tolerance,
                   s.accepted_numeric_values_json::jsonb,s.verification_status,nullif(s.answer_source_url,'')
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
+                order by q.id,
+                  case s.verification_status when 'independently-double-checked' then 1 when 'source-verified' then 2 else 3 end,
+                  s.year desc,s.paper_code,s.question_number
                 on conflict(question_id) do update set
                   correct_option_key=excluded.correct_option_key,correct_option_keys=excluded.correct_option_keys,
                   answer_payload=excluded.answer_payload,numeric_answer=excluded.numeric_answer,
@@ -387,9 +395,13 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
               """),
               ("solutions", """
                 insert into private.pyq_solutions(question_id,solution_text,solution_steps,published)
-                select distinct q.id,s.solution_text,s.solution_steps_json::jsonb,s.publication_status='published'
+                select distinct on (q.id) q.id,s.solution_text,s.solution_steps_json::jsonb,s.publication_status='published'
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
                 where nullif(s.solution_text,'') is not null
+                order by q.id,
+                  case when s.publication_status='published' then 1 else 2 end,
+                  case s.verification_status when 'independently-double-checked' then 1 when 'source-verified' then 2 else 3 end,
+                  s.year desc,s.paper_code,s.question_number
                 on conflict(question_id) do update set solution_text=excluded.solution_text,
                   solution_steps=excluded.solution_steps,published=excluded.published,updated_at=now()
               """),
