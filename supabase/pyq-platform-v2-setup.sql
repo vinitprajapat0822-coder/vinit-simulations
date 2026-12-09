@@ -205,6 +205,11 @@ create table if not exists public.pyq_mock_test_responses (
   answered_at timestamptz,
   primary key(session_id, question_id)
 );
+alter table public.pyq_mock_test_responses
+  add column if not exists is_correct boolean not null default false,
+  add column if not exists marks numeric(5,2) not null default 4,
+  add column if not exists negative_marks numeric(5,2) not null default 1;
+
 create index if not exists pyq_mock_sessions_user_idx on public.pyq_mock_test_sessions(user_id, started_at desc);
 
 -- The public weekly board stores display names only; opt-in is explicit.
@@ -349,15 +354,10 @@ drop policy if exists "Learners create own mock sessions" on public.pyq_mock_tes
 create policy "Learners create own mock sessions" on public.pyq_mock_test_sessions for insert to authenticated
   with check ((select auth.uid()) = user_id);
 drop policy if exists "Learners update own mock sessions" on public.pyq_mock_test_sessions;
-create policy "Learners update own mock sessions" on public.pyq_mock_test_sessions for update to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 drop policy if exists "Learners read own mock responses" on public.pyq_mock_test_responses;
 create policy "Learners read own mock responses" on public.pyq_mock_test_responses for select to authenticated
   using (exists (select 1 from public.pyq_mock_test_sessions s where s.id = session_id and s.user_id = (select auth.uid())));
 drop policy if exists "Learners write own mock responses" on public.pyq_mock_test_responses;
-create policy "Learners write own mock responses" on public.pyq_mock_test_responses for all to authenticated
-  using (exists (select 1 from public.pyq_mock_test_sessions s where s.id = session_id and s.user_id = (select auth.uid())))
-  with check (exists (select 1 from public.pyq_mock_test_sessions s where s.id = session_id and s.user_id = (select auth.uid())));
 
 -- Opt-in leaderboard only. Writes must be performed by the authenticated scoring RPC/backend.
 grant select on public.pyq_weekly_scores to authenticated;
@@ -377,8 +377,10 @@ grant select on public.pyq_user_question_attempts, public.pyq_user_question_prog
   public.pyq_daily_progress, public.pyq_mock_tests, public.pyq_mock_test_questions,
   public.pyq_mock_test_sessions, public.pyq_mock_test_responses to authenticated;
 grant insert, update on public.pyq_mock_tests to authenticated;
-grant insert on public.pyq_mock_test_questions, public.pyq_mock_test_sessions to authenticated;
-grant insert, update on public.pyq_mock_test_responses, public.pyq_mock_test_sessions to authenticated;
+grant insert on public.pyq_mock_test_questions to authenticated;
+revoke insert, update, delete on public.pyq_mock_test_sessions from authenticated;
+grant insert (mock_test_id,user_id) on public.pyq_mock_test_sessions to authenticated;
+revoke insert, update, delete on public.pyq_mock_test_responses from authenticated;
 
 -- Shared room attempts are visible only to members of that same room so Postgres Changes
 -- can deliver each participant's new score to the other participant.
@@ -553,6 +555,36 @@ begin
       updated_at=now();
   end if;
 
+  if p_mock_session_id is not null then
+    insert into public.pyq_mock_test_responses(
+      session_id,question_id,selected_option_key,numeric_response,is_correct,marks,negative_marks,answered_at
+    )
+    select p_mock_session_id,p_question_id,
+      case when p_selected_option_keys is null then null else array_to_string(p_selected_option_keys,',') end,
+      p_numeric_response,v_correct,tq.marks,tq.negative_marks,now()
+    from public.pyq_mock_test_sessions ms
+    join public.pyq_mock_test_questions tq
+      on tq.mock_test_id=ms.mock_test_id and tq.question_id=p_question_id
+    where ms.id=p_mock_session_id and ms.user_id=v_user and ms.status='in-progress'
+    on conflict(session_id,question_id) do update set
+      selected_option_key=excluded.selected_option_key,
+      numeric_response=excluded.numeric_response,
+      is_correct=excluded.is_correct,
+      marks=excluded.marks,
+      negative_marks=excluded.negative_marks,
+      answered_at=excluded.answered_at;
+
+    update public.pyq_mock_test_sessions ms set
+      score=coalesce((select sum(case when r.is_correct then r.marks else -r.negative_marks end)
+        from public.pyq_mock_test_responses r where r.session_id=ms.id),0),
+      correct_count=(select count(*) from public.pyq_mock_test_responses r where r.session_id=ms.id and r.is_correct),
+      incorrect_count=(select count(*) from public.pyq_mock_test_responses r where r.session_id=ms.id and not r.is_correct),
+      unattempted_count=(
+        select count(*) from public.pyq_mock_test_questions tq where tq.mock_test_id=ms.mock_test_id
+      )-(select count(*) from public.pyq_mock_test_responses r where r.session_id=ms.id)
+    where ms.id=p_mock_session_id and ms.user_id=v_user and ms.status='in-progress';
+  end if;
+
   if p_room_id is not null then
     insert into public.pyq_room_attempts(room_id,user_id,question_id,is_correct,answered_at)
     values (p_room_id,v_user,p_question_id::text,v_correct,now())
@@ -566,6 +598,49 @@ $vsh_pyq_fn$;
 
 revoke all on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) from public, anon;
 grant execute on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) to authenticated;
+
+create or replace function public.finish_pyq_mock_test(p_session_id uuid)
+returns table (
+  session_id uuid,
+  score numeric,
+  correct_count integer,
+  incorrect_count integer,
+  unattempted_count integer,
+  submitted_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = ''
+as $vsh_finish_mock$
+declare
+  v_user uuid := auth.uid();
+begin
+  if v_user is null then
+    raise exception 'Sign in first' using errcode = '28000';
+  end if;
+  update public.pyq_mock_test_sessions s
+  set
+    status='submitted',
+    submitted_at=now(),
+    score=coalesce((select sum(case when r.is_correct then r.marks else -r.negative_marks end)
+      from public.pyq_mock_test_responses r where r.session_id=s.id),0),
+    correct_count=(select count(*) from public.pyq_mock_test_responses r where r.session_id=s.id and r.is_correct),
+    incorrect_count=(select count(*) from public.pyq_mock_test_responses r where r.session_id=s.id and not r.is_correct),
+    unattempted_count=(
+      select count(*) from public.pyq_mock_test_questions tq where tq.mock_test_id=s.mock_test_id
+    )-(select count(*) from public.pyq_mock_test_responses r where r.session_id=s.id)
+  where s.id=p_session_id and s.user_id=v_user and s.status='in-progress';
+  if not found then
+    raise exception 'Mock test session not found or already submitted' using errcode = 'P0002';
+  end if;
+  return query
+  select s.id,s.score,s.correct_count,s.incorrect_count,s.unattempted_count,s.submitted_at
+  from public.pyq_mock_test_sessions s where s.id=p_session_id and s.user_id=v_user;
+end;
+$vsh_finish_mock$;
+
+revoke all on function public.finish_pyq_mock_test(uuid) from public, anon;
+grant execute on function public.finish_pyq_mock_test(uuid) to authenticated;
 
 -- Never grant direct client writes to the hidden answer key or solution tables.
 -- Admin import uses a backend-only database connection. Do not expose service credentials.
