@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "source": {
+    "authority": "National Testing Agency",
+    "title": "Information Bulletin JEE (Main) 2027",
+    "url": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf",
+    "relevantPages": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "capturedAt": "2026-12-09"
+  },
+  "paper1": {
+    "examId": "jee-main",
+    "paperId": "paper-1-be-btech",
+    "validFor": {
+      "fromYear": 2027,
+      "toYear": 2027
+    },
+    "durationMinutes": 180,
+    "totalQuestions": 75,
+    "totalMarks": 300,
+    "unansweredMarks": 0,
+    "mode": "computer-based-test",
+    "subjects": [
+      {
+        "subjectId": "mathematics",
+        "sectionA": {
+          "type": "single-correct-mcq",
+          "questions": 20,
+          "marksEach": 4,
+          "negativeMarks": -1
+        },
+        "sectionB": {
+          "type": "numerical-value",
+          "questions": 5,
+          "marksEach": 4,
+          "negativeMarks": -1,
+          "rounding": "nearest-integer"
+        },
+        "totalMarks": 100
+      },
+      {
+        "subjectId": "physics",
+        "sectionA": {
+          "type": "single-correct-mcq",
+          "questions": 20,
+          "marksEach": 4,
+          "negativeMarks": -1
+        },
+        "sectionB": {
+          "type": "numerical-value",
+          "questions": 5,
+          "marksEach": 4,
+          "negativeMarks": -1,
+          "rounding": "nearest-integer"
+        },
+        "totalMarks": 100
+      },
+      {
+        "subjectId": "chemistry",
+        "sectionA": {
+          "type": "single-correct-mcq",
+          "questions": 20,
+          "marksEach": 4,
+          "negativeMarks": -1
+        },
+        "sectionB": {
+          "type": "numerical-value",
+          "questions": 5,
+          "marksEach": 4,
+          "negativeMarks": -1,
+          "rounding": "nearest-integer"
+        },
+        "totalMarks": 100
+      }
+    ],
+    "scoringRule": "This profile applies only to JEE Main 2027 Paper 1. Do not apply it to AIEEE or earlier JEE Main years."
+  },
+  "historicalIdentity": [
+    {
+      "examId": "aieee",
+      "label": "AIEEE",
+      "fromYear": 2002,
+      "toYear": 2012
+    },
+    {
+      "examId": "jee-main",
+      "label": "JEE Main",
+      "fromYear": 2013,
+      "toYear": 2026
+    }
+  ],
+  "unknownPatternPolicy": "When year-specific pattern or answer key is not verified, preserve source metadata and mark scoring as unverified. Never assume the 2027 scoring scheme."
+}
