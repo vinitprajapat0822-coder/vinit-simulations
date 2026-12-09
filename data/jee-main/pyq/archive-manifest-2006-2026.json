@@ -41,16 +41,6 @@
       "use": "Official notices, syllabus, papers, response-sheet and answer-key discovery."
     },
     {
-      "id": "nta-jee-main-sitemap",
-      "publisher": "National Testing Agency",
-      "authority": "official",
-      "url": "https://jeemain.nta.nic.in/sitemap/",
-      "years": [
-        2026
-      ],
-      "use": "Lists current 2026 Paper 1 date/shift PDFs; each listed paper needs question count and key reconciliation."
-    },
-    {
       "id": "cbse-aieee-index",
       "publisher": "CBSE Exam Portal (independent archive)",
       "authority": "secondary",
@@ -91,35 +81,6 @@
         2012
       ],
       "use": "Discovery of historical IIT-JEE papers; non-official index. 2006 reconstruction source explicitly notes memory-based reconstruction, not complete verbatim paper."
-    },
-    {
-      "id": "jee-advanced-official-archive",
-      "publisher": "Joint Entrance Examination (Advanced) official organising institutes",
-      "authority": "official",
-      "url": "https://jeeadv.ac.in/archive.html",
-      "years": [
-        2007,
-        2008,
-        2009,
-        2010,
-        2011,
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "use": "Official archive exposes two papers per year from 2007–2026. For 2007–2012 retain historical name IIT-JEE even if archive labels the collection JEE Advanced."
     },
     {
       "id": "resonance-eduzone-index",
@@ -184,6 +145,44 @@
         2006
       ],
       "use": "Academic commentary notes 2006 IIT-JEE booklet was not released to candidates and its commentary relies on memory-based question reconstruction; not a canonical full paper."
+    },
+    {
+      "id": "jee-advanced-official-archive",
+      "publisher": "JEE Advanced official organising institutes",
+      "authority": "official-primary",
+      "url": "https://jeeadv.ac.in/archive.html",
+      "years": [
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "use": "Paper 1/Paper 2 official historical PDFs; 2019–2025 language variants are listed separately in the paper-source index."
+    },
+    {
+      "id": "nta-jee-main-sitemap",
+      "publisher": "National Testing Agency",
+      "authority": "official-primary",
+      "url": "https://jeemain.nta.nic.in/sitemap/",
+      "years": [
+        2026
+      ],
+      "use": "Nine direct Session 2/April Paper 1 shift PDFs enumerated in the source-link index; Session 1 remains unverified."
     }
   ],
   "legacyBankSnapshot": {
@@ -1428,5 +1427,15 @@
     "Topics removed from the 2027 syllabus remain available under the correct historical taxonomy and are marked historical-only or removed-from-current.",
     "Apply only the verified marking profile from the specific exam, year and paper; never retro-apply current JEE Main rules to historical papers or JEE Advanced.",
     "Question-paper use is source-specific. NTA's current published policy permits its question papers and keys to be reproduced for study, but not sold or presented as current NTA material; third-party content, CBSE materials and IIT-owned papers need their own rights review."
-  ]
+  ],
+  "paperSourceIndex": {
+    "path": "data/jee-main/pyq/paper-source-index-2006-2026.json",
+    "records": 82,
+    "directJeeAdvancedPapers": 29,
+    "directJeeMain2026Papers": 9,
+    "aieee2012Paper1Codes": 8,
+    "aieee2012Paper2Codes": 4,
+    "importedQuestionRecords": 0,
+    "completeness": "source-index-only-not-complete-question-bank"
+  }
 }
