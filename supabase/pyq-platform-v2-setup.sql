@@ -115,13 +115,14 @@ create index if not exists pyq_options_question_idx on public.pyq_question_optio
 create table if not exists private.pyq_answer_keys (
   question_id uuid primary key references public.pyq_questions(id) on delete cascade,
   correct_option_key text,
+  correct_option_keys jsonb not null default '[]'::jsonb,
   numeric_answer text,
   numeric_tolerance numeric(20,10),
   accepted_numeric_values jsonb not null default '[]'::jsonb,
   verification_status text not null default 'unverified' check (verification_status in ('unverified','source-verified','independently-double-checked')),
   answer_source_url text,
   updated_at timestamptz not null default now(),
-  check (correct_option_key is not null or numeric_answer is not null or jsonb_array_length(accepted_numeric_values) > 0)
+  check (correct_option_key is not null or jsonb_array_length(correct_option_keys) > 0 or numeric_answer is not null or jsonb_array_length(accepted_numeric_values) > 0)
 );
 create table if not exists private.pyq_solutions (
   question_id uuid primary key references public.pyq_questions(id) on delete cascade,
@@ -310,11 +311,199 @@ create policy "Learners write own mock responses" on public.pyq_mock_test_respon
 
 -- Opt-in leaderboard only. Writes must be performed by the authenticated scoring RPC/backend.
 grant select on public.pyq_weekly_scores to authenticated;
+create index if not exists pyq_weekly_scores_board_idx
+  on public.pyq_weekly_scores(week_start desc, practice_points desc, correct_count desc);
 drop policy if exists "Opted-in weekly leaderboard is readable" on public.pyq_weekly_scores;
 create policy "Opted-in weekly leaderboard is readable" on public.pyq_weekly_scores
   for select to authenticated using (
-    exists (select 1 from public.pyq_profiles p where p.user_id = user_id and p.leaderboard_opt_in)
+    exists (
+      select 1 from public.pyq_profiles p
+      where p.user_id = public.pyq_weekly_scores.user_id and p.leaderboard_opt_in
+    )
   );
+
+-- Explicit grants are required on new public tables in current Supabase projects.
+grant select on public.pyq_user_question_attempts, public.pyq_user_question_progress,
+  public.pyq_daily_progress, public.pyq_mock_tests, public.pyq_mock_test_questions,
+  public.pyq_mock_test_sessions, public.pyq_mock_test_responses to authenticated;
+grant insert, update on public.pyq_mock_tests to authenticated;
+grant insert on public.pyq_mock_test_questions, public.pyq_mock_test_sessions to authenticated;
+grant insert, update on public.pyq_mock_test_responses, public.pyq_mock_test_sessions to authenticated;
+
+-- Shared room attempts are visible only to members of that same room so Postgres Changes
+-- can deliver each participant's new score to the other participant.
+drop policy if exists "Members can read their own room attempts" on public.pyq_room_attempts;
+drop policy if exists "Room members can read shared room attempts" on public.pyq_room_attempts;
+create policy "Room members can read shared room attempts"
+  on public.pyq_room_attempts for select to authenticated
+  using (exists (
+    select 1 from public.pyq_room_members m
+    where m.room_id = public.pyq_room_attempts.room_id
+      and m.user_id = (select auth.uid())
+  ));
+
+do $
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
+     and not exists (
+       select 1 from pg_publication_tables
+       where pubname = 'supabase_realtime'
+         and schemaname = 'public'
+         and tablename = 'pyq_room_attempts'
+     ) then
+    alter publication supabase_realtime add table public.pyq_room_attempts;
+  end if;
+end $;
+
+-- Server-side grading: the browser submits a response, never a claimed correctness value.
+create or replace function public.submit_pyq_answer(
+  p_question_id uuid,
+  p_selected_option_keys text[] default null,
+  p_numeric_response text default null,
+  p_mode text default 'practice',
+  p_room_id uuid default null,
+  p_mock_session_id uuid default null
+)
+returns table (is_correct boolean, verification_status text, solution_text text)
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_user uuid := auth.uid();
+  v_question_type text;
+  v_correct_key text;
+  v_correct_keys jsonb;
+  v_numeric_answer text;
+  v_tolerance numeric;
+  v_accepted jsonb;
+  v_verified text;
+  v_expected_keys text[];
+  v_selected_keys text[];
+  v_correct boolean := false;
+  v_expected_numeric numeric;
+  v_response_numeric numeric;
+  v_solution text;
+begin
+  if v_user is null then
+    raise exception 'Sign in first' using errcode = '28000';
+  end if;
+  if p_mode not in ('practice','test','mock') then
+    raise exception 'Invalid practice mode' using errcode = '22023';
+  end if;
+  select q.question_type into v_question_type
+  from public.pyq_questions q
+  where q.id = p_question_id and q.publication_status = 'published';
+  if not found then
+    raise exception 'Question is not available for online grading' using errcode = 'P0002';
+  end if;
+  select a.correct_option_key,a.correct_option_keys,a.numeric_answer,a.numeric_tolerance,
+         a.accepted_numeric_values,a.verification_status
+    into v_correct_key,v_correct_keys,v_numeric_answer,v_tolerance,v_accepted,v_verified
+  from private.pyq_answer_keys a
+  where a.question_id = p_question_id
+    and a.verification_status in ('source-verified','independently-double-checked');
+  if not found then
+    raise exception 'This question has no verified answer key' using errcode = 'P0002';
+  end if;
+
+  if v_question_type in ('single-correct-mcq','multiple-correct-mcq') then
+    if p_selected_option_keys is null or cardinality(p_selected_option_keys) = 0 then
+      raise exception 'Select an option first' using errcode = '22023';
+    end if;
+    if jsonb_array_length(v_correct_keys) > 0 then
+      select array_agg(value order by value) into v_expected_keys
+      from jsonb_array_elements_text(v_correct_keys) as k(value);
+    elsif v_correct_key is not null then
+      v_expected_keys := array[v_correct_key];
+    else
+      raise exception 'No correct option is configured' using errcode = 'P0002';
+    end if;
+    select array_agg(value order by value) into v_selected_keys
+    from unnest(p_selected_option_keys) as selected(value);
+    v_correct := v_expected_keys = v_selected_keys;
+  elsif v_question_type in ('numerical-value','integer') then
+    if p_numeric_response is null or btrim(p_numeric_response) = '' then
+      raise exception 'Enter a numerical answer first' using errcode = '22023';
+    end if;
+    begin
+      v_response_numeric := btrim(p_numeric_response)::numeric;
+    exception when invalid_text_representation then
+      raise exception 'Numerical answer is invalid' using errcode = '22023';
+    end;
+    if v_numeric_answer is not null then
+      v_expected_numeric := v_numeric_answer::numeric;
+      v_correct := abs(v_response_numeric - v_expected_numeric) <= coalesce(v_tolerance,0.001);
+    end if;
+    if not v_correct and jsonb_array_length(v_accepted) > 0 then
+      select exists (
+        select 1 from jsonb_array_elements_text(v_accepted) a(value)
+        where abs(v_response_numeric - a.value::numeric) <= coalesce(v_tolerance,0.001)
+      ) into v_correct;
+    end if;
+  else
+    raise exception 'This question type is not yet supported for automatic grading' using errcode = '0A000';
+  end if;
+
+  if p_room_id is not null and not exists (
+    select 1 from public.pyq_room_members m
+    where m.room_id = p_room_id and m.user_id = v_user
+  ) then
+    raise exception 'You are not a member of this study room' using errcode = '42501';
+  end if;
+
+  select s.solution_text into v_solution
+  from private.pyq_solutions s
+  where s.question_id = p_question_id and s.published = true;
+
+  insert into public.pyq_user_question_attempts(
+    user_id,question_id,selected_option_key,numeric_response,is_correct,mode,mock_session_id
+  ) values (
+    v_user,p_question_id,
+    case when p_selected_option_keys is null then null else array_to_string(p_selected_option_keys,',') end,
+    p_numeric_response,v_correct,p_mode,p_mock_session_id
+  );
+
+  insert into public.pyq_user_question_progress(user_id,question_id,attempt_count,correct_count,last_result,last_attempted_at)
+  values (v_user,p_question_id,1,case when v_correct then 1 else 0 end,v_correct,now())
+  on conflict(user_id,question_id) do update set
+    attempt_count=public.pyq_user_question_progress.attempt_count+1,
+    correct_count=public.pyq_user_question_progress.correct_count+case when v_correct then 1 else 0 end,
+    last_result=excluded.last_result,last_attempted_at=now();
+
+  insert into public.pyq_daily_progress(user_id,study_date,attempted_count,correct_count)
+  values (v_user,current_date,1,case when v_correct then 1 else 0 end)
+  on conflict(user_id,study_date) do update set
+    attempted_count=public.pyq_daily_progress.attempted_count+1,
+    correct_count=public.pyq_daily_progress.correct_count+case when v_correct then 1 else 0 end,
+    updated_at=now();
+
+  if exists (select 1 from public.pyq_profiles p where p.user_id=v_user and p.leaderboard_opt_in) then
+    insert into public.pyq_weekly_scores(user_id,week_start,display_name,practice_points,solved_count,correct_count)
+    select v_user,date_trunc('week',current_date)::date,p.display_name,
+      case when v_correct then 10 else 0 end,1,case when v_correct then 1 else 0 end
+    from public.pyq_profiles p where p.user_id=v_user
+    on conflict(user_id,week_start) do update set
+      display_name=excluded.display_name,
+      practice_points=public.pyq_weekly_scores.practice_points+excluded.practice_points,
+      solved_count=public.pyq_weekly_scores.solved_count+1,
+      correct_count=public.pyq_weekly_scores.correct_count+excluded.correct_count,
+      updated_at=now();
+  end if;
+
+  if p_room_id is not null then
+    insert into public.pyq_room_attempts(room_id,user_id,question_id,is_correct,answered_at)
+    values (p_room_id,v_user,p_question_id::text,v_correct,now())
+    on conflict(room_id,user_id,question_id) do update set
+      is_correct=excluded.is_correct,answered_at=excluded.answered_at;
+  end if;
+
+  return query select v_correct,v_verified,v_solution;
+end;
+$;
+
+revoke all on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) from public, anon;
+grant execute on function public.submit_pyq_answer(uuid,text[],text,text,uuid,uuid) to authenticated;
 
 -- Never grant direct client writes to the hidden answer key or solution tables.
 -- Admin import uses a backend-only database connection. Do not expose service credentials.
