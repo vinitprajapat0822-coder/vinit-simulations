@@ -26,10 +26,10 @@
   "extraction": {
     "questionIdsIndexed": 75,
     "finalKeyEntriesMapped": 75,
-    "questionTextImported": 2,
-    "optionsImported": 2,
-    "verifiedQuestionContent": 2,
-    "remainingQuestionContent": 73
+    "questionTextImported": 3,
+    "optionsImported": 3,
+    "verifiedQuestionContent": 3,
+    "remainingQuestionContent": 72
   },
   "questions": [
     {
@@ -573,7 +573,7 @@
       "correctOptionId": "69112187",
       "officialNumericAnswer": null,
       "answerStatus": "final-key-verified",
-      "questionContentStatus": "source-pdf-only-content-not-imported",
+      "questionContentStatus": "question-and-options-in-starter-bank",
       "questionSourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/202604092096865379.pdf",
       "finalAnswerKeyUrl": "https://www.nta.ac.in/Download/Notice/Notice_20260420132025.pdf",
       "sourceAuthority": "National Testing Agency"
