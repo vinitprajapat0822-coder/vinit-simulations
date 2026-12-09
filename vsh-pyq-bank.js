@@ -13,9 +13,9 @@
     question.examId = "jee-main";
     question.examLabel = "JEE Main";
     question.organizer = "NTA";
-    question.paperId = "jee-main-paper-1-be-btech";
-    question.paperType = "Paper 1 (B.E./B.Tech)";
-    question.sourceName = "JEE Main " + question.year + " · " + question.date + " · " + question.shift;
+    question.paperId = question.paperId || "jee-main-paper-1-be-btech";
+    question.paperType = question.paperType || "Paper 1 (B.E./B.Tech)";
+    question.sourceName = question.sourceName || ("JEE Main " + question.year + " · " + question.date + " · " + question.shift);
     question.taxonomyStatus = question.taxonomyStatus || "pending-academic-review";
     question.answerStatus = question.answerStatus || "unverified-secondary-source";
     question.rightsStatus = question.rightsStatus || "paraphrased-reference-review";
