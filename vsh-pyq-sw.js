@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v3";
+var CACHE_NAME = "vsh-pyq-core-v4";
 var CORE_ASSETS = [
   "./",
   "./index.html",

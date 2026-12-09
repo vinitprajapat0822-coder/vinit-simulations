@@ -472,6 +472,12 @@
 
     function selectMode(mode) {
       state.mode = mode;
+      // With All chapters selected, "Current chapter" has no valid chapter
+      // to test. Expand to the entire subject so Test mode remains actionable.
+      if (mode === "test" && chapter.value === "all" && scope.value === "chapter") {
+        scope.value = "subject";
+      }
+      multiLabel.hidden = scope.value !== "selected";
       practiceMode.setAttribute("aria-pressed", mode === "practice" ? "true" : "false");
       testMode.setAttribute("aria-pressed", mode === "test" ? "true" : "false");
       testOptions.hidden = mode !== "test";

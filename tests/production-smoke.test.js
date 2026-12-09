@@ -549,6 +549,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-pyq-hint-button').click();
     assert.ok(await page.locator('.vsh-pyq-hint').isVisible(), 'Practice Mode hint did not reveal');
     await page.locator('#vsh-pyq-mode-test').click();
+    assert.equal(await page.locator('#vsh-pyq-scope').inputValue(), 'subject',
+      'Test mode should select Entire subject when All chapters is selected');
+    assert.equal(await page.locator('#vsh-pyq-start').isEnabled(), true,
+      'Test mode should retain a non-empty pool when All chapters is selected');
     assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
       'switching to Test Mode must immediately clear any Practice hint');
     await page.locator('#vsh-pyq-start').click();
