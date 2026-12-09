@@ -672,6 +672,16 @@ begin
     raise exception 'Every selected question needs a published paper appearance with verified marking metadata' using errcode = '22023';
   end if;
 
+  if exists (
+    select 1
+    from unnest(p_question_appearance_ids) selected(appearance_id)
+    join public.pyq_question_appearances a on a.id=selected.appearance_id
+    join public.pyq_questions q on q.id=a.question_id
+    where q.question_type not in ('single-correct-mcq','numerical-value','integer')
+  ) then
+    raise exception 'This mock test contains a question format that is not supported for automatic scoring' using errcode = '0A000';
+  end if;
+
   insert into public.pyq_mock_tests(owner_id,title,filters,question_count,duration_minutes,is_public)
   values (v_user,trim(p_title),coalesce(p_filters,'{}'::jsonb),cardinality(p_question_appearance_ids),p_duration_minutes,false)
   returning id into v_test;
