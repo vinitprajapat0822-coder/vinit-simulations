@@ -288,6 +288,22 @@ body:not([data-theme]) :where(button, input, select, textarea) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
 
+/* Keep the injected lab insight card inside the actual mobile body width.
+   Sticky positioning can otherwise size it to the layout viewport including the
+   scrollbar gutter, causing a small horizontal document overflow. */
+@media (max-width: 760px) {
+  body:not([data-theme]) #vsh-smart-insight,
+  body:not([data-theme]) .sim-smart-insight {
+    box-sizing: border-box !important;
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    min-width: 0 !important;
+    margin: 8px 12px 12px !important;
+    left: auto !important;
+    right: auto !important;
+  }
+}
+
 /* Desktop hint chip and keyboard guide. */
 .vsh-desktop-hints {
   position: fixed;
