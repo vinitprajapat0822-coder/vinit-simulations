@@ -27,8 +27,8 @@ for(let y=2019;y<=2025;y++){
   assert.equal(rows.length,4,"JEE Advanced should list English/Hindi variants for both papers: "+y);
 }
 assert.equal(index.papers.filter(p=>p.examId==="jee-main"&&p.year===2026&&p.resourceType==="question-paper").length,9);
-assert.equal(index.papers.filter(p=>p.examId==="aieee"&&p.year===2012&&p.paper.startsWith("Paper I")).length,8);
-assert.equal(index.papers.filter(p=>p.examId==="aieee"&&p.year===2012&&p.paper.startsWith("Paper II")).length,4);
+assert.equal(index.papers.filter(p=>p.examId==="aieee"&&p.year===2012&&p.paper.startsWith("Paper I ·")).length,8);
+assert.equal(index.papers.filter(p=>p.examId==="aieee"&&p.year===2012&&p.paper.startsWith("Paper II ·")).length,4);
 assert.ok(index.yearLevelLocators.some(p=>p.examId==="iit-jee"&&p.year===2006&&p.status==="not-an-official-full-question-paper"));
 assert.equal(index.coverageSummary.importedQuestionRecordsByThisIndex,0);
 assert.equal(index.coverageSummary.completeQuestionBankClaim,false);
