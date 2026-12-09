@@ -13,6 +13,26 @@ const shell = fs.readFileSync(path.join(root, "components/premium-ui/vsh-app-she
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const learnJs = fs.readFileSync(path.join(root, "vsh-learn.js"), "utf8");
 const learnCss = fs.readFileSync(path.join(root, "vsh-learn.css"), "utf8");
+function findCatalogObject(source, id) {
+  const matchAt = source.indexOf('id: "' + id + '" '.trim());
+  if (matchAt < 0) return null;
+  const start = source.lastIndexOf("{", matchAt);
+  if (start < 0) return null;
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === String.fromCharCode(92)) { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === String.fromCharCode(34) || ch === String.fromCharCode(39)) { quote = ch; continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}") { depth--; if (depth === 0) return source.slice(start, i + 1); }
+  }
+  return null;
+}
 assert.equal(blueprint.syllabusVersion, "JEE Main 2027");
 assert.equal(blueprint.delivery.architecture, "static-first");
 assert.equal(blueprint.learnerFlow.length, 10, "Learning path must have ten ordered stages");
@@ -39,10 +59,10 @@ for (const subject of taxonomy.subjects) {
 for (const chapterId of Object.keys(labMap.chapters)) {
   assert.ok(chapterIds.has(chapterId), "Lab mapping references an unknown chapter: " + chapterId);
   for (const labId of labMap.chapters[chapterId]) {
-    const line = catalog.split("\n").find(row => row.includes('id: "' + labId + '"'));
-    assert.ok(line, "Mapped simulation ID does not exist in catalog: " + labId);
-    assert.match(line, /status:\s*"live"/, "Mapped simulation must be live: " + labId);
-    assert.match(line, /url:\s*"[^"#][^"]*"/, "Mapped simulation must have a real URL: " + labId);
+    const record = findCatalogObject(catalog, labId);
+    assert.ok(record, "Mapped simulation ID does not exist in catalog: " + labId);
+    assert.match(record, /status:\s*"live"/, "Mapped simulation must be live: " + labId);
+    assert.match(record, /url:\s*"[^"#][^"]*"/, "Mapped simulation must have a real URL: " + labId);
   }
 }
 assert.ok(learnJs.includes("global.VSHLearn = { render: render"), "Learn renderer must expose its public entry point");
