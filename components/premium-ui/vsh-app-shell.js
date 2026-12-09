@@ -713,17 +713,54 @@
     var total = Number(stats.total || 0);
     var correct = Number(stats.correct || 0);
     var accuracy = total ? Math.round(correct / total * 100) : 0;
+    var attempts = Array.isArray(stats.attempts) ? stats.attempts : [];
+    function localDayKey(date) {
+      return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+    }
+    var dayCounts = {};
+    attempts.forEach(function (attempt) {
+      var date = attempt && attempt.at ? new Date(attempt.at) : null;
+      if (!date || !Number.isFinite(date.getTime())) return;
+      var key = localDayKey(date);
+      dayCounts[key] = (dayCounts[key] || 0) + 1;
+    });
+    var todayKey = localDayKey(new Date());
+    var todayCount = dayCounts[todayKey] || 0;
+    var goal = 30;
+    try {
+      var savedGoal = Number(window.localStorage.getItem("vsh-pyq-daily-goal-v1"));
+      if (Number.isFinite(savedGoal) && savedGoal >= 5 && savedGoal <= 200) goal = Math.round(savedGoal);
+    } catch (error) {}
+    var streak = 0;
+    var cursor = new Date();
+    if (!(dayCounts[localDayKey(cursor)] > 0)) cursor.setDate(cursor.getDate() - 1);
+    while (dayCounts[localDayKey(cursor)] > 0 && streak < 365) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
     var panel = element("section", "vsh-profile-pyq-summary");
     panel.appendChild(element("h2", "", "JEE PYQ Practice"));
     panel.appendChild(element("p", "", "Your practice history stays on this device. It is separate from your VSH simulation mastery."));
     var metrics = element("div", "vsh-profile-pyq-metrics");
-    [[String(total), "Questions attempted"], [String(correct), "Correct answers"], [accuracy + "%", "Local accuracy"], [String(bookmarks.length), "Saved questions"]].forEach(function (item) {
+    [[String(total), "Questions attempted"], [String(correct), "Correct answers"], [accuracy + "%", "Local accuracy"], [String(bookmarks.length), "Saved questions"], [todayCount + "/" + goal, "Today's goal"], [String(streak) + " days", "Current streak"]].forEach(function (item) {
       var metric = element("div", "vsh-profile-pyq-metric");
       metric.appendChild(element("strong", "", item[0]));
       metric.appendChild(element("span", "", item[1]));
       metrics.appendChild(metric);
     });
     panel.appendChild(metrics);
+    var progress = element("div", "vsh-profile-pyq-daily-progress");
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", "Today's PYQ practice goal");
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", String(goal));
+    progress.setAttribute("aria-valuenow", String(Math.min(todayCount, goal)));
+    var fill = element("span", "vsh-profile-pyq-daily-fill");
+    fill.style.width = Math.min(100, todayCount / goal * 100) + "%";
+    progress.appendChild(fill);
+    var progressText = element("small", "vsh-profile-pyq-daily-copy", todayCount >= goal ? "Daily target reached" : Math.max(0, goal - todayCount) + " more questions to reach today's target");
+    panel.appendChild(progress);
+    panel.appendChild(progressText);
     var open = element("button", "vsh-profile-pyq-open", "Open PYQ Practice →");
     open.type = "button";
     open.setAttribute("data-vsh-view", "practice");
