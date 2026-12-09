@@ -20,13 +20,39 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 DEFAULT_INPUT = Path(".pyq-work/hostserver-v007-questions.jsonl")
 ALLOWED_RIGHTS = {"verified-permitted", "open-license", "public-domain", "permission-granted"}
 ANSWER_VERIFICATION = {"unverified", "source-verified", "independently-double-checked"}
 EXAM_TYPES = {"jee-main", "jee-advanced", "aieee", "iit-jee", "other"}
+VERIFIABLE_EXAM_TYPES = {"jee-main", "jee-advanced", "aieee", "iit-jee"}
+VERIFIABLE_QUESTION_TYPES = MCQ_TYPES | NUMERIC_TYPES
+OFFICIAL_DOMAINS = {
+    "jee-main": ("nta.ac.in", "nta.nic.in"),
+    "jee-advanced": ("jeeadv.ac.in",),
+    "aieee": ("cbse.gov.in", "cbse.nic.in", "cbseacademic.nic.in"),
+    "iit-jee": ("jeeadv.ac.in",),
+}
+
+def is_official_source_url(value: str, exam_type: str) -> bool:
+    """Accept only HTTPS URLs on the exam's official authority domains."""
+    try:
+        parsed = urlsplit(value)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        port = parsed.port
+    except ValueError:
+        return False
+    if parsed.scheme.lower() != "https" or not host or parsed.username or parsed.password:
+        return False
+    if port not in (None, 443):
+        return False
+    roots = OFFICIAL_DOMAINS.get(exam_type, ())
+    return any(host == root or host.endswith("." + root) for root in roots)
+
+def truthy_flag(value: Any) -> bool:
+    return value is True or clean(value).lower() in {"1", "true", "yes"}
 SUBJECT_ALIASES = {
     "physics": "Physics", "chemistry": "Chemistry",
     "math": "Mathematics", "maths": "Mathematics", "mathematics": "Mathematics",
@@ -140,15 +166,21 @@ def normalize_candidate(raw: dict[str, Any], source_file: str, row_number: int):
     if not chapter:
         reasons.append("missing_chapter")
 
-    qtype = clean(raw.get("question_type") or raw.get("type") or "other").lower()
+    qtype = clean(raw.get("question_type") or raw.get("type") or "other").lower().replace("_", "-")
     answer, answer_present = make_answer(raw, qtype, options)
+    if qtype not in VERIFIABLE_QUESTION_TYPES:
+        reasons.append("unsupported_question_type")
     if not answer_present:
         reasons.append("missing_or_invalid_answer")
     if qtype in MCQ_TYPES and len(options) < 2:
         reasons.append("incomplete_mcq_options")
 
     image_url = clean(raw.get("image_url") or raw.get("figure_url") or raw.get("diagram_url"))
-    image_dependent = bool(IMAGE_RE.search(question + " " + " ".join(o["text"] for o in options)) or image_url)
+    image_dependent = bool(
+        truthy_flag(raw.get("is_image_dependent")) or
+        truthy_flag(raw.get("image_dependent")) or
+        IMAGE_RE.search(question + " " + " ".join(o["text"] for o in options)) or image_url
+    )
     if image_dependent:
         reasons.append("image_or_diagram_reference")
 
@@ -165,8 +197,13 @@ def normalize_candidate(raw: dict[str, Any], source_file: str, row_number: int):
         reasons.append("answer_not_independently_verified")
 
     source_url = clean(raw.get("source_url"))
-    if not source_url.startswith(("https://", "http://")):
-        reasons.append("source_url_missing_or_invalid")
+    answer_source_url = clean(raw.get("answer_source_url"))
+    if exam_type not in VERIFIABLE_EXAM_TYPES:
+        reasons.append("exam_type_not_verifiable")
+    if not is_official_source_url(source_url, exam_type):
+        reasons.append("source_url_not_official_for_exam")
+    if not is_official_source_url(answer_source_url, exam_type):
+        reasons.append("answer_source_url_missing_or_not_official")
     source_authority = clean(raw.get("source_authority"))
     if not source_authority:
         reasons.append("source_authority_missing")
@@ -198,6 +235,7 @@ def normalize_candidate(raw: dict[str, Any], source_file: str, row_number: int):
         "year": year,
         "subject": subject,
         "chapter": chapter or None,
+        "question_type": qtype,
         "question_text": question,
         "options": options,
         "correct_answer": answer,
@@ -210,6 +248,7 @@ def normalize_candidate(raw: dict[str, Any], source_file: str, row_number: int):
         "paper_code": paper_code or None,
         "shift": shift or None,
         "source_url": source_url or None,
+        "answer_source_url": answer_source_url or None,
         "source_authority": source_authority or None,
         "reuse_rights_status": rights,
         "answer_verification_status": answer_status,
@@ -263,8 +302,22 @@ def classify_records(records: list[dict[str, Any]], source_file: str):
         for item in reason.split(","):
             reasons[item] += 1
         rows.append(row)
-    return rows, {
+    clean_text_math = sum(
+        1 for row in rows
+        if not row["is_image_dependent"]
+        and row["year"] is not None
+        and bool(row["chapter"])
+        and row["question_type"] in VERIFIABLE_QUESTION_TYPES
+        and bool(row["correct_answer"])
+    )
+    report = {
         "input_records": len(records),
+        "total_candidates": len(records),
+        "clean_text_math_candidates": clean_text_math,
+        "image_dependent_candidates": sum(1 for row in rows if row["is_image_dependent"]),
+        "unknown_year_candidates": sum(1 for row in rows if row["year"] is None),
+        "duplicate_candidates": counts["skipped"],
+        "missing_answer_candidates": reasons["missing_or_invalid_answer"],
         "verified": counts["verified"],
         "draft": counts["draft"],
         "rejected": counts["rejected"],
