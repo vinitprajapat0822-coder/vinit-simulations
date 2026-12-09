@@ -122,6 +122,21 @@ class SupabaseCandidateImportTests(unittest.TestCase):
         self.assertEqual(status, "rejected")
         self.assertEqual(reason, "missing_question_text")
 
+    def test_classification_report_includes_safety_counts(self):
+        records = [
+            candidate(),
+            candidate(question_text="TEST FIXTURE ONLY: see the diagram.", source_question_id="TEST-IMAGE"),
+            candidate(year="", source_question_id="TEST-UNKNOWN-YEAR"),
+            candidate(correct_option_key="", source_question_id="TEST-MISSING-ANSWER"),
+        ]
+        rows, report = MODULE.classify_records(records, "test.jsonl")
+        self.assertEqual(report["total_candidates"], 4)
+        self.assertEqual(report["image_dependent_candidates"], 1)
+        self.assertEqual(report["unknown_year_candidates"], 1)
+        self.assertEqual(report["missing_answer_candidates"], 1)
+        self.assertEqual(report["clean_text_math_candidates"], 1)
+        self.assertEqual(report["duplicate_candidates"], 0)
+
     def test_duplicate_source_appearance_is_skipped(self):
         rows, report = MODULE.classify_records([candidate(), candidate()], "test.jsonl")
         self.assertEqual(len(rows), 1)
