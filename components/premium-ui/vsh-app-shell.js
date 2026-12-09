@@ -703,6 +703,34 @@
     viewContent.appendChild(card);
   }
 
+
+  function renderLocalPYQSummary() {
+    var stats = {};
+    var bookmarks = [];
+    try { stats = JSON.parse(window.localStorage.getItem("vsh-pyq-practiced-v1") || "{}"); } catch (error) { stats = {}; }
+    try { bookmarks = JSON.parse(window.localStorage.getItem("vsh-pyq-bookmarks-v1") || "[]"); } catch (error) { bookmarks = []; }
+    if (!Array.isArray(bookmarks)) bookmarks = [];
+    var total = Number(stats.total || 0);
+    var correct = Number(stats.correct || 0);
+    var accuracy = total ? Math.round(correct / total * 100) : 0;
+    var panel = element("section", "vsh-profile-pyq-summary");
+    panel.appendChild(element("h2", "", "JEE PYQ Practice"));
+    panel.appendChild(element("p", "", "Your practice history stays on this device. It is separate from your VSH simulation mastery."));
+    var metrics = element("div", "vsh-profile-pyq-metrics");
+    [[String(total), "Questions attempted"], [String(correct), "Correct answers"], [accuracy + "%", "Local accuracy"], [String(bookmarks.length), "Saved questions"]].forEach(function (item) {
+      var metric = element("div", "vsh-profile-pyq-metric");
+      metric.appendChild(element("strong", "", item[0]));
+      metric.appendChild(element("span", "", item[1]));
+      metrics.appendChild(metric);
+    });
+    panel.appendChild(metrics);
+    var open = element("button", "vsh-profile-pyq-open", "Open PYQ Practice →");
+    open.type = "button";
+    open.setAttribute("data-vsh-view", "practice");
+    panel.appendChild(open);
+    viewContent.appendChild(panel);
+  }
+
   function renderHelp() {
     var card = element("div", "vsh-help-card");
     card.appendChild(element("h2", "", "Using Vinit Simulation Hub"));
@@ -788,7 +816,7 @@
         physics: "Physics Workspace",
         chemistry: "Chemistry Workspace",
         math: "Mathematics Workspace",
-        practice: "JEE Main PYQ Practice",
+        practice: "JEE PYQ Practice · 2006–2026",
         settings: "Settings",
         profile: "Profile"
       };
@@ -800,7 +828,7 @@
         physics: "Physics Workspace",
         chemistry: "Chemistry Workspace",
         math: "Mathematics Workspace",
-        practice: "JEE Main PYQ Practice",
+        practice: "JEE PYQ Practice · 2006–2026",
         settings: "Settings",
         profile: "Profile"
       };
@@ -828,6 +856,7 @@
       else addEmptyState(viewContent, "The PYQ practice module is unavailable in this page build.");
     } else if (key === "profile") {
       renderLocalProfile();
+      renderLocalPYQSummary();
     }
   }
 
