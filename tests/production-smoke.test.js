@@ -529,7 +529,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.ok(await page.locator('#vsh-pyq-subject').isVisible(), 'PYQ subject selector is missing');
     assert.ok(await page.locator('#vsh-pyq-chapter').isVisible(), 'PYQ chapter selector is missing');
     assert.ok(await page.locator('#vsh-pyq-difficulty').isVisible(), 'PYQ difficulty selector is missing');
-    const loadedQuestionCount = Number(await page.locator('#vsh-pyq-loaded-count').innerText());
+    const loadedQuestionCount = Number(await page.locator('.vsh-pyq-loaded-count').innerText());
     assert.ok(loadedQuestionCount > 0, 'PYQ page must show its searchable loaded question count');
     assert.equal(await page.locator('#vsh-pyq-chapter').inputValue(), 'all',
       'PYQ must expose All chapters on first entry');
