@@ -139,7 +139,7 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         raise ImportValidationError(f"Row {row_number}: MCQ requires at least two real options")
 
     correct_key = clean_text(row.get("correct_option_key")).upper() or None
-    correct_keys = [item.strip().upper() for item in (correct_key or "").split(",") if item.strip()]
+    correct_keys = sorted(item.strip().upper() for item in (correct_key or "").split(",") if item.strip())
     numeric_answer = clean_text(row.get("numeric_answer")) or None
     if any(key not in seen_keys for key in correct_keys):
         raise ImportValidationError(f"Row {row_number}: correct_option_key contains a key not present in options_json")
@@ -226,7 +226,7 @@ def normalize_record(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
         "numeric_answer": numeric_answer,
         "numeric_tolerance": numeric_tolerance,
         "accepted_numeric_values_json": json.dumps(accepted, ensure_ascii=False),
-        "answer_payload_json": json.dumps(answer_payload, ensure_ascii=False),
+        "answer_payload_json": json.dumps(answer_payload, ensure_ascii=False, sort_keys=True),
         "verification_status": verification,
         "answer_source_url": clean_text(row.get("answer_source_url")) or None,
         "solution_text": clean_text(row.get("solution_text")) or None,
