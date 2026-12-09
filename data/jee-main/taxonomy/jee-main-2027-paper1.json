@@ -1,0 +1,3300 @@
+{
+  "syllabusVersion": "JEE Main 2027",
+  "paper": "Paper 1 (B.E./B.Tech.)",
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+  "capturedAt": "2026-12-09",
+  "subjects": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "chapters": [
+        {
+          "id": "physics-units-measurements",
+          "unitNumber": 1,
+          "name": "Units and Measurements",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-units-measurements-si-standards",
+              "name": "SI standards",
+              "subtopics": [
+                {
+                  "id": "physics-units-measurements-si-standards-base-and-derived-units",
+                  "name": "base and derived units"
+                },
+                {
+                  "id": "physics-units-measurements-si-standards-least-count-and-conversion",
+                  "name": "least count and conversion"
+                }
+              ]
+            },
+            {
+              "id": "physics-units-measurements-measurement-quality",
+              "name": "Measurement quality",
+              "subtopics": [
+                {
+                  "id": "physics-units-measurements-measurement-quality-significant-figures",
+                  "name": "significant figures"
+                },
+                {
+                  "id": "physics-units-measurements-measurement-quality-measurement-errors",
+                  "name": "measurement errors"
+                },
+                {
+                  "id": "physics-units-measurements-measurement-quality-dimensional-analysis",
+                  "name": "dimensional analysis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-kinematics",
+          "unitNumber": 2,
+          "name": "Kinematics",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-kinematics-linear-motion",
+              "name": "Linear motion",
+              "subtopics": [
+                {
+                  "id": "physics-kinematics-linear-motion-frame-of-reference",
+                  "name": "frame of reference"
+                },
+                {
+                  "id": "physics-kinematics-linear-motion-position-displacement-speed-velocity",
+                  "name": "position displacement speed velocity"
+                }
+              ]
+            },
+            {
+              "id": "physics-kinematics-uniform-acceleration",
+              "name": "Uniform acceleration",
+              "subtopics": [
+                {
+                  "id": "physics-kinematics-uniform-acceleration-equations-and-graphs",
+                  "name": "equations and graphs"
+                }
+              ]
+            },
+            {
+              "id": "physics-kinematics-plane-motion",
+              "name": "Plane motion",
+              "subtopics": [
+                {
+                  "id": "physics-kinematics-plane-motion-projectiles",
+                  "name": "projectiles"
+                },
+                {
+                  "id": "physics-kinematics-plane-motion-circular-motion",
+                  "name": "circular motion"
+                },
+                {
+                  "id": "physics-kinematics-plane-motion-relative-velocity",
+                  "name": "relative velocity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-laws-motion",
+          "unitNumber": 3,
+          "name": "Laws of Motion",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-laws-motion-newton-laws",
+              "name": "Newton laws",
+              "subtopics": [
+                {
+                  "id": "physics-laws-motion-newton-laws-inertia-force-momentum",
+                  "name": "inertia force momentum"
+                },
+                {
+                  "id": "physics-laws-motion-newton-laws-impulse",
+                  "name": "impulse"
+                }
+              ]
+            },
+            {
+              "id": "physics-laws-motion-equilibrium",
+              "name": "Equilibrium",
+              "subtopics": [
+                {
+                  "id": "physics-laws-motion-equilibrium-free-body-diagrams",
+                  "name": "free-body diagrams"
+                },
+                {
+                  "id": "physics-laws-motion-equilibrium-concurrent-forces",
+                  "name": "concurrent forces"
+                }
+              ]
+            },
+            {
+              "id": "physics-laws-motion-friction",
+              "name": "Friction",
+              "subtopics": [
+                {
+                  "id": "physics-laws-motion-friction-static-kinetic-rolling",
+                  "name": "static kinetic rolling"
+                }
+              ]
+            },
+            {
+              "id": "physics-laws-motion-circular-dynamics",
+              "name": "Circular dynamics",
+              "subtopics": [
+                {
+                  "id": "physics-laws-motion-circular-dynamics-centripetal-force",
+                  "name": "centripetal force"
+                },
+                {
+                  "id": "physics-laws-motion-circular-dynamics-banking",
+                  "name": "banking"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-work-energy-power",
+          "unitNumber": 4,
+          "name": "Work, Energy and Power",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-work-energy-power-work",
+              "name": "Work",
+              "subtopics": [
+                {
+                  "id": "physics-work-energy-power-work-constant-and-variable-force",
+                  "name": "constant and variable force"
+                }
+              ]
+            },
+            {
+              "id": "physics-work-energy-power-energy",
+              "name": "Energy",
+              "subtopics": [
+                {
+                  "id": "physics-work-energy-power-energy-kinetic-potential-spring-energy",
+                  "name": "kinetic potential spring energy"
+                }
+              ]
+            },
+            {
+              "id": "physics-work-energy-power-conservation",
+              "name": "Conservation",
+              "subtopics": [
+                {
+                  "id": "physics-work-energy-power-conservation-work-energy-theorem",
+                  "name": "work-energy theorem"
+                },
+                {
+                  "id": "physics-work-energy-power-conservation-mechanical-energy",
+                  "name": "mechanical energy"
+                }
+              ]
+            },
+            {
+              "id": "physics-work-energy-power-applications",
+              "name": "Applications",
+              "subtopics": [
+                {
+                  "id": "physics-work-energy-power-applications-vertical-circle",
+                  "name": "vertical circle"
+                },
+                {
+                  "id": "physics-work-energy-power-applications-collisions",
+                  "name": "collisions"
+                },
+                {
+                  "id": "physics-work-energy-power-applications-power",
+                  "name": "power"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-rotational-motion",
+          "unitNumber": 5,
+          "name": "Rotational Motion",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-rotational-motion-centre-of-mass",
+              "name": "Centre of mass",
+              "subtopics": [
+                {
+                  "id": "physics-rotational-motion-centre-of-mass-particles-and-rigid-bodies",
+                  "name": "particles and rigid bodies"
+                }
+              ]
+            },
+            {
+              "id": "physics-rotational-motion-torque-and-angular-momentum",
+              "name": "Torque and angular momentum",
+              "subtopics": [
+                {
+                  "id": "physics-rotational-motion-torque-and-angular-momentum-conservation",
+                  "name": "conservation"
+                }
+              ]
+            },
+            {
+              "id": "physics-rotational-motion-moment-of-inertia",
+              "name": "Moment of inertia",
+              "subtopics": [
+                {
+                  "id": "physics-rotational-motion-moment-of-inertia-radius-of-gyration",
+                  "name": "radius of gyration"
+                },
+                {
+                  "id": "physics-rotational-motion-moment-of-inertia-axis-theorems",
+                  "name": "axis theorems"
+                }
+              ]
+            },
+            {
+              "id": "physics-rotational-motion-rigid-body",
+              "name": "Rigid body",
+              "subtopics": [
+                {
+                  "id": "physics-rotational-motion-rigid-body-equilibrium",
+                  "name": "equilibrium"
+                },
+                {
+                  "id": "physics-rotational-motion-rigid-body-rotational-equations",
+                  "name": "rotational equations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-gravitation",
+          "unitNumber": 6,
+          "name": "Gravitation",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-gravitation-gravitational-field",
+              "name": "Gravitational field",
+              "subtopics": [
+                {
+                  "id": "physics-gravitation-gravitational-field-universal-law",
+                  "name": "universal law"
+                },
+                {
+                  "id": "physics-gravitation-gravitational-field-variation-of-g",
+                  "name": "variation of g"
+                }
+              ]
+            },
+            {
+              "id": "physics-gravitation-potential",
+              "name": "Potential",
+              "subtopics": [
+                {
+                  "id": "physics-gravitation-potential-potential-energy",
+                  "name": "potential energy"
+                },
+                {
+                  "id": "physics-gravitation-potential-escape-velocity",
+                  "name": "escape velocity"
+                }
+              ]
+            },
+            {
+              "id": "physics-gravitation-planetary-motion",
+              "name": "Planetary motion",
+              "subtopics": [
+                {
+                  "id": "physics-gravitation-planetary-motion-kepler-laws",
+                  "name": "Kepler laws"
+                },
+                {
+                  "id": "physics-gravitation-planetary-motion-satellites",
+                  "name": "satellites"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-properties-solids-liquids",
+          "unitNumber": 7,
+          "name": "Properties of Solids and Liquids",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-properties-solids-liquids-elasticity",
+              "name": "Elasticity",
+              "subtopics": [
+                {
+                  "id": "physics-properties-solids-liquids-elasticity-stress-strain",
+                  "name": "stress strain"
+                },
+                {
+                  "id": "physics-properties-solids-liquids-elasticity-moduli",
+                  "name": "moduli"
+                }
+              ]
+            },
+            {
+              "id": "physics-properties-solids-liquids-fluid-mechanics",
+              "name": "Fluid mechanics",
+              "subtopics": [
+                {
+                  "id": "physics-properties-solids-liquids-fluid-mechanics-pressure-viscosity",
+                  "name": "pressure viscosity"
+                },
+                {
+                  "id": "physics-properties-solids-liquids-fluid-mechanics-bernoulli-flow",
+                  "name": "Bernoulli flow"
+                }
+              ]
+            },
+            {
+              "id": "physics-properties-solids-liquids-surface-phenomena",
+              "name": "Surface phenomena",
+              "subtopics": [
+                {
+                  "id": "physics-properties-solids-liquids-surface-phenomena-surface-tension",
+                  "name": "surface tension"
+                },
+                {
+                  "id": "physics-properties-solids-liquids-surface-phenomena-capillarity",
+                  "name": "capillarity"
+                }
+              ]
+            },
+            {
+              "id": "physics-properties-solids-liquids-thermal-properties",
+              "name": "Thermal properties",
+              "subtopics": [
+                {
+                  "id": "physics-properties-solids-liquids-thermal-properties-calorimetry",
+                  "name": "calorimetry"
+                },
+                {
+                  "id": "physics-properties-solids-liquids-thermal-properties-heat-transfer",
+                  "name": "heat transfer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-thermodynamics",
+          "unitNumber": 8,
+          "name": "Thermodynamics",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-thermodynamics-thermal-equilibrium",
+              "name": "Thermal equilibrium",
+              "subtopics": [
+                {
+                  "id": "physics-thermodynamics-thermal-equilibrium-temperature",
+                  "name": "temperature"
+                },
+                {
+                  "id": "physics-thermodynamics-thermal-equilibrium-zeroth-law",
+                  "name": "zeroth law"
+                }
+              ]
+            },
+            {
+              "id": "physics-thermodynamics-first-law",
+              "name": "First law",
+              "subtopics": [
+                {
+                  "id": "physics-thermodynamics-first-law-heat-work-internal-energy",
+                  "name": "heat work internal energy"
+                }
+              ]
+            },
+            {
+              "id": "physics-thermodynamics-processes",
+              "name": "Processes",
+              "subtopics": [
+                {
+                  "id": "physics-thermodynamics-processes-isothermal",
+                  "name": "isothermal"
+                },
+                {
+                  "id": "physics-thermodynamics-processes-adiabatic",
+                  "name": "adiabatic"
+                }
+              ]
+            },
+            {
+              "id": "physics-thermodynamics-second-law",
+              "name": "Second law",
+              "subtopics": [
+                {
+                  "id": "physics-thermodynamics-second-law-reversible-and-irreversible-processes",
+                  "name": "reversible and irreversible processes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-kinetic-theory-gases",
+          "unitNumber": 9,
+          "name": "Kinetic Theory of Gases",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-kinetic-theory-gases-gas-model",
+              "name": "Gas model",
+              "subtopics": [
+                {
+                  "id": "physics-kinetic-theory-gases-gas-model-ideal-gas-equation",
+                  "name": "ideal-gas equation"
+                },
+                {
+                  "id": "physics-kinetic-theory-gases-gas-model-assumptions",
+                  "name": "assumptions"
+                }
+              ]
+            },
+            {
+              "id": "physics-kinetic-theory-gases-molecular-motion",
+              "name": "Molecular motion",
+              "subtopics": [
+                {
+                  "id": "physics-kinetic-theory-gases-molecular-motion-pressure",
+                  "name": "pressure"
+                },
+                {
+                  "id": "physics-kinetic-theory-gases-molecular-motion-rms-speed",
+                  "name": "RMS speed"
+                },
+                {
+                  "id": "physics-kinetic-theory-gases-molecular-motion-temperature",
+                  "name": "temperature"
+                }
+              ]
+            },
+            {
+              "id": "physics-kinetic-theory-gases-equipartition",
+              "name": "Equipartition",
+              "subtopics": [
+                {
+                  "id": "physics-kinetic-theory-gases-equipartition-degrees-of-freedom",
+                  "name": "degrees of freedom"
+                },
+                {
+                  "id": "physics-kinetic-theory-gases-equipartition-specific-heat",
+                  "name": "specific heat"
+                },
+                {
+                  "id": "physics-kinetic-theory-gases-equipartition-mean-free-path",
+                  "name": "mean free path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-oscillations-waves",
+          "unitNumber": 10,
+          "name": "Oscillations and Waves",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-oscillations-waves-shm",
+              "name": "SHM",
+              "subtopics": [
+                {
+                  "id": "physics-oscillations-waves-shm-phase",
+                  "name": "phase"
+                },
+                {
+                  "id": "physics-oscillations-waves-shm-period",
+                  "name": "period"
+                },
+                {
+                  "id": "physics-oscillations-waves-shm-frequency",
+                  "name": "frequency"
+                },
+                {
+                  "id": "physics-oscillations-waves-shm-spring-pendulum",
+                  "name": "spring pendulum"
+                }
+              ]
+            },
+            {
+              "id": "physics-oscillations-waves-wave-motion",
+              "name": "Wave motion",
+              "subtopics": [
+                {
+                  "id": "physics-oscillations-waves-wave-motion-transverse-longitudinal",
+                  "name": "transverse longitudinal"
+                },
+                {
+                  "id": "physics-oscillations-waves-wave-motion-travelling-waves",
+                  "name": "travelling waves"
+                }
+              ]
+            },
+            {
+              "id": "physics-oscillations-waves-superposition",
+              "name": "Superposition",
+              "subtopics": [
+                {
+                  "id": "physics-oscillations-waves-superposition-reflection",
+                  "name": "reflection"
+                },
+                {
+                  "id": "physics-oscillations-waves-superposition-standing-waves",
+                  "name": "standing waves"
+                },
+                {
+                  "id": "physics-oscillations-waves-superposition-organ-pipes",
+                  "name": "organ pipes"
+                },
+                {
+                  "id": "physics-oscillations-waves-superposition-beats",
+                  "name": "beats"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-electrostatics",
+          "unitNumber": 11,
+          "name": "Electrostatics",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-electrostatics-charge-and-field",
+              "name": "Charge and field",
+              "subtopics": [
+                {
+                  "id": "physics-electrostatics-charge-and-field-coulomb-law",
+                  "name": "Coulomb law"
+                },
+                {
+                  "id": "physics-electrostatics-charge-and-field-superposition",
+                  "name": "superposition"
+                },
+                {
+                  "id": "physics-electrostatics-charge-and-field-field-lines",
+                  "name": "field lines"
+                }
+              ]
+            },
+            {
+              "id": "physics-electrostatics-gauss-law",
+              "name": "Gauss law",
+              "subtopics": [
+                {
+                  "id": "physics-electrostatics-gauss-law-flux-and-applications",
+                  "name": "flux and applications"
+                }
+              ]
+            },
+            {
+              "id": "physics-electrostatics-potential",
+              "name": "Potential",
+              "subtopics": [
+                {
+                  "id": "physics-electrostatics-potential-potential-energy",
+                  "name": "potential energy"
+                },
+                {
+                  "id": "physics-electrostatics-potential-equipotentials",
+                  "name": "equipotentials"
+                }
+              ]
+            },
+            {
+              "id": "physics-electrostatics-capacitors",
+              "name": "Capacitors",
+              "subtopics": [
+                {
+                  "id": "physics-electrostatics-capacitors-dielectrics",
+                  "name": "dielectrics"
+                },
+                {
+                  "id": "physics-electrostatics-capacitors-combinations",
+                  "name": "combinations"
+                },
+                {
+                  "id": "physics-electrostatics-capacitors-stored-energy",
+                  "name": "stored energy"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-current-electricity",
+          "unitNumber": 12,
+          "name": "Current Electricity",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-current-electricity-current",
+              "name": "Current",
+              "subtopics": [
+                {
+                  "id": "physics-current-electricity-current-drift-mobility",
+                  "name": "drift mobility"
+                },
+                {
+                  "id": "physics-current-electricity-current-ohm-law",
+                  "name": "Ohm law"
+                }
+              ]
+            },
+            {
+              "id": "physics-current-electricity-resistance",
+              "name": "Resistance",
+              "subtopics": [
+                {
+                  "id": "physics-current-electricity-resistance-resistivity",
+                  "name": "resistivity"
+                },
+                {
+                  "id": "physics-current-electricity-resistance-temperature",
+                  "name": "temperature"
+                },
+                {
+                  "id": "physics-current-electricity-resistance-energy",
+                  "name": "energy"
+                }
+              ]
+            },
+            {
+              "id": "physics-current-electricity-cells",
+              "name": "Cells",
+              "subtopics": [
+                {
+                  "id": "physics-current-electricity-cells-emf",
+                  "name": "emf"
+                },
+                {
+                  "id": "physics-current-electricity-cells-internal-resistance",
+                  "name": "internal resistance"
+                }
+              ]
+            },
+            {
+              "id": "physics-current-electricity-circuits",
+              "name": "Circuits",
+              "subtopics": [
+                {
+                  "id": "physics-current-electricity-circuits-kirchhoff-laws",
+                  "name": "Kirchhoff laws"
+                },
+                {
+                  "id": "physics-current-electricity-circuits-wheatstone-and-metre-bridge",
+                  "name": "Wheatstone and metre bridge"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-magnetic-effects-current-magnetism",
+          "unitNumber": 13,
+          "name": "Magnetic Effects of Current and Magnetism",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-magnetic-effects-current-magnetism-fields-due-to-currents",
+              "name": "Fields due to currents",
+              "subtopics": [
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-fields-due-to-currents-biot-savart",
+                  "name": "Biot-Savart"
+                },
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-fields-due-to-currents-ampere-law",
+                  "name": "Ampere law"
+                }
+              ]
+            },
+            {
+              "id": "physics-magnetic-effects-current-magnetism-magnetic-forces",
+              "name": "Magnetic forces",
+              "subtopics": [
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-magnetic-forces-lorentz-force",
+                  "name": "Lorentz force"
+                },
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-magnetic-forces-parallel-currents",
+                  "name": "parallel currents"
+                }
+              ]
+            },
+            {
+              "id": "physics-magnetic-effects-current-magnetism-instruments",
+              "name": "Instruments",
+              "subtopics": [
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-instruments-galvanometer",
+                  "name": "galvanometer"
+                },
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-instruments-ammeter",
+                  "name": "ammeter"
+                },
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-instruments-voltmeter",
+                  "name": "voltmeter"
+                }
+              ]
+            },
+            {
+              "id": "physics-magnetic-effects-current-magnetism-dipoles-and-materials",
+              "name": "Dipoles and materials",
+              "subtopics": [
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-dipoles-and-materials-bar-magnet",
+                  "name": "bar magnet"
+                },
+                {
+                  "id": "physics-magnetic-effects-current-magnetism-dipoles-and-materials-magnetic-properties",
+                  "name": "magnetic properties"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-emi-ac",
+          "unitNumber": 14,
+          "name": "Electromagnetic Induction and Alternating Currents",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-emi-ac-induction",
+              "name": "Induction",
+              "subtopics": [
+                {
+                  "id": "physics-emi-ac-induction-faraday",
+                  "name": "Faraday"
+                },
+                {
+                  "id": "physics-emi-ac-induction-lenz",
+                  "name": "Lenz"
+                },
+                {
+                  "id": "physics-emi-ac-induction-eddy-currents",
+                  "name": "eddy currents"
+                }
+              ]
+            },
+            {
+              "id": "physics-emi-ac-inductance",
+              "name": "Inductance",
+              "subtopics": [
+                {
+                  "id": "physics-emi-ac-inductance-self-and-mutual",
+                  "name": "self and mutual"
+                }
+              ]
+            },
+            {
+              "id": "physics-emi-ac-ac",
+              "name": "AC",
+              "subtopics": [
+                {
+                  "id": "physics-emi-ac-ac-peak-and-rms",
+                  "name": "peak and RMS"
+                },
+                {
+                  "id": "physics-emi-ac-ac-reactance",
+                  "name": "reactance"
+                },
+                {
+                  "id": "physics-emi-ac-ac-impedance",
+                  "name": "impedance"
+                },
+                {
+                  "id": "physics-emi-ac-ac-lcr-resonance",
+                  "name": "LCR resonance"
+                }
+              ]
+            },
+            {
+              "id": "physics-emi-ac-devices",
+              "name": "Devices",
+              "subtopics": [
+                {
+                  "id": "physics-emi-ac-devices-generator",
+                  "name": "generator"
+                },
+                {
+                  "id": "physics-emi-ac-devices-transformer",
+                  "name": "transformer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-electromagnetic-waves",
+          "unitNumber": 15,
+          "name": "Electromagnetic Waves",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-electromagnetic-waves-foundations",
+              "name": "Foundations",
+              "subtopics": [
+                {
+                  "id": "physics-electromagnetic-waves-foundations-displacement-current",
+                  "name": "displacement current"
+                },
+                {
+                  "id": "physics-electromagnetic-waves-foundations-transverse-nature",
+                  "name": "transverse nature"
+                }
+              ]
+            },
+            {
+              "id": "physics-electromagnetic-waves-spectrum",
+              "name": "Spectrum",
+              "subtopics": [
+                {
+                  "id": "physics-electromagnetic-waves-spectrum-radio-to-gamma",
+                  "name": "radio to gamma"
+                }
+              ]
+            },
+            {
+              "id": "physics-electromagnetic-waves-applications",
+              "name": "Applications",
+              "subtopics": [
+                {
+                  "id": "physics-electromagnetic-waves-applications-em-wave-uses",
+                  "name": "EM wave uses"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-optics",
+          "unitNumber": 16,
+          "name": "Optics",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-optics-geometrical-optics",
+              "name": "Geometrical optics",
+              "subtopics": [
+                {
+                  "id": "physics-optics-geometrical-optics-mirrors",
+                  "name": "mirrors"
+                },
+                {
+                  "id": "physics-optics-geometrical-optics-refraction",
+                  "name": "refraction"
+                },
+                {
+                  "id": "physics-optics-geometrical-optics-lenses",
+                  "name": "lenses"
+                },
+                {
+                  "id": "physics-optics-geometrical-optics-prism",
+                  "name": "prism"
+                },
+                {
+                  "id": "physics-optics-geometrical-optics-tir",
+                  "name": "TIR"
+                },
+                {
+                  "id": "physics-optics-geometrical-optics-instruments",
+                  "name": "instruments"
+                }
+              ]
+            },
+            {
+              "id": "physics-optics-wave-optics",
+              "name": "Wave optics",
+              "subtopics": [
+                {
+                  "id": "physics-optics-wave-optics-huygens",
+                  "name": "Huygens"
+                },
+                {
+                  "id": "physics-optics-wave-optics-interference",
+                  "name": "interference"
+                },
+                {
+                  "id": "physics-optics-wave-optics-diffraction",
+                  "name": "diffraction"
+                },
+                {
+                  "id": "physics-optics-wave-optics-polarisation",
+                  "name": "polarisation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-dual-nature",
+          "unitNumber": 17,
+          "name": "Dual Nature of Matter and Radiation",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-dual-nature-photoelectric-effect",
+              "name": "Photoelectric effect",
+              "subtopics": [
+                {
+                  "id": "physics-dual-nature-photoelectric-effect-hertz-and-lenard-observations",
+                  "name": "Hertz and Lenard observations"
+                },
+                {
+                  "id": "physics-dual-nature-photoelectric-effect-einstein-equation",
+                  "name": "Einstein equation"
+                }
+              ]
+            },
+            {
+              "id": "physics-dual-nature-matter-waves",
+              "name": "Matter waves",
+              "subtopics": [
+                {
+                  "id": "physics-dual-nature-matter-waves-de-broglie-relation",
+                  "name": "de Broglie relation"
+                },
+                {
+                  "id": "physics-dual-nature-matter-waves-wave-nature",
+                  "name": "wave nature"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-atoms-nuclei",
+          "unitNumber": 18,
+          "name": "Atoms and Nuclei",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-atoms-nuclei-atomic-models",
+              "name": "Atomic models",
+              "subtopics": [
+                {
+                  "id": "physics-atoms-nuclei-atomic-models-rutherford-scattering",
+                  "name": "Rutherford scattering"
+                },
+                {
+                  "id": "physics-atoms-nuclei-atomic-models-bohr-model",
+                  "name": "Bohr model"
+                },
+                {
+                  "id": "physics-atoms-nuclei-atomic-models-hydrogen-spectrum",
+                  "name": "hydrogen spectrum"
+                }
+              ]
+            },
+            {
+              "id": "physics-atoms-nuclei-nuclear-physics",
+              "name": "Nuclear physics",
+              "subtopics": [
+                {
+                  "id": "physics-atoms-nuclei-nuclear-physics-mass-defect",
+                  "name": "mass defect"
+                },
+                {
+                  "id": "physics-atoms-nuclei-nuclear-physics-binding-energy",
+                  "name": "binding energy"
+                },
+                {
+                  "id": "physics-atoms-nuclei-nuclear-physics-fission",
+                  "name": "fission"
+                },
+                {
+                  "id": "physics-atoms-nuclei-nuclear-physics-fusion",
+                  "name": "fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-electronic-devices",
+          "unitNumber": 19,
+          "name": "Electronic Devices",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-electronic-devices-semiconductors",
+              "name": "Semiconductors",
+              "subtopics": [
+                {
+                  "id": "physics-electronic-devices-semiconductors-p-n-junction",
+                  "name": "p-n junction"
+                },
+                {
+                  "id": "physics-electronic-devices-semiconductors-diode-i-v",
+                  "name": "diode I-V"
+                },
+                {
+                  "id": "physics-electronic-devices-semiconductors-rectifier",
+                  "name": "rectifier"
+                }
+              ]
+            },
+            {
+              "id": "physics-electronic-devices-optoelectronics",
+              "name": "Optoelectronics",
+              "subtopics": [
+                {
+                  "id": "physics-electronic-devices-optoelectronics-led",
+                  "name": "LED"
+                },
+                {
+                  "id": "physics-electronic-devices-optoelectronics-photodiode",
+                  "name": "photodiode"
+                },
+                {
+                  "id": "physics-electronic-devices-optoelectronics-solar-cell",
+                  "name": "solar cell"
+                }
+              ]
+            },
+            {
+              "id": "physics-electronic-devices-zener",
+              "name": "Zener",
+              "subtopics": [
+                {
+                  "id": "physics-electronic-devices-zener-voltage-regulation",
+                  "name": "voltage regulation"
+                }
+              ]
+            },
+            {
+              "id": "physics-electronic-devices-logic-gates",
+              "name": "Logic gates",
+              "subtopics": [
+                {
+                  "id": "physics-electronic-devices-logic-gates-or-and-not-nand-nor",
+                  "name": "OR AND NOT NAND NOR"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-experimental-skills",
+          "unitNumber": 20,
+          "name": "Experimental Skills",
+          "section": "Physics",
+          "topics": [
+            {
+              "id": "physics-experimental-skills-measurement",
+              "name": "Measurement",
+              "subtopics": [
+                {
+                  "id": "physics-experimental-skills-measurement-vernier-callipers",
+                  "name": "Vernier callipers"
+                },
+                {
+                  "id": "physics-experimental-skills-measurement-screw-gauge",
+                  "name": "screw gauge"
+                },
+                {
+                  "id": "physics-experimental-skills-measurement-metre-scale",
+                  "name": "metre scale"
+                }
+              ]
+            },
+            {
+              "id": "physics-experimental-skills-mechanics-and-material",
+              "name": "Mechanics and material",
+              "subtopics": [
+                {
+                  "id": "physics-experimental-skills-mechanics-and-material-pendulum",
+                  "name": "pendulum"
+                },
+                {
+                  "id": "physics-experimental-skills-mechanics-and-material-young-modulus",
+                  "name": "Young modulus"
+                }
+              ]
+            },
+            {
+              "id": "physics-experimental-skills-fluids-and-thermal",
+              "name": "Fluids and thermal",
+              "subtopics": [
+                {
+                  "id": "physics-experimental-skills-fluids-and-thermal-surface-tension",
+                  "name": "surface tension"
+                },
+                {
+                  "id": "physics-experimental-skills-fluids-and-thermal-viscosity",
+                  "name": "viscosity"
+                },
+                {
+                  "id": "physics-experimental-skills-fluids-and-thermal-sound-speed",
+                  "name": "sound speed"
+                },
+                {
+                  "id": "physics-experimental-skills-fluids-and-thermal-specific-heat",
+                  "name": "specific heat"
+                }
+              ]
+            },
+            {
+              "id": "physics-experimental-skills-electricity",
+              "name": "Electricity",
+              "subtopics": [
+                {
+                  "id": "physics-experimental-skills-electricity-metre-bridge",
+                  "name": "metre bridge"
+                },
+                {
+                  "id": "physics-experimental-skills-electricity-ohm-law",
+                  "name": "Ohm law"
+                },
+                {
+                  "id": "physics-experimental-skills-electricity-galvanometer",
+                  "name": "galvanometer"
+                }
+              ]
+            },
+            {
+              "id": "physics-experimental-skills-optics-and-electronics",
+              "name": "Optics and electronics",
+              "subtopics": [
+                {
+                  "id": "physics-experimental-skills-optics-and-electronics-focal-length",
+                  "name": "focal length"
+                },
+                {
+                  "id": "physics-experimental-skills-optics-and-electronics-prism",
+                  "name": "prism"
+                },
+                {
+                  "id": "physics-experimental-skills-optics-and-electronics-refractive-index",
+                  "name": "refractive index"
+                },
+                {
+                  "id": "physics-experimental-skills-optics-and-electronics-diodes",
+                  "name": "diodes"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "chapters": [
+        {
+          "id": "chemistry-basic-concepts",
+          "unitNumber": 1,
+          "name": "Some Basic Concepts in Chemistry",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-basic-concepts-matter",
+              "name": "Matter",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-concepts-matter-atomic-theory",
+                  "name": "atomic theory"
+                },
+                {
+                  "id": "chemistry-basic-concepts-matter-atoms-and-molecules",
+                  "name": "atoms and molecules"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-basic-concepts-chemical-quantities",
+              "name": "Chemical quantities",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-concepts-chemical-quantities-mole-concept",
+                  "name": "mole concept"
+                },
+                {
+                  "id": "chemistry-basic-concepts-chemical-quantities-molar-mass",
+                  "name": "molar mass"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-basic-concepts-stoichiometry",
+              "name": "Stoichiometry",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-concepts-stoichiometry-composition",
+                  "name": "composition"
+                },
+                {
+                  "id": "chemistry-basic-concepts-stoichiometry-formulae",
+                  "name": "formulae"
+                },
+                {
+                  "id": "chemistry-basic-concepts-stoichiometry-equations",
+                  "name": "equations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-atomic-structure",
+          "unitNumber": 2,
+          "name": "Atomic Structure",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-atomic-structure-atomic-models",
+              "name": "Atomic models",
+              "subtopics": [
+                {
+                  "id": "chemistry-atomic-structure-atomic-models-electromagnetic-radiation",
+                  "name": "electromagnetic radiation"
+                },
+                {
+                  "id": "chemistry-atomic-structure-atomic-models-photoelectric-effect",
+                  "name": "photoelectric effect"
+                },
+                {
+                  "id": "chemistry-atomic-structure-atomic-models-bohr-model",
+                  "name": "Bohr model"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-atomic-structure-quantum-theory",
+              "name": "Quantum theory",
+              "subtopics": [
+                {
+                  "id": "chemistry-atomic-structure-quantum-theory-de-broglie",
+                  "name": "de Broglie"
+                },
+                {
+                  "id": "chemistry-atomic-structure-quantum-theory-uncertainty",
+                  "name": "uncertainty"
+                },
+                {
+                  "id": "chemistry-atomic-structure-quantum-theory-orbitals",
+                  "name": "orbitals"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-atomic-structure-electron-configuration",
+              "name": "Electron configuration",
+              "subtopics": [
+                {
+                  "id": "chemistry-atomic-structure-electron-configuration-quantum-numbers",
+                  "name": "quantum numbers"
+                },
+                {
+                  "id": "chemistry-atomic-structure-electron-configuration-shapes",
+                  "name": "shapes"
+                },
+                {
+                  "id": "chemistry-atomic-structure-electron-configuration-aufbau",
+                  "name": "Aufbau"
+                },
+                {
+                  "id": "chemistry-atomic-structure-electron-configuration-pauli",
+                  "name": "Pauli"
+                },
+                {
+                  "id": "chemistry-atomic-structure-electron-configuration-hund",
+                  "name": "Hund"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-chemical-bonding",
+          "unitNumber": 3,
+          "name": "Chemical Bonding and Molecular Structure",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-chemical-bonding-ionic-bonding",
+              "name": "Ionic bonding",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-bonding-ionic-bonding-lattice-enthalpy",
+                  "name": "lattice enthalpy"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-ionic-bonding-factors",
+                  "name": "factors"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-bonding-covalent-bonding",
+              "name": "Covalent bonding",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-bonding-covalent-bonding-electronegativity",
+                  "name": "electronegativity"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-covalent-bonding-fajans",
+                  "name": "Fajans"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-covalent-bonding-vsepr",
+                  "name": "VSEPR"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-covalent-bonding-hybridisation",
+                  "name": "hybridisation"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-covalent-bonding-resonance",
+                  "name": "resonance"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-bonding-molecular-orbital-theory",
+              "name": "Molecular orbital theory",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-bonding-molecular-orbital-theory-lcao",
+                  "name": "LCAO"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-molecular-orbital-theory-bond-order",
+                  "name": "bond order"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-bonding-other-bonding",
+              "name": "Other bonding",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-bonding-other-bonding-metallic",
+                  "name": "metallic"
+                },
+                {
+                  "id": "chemistry-chemical-bonding-other-bonding-hydrogen-bond",
+                  "name": "hydrogen bond"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-chemical-thermodynamics",
+          "unitNumber": 4,
+          "name": "Chemical Thermodynamics",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-chemical-thermodynamics-foundations",
+              "name": "Foundations",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-thermodynamics-foundations-system",
+                  "name": "system"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-foundations-surroundings",
+                  "name": "surroundings"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-foundations-state-functions",
+                  "name": "state functions"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-foundations-entropy",
+                  "name": "entropy"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-thermodynamics-first-law",
+              "name": "First law",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-thermodynamics-first-law-heat",
+                  "name": "heat"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-first-law-work",
+                  "name": "work"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-first-law-enthalpy",
+                  "name": "enthalpy"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-first-law-hess-law",
+                  "name": "Hess law"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-thermodynamics-second-law",
+              "name": "Second law",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-thermodynamics-second-law-spontaneity",
+                  "name": "spontaneity"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-second-law-gibbs-energy",
+                  "name": "Gibbs energy"
+                },
+                {
+                  "id": "chemistry-chemical-thermodynamics-second-law-equilibrium",
+                  "name": "equilibrium"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-solutions",
+          "unitNumber": 5,
+          "name": "Solutions",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-solutions-concentration",
+              "name": "Concentration",
+              "subtopics": [
+                {
+                  "id": "chemistry-solutions-concentration-molarity",
+                  "name": "molarity"
+                },
+                {
+                  "id": "chemistry-solutions-concentration-molality",
+                  "name": "molality"
+                },
+                {
+                  "id": "chemistry-solutions-concentration-mole-fraction",
+                  "name": "mole fraction"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-solutions-vapour-pressure",
+              "name": "Vapour pressure",
+              "subtopics": [
+                {
+                  "id": "chemistry-solutions-vapour-pressure-raoult-law",
+                  "name": "Raoult law"
+                },
+                {
+                  "id": "chemistry-solutions-vapour-pressure-ideal-and-nonideal",
+                  "name": "ideal and nonideal"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-solutions-colligative-properties",
+              "name": "Colligative properties",
+              "subtopics": [
+                {
+                  "id": "chemistry-solutions-colligative-properties-boiling-point",
+                  "name": "boiling point"
+                },
+                {
+                  "id": "chemistry-solutions-colligative-properties-freezing-point",
+                  "name": "freezing point"
+                },
+                {
+                  "id": "chemistry-solutions-colligative-properties-osmotic-pressure",
+                  "name": "osmotic pressure"
+                },
+                {
+                  "id": "chemistry-solutions-colligative-properties-van-t-hoff-factor",
+                  "name": "van't Hoff factor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-equilibrium",
+          "unitNumber": 6,
+          "name": "Equilibrium",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-equilibrium-physical-equilibrium",
+              "name": "Physical equilibrium",
+              "subtopics": [
+                {
+                  "id": "chemistry-equilibrium-physical-equilibrium-dynamic-equilibrium",
+                  "name": "dynamic equilibrium"
+                },
+                {
+                  "id": "chemistry-equilibrium-physical-equilibrium-henry-law",
+                  "name": "Henry law"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-equilibrium-chemical-equilibrium",
+              "name": "Chemical equilibrium",
+              "subtopics": [
+                {
+                  "id": "chemistry-equilibrium-chemical-equilibrium-kp",
+                  "name": "Kp"
+                },
+                {
+                  "id": "chemistry-equilibrium-chemical-equilibrium-kc",
+                  "name": "Kc"
+                },
+                {
+                  "id": "chemistry-equilibrium-chemical-equilibrium-le-chatelier",
+                  "name": "Le Chatelier"
+                },
+                {
+                  "id": "chemistry-equilibrium-chemical-equilibrium-gibbs-energy",
+                  "name": "Gibbs energy"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-equilibrium-ionic-equilibrium",
+              "name": "Ionic equilibrium",
+              "subtopics": [
+                {
+                  "id": "chemistry-equilibrium-ionic-equilibrium-acid-base-theories",
+                  "name": "acid base theories"
+                },
+                {
+                  "id": "chemistry-equilibrium-ionic-equilibrium-ph",
+                  "name": "pH"
+                },
+                {
+                  "id": "chemistry-equilibrium-ionic-equilibrium-hydrolysis",
+                  "name": "hydrolysis"
+                },
+                {
+                  "id": "chemistry-equilibrium-ionic-equilibrium-solubility-product",
+                  "name": "solubility product"
+                },
+                {
+                  "id": "chemistry-equilibrium-ionic-equilibrium-buffers",
+                  "name": "buffers"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-redox-electrochemistry",
+          "unitNumber": 7,
+          "name": "Redox Reactions and Electrochemistry",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-redox-electrochemistry-redox",
+              "name": "Redox",
+              "subtopics": [
+                {
+                  "id": "chemistry-redox-electrochemistry-redox-oxidation-number",
+                  "name": "oxidation number"
+                },
+                {
+                  "id": "chemistry-redox-electrochemistry-redox-balancing",
+                  "name": "balancing"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-redox-electrochemistry-conductance",
+              "name": "Conductance",
+              "subtopics": [
+                {
+                  "id": "chemistry-redox-electrochemistry-conductance-molar-conductivity",
+                  "name": "molar conductivity"
+                },
+                {
+                  "id": "chemistry-redox-electrochemistry-conductance-kohlrausch-law",
+                  "name": "Kohlrausch law"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-redox-electrochemistry-cells",
+              "name": "Cells",
+              "subtopics": [
+                {
+                  "id": "chemistry-redox-electrochemistry-cells-galvanic-electrolytic",
+                  "name": "galvanic electrolytic"
+                },
+                {
+                  "id": "chemistry-redox-electrochemistry-cells-nernst-equation",
+                  "name": "Nernst equation"
+                },
+                {
+                  "id": "chemistry-redox-electrochemistry-cells-batteries",
+                  "name": "batteries"
+                },
+                {
+                  "id": "chemistry-redox-electrochemistry-cells-fuel-cells",
+                  "name": "fuel cells"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-chemical-kinetics",
+          "unitNumber": 8,
+          "name": "Chemical Kinetics",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-chemical-kinetics-reaction-rates",
+              "name": "Reaction rates",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-kinetics-reaction-rates-rate-law",
+                  "name": "rate law"
+                },
+                {
+                  "id": "chemistry-chemical-kinetics-reaction-rates-order",
+                  "name": "order"
+                },
+                {
+                  "id": "chemistry-chemical-kinetics-reaction-rates-molecularity",
+                  "name": "molecularity"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-kinetics-integrated-laws",
+              "name": "Integrated laws",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-kinetics-integrated-laws-zero-and-first-order",
+                  "name": "zero and first order"
+                },
+                {
+                  "id": "chemistry-chemical-kinetics-integrated-laws-half-life",
+                  "name": "half-life"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-chemical-kinetics-temperature",
+              "name": "Temperature",
+              "subtopics": [
+                {
+                  "id": "chemistry-chemical-kinetics-temperature-arrhenius",
+                  "name": "Arrhenius"
+                },
+                {
+                  "id": "chemistry-chemical-kinetics-temperature-activation-energy",
+                  "name": "activation energy"
+                },
+                {
+                  "id": "chemistry-chemical-kinetics-temperature-collision-theory",
+                  "name": "collision theory"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-periodicity",
+          "unitNumber": 9,
+          "name": "Classification of Elements and Periodicity in Properties",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-periodicity-periodic-law",
+              "name": "Periodic law",
+              "subtopics": [
+                {
+                  "id": "chemistry-periodicity-periodic-law-modern-periodic-table",
+                  "name": "modern periodic table"
+                },
+                {
+                  "id": "chemistry-periodicity-periodic-law-s-p-d-f-blocks",
+                  "name": "s p d f blocks"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-periodicity-periodic-trends",
+              "name": "Periodic trends",
+              "subtopics": [
+                {
+                  "id": "chemistry-periodicity-periodic-trends-radii",
+                  "name": "radii"
+                },
+                {
+                  "id": "chemistry-periodicity-periodic-trends-ionisation-enthalpy",
+                  "name": "ionisation enthalpy"
+                },
+                {
+                  "id": "chemistry-periodicity-periodic-trends-electron-gain-enthalpy",
+                  "name": "electron gain enthalpy"
+                },
+                {
+                  "id": "chemistry-periodicity-periodic-trends-valence",
+                  "name": "valence"
+                },
+                {
+                  "id": "chemistry-periodicity-periodic-trends-oxidation-states",
+                  "name": "oxidation states"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-p-block",
+          "unitNumber": 10,
+          "name": "p-Block Elements",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-p-block-groups-13-to-18",
+              "name": "Groups 13 to 18",
+              "subtopics": [
+                {
+                  "id": "chemistry-p-block-groups-13-to-18-electronic-configurations",
+                  "name": "electronic configurations"
+                },
+                {
+                  "id": "chemistry-p-block-groups-13-to-18-periodic-trends",
+                  "name": "periodic trends"
+                },
+                {
+                  "id": "chemistry-p-block-groups-13-to-18-chemical-properties",
+                  "name": "chemical properties"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-p-block-anomalies",
+              "name": "Anomalies",
+              "subtopics": [
+                {
+                  "id": "chemistry-p-block-anomalies-first-element-behaviour",
+                  "name": "first element behaviour"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-d-f-block",
+          "unitNumber": 11,
+          "name": "d- and f-Block Elements",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-d-f-block-transition-metals",
+              "name": "Transition metals",
+              "subtopics": [
+                {
+                  "id": "chemistry-d-f-block-transition-metals-configurations",
+                  "name": "configurations"
+                },
+                {
+                  "id": "chemistry-d-f-block-transition-metals-oxidation-states",
+                  "name": "oxidation states"
+                },
+                {
+                  "id": "chemistry-d-f-block-transition-metals-colour",
+                  "name": "colour"
+                },
+                {
+                  "id": "chemistry-d-f-block-transition-metals-magnetism",
+                  "name": "magnetism"
+                },
+                {
+                  "id": "chemistry-d-f-block-transition-metals-catalysis",
+                  "name": "catalysis"
+                },
+                {
+                  "id": "chemistry-d-f-block-transition-metals-complexes",
+                  "name": "complexes"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-d-f-block-compounds",
+              "name": "Compounds",
+              "subtopics": [
+                {
+                  "id": "chemistry-d-f-block-compounds-k2cr2o7",
+                  "name": "K2Cr2O7"
+                },
+                {
+                  "id": "chemistry-d-f-block-compounds-kmno4",
+                  "name": "KMnO4"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-d-f-block-inner-transition",
+              "name": "Inner transition",
+              "subtopics": [
+                {
+                  "id": "chemistry-d-f-block-inner-transition-lanthanoids",
+                  "name": "lanthanoids"
+                },
+                {
+                  "id": "chemistry-d-f-block-inner-transition-actinoids",
+                  "name": "actinoids"
+                },
+                {
+                  "id": "chemistry-d-f-block-inner-transition-contraction",
+                  "name": "contraction"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-coordination-compounds",
+          "unitNumber": 12,
+          "name": "Coordination Compounds",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-coordination-compounds-foundations",
+              "name": "Foundations",
+              "subtopics": [
+                {
+                  "id": "chemistry-coordination-compounds-foundations-werner-theory",
+                  "name": "Werner theory"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-foundations-ligands",
+                  "name": "ligands"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-foundations-coordination-number",
+                  "name": "coordination number"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-foundations-denticity",
+                  "name": "denticity"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-foundations-chelation",
+                  "name": "chelation"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-coordination-compounds-naming-and-isomerism",
+              "name": "Naming and isomerism",
+              "subtopics": [
+                {
+                  "id": "chemistry-coordination-compounds-naming-and-isomerism-iupac",
+                  "name": "IUPAC"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-naming-and-isomerism-isomerism",
+                  "name": "isomerism"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-coordination-compounds-bonding-and-properties",
+              "name": "Bonding and properties",
+              "subtopics": [
+                {
+                  "id": "chemistry-coordination-compounds-bonding-and-properties-vbt",
+                  "name": "VBT"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-bonding-and-properties-cft",
+                  "name": "CFT"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-bonding-and-properties-colour",
+                  "name": "colour"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-bonding-and-properties-magnetism",
+                  "name": "magnetism"
+                },
+                {
+                  "id": "chemistry-coordination-compounds-bonding-and-properties-applications",
+                  "name": "applications"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-purification-characterisation",
+          "unitNumber": 13,
+          "name": "Purification and Characterisation of Organic Compounds",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-purification-characterisation-purification",
+              "name": "Purification",
+              "subtopics": [
+                {
+                  "id": "chemistry-purification-characterisation-purification-crystallisation",
+                  "name": "crystallisation"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-purification-sublimation",
+                  "name": "sublimation"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-purification-distillation",
+                  "name": "distillation"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-purification-extraction",
+                  "name": "extraction"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-purification-chromatography",
+                  "name": "chromatography"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-purification-characterisation-qualitative-analysis",
+              "name": "Qualitative analysis",
+              "subtopics": [
+                {
+                  "id": "chemistry-purification-characterisation-qualitative-analysis-n",
+                  "name": "N"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-qualitative-analysis-s",
+                  "name": "S"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-qualitative-analysis-p",
+                  "name": "P"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-qualitative-analysis-halogens",
+                  "name": "halogens"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-purification-characterisation-quantitative-analysis",
+              "name": "Quantitative analysis",
+              "subtopics": [
+                {
+                  "id": "chemistry-purification-characterisation-quantitative-analysis-elemental-estimation",
+                  "name": "elemental estimation"
+                },
+                {
+                  "id": "chemistry-purification-characterisation-quantitative-analysis-formula-calculations",
+                  "name": "formula calculations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-basic-organic-principles",
+          "unitNumber": 14,
+          "name": "Some Basic Principles of Organic Chemistry",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-basic-organic-principles-structure",
+              "name": "Structure",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-organic-principles-structure-hybridisation",
+                  "name": "hybridisation"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-structure-functional-groups",
+                  "name": "functional groups"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-structure-isomerism",
+                  "name": "isomerism"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-basic-organic-principles-nomenclature",
+              "name": "Nomenclature",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-organic-principles-nomenclature-iupac",
+                  "name": "IUPAC"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-nomenclature-trivial",
+                  "name": "trivial"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-basic-organic-principles-intermediates",
+              "name": "Intermediates",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-organic-principles-intermediates-carbocations",
+                  "name": "carbocations"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-intermediates-carbanions",
+                  "name": "carbanions"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-intermediates-radicals",
+                  "name": "radicals"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-basic-organic-principles-effects",
+              "name": "Effects",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-organic-principles-effects-inductive",
+                  "name": "inductive"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-effects-electromeric",
+                  "name": "electromeric"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-effects-resonance",
+                  "name": "resonance"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-effects-hyperconjugation",
+                  "name": "hyperconjugation"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-basic-organic-principles-reactions",
+              "name": "Reactions",
+              "subtopics": [
+                {
+                  "id": "chemistry-basic-organic-principles-reactions-substitution",
+                  "name": "substitution"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-reactions-addition",
+                  "name": "addition"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-reactions-elimination",
+                  "name": "elimination"
+                },
+                {
+                  "id": "chemistry-basic-organic-principles-reactions-rearrangement",
+                  "name": "rearrangement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-hydrocarbons",
+          "unitNumber": 15,
+          "name": "Hydrocarbons",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-hydrocarbons-alkanes",
+              "name": "Alkanes",
+              "subtopics": [
+                {
+                  "id": "chemistry-hydrocarbons-alkanes-conformations",
+                  "name": "conformations"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-alkanes-halogenation",
+                  "name": "halogenation"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-hydrocarbons-alkenes",
+              "name": "Alkenes",
+              "subtopics": [
+                {
+                  "id": "chemistry-hydrocarbons-alkenes-geometrical-isomerism",
+                  "name": "geometrical isomerism"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-alkenes-addition",
+                  "name": "addition"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-alkenes-ozonolysis",
+                  "name": "ozonolysis"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-hydrocarbons-alkynes",
+              "name": "Alkynes",
+              "subtopics": [
+                {
+                  "id": "chemistry-hydrocarbons-alkynes-acidity",
+                  "name": "acidity"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-alkynes-addition",
+                  "name": "addition"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-hydrocarbons-aromatic",
+              "name": "Aromatic",
+              "subtopics": [
+                {
+                  "id": "chemistry-hydrocarbons-aromatic-benzene",
+                  "name": "benzene"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-aromatic-substitution",
+                  "name": "substitution"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-aromatic-friedel-crafts",
+                  "name": "Friedel-Crafts"
+                },
+                {
+                  "id": "chemistry-hydrocarbons-aromatic-directing-effects",
+                  "name": "directing effects"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-organic-halogen",
+          "unitNumber": 16,
+          "name": "Organic Compounds Containing Halogens",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-organic-halogen-preparation-and-properties",
+              "name": "Preparation and properties",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-halogen-preparation-and-properties-methods",
+                  "name": "methods"
+                },
+                {
+                  "id": "chemistry-organic-halogen-preparation-and-properties-nature-of-c-x-bond",
+                  "name": "nature of C-X bond"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-organic-halogen-reactions",
+              "name": "Reactions",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-halogen-reactions-substitution-mechanisms",
+                  "name": "substitution mechanisms"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-organic-halogen-applications-and-impact",
+              "name": "Applications and impact",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-halogen-applications-and-impact-chloroform",
+                  "name": "chloroform"
+                },
+                {
+                  "id": "chemistry-organic-halogen-applications-and-impact-iodoform",
+                  "name": "iodoform"
+                },
+                {
+                  "id": "chemistry-organic-halogen-applications-and-impact-freons",
+                  "name": "freons"
+                },
+                {
+                  "id": "chemistry-organic-halogen-applications-and-impact-ddt",
+                  "name": "DDT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-organic-oxygen",
+          "unitNumber": 17,
+          "name": "Organic Compounds Containing Oxygen",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-organic-oxygen-alcohols-phenols-ethers",
+              "name": "Alcohols phenols ethers",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-oxygen-alcohols-phenols-ethers-classification",
+                  "name": "classification"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-alcohols-phenols-ethers-dehydration",
+                  "name": "dehydration"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-alcohols-phenols-ethers-acidity",
+                  "name": "acidity"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-alcohols-phenols-ethers-reimer-tiemann",
+                  "name": "Reimer-Tiemann"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-organic-oxygen-carbonyl-compounds",
+              "name": "Carbonyl compounds",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-oxygen-carbonyl-compounds-addition",
+                  "name": "addition"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-carbonyl-compounds-oxidation",
+                  "name": "oxidation"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-carbonyl-compounds-reduction",
+                  "name": "reduction"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-carbonyl-compounds-aldol",
+                  "name": "aldol"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-carbonyl-compounds-cannizzaro",
+                  "name": "Cannizzaro"
+                },
+                {
+                  "id": "chemistry-organic-oxygen-carbonyl-compounds-haloform",
+                  "name": "haloform"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-organic-oxygen-carboxylic-acids",
+              "name": "Carboxylic acids",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-oxygen-carboxylic-acids-acidity-and-factors",
+                  "name": "acidity and factors"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-organic-nitrogen",
+          "unitNumber": 18,
+          "name": "Organic Compounds Containing Nitrogen",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-organic-nitrogen-amines",
+              "name": "Amines",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-nitrogen-amines-preparation",
+                  "name": "preparation"
+                },
+                {
+                  "id": "chemistry-organic-nitrogen-amines-nomenclature",
+                  "name": "nomenclature"
+                },
+                {
+                  "id": "chemistry-organic-nitrogen-amines-classification",
+                  "name": "classification"
+                },
+                {
+                  "id": "chemistry-organic-nitrogen-amines-basicity",
+                  "name": "basicity"
+                },
+                {
+                  "id": "chemistry-organic-nitrogen-amines-identification",
+                  "name": "identification"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-organic-nitrogen-diazonium-salts",
+              "name": "Diazonium salts",
+              "subtopics": [
+                {
+                  "id": "chemistry-organic-nitrogen-diazonium-salts-preparation",
+                  "name": "preparation"
+                },
+                {
+                  "id": "chemistry-organic-nitrogen-diazonium-salts-synthetic-applications",
+                  "name": "synthetic applications"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-biomolecules",
+          "unitNumber": 19,
+          "name": "Biomolecules",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-biomolecules-carbohydrates",
+              "name": "Carbohydrates",
+              "subtopics": [
+                {
+                  "id": "chemistry-biomolecules-carbohydrates-glucose",
+                  "name": "glucose"
+                },
+                {
+                  "id": "chemistry-biomolecules-carbohydrates-fructose",
+                  "name": "fructose"
+                },
+                {
+                  "id": "chemistry-biomolecules-carbohydrates-disaccharides",
+                  "name": "disaccharides"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-biomolecules-proteins",
+              "name": "Proteins",
+              "subtopics": [
+                {
+                  "id": "chemistry-biomolecules-proteins-amino-acids",
+                  "name": "amino acids"
+                },
+                {
+                  "id": "chemistry-biomolecules-proteins-peptide-bond",
+                  "name": "peptide bond"
+                },
+                {
+                  "id": "chemistry-biomolecules-proteins-structure",
+                  "name": "structure"
+                },
+                {
+                  "id": "chemistry-biomolecules-proteins-enzymes",
+                  "name": "enzymes"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-biomolecules-other-biomolecules",
+              "name": "Other biomolecules",
+              "subtopics": [
+                {
+                  "id": "chemistry-biomolecules-other-biomolecules-vitamins",
+                  "name": "vitamins"
+                },
+                {
+                  "id": "chemistry-biomolecules-other-biomolecules-dna",
+                  "name": "DNA"
+                },
+                {
+                  "id": "chemistry-biomolecules-other-biomolecules-rna",
+                  "name": "RNA"
+                },
+                {
+                  "id": "chemistry-biomolecules-other-biomolecules-hormones",
+                  "name": "hormones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chemistry-practical-chemistry",
+          "unitNumber": 20,
+          "name": "Principles Related to Practical Chemistry",
+          "section": "Chemistry",
+          "topics": [
+            {
+              "id": "chemistry-practical-chemistry-detection",
+              "name": "Detection",
+              "subtopics": [
+                {
+                  "id": "chemistry-practical-chemistry-detection-n",
+                  "name": "N"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-detection-s",
+                  "name": "S"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-detection-halogens",
+                  "name": "halogens"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-detection-functional-groups",
+                  "name": "functional groups"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-practical-chemistry-preparations",
+              "name": "Preparations",
+              "subtopics": [
+                {
+                  "id": "chemistry-practical-chemistry-preparations-mohr-salt",
+                  "name": "Mohr salt"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-preparations-potash-alum",
+                  "name": "potash alum"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-preparations-organic-preparations",
+                  "name": "organic preparations"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-practical-chemistry-titrations",
+              "name": "Titrations",
+              "subtopics": [
+                {
+                  "id": "chemistry-practical-chemistry-titrations-acid-base",
+                  "name": "acid base"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-titrations-kmno4",
+                  "name": "KMnO4"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-practical-chemistry-salt-analysis",
+              "name": "Salt analysis",
+              "subtopics": [
+                {
+                  "id": "chemistry-practical-chemistry-salt-analysis-cations-and-anions",
+                  "name": "cations and anions"
+                }
+              ]
+            },
+            {
+              "id": "chemistry-practical-chemistry-experiments",
+              "name": "Experiments",
+              "subtopics": [
+                {
+                  "id": "chemistry-practical-chemistry-experiments-enthalpy",
+                  "name": "enthalpy"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-experiments-sols",
+                  "name": "sols"
+                },
+                {
+                  "id": "chemistry-practical-chemistry-experiments-kinetics",
+                  "name": "kinetics"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "mathematics-sets-relations-functions",
+          "unitNumber": 1,
+          "name": "Sets, Relations and Functions",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-sets-relations-functions-sets",
+              "name": "Sets",
+              "subtopics": [
+                {
+                  "id": "mathematics-sets-relations-functions-sets-representation",
+                  "name": "representation"
+                },
+                {
+                  "id": "mathematics-sets-relations-functions-sets-operations",
+                  "name": "operations"
+                },
+                {
+                  "id": "mathematics-sets-relations-functions-sets-power-set",
+                  "name": "power set"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-sets-relations-functions-relations",
+              "name": "Relations",
+              "subtopics": [
+                {
+                  "id": "mathematics-sets-relations-functions-relations-types",
+                  "name": "types"
+                },
+                {
+                  "id": "mathematics-sets-relations-functions-relations-equivalence",
+                  "name": "equivalence"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-sets-relations-functions-functions",
+              "name": "Functions",
+              "subtopics": [
+                {
+                  "id": "mathematics-sets-relations-functions-functions-one-one",
+                  "name": "one-one"
+                },
+                {
+                  "id": "mathematics-sets-relations-functions-functions-into",
+                  "name": "into"
+                },
+                {
+                  "id": "mathematics-sets-relations-functions-functions-onto",
+                  "name": "onto"
+                },
+                {
+                  "id": "mathematics-sets-relations-functions-functions-composition",
+                  "name": "composition"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-complex-quadratic",
+          "unitNumber": 2,
+          "name": "Complex Numbers and Quadratic Equations",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-complex-quadratic-complex-numbers",
+              "name": "Complex numbers",
+              "subtopics": [
+                {
+                  "id": "mathematics-complex-quadratic-complex-numbers-a-ib",
+                  "name": "a+ib"
+                },
+                {
+                  "id": "mathematics-complex-quadratic-complex-numbers-argand-plane",
+                  "name": "Argand plane"
+                },
+                {
+                  "id": "mathematics-complex-quadratic-complex-numbers-modulus",
+                  "name": "modulus"
+                },
+                {
+                  "id": "mathematics-complex-quadratic-complex-numbers-argument",
+                  "name": "argument"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-complex-quadratic-quadratics",
+              "name": "Quadratics",
+              "subtopics": [
+                {
+                  "id": "mathematics-complex-quadratic-quadratics-roots",
+                  "name": "roots"
+                },
+                {
+                  "id": "mathematics-complex-quadratic-quadratics-discriminant",
+                  "name": "discriminant"
+                },
+                {
+                  "id": "mathematics-complex-quadratic-quadratics-root-coefficient-relations",
+                  "name": "root-coefficient relations"
+                },
+                {
+                  "id": "mathematics-complex-quadratic-quadratics-formation",
+                  "name": "formation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-matrices-determinants",
+          "unitNumber": 3,
+          "name": "Matrices and Determinants",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-matrices-determinants-matrices",
+              "name": "Matrices",
+              "subtopics": [
+                {
+                  "id": "mathematics-matrices-determinants-matrices-types",
+                  "name": "types"
+                },
+                {
+                  "id": "mathematics-matrices-determinants-matrices-operations",
+                  "name": "operations"
+                },
+                {
+                  "id": "mathematics-matrices-determinants-matrices-adjoint",
+                  "name": "adjoint"
+                },
+                {
+                  "id": "mathematics-matrices-determinants-matrices-inverse",
+                  "name": "inverse"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-matrices-determinants-determinants",
+              "name": "Determinants",
+              "subtopics": [
+                {
+                  "id": "mathematics-matrices-determinants-determinants-evaluation",
+                  "name": "evaluation"
+                },
+                {
+                  "id": "mathematics-matrices-determinants-determinants-area",
+                  "name": "area"
+                },
+                {
+                  "id": "mathematics-matrices-determinants-determinants-consistency-and-linear-systems",
+                  "name": "consistency and linear systems"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-permutations-combinations",
+          "unitNumber": 4,
+          "name": "Permutations and Combinations",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-permutations-combinations-counting",
+              "name": "Counting",
+              "subtopics": [
+                {
+                  "id": "mathematics-permutations-combinations-counting-fundamental-principle",
+                  "name": "fundamental principle"
+                },
+                {
+                  "id": "mathematics-permutations-combinations-counting-factorial",
+                  "name": "factorial"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-permutations-combinations-permutations",
+              "name": "Permutations",
+              "subtopics": [
+                {
+                  "id": "mathematics-permutations-combinations-permutations-arrangements",
+                  "name": "arrangements"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-permutations-combinations-combinations",
+              "name": "Combinations",
+              "subtopics": [
+                {
+                  "id": "mathematics-permutations-combinations-combinations-selections-and-applications",
+                  "name": "selections and applications"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-binomial-theorem",
+          "unitNumber": 5,
+          "name": "Binomial Theorem and its Simple Applications",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-binomial-theorem-expansion",
+              "name": "Expansion",
+              "subtopics": [
+                {
+                  "id": "mathematics-binomial-theorem-expansion-positive-integral-index",
+                  "name": "positive integral index"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-binomial-theorem-terms",
+              "name": "Terms",
+              "subtopics": [
+                {
+                  "id": "mathematics-binomial-theorem-terms-general-and-middle",
+                  "name": "general and middle"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-binomial-theorem-applications",
+              "name": "Applications",
+              "subtopics": [
+                {
+                  "id": "mathematics-binomial-theorem-applications-coefficient-and-term-problems",
+                  "name": "coefficient and term problems"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-sequence-series",
+          "unitNumber": 6,
+          "name": "Sequence and Series",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-sequence-series-progressions",
+              "name": "Progressions",
+              "subtopics": [
+                {
+                  "id": "mathematics-sequence-series-progressions-arithmetic-and-geometric",
+                  "name": "arithmetic and geometric"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-sequence-series-means",
+              "name": "Means",
+              "subtopics": [
+                {
+                  "id": "mathematics-sequence-series-means-insertion-of-am-and-gm",
+                  "name": "insertion of AM and GM"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-sequence-series-relations",
+              "name": "Relations",
+              "subtopics": [
+                {
+                  "id": "mathematics-sequence-series-relations-am-gm-connection",
+                  "name": "AM-GM connection"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-limits-continuity-differentiability",
+          "unitNumber": 7,
+          "name": "Limit, Continuity and Differentiability",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-limits-continuity-differentiability-functions",
+              "name": "Functions",
+              "subtopics": [
+                {
+                  "id": "mathematics-limits-continuity-differentiability-functions-algebra",
+                  "name": "algebra"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-functions-graphs",
+                  "name": "graphs"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-functions-inverse-functions",
+                  "name": "inverse functions"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-limits-continuity-differentiability-limits-and-continuity",
+              "name": "Limits and continuity",
+              "subtopics": [
+                {
+                  "id": "mathematics-limits-continuity-differentiability-limits-and-continuity-standard-limits",
+                  "name": "standard limits"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-limits-and-continuity-continuity",
+                  "name": "continuity"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-limits-continuity-differentiability-differentiation",
+              "name": "Differentiation",
+              "subtopics": [
+                {
+                  "id": "mathematics-limits-continuity-differentiability-differentiation-rules",
+                  "name": "rules"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-differentiation-implicit",
+                  "name": "implicit"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-differentiation-composite",
+                  "name": "composite"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-differentiation-second-derivative",
+                  "name": "second derivative"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-limits-continuity-differentiability-applications",
+              "name": "Applications",
+              "subtopics": [
+                {
+                  "id": "mathematics-limits-continuity-differentiability-applications-rates",
+                  "name": "rates"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-applications-monotonicity",
+                  "name": "monotonicity"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-applications-maxima",
+                  "name": "maxima"
+                },
+                {
+                  "id": "mathematics-limits-continuity-differentiability-applications-minima",
+                  "name": "minima"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-integral-calculus",
+          "unitNumber": 8,
+          "name": "Integral Calculus",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-integral-calculus-indefinite-integrals",
+              "name": "Indefinite integrals",
+              "subtopics": [
+                {
+                  "id": "mathematics-integral-calculus-indefinite-integrals-standard-forms",
+                  "name": "standard forms"
+                },
+                {
+                  "id": "mathematics-integral-calculus-indefinite-integrals-substitution",
+                  "name": "substitution"
+                },
+                {
+                  "id": "mathematics-integral-calculus-indefinite-integrals-parts",
+                  "name": "parts"
+                },
+                {
+                  "id": "mathematics-integral-calculus-indefinite-integrals-partial-fractions",
+                  "name": "partial fractions"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-integral-calculus-definite-integrals",
+              "name": "Definite integrals",
+              "subtopics": [
+                {
+                  "id": "mathematics-integral-calculus-definite-integrals-ftc",
+                  "name": "FTC"
+                },
+                {
+                  "id": "mathematics-integral-calculus-definite-integrals-properties",
+                  "name": "properties"
+                },
+                {
+                  "id": "mathematics-integral-calculus-definite-integrals-evaluation",
+                  "name": "evaluation"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-integral-calculus-applications",
+              "name": "Applications",
+              "subtopics": [
+                {
+                  "id": "mathematics-integral-calculus-applications-areas-under-curves",
+                  "name": "areas under curves"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-differential-equations",
+          "unitNumber": 9,
+          "name": "Differential Equations",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-differential-equations-fundamentals",
+              "name": "Fundamentals",
+              "subtopics": [
+                {
+                  "id": "mathematics-differential-equations-fundamentals-ordinary-equations",
+                  "name": "ordinary equations"
+                },
+                {
+                  "id": "mathematics-differential-equations-fundamentals-order",
+                  "name": "order"
+                },
+                {
+                  "id": "mathematics-differential-equations-fundamentals-degree",
+                  "name": "degree"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-differential-equations-methods",
+              "name": "Methods",
+              "subtopics": [
+                {
+                  "id": "mathematics-differential-equations-methods-separation",
+                  "name": "separation"
+                },
+                {
+                  "id": "mathematics-differential-equations-methods-homogeneous",
+                  "name": "homogeneous"
+                },
+                {
+                  "id": "mathematics-differential-equations-methods-first-order-linear",
+                  "name": "first-order linear"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-coordinate-geometry",
+          "unitNumber": 10,
+          "name": "Coordinate Geometry",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-coordinate-geometry-coordinate-basics",
+              "name": "Coordinate basics",
+              "subtopics": [
+                {
+                  "id": "mathematics-coordinate-geometry-coordinate-basics-distance",
+                  "name": "distance"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-coordinate-basics-section",
+                  "name": "section"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-coordinate-basics-locus",
+                  "name": "locus"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-coordinate-geometry-straight-lines",
+              "name": "Straight lines",
+              "subtopics": [
+                {
+                  "id": "mathematics-coordinate-geometry-straight-lines-slope",
+                  "name": "slope"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-straight-lines-forms",
+                  "name": "forms"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-straight-lines-angles",
+                  "name": "angles"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-straight-lines-distances",
+                  "name": "distances"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-straight-lines-triangle-centres",
+                  "name": "triangle centres"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-coordinate-geometry-circle",
+              "name": "Circle",
+              "subtopics": [
+                {
+                  "id": "mathematics-coordinate-geometry-circle-equation",
+                  "name": "equation"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-circle-centre",
+                  "name": "centre"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-circle-radius",
+                  "name": "radius"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-circle-intersections",
+                  "name": "intersections"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-coordinate-geometry-conics",
+              "name": "Conics",
+              "subtopics": [
+                {
+                  "id": "mathematics-coordinate-geometry-conics-parabola",
+                  "name": "parabola"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-conics-ellipse",
+                  "name": "ellipse"
+                },
+                {
+                  "id": "mathematics-coordinate-geometry-conics-hyperbola",
+                  "name": "hyperbola"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-three-dimensional-geometry",
+          "unitNumber": 11,
+          "name": "Three Dimensional Geometry",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-three-dimensional-geometry-coordinates",
+              "name": "Coordinates",
+              "subtopics": [
+                {
+                  "id": "mathematics-three-dimensional-geometry-coordinates-distance",
+                  "name": "distance"
+                },
+                {
+                  "id": "mathematics-three-dimensional-geometry-coordinates-section-formula",
+                  "name": "section formula"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-three-dimensional-geometry-direction",
+              "name": "Direction",
+              "subtopics": [
+                {
+                  "id": "mathematics-three-dimensional-geometry-direction-ratios",
+                  "name": "ratios"
+                },
+                {
+                  "id": "mathematics-three-dimensional-geometry-direction-cosines",
+                  "name": "cosines"
+                },
+                {
+                  "id": "mathematics-three-dimensional-geometry-direction-angles",
+                  "name": "angles"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-three-dimensional-geometry-lines",
+              "name": "Lines",
+              "subtopics": [
+                {
+                  "id": "mathematics-three-dimensional-geometry-lines-equation",
+                  "name": "equation"
+                },
+                {
+                  "id": "mathematics-three-dimensional-geometry-lines-skew-lines",
+                  "name": "skew lines"
+                },
+                {
+                  "id": "mathematics-three-dimensional-geometry-lines-shortest-distance",
+                  "name": "shortest distance"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-vector-algebra",
+          "unitNumber": 12,
+          "name": "Vector Algebra",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-vector-algebra-foundations",
+              "name": "Foundations",
+              "subtopics": [
+                {
+                  "id": "mathematics-vector-algebra-foundations-scalars",
+                  "name": "scalars"
+                },
+                {
+                  "id": "mathematics-vector-algebra-foundations-vectors",
+                  "name": "vectors"
+                },
+                {
+                  "id": "mathematics-vector-algebra-foundations-addition",
+                  "name": "addition"
+                },
+                {
+                  "id": "mathematics-vector-algebra-foundations-components",
+                  "name": "components"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-vector-algebra-products",
+              "name": "Products",
+              "subtopics": [
+                {
+                  "id": "mathematics-vector-algebra-products-scalar-product",
+                  "name": "scalar product"
+                },
+                {
+                  "id": "mathematics-vector-algebra-products-vector-product",
+                  "name": "vector product"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-statistics-probability",
+          "unitNumber": 13,
+          "name": "Statistics and Probability",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-statistics-probability-statistics",
+              "name": "Statistics",
+              "subtopics": [
+                {
+                  "id": "mathematics-statistics-probability-statistics-mean",
+                  "name": "mean"
+                },
+                {
+                  "id": "mathematics-statistics-probability-statistics-median",
+                  "name": "median"
+                },
+                {
+                  "id": "mathematics-statistics-probability-statistics-mode",
+                  "name": "mode"
+                },
+                {
+                  "id": "mathematics-statistics-probability-statistics-dispersion",
+                  "name": "dispersion"
+                },
+                {
+                  "id": "mathematics-statistics-probability-statistics-variance",
+                  "name": "variance"
+                },
+                {
+                  "id": "mathematics-statistics-probability-statistics-standard-deviation",
+                  "name": "standard deviation"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-statistics-probability-probability",
+              "name": "Probability",
+              "subtopics": [
+                {
+                  "id": "mathematics-statistics-probability-probability-event-rules",
+                  "name": "event rules"
+                },
+                {
+                  "id": "mathematics-statistics-probability-probability-addition",
+                  "name": "addition"
+                },
+                {
+                  "id": "mathematics-statistics-probability-probability-multiplication",
+                  "name": "multiplication"
+                },
+                {
+                  "id": "mathematics-statistics-probability-probability-bayes",
+                  "name": "Bayes"
+                },
+                {
+                  "id": "mathematics-statistics-probability-probability-random-variables",
+                  "name": "random variables"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mathematics-trigonometry",
+          "unitNumber": 14,
+          "name": "Trigonometry",
+          "section": "Mathematics",
+          "topics": [
+            {
+              "id": "mathematics-trigonometry-trigonometric-functions",
+              "name": "Trigonometric functions",
+              "subtopics": [
+                {
+                  "id": "mathematics-trigonometry-trigonometric-functions-ratios",
+                  "name": "ratios"
+                },
+                {
+                  "id": "mathematics-trigonometry-trigonometric-functions-identities",
+                  "name": "identities"
+                }
+              ]
+            },
+            {
+              "id": "mathematics-trigonometry-inverse-functions",
+              "name": "Inverse functions",
+              "subtopics": [
+                {
+                  "id": "mathematics-trigonometry-inverse-functions-principal-values",
+                  "name": "principal values"
+                },
+                {
+                  "id": "mathematics-trigonometry-inverse-functions-properties",
+                  "name": "properties"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
