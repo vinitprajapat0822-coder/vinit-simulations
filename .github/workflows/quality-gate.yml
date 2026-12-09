@@ -77,3 +77,6 @@ jobs:
 
       - name: Audit all live simulation pages and runtime dependencies
         run: node tests/simulation-audit.test.js
+
+      - name: Validate PYQ taxonomy, schema and exam-pattern foundation
+        run: node tests/pyq-foundation.test.js
