@@ -434,6 +434,10 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
                   s.answer_payload_json::jsonb,nullif(s.numeric_answer,''),s.numeric_tolerance,
                   s.accepted_numeric_values_json::jsonb,s.verification_status,nullif(s.answer_source_url,'')
                 from pyq_import_stage s join public.pyq_questions q on q.question_hash=s.question_hash
+                where nullif(s.correct_option_key,'') is not null
+                  or jsonb_array_length(s.correct_option_keys_json::jsonb) > 0
+                  or nullif(s.numeric_answer,'') is not null
+                  or s.answer_payload_json::jsonb <> '{}'::jsonb
                 order by q.id,
                   case s.verification_status when 'independently-double-checked' then 1 when 'source-verified' then 2 else 3 end,
                   s.year desc,s.paper_code,s.question_number
@@ -461,7 +465,6 @@ def bulk_insert(records: list[dict[str, Any]], database_url: str, chunk_size: in
               """),
             ]
             for name, statement in statements:
-                conn.execute(text(statement))
                 result = conn.execute(text(statement))
                 inserted[name] = int(result.rowcount if result.rowcount is not None and result.rowcount >= 0 else 0)
         return {"input_rows": len(records), "distinct_question_hashes": len({r["question_hash"] for r in records}), **inserted}
