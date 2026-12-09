@@ -2186,7 +2186,7 @@ async function checkVerifiedPyqFrontend(browser) {
       hasQuestionList: !!document.querySelector("#question-list"),
       status: document.querySelector("#bank-status")?.textContent || "",
       count: document.querySelector("#bank-count")?.textContent || "",
-      answerKeyFieldsInDom: [...document.querySelectorAll("[*]")].filter(node =>
+      answerKeyFieldsInDom: [...document.querySelectorAll("[correct_answer]")].filter(node =>
         node.hasAttribute("correct_answer") || node.classList.contains("correct-answer")).length,
       correctAnswerTextVisible: /correct_answer|correct answer key/i.test(document.body.innerText)
     }));
