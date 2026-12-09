@@ -13,6 +13,8 @@ The extractor emits these keys:
 
 No real candidate samples are available in the repository or historical Actions artifacts. Do not use test fixtures as production samples.
 
+The recorded v007 audit reports 11,899 text-only rows passing the VSH data-contract validation, 2,214 image-dependent question/option records held back, 860 unknown/out-of-range-year records held back, and zero exact normalized content-hash duplicates among the extracted rows. These figures do not establish that all 11,899 have an answer: the existing audit does not publish a missing-answer breakdown, and its schema permits an "other" question type without an answer. The exact count of fully self-contained records with an answer therefore remains unknown until the source cache is re-extracted and classified. All 11,899 extracted rows remain reuse-rights-unreviewed and answer-unverified; none is academically verified or publicly published.
+
 ## Existing schema decision
 
 The repository already defines public.pyq_questions in supabase/pyq-platform-v2-setup.sql. It is a normalized public catalogue table linked to papers, chapters, appearances and options. Correct answers live in private.pyq_answer_keys and solutions in private.pyq_solutions. The frontend reads public.pyq_practice_questions, which omits answer keys.
