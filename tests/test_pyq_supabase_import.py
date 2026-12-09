@@ -142,6 +142,16 @@ class SupabaseCandidateImportTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(report["skipped"], 1)
         self.assertEqual(report["draft"], 1)
+        self.assertEqual(report["duplicate_candidates"], 1)
+        self.assertEqual(report["duplicate_source_appearance_skips"], 1)
+
+    def test_exact_content_duplicate_across_papers_is_counted_but_retained(self):
+        first = candidate(source_question_id="TEST-SOURCE-A", paper_code="paper-a")
+        second = candidate(source_question_id="TEST-SOURCE-B", paper_code="paper-b")
+        rows, report = MODULE.classify_records([first, second], "test.jsonl")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(report["duplicate_candidates"], 1)
+        self.assertEqual(report["duplicate_source_appearance_skips"], 0)
 
 
 if __name__ == "__main__":
