@@ -38,3 +38,9 @@ button{cursor:pointer;font-weight:700}button:disabled{cursor:not-allowed;opacity
 
 .issue-report{margin-top:12px}
 .answer-check{min-width:128px}
+
+.filter-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 2px;color:#b6c4d9;font-size:12px}
+.filter-summary p{margin:0;line-height:1.5}
+#clear-all-filters{min-height:36px;padding:7px 12px;border-color:rgba(131,233,255,.28);background:rgba(21,54,74,.55);color:#dff9ff;font-size:12px;white-space:nowrap}
+#clear-all-filters:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:460px){.filter-summary{align-items:flex-start;flex-direction:column}}
