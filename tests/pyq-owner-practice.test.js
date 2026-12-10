@@ -75,8 +75,10 @@ assert.ok(!sqlLower.includes("to anon, service_role;"));
 assert.ok(sqlLower.includes("private.pyq_candidate_answer_is_structurally_valid"));
 
 assert.ok(verified.includes("pyq_verified_questions"));
-assert.ok(verified.includes('verification_status:"eq.verified"'));
+assert.ok(verified.includes('select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at"'));
+assert.ok(!verified.includes('verification_status:"eq.verified"'));
 assert.ok(!verified.includes("pyq_candidate_staging"));
+assert.ok(verified.includes("Answer keys and worked solutions are not included"));
 assert.ok(config.includes("publishableKey"));
 assert.ok(!/(?:ownerKey|owner_key)\s*:|(?:service_role|secret)\s*:\s*["\']|sb_secret_/i.test(config));
 assert.ok(css.includes(".vsh-pyq-owner-panel"));

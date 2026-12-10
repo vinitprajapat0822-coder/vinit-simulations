@@ -58,12 +58,17 @@
   function renderQuestion(row) {
     var card = document.createElement("article");
     card.className = "question-card";
-    addText(card, "p", "question-meta", [
-      row.year || "Year unconfirmed",
+    var metadata = [
+      row.year == null ? "Year unconfirmed" : row.year,
       row.exam_type || "Exam unconfirmed",
       row.subject || "Subject unconfirmed",
       row.chapter || "Chapter unclassified"
-    ].join(" · "));
+    ];
+    if (row.session) metadata.push(row.session);
+    if (row.shift) metadata.push(row.shift);
+    if (row.paper_code) metadata.push("Paper " + row.paper_code);
+    addText(card, "p", "question-meta", metadata.join(" · "));
+    if (row.question_type) addText(card, "p", "question-meta", "Format: " + row.question_type);
     addText(card, "h2", "", "Question");
     var question = addText(card, "p", "question-text", row.question_text);
     question.setAttribute("dir", "auto");
@@ -81,14 +86,7 @@
       });
       card.appendChild(list);
     }
-    addText(card, "div", "solution", row.solution ? String(row.solution) : "Solution not published or not supplied.");
-    var sourceUrl = safeHttpUrl(row.source_url);
-    if (sourceUrl) {
-      var link = addText(card, "a", "source-link", "Open source reference ↗");
-      link.href = sourceUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
+    addText(card, "p", "solution", "Answer keys and worked solutions are not included in this public feed.");
     return card;
   }
   function updatePagination(rowsOnPage) {
@@ -96,7 +94,7 @@
     pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
     previousButton.disabled = loading || pageIndex <= 0;
     nextButton.disabled = loading || pageIndex + 1 >= totalPages || rowsOnPage < PAGE_SIZE;
-    countNode.textContent = exactCount + " verified question(s)";
+    countNode.textContent = exactCount + " published question(s)";
   }
   async function loadChapters() {
     var params = new URLSearchParams({
@@ -117,13 +115,11 @@
     loading = true;
     previousButton.disabled = true;
     nextButton.disabled = true;
-    setStatus("Loading verified questions…");
+    setStatus("Loading published questions…");
     listNode.textContent = "";
     try {
       var params = new URLSearchParams({
-        select:"id,exam_type,year,subject,chapter,question_text,options,solution,source_file,source_url,verification_status,is_image_dependent,created_at",
-        verification_status:"eq.verified",
-        is_image_dependent:"eq.false",
+        select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at",
         order:"year.desc,created_at.desc",
         limit:String(PAGE_SIZE),
         offset:String(pageIndex * PAGE_SIZE)
@@ -137,22 +133,21 @@
 
       if (!result.rows || !result.rows.length) {
         addText(listNode, "p", "empty-state",
-          "No reviewed questions match these filters. Draft, answer-unverified, rights-unreviewed and image-dependent records are not shown.");
-        setStatus("No verified questions found for the selected filters.");
+          "No published public questions match these filters. Staged and unreviewed candidates remain private.");
+        setStatus("No published questions found for the selected filters.");
       } else {
         result.rows.forEach(function (row) {
-          if (row.verification_status !== "verified" || row.is_image_dependent) return;
           listNode.appendChild(renderQuestion(row));
         });
-        setStatus("Showing only verified, rights-cleared, self-contained questions.");
+        setStatus("Showing only records from the released public-question catalogue.");
       }
       loading = false;
       updatePagination(result.rows ? result.rows.length : 0);
     } catch (error) {
       loading = false;
-      setStatus("Online verified bank unavailable. " + error.message);
+      setStatus("Online public question bank unavailable. " + error.message);
       addText(listNode, "p", "empty-state",
-        "Check that the Supabase SQL migration is applied and the public publishable key is configured in vsh-pyq-config.js.");
+        "Check the Supabase project URL, public publishable key and released-question view.");
       updatePagination(0);
     }
   }
