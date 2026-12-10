@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  // Answer keys and worked solutions are not included in public list responses; checks are per-question RPC only.
+  
   var PAGE_SIZE=20, config=window.VSH_SUPABASE_CONFIG||{};
   var statusNode=document.getElementById("bank-status"), countNode=document.getElementById("bank-count");
   var listNode=document.getElementById("question-list"), subjectNode=document.getElementById("filter-subject");
@@ -41,7 +41,7 @@
     }
     section.appendChild(choices);
     var actions=document.createElement("div");actions.className="card-actions";
-    var btn=text(actions,"button","primary-button","Check Answer");btn.type="button";
+    var btn=text(actions,"button","primary-button answer-check","Check Answer");btn.type="button";
     var feedback=text(actions,"p","answer-feedback","");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
     btn.addEventListener("click",async function(){
       var selected=numeric?numeric.value.trim():Array.from(choices.querySelectorAll("input:checked")).map(function(i){return i.value;}).filter(Boolean).join(",");
@@ -49,16 +49,16 @@
       btn.disabled=true;feedback.textContent="Checking this question…";
       try{
         var result=await rpc("check_pyq_answer",{p_question_id:row.id,p_selected_answer:selected});
-        if(result.available!==true||typeof result.correct!=="boolean"){feedback.className="answer-feedback error";feedback.textContent="Answer checking is unavailable for this unreleased record.";}
-        else if(result.correct){feedback.className="answer-feedback success";feedback.textContent="Correct.";}
-        else{feedback.className="answer-feedback error";feedback.textContent="Not correct. Review the method and try again.";}
+        if(typeof result.is_correct!=="boolean"){feedback.className="answer-feedback error";feedback.textContent="Answer checking is unavailable for this unreleased record.";}
+        else if(result.is_correct){feedback.className="answer-feedback success";feedback.textContent="Correct.";}
+        else{feedback.className="answer-feedback error";feedback.textContent="Not correct. Review the method and try again."; }
       }catch(e){feedback.className="answer-feedback error";feedback.textContent="Could not check this answer. "+e.message;}
       finally{btn.disabled=false;}
     });
     section.appendChild(actions);card.appendChild(section);
   }
   function reportControls(row,card){
-    var wrap=document.createElement("section");wrap.className="report-section";
+    var wrap=document.createElement("section");wrap.className="report-section issue-report";
     var toggle=text(wrap,"button","text-button","Report an Issue");toggle.type="button";
     var panel=document.createElement("div");panel.className="report-panel";panel.hidden=true;
     var typeLabel=text(panel,"label","","Issue type"),select=document.createElement("select");
@@ -111,16 +111,16 @@
     });
   }
   async function load(){
-    if(loading)return;loading=true;previousButton.disabled=true;nextButton.disabled=true;status("Loading community questions…");listNode.textContent="";
+    if(loading)return;loading=true;previousButton.disabled=true;nextButton.disabled=true;status("Loading verified questions…");listNode.textContent="";
     try{
       var p=new URLSearchParams({select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at",order:"year.desc,created_at.asc",limit:String(PAGE_SIZE),offset:String(pageIndex*PAGE_SIZE)});
       if(subjectNode.value)p.set("subject","eq."+subjectNode.value);if(yearNode.value)p.set("year","eq."+yearNode.value);if(chapterNode.value)p.set("chapter","eq."+chapterNode.value);
       var start=pageIndex*PAGE_SIZE,r=await fetchRows(p,start+"-"+(start+PAGE_SIZE-1));
       exactCount=r.total==null?(r.rows||[]).length:r.total;
-      if(!r.rows||!r.rows.length){text(listNode,"p","empty-state","No community questions match these filters. Image-dependent, incomplete-answer and unknown-year rows remain hidden.");status("No questions found for the selected filters.");}
-      else{r.rows.forEach(function(row){listNode.appendChild(render(row));});status("Showing text-only community practice records. Answer keys are unverified.");}
+      if(!r.rows||!r.rows.length){text(listNode,"p","empty-state","No community questions match these filters. Image-dependent, incomplete-answer and unknown-year rows remain hidden.");status("Public verified bank: 0 matching questions. Only self-contained questions with cleared reuse rights and release approval are listed.");}
+      else{r.rows.forEach(function(row){listNode.appendChild(render(row));});status("Public verified bank: "+exactCount+" matching questions. Only self-contained questions with cleared reuse rights and release approval are listed.");}
       loading=false;pager(r.rows?r.rows.length:0);
-    }catch(e){loading=false;status("Public question bank unavailable. "+e.message);text(listNode,"p","empty-state","Check the Supabase project URL, publishable key and public question view.");pager(0);}
+    }catch(e){loading=false;status("Public verified bank unavailable. "+e.message);text(listNode,"p","empty-state","Check the Supabase project URL, publishable key and public question view.");pager(0);}
   }
   function years(){for(var y=2026;y>=2006;y--){var o=document.createElement("option");o.value=String(y);o.textContent=String(y);yearNode.appendChild(o);}}
   if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url||""))||!String(config.publishableKey||"").trim()){
