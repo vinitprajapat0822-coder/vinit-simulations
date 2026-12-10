@@ -624,13 +624,13 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'owner practice must start locked');
     assert.equal(await ownerPanel.locator('.vsh-pyq-owner-list .vsh-pyq-owner-card').count(), 0,
       'no staged cards may load before owner authentication');
-    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-subject').count(),
+    assert.ok(await ownerPanel.locator('#vsh-pyq-owner-subject').count(),
       'private subject filter is missing');
-    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-year').count(),
+    assert.ok(await ownerPanel.locator('#vsh-pyq-owner-year').count(),
       'private year filter is missing');
     assert.ok(await ownerPanel.locator('.vsh-pyq-owner-chapter-input').count(),
       'private chapter filter is missing');
-    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-status-filter').count(),
+    assert.ok(await ownerPanel.locator('#vsh-pyq-owner-status-filter').count(),
       'private staging-status filter is missing');
 
     await ownerKeyInput.fill('0'.repeat(64));
