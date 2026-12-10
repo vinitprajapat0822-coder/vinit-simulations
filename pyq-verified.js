@@ -49,9 +49,11 @@
       btn.disabled=true;feedback.textContent="Checking this question…";
       try{
         var result=await rpc("check_pyq_answer",{p_question_id:row.id,p_selected_answer:selected});
-        if(typeof result.is_correct!=="boolean"){feedback.className="answer-feedback error";feedback.textContent="Answer checking is unavailable for this unreleased record.";}
-        else if(result.is_correct){feedback.className="answer-feedback success";feedback.textContent="Correct.";}
-        else{feedback.className="answer-feedback error";feedback.textContent="Not correct. Review the method and try again."; }
+        var answerAvailable=result.available===true||typeof result.is_correct==="boolean";
+        var answerIsCorrect=typeof result.is_correct==="boolean"?result.is_correct:result.correct;
+        if(!answerAvailable||typeof answerIsCorrect!=="boolean"){feedback.className="answer-feedback error";feedback.textContent="Answer checking is unavailable for this unreleased record.";}
+        else if(answerIsCorrect){feedback.className="answer-feedback success";feedback.textContent="Correct.";}
+        else{feedback.className="answer-feedback error";feedback.textContent="Not correct. Review the method and try again.";}
       }catch(e){feedback.className="answer-feedback error";feedback.textContent="Could not check this answer. "+e.message;}
       finally{btn.disabled=false;}
     });
