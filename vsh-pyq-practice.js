@@ -81,7 +81,7 @@
       practiceHistory: [], practiceIndex: -1,
       answered: new Set(), results: {}, correct: 0, current: null,
       testTimer: null, testEndsAt: null, customTestTitle: null,
-      mockSessionId: null, finishing: false
+      mockSessionId: null, finishing: false, testPool: null
     };
     var wrapper = el("section", "vsh-pyq vsh-pyq-workspace");
     wrapper.id = "vsh-pyq-root";
@@ -149,6 +149,7 @@
       Object.keys(map).forEach(function(name) {
         var active = name === key;
         map[name].setAttribute("aria-selected", active ? "true" : "false");
+        if (key === "practice" && state.mode !== "practice") selectMode("practice");
         map[name].tabIndex = active ? 0 : -1;
         map[name].classList.toggle("is-active", active);
         var panel = name === "practice" ? practicePanel : (name === "test" ? testPanel : progressPanel);
@@ -533,9 +534,12 @@
       updatePool();
     }
 
-    function questionPool() {
+    function questionPool(practiceFiltersOnly) {
       var selected = Array.prototype.map.call(multi.selectedOptions, function (option) { return option.value; });
-      return allQuestionRecords().filter(function (question) {
+      var records = !practiceFiltersOnly && state.mode === "test" && Array.isArray(state.testPool)
+        ? state.testPool
+        : allQuestionRecords();
+      return records.filter(function (question) {
         if (subject.value !== "all" && question.subject !== subject.value) return false;
         if (exam.value !== "all" && question.examId !== exam.value) return false;
         if (year.value !== "all" && String(question.year) !== year.value) return false;
@@ -552,7 +556,7 @@
           var searchable = [question.prompt, question.chapter, question.paper, question.examLabel, question.subject, question.year].join(" ").toLocaleLowerCase();
           if (searchable.indexOf(searchTerm) < 0) return false;
         }
-        if (state.mode !== "test") {
+        if (practiceFiltersOnly || state.mode !== "test") {
           return chapter.value === "all" || question.chapter === chapter.value;
         }
         if (scope.value === "chapter") return chapter.value !== "all" && question.chapter === chapter.value;
@@ -563,10 +567,10 @@
 
     function updateActiveTestFilterSummary() {
       var active = [];
-      if (subject.value !== "all") active.push(subject.value);
-      if (year.value !== "all") active.push(year.value);
-      if (chapter.value !== "all") active.push(chapter.value);
-      if (exam.value !== "all") active.push(exam.options[exam.selectedIndex].textContent);
+      [[subject,"Subject"],[year,"Year"],[chapter,"Chapter"],[exam,"Exam"],[topic,"Topic"],[subtopic,"Subtopic"],[paper,"Paper"],[session,"Session"],[shift,"Shift"],[format,"Format"],[difficulty,"Difficulty"]].forEach(function(entry){
+        var node=entry[0];
+        if(node.value!=="all") active.push(entry[1]+": "+(node.options[node.selectedIndex] ? node.options[node.selectedIndex].textContent : node.value));
+      });
       if (searchInput.value.trim()) active.push("Search: " + searchInput.value.trim());
       activeFilterSummary.textContent = "Active filters · " + (active.length ? active.join(" / ") : "All published questions");
     }
@@ -600,6 +604,7 @@
 
     function selectMode(mode) {
       state.mode = mode;
+      if (mode === "practice") state.testPool = null;
       practiceMode.setAttribute("aria-pressed", mode === "practice" ? "true" : "false");
       testMode.setAttribute("aria-pressed", mode === "test" ? "true" : "false");
       testOptions.hidden = mode !== "test";
@@ -1258,11 +1263,12 @@
     createCustomTest.addEventListener("click", function () {
       var countValue = Number(customBuilder.querySelector("#vsh-pyq-custom-count").value);
       var durationValue = Number(customBuilder.querySelector("#vsh-pyq-custom-duration").value);
-      var pool = questionPool();
+      var pool = questionPool(true);
       if (!pool.length) {
-        savedTestStatus.textContent = "No loaded questions match the current filters. Choose a subject/chapter with available questions.";
+        savedTestStatus.textContent = "No published questions match the current filters. Adjust the filters and try again.";
         return;
       }
+      state.testPool = pool.slice();
       activateTab("test");
       selectMode("test");
       begin(countValue, customTitleInput.value.trim() || "My JEE practice test", durationValue);
