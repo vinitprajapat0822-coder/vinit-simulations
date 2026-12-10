@@ -568,72 +568,213 @@
       return {error:error};
     }
   }
+  var publishedQuestionPoolPromise = null;
+  var publishedQuestionPoolSource = "unavailable";
+  var PUBLISHED_QUESTION_CACHE_KEY = "published-verified-questions-v2";
+
+  function publicApiEndpoint(path) {
+    var base = String(config.url || "");
+    while (base.charAt(base.length - 1) === "/") base = base.slice(0, -1);
+    return base + path;
+  }
+
+  function publicApiHeaders(json) {
+    var headers = {
+      apikey: config.publishableKey,
+      Accept: "application/json"
+    };
+    if (json) headers["Content-Type"] = "application/json";
+    return headers;
+  }
+
+  async function callPublishedQuestionRpc(name, payload) {
+    var response = await global.fetch(publicApiEndpoint("/rest/v1/rpc/" + name), {
+      method: "POST",
+      headers: publicApiHeaders(true),
+      body: JSON.stringify(payload)
+    });
+    var raw = await response.text();
+    var result = {};
+    try { result = raw ? JSON.parse(raw) : {}; }
+    catch (error) { result = { message: raw }; }
+    if (!response.ok) {
+      throw new Error("Supabase " + name + " RPC HTTP " + response.status + ": " +
+        String(result.message || raw || "Request failed").slice(0, 240));
+    }
+    return result;
+  }
+
+  function mapPublishedQuestion(row, index) {
+    var options = Array.isArray(row.options) ? row.options : [];
+    var optionKeys = [];
+    var optionTexts = [];
+    options.forEach(function (option, optionIndex) {
+      if (typeof option === "string") {
+        optionKeys.push(String.fromCharCode(65 + optionIndex));
+        optionTexts.push(option);
+      } else {
+        optionKeys.push(String(option && (option.key || option.option_key) ||
+          String.fromCharCode(65 + optionIndex)));
+        optionTexts.push(String(option && (option.text || option.option_text) || ""));
+      }
+    });
+    var examNames = {
+      "jee-main": "JEE Main",
+      "jee-advanced": "JEE Advanced",
+      "aieee": "AIEEE",
+      "iit-jee": "IIT-JEE"
+    };
+    return {
+      id: String(row.id),
+      remoteQuestionId: String(row.id),
+      publishedQuestionId: String(row.id),
+      isPublishedQuestion: true,
+      subject: row.subject,
+      examId: row.exam_type,
+      chapter: row.chapter || "Unclassified",
+      topicId: null,
+      subtopicId: null,
+      difficulty: "Unclassified",
+      year: row.year,
+      session: row.session || "",
+      shift: row.shift || "",
+      paper: row.paper_code || "JEE PYQ",
+      paperType: row.paper_code || "",
+      questionType: row.question_type,
+      type: row.question_type === "multiple-correct-mcq"
+        ? "multiple-mcq"
+        : (row.question_type === "single-correct-mcq" ? "mcq" : "numeric"),
+      prompt: row.question_text,
+      hint: "Identify the governing concept before choosing your answer.",
+      options: optionTexts,
+      optionKeys: optionKeys,
+      answerStatus: "server-verified-on-submit",
+      explanation: "Answer keys are not sent to the browser. Supabase checks this answer securely.",
+      url: "#",
+      date: "",
+      examLabel: examNames[row.exam_type] || row.exam_type || "JEE",
+      questionNumber: null,
+      sourceIndex: index
+    };
+  }
+
+  async function fetchPublishedQuestionRows() {
+    var pageSize = 1000;
+    var offset = 0;
+    var expectedTotal = null;
+    var rows = [];
+    while (offset < 50000) {
+      var params = new URLSearchParams({
+        select: "id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at,practice_label",
+        order: "year.desc,created_at.asc,id.asc",
+        limit: String(pageSize),
+        offset: String(offset)
+      });
+      var response = await global.fetch(
+        publicApiEndpoint("/rest/v1/" + (config.questionView || "pyq_verified_questions")) + "?" + params.toString(),
+        {
+          method: "GET",
+          headers: Object.assign(publicApiHeaders(false), {
+            Prefer: "count=exact",
+            "Range-Unit": "items",
+            Range: offset + "-" + (offset + pageSize - 1)
+          }),
+          cache: "no-store"
+        }
+      );
+      if (!response.ok) {
+        throw new Error("Supabase question feed HTTP " + response.status + ": " +
+          String(await response.text()).slice(0, 240));
+      }
+      var contentRange = response.headers.get("content-range") || "";
+      var slashAt = contentRange.lastIndexOf("/");
+      var totalText = slashAt >= 0 ? contentRange.slice(slashAt + 1) : "";
+      if (totalText && totalText !== "*") {
+        var parsedTotal = Number(totalText);
+        if (Number.isSafeInteger(parsedTotal) && parsedTotal >= 0) {
+          if (expectedTotal !== null && expectedTotal !== parsedTotal) {
+            throw new Error("Supabase question feed count changed during pagination.");
+          }
+          expectedTotal = parsedTotal;
+        }
+      }
+      var batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error("Supabase returned an invalid PYQ page.");
+      rows = rows.concat(batch);
+      offset += batch.length;
+      if (expectedTotal !== null) {
+        if (rows.length >= expectedTotal) break;
+        if (!batch.length) break;
+      } else if (batch.length < pageSize) {
+        break;
+      }
+    }
+    if (expectedTotal !== null && rows.length !== expectedTotal) {
+      throw new Error("Incomplete Supabase PYQ feed: received " + rows.length + " of " + expectedTotal + " rows.");
+    }
+    return rows;
+  }
+
   global.VSHPYQSocial = {
     render: render,
     recordAttempt: recordAttempt,
     createMockTestSession: createMockTestSession,
     finishMockTestSession: finishMockTestSession,
-    loadPublishedQuestionPool: async function (filters) {
-      filters=filters||{};
-      var cacheKey=[
-        filters.subject||"all",filters.examCode||"all",
-        filters.year||"all",filters.shift||"all"
-      ].join("|");
-      var cached = await readQuestionCache(cacheKey);
-      if (!global.navigator || !global.navigator.onLine) return cached;
-      if (!hasConfig()) return cached;
+    checkPublishedAnswer: async function (questionId, selectedAnswer) {
       try {
-        await loadSdk();
-        var client=getClient();
-        if(!client) return cached;
-        var query=client.from("pyq_practice_questions")
-          .select("question_id,question_code,appearance_id,exam_code,exam_name,subject,chapter_name,topic_name,subtopic_name,question_type,difficulty,prompt,hint,year,session,shift,paper_name,paper_type,question_number,marks,negative_marks,source_url,options")
-          .in("question_type",["single-correct-mcq","numerical-value","integer"])
-          .order("year",{ascending:false})
-          .range(0,499);
-        if(filters.subject) query=query.eq("subject",filters.subject);
-        if(filters.year) query=query.eq("year",Number(filters.year));
-        if(filters.examCode) query=query.eq("exam_code",filters.examCode);
-        if(filters.shift) query=query.eq("shift",filters.shift);
-        var result=await query;
-        if(result.error) throw result.error;
-        var questions=(result.data||[]).map(function(row){
-          var opts=Array.isArray(row.options)?row.options:[];
-          return {
-            id:row.question_code||row.question_id,
-            remoteQuestionId:row.question_id,
-            appearanceId:row.appearance_id,
-            marks:row.marks,
-            negativeMarks:row.negative_marks,
-            subject:row.subject,
-            examId:row.exam_code,
-            chapter:row.chapter_name,
-            topicId:row.topic_name,
-            subtopicId:row.subtopic_name,
-            difficulty:row.difficulty||"unclassified",
-            year:row.year,
-            session:row.session,
-            shift:row.shift,
-            paper:row.paper_name||row.paper_type,
-            paperType:row.paper_type,
-            type:row.question_type==="single-correct-mcq"?"mcq":"numeric",
-            prompt:row.prompt,
-            hint:row.hint||"Identify the governing relation before substituting values.",
-            options:opts.map(function(o){return o.option_text;}),
-            optionKeys:opts.map(function(o){return o.option_key;}),
-            answerStatus:"server-verified-on-submit",
-            explanation:"The answer and worked solution are released after server-side checking.",
-            url:row.source_url||"#",
-            date:"",
-            examLabel:row.exam_name||row.exam_code||"JEE",
-            questionNumber:row.question_number
-          };
+        return await callPublishedQuestionRpc("check_pyq_answer", {
+          p_question_id: questionId,
+          p_selected_answer: String(selectedAnswer || "").slice(0, 120)
         });
-        await writeQuestionCache(cacheKey,questions);
-        return questions;
-      } catch(error) {
-        return cached;
+      } catch (error) {
+        return { error: error };
       }
+    },
+    reportPublishedIssue: async function (questionId, issueType, notes) {
+      try {
+        return await callPublishedQuestionRpc("report_pyq_issue", {
+          p_question_id: questionId,
+          p_issue_type: issueType,
+          p_notes: String(notes || "").slice(0, 500)
+        });
+      } catch (error) {
+        return { error: error };
+      }
+    },
+    getPublishedQuestionPoolSource: function () {
+      return publishedQuestionPoolSource;
+    },
+    loadPublishedQuestionPool: async function () {
+      if (publishedQuestionPoolPromise) return publishedQuestionPoolPromise;
+      publishedQuestionPoolPromise = (async function () {
+        var cached = await readQuestionCache(PUBLISHED_QUESTION_CACHE_KEY);
+        if (!global.navigator || !global.navigator.onLine) {
+          publishedQuestionPoolSource = cached.length ? "offline-cache" : "unavailable";
+          if (!cached.length) throw new Error("Offline and no saved published PYQ pack is available.");
+          return cached;
+        }
+        if (!hasConfig()) {
+          publishedQuestionPoolSource = cached.length ? "offline-cache" : "unavailable";
+          if (cached.length) return cached;
+          throw new Error("Supabase public question feed is not configured.");
+        }
+        try {
+          var rows = await fetchPublishedQuestionRows();
+          var questions = rows.map(mapPublishedQuestion);
+          await writeQuestionCache(PUBLISHED_QUESTION_CACHE_KEY, questions);
+          publishedQuestionPoolSource = "supabase";
+          return questions;
+        } catch (error) {
+          if (cached.length) {
+            publishedQuestionPoolSource = "offline-cache";
+            return cached;
+          }
+          publishedQuestionPoolSource = "unavailable";
+          publishedQuestionPoolPromise = null;
+          throw error;
+        }
+      })();
+      return publishedQuestionPoolPromise;
     }
   };
 })(window, document);

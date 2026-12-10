@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v7";
+var CACHE_NAME = "vsh-pyq-core-v9";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -27,16 +27,28 @@ var CORE_ASSETS = [
 ];
 
 var NETWORK_FIRST_ASSETS = [
+  "/",
+  "/index.html",
   "/pyq-verified.html",
   "/pyq-verified.js",
   "/pyq-verified.css",
-  "/vsh-pyq-config.js"
+  "/vsh-pyq-bank.js",
+  "/vsh-pyq-analytics.js",
+  "/vsh-pyq-practice.js",
+  "/vsh-pyq-practice.css",
+  "/vsh-pyq-config.js",
+  "/vsh-pyq-social.js",
+  "/vsh-pyq-social.css",
+  "/vsh-pyq-offline.js"
 ];
 
 function isNetworkFirstAsset(url) {
   return NETWORK_FIRST_ASSETS.some(function (assetPath) {
-    return url.pathname.endsWith(assetPath);
-  });
+    return url.pathname === assetPath;
+  }) || (
+    url.pathname.indexOf("/vsh-pyq-") === 0 &&
+    (url.pathname.slice(-3) === ".js" || url.pathname.slice(-4) === ".css")
+  );
 }
 
 self.addEventListener("install", function (event) {
@@ -71,7 +83,7 @@ self.addEventListener("fetch", function (event) {
   // from the origin on every request. Cache is used only as an offline fallback.
   if (isNetworkFirstAsset(url)) {
     event.respondWith(
-      fetch(request).then(function (response) {
+      fetch(request, { cache: "no-store" }).then(function (response) {
         if (!response || !response.ok) return response;
         return caches.open(CACHE_NAME).then(function (cache) {
           return cache.put(request, response.clone()).then(function () {

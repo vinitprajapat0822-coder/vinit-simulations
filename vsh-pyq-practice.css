@@ -199,3 +199,13 @@
 .vsh-pyq-owner-footnote{margin:0;color:var(--lg-muted,#8fa0bb);font-size:9px;line-height:1.6}
 @media(max-width:760px){.vsh-pyq-owner-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.vsh-pyq-owner-panel{padding:12px}.vsh-pyq-owner-filters{grid-template-columns:1fr}.vsh-pyq-owner-access{align-items:stretch}.vsh-pyq-owner-access .vsh-pyq-owner-button{flex:1 1 100%}.vsh-pyq-owner-badge{font-size:7px}}
+
+
+/* Published Supabase PYQ issue reporting */
+.vsh-pyq-report{display:grid;justify-items:start;gap:8px;margin:10px 0;padding-top:9px;border-top:1px solid var(--lg-border,rgba(255,255,255,.12))}
+.vsh-pyq-report-panel{display:grid;gap:8px;width:min(100%,520px);padding:10px;border:1px solid var(--lg-border,rgba(255,255,255,.16));border-radius:12px;background:rgba(255,255,255,.035)}
+.vsh-pyq-report-panel[hidden]{display:none}
+.vsh-pyq-report-field{display:grid;gap:5px;color:var(--lg-muted,#aab8cf);font-size:10px;font-weight:700}
+.vsh-pyq-report-select,.vsh-pyq-report-notes{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--lg-border,rgba(255,255,255,.18));border-radius:8px;background:rgba(8,14,28,.82);color:var(--lg-text,#edf4ff);font:inherit;font-size:11px}
+.vsh-pyq-report-notes{resize:vertical}
+.vsh-pyq-report-feedback{margin:0;color:var(--lg-muted,#aab8cf);font-size:10px;line-height:1.5}

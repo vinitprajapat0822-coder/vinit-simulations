@@ -93,7 +93,7 @@ assert.ok(!sqlLower.includes("to anon, service_role;"));
 assert.ok(sqlLower.includes("private.pyq_candidate_answer_is_structurally_valid"));
 
 assert.ok(verified.includes("pyq_verified_questions"));
-assert.ok(verified.includes('select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at"'));
+assert.match(verified,/select:\s*"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at"/);
 assert.ok(!verified.includes('verification_status:"eq.verified"'));
 assert.ok(!verified.includes("pyq_candidate_staging"));
 assert.ok(verified.includes("result.is_correct"));
@@ -105,7 +105,7 @@ assert.ok(!/(?:ownerKey|owner_key)\s*:|(?:service_role|secret)\s*:\s*["\']|sb_se
 assert.ok(css.includes(".vsh-pyq-owner-panel"));
 assert.ok(css.includes(".vsh-pyq-owner-badge.is-draft"));
 assert.ok(css.includes(".vsh-pyq-owner-chapter-input"));
-assert.ok(sw.includes('vsh-pyq-core-v6'));
+assert.ok(sw.includes('vsh-pyq-core-v9'));
 assert.ok(workflow.includes("pyq-owner-practice.test.js"));
 
 console.log(JSON.stringify({
