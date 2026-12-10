@@ -28,7 +28,7 @@ const base=(process.env.VSH_BASE_URL||"https://vinit-simulation.is-a.dev").repla
     const cards=page.locator(".question-card");
     const count=await cards.count();
     const countText=await page.locator("#bank-count").innerText();
-    const countMatch=countText.match(/^(\\d+)\\s+matching question/);
+    const countMatch=countText.match(/^(\d+)\s+matching question/);
     assert.ok(countMatch && Number(countMatch[1])>0,
       "public verified feed must expose a positive exact question count; got: "+countText);
     assert.ok(count>0,"public verified feed must render at least one question card");
@@ -46,13 +46,13 @@ const base=(process.env.VSH_BASE_URL||"https://vinit-simulation.is-a.dev").repla
     await page.locator("#clear-all-filters").click();
     await page.waitForFunction(()=>{
       const value=document.querySelector("#bank-count")?.textContent||"";
-      return /^(\\d+)\\s+matching question/.test(value) &&
+      return /^(\d+)\s+matching question/.test(value) &&
         !document.querySelector("#filter-subject").value &&
         !document.querySelector("#filter-year").value &&
         !document.querySelector("#filter-chapter").value;
     },null,{timeout:20000});
     const clearedCountText=await page.locator("#bank-count").innerText();
-    const clearedCountMatch=clearedCountText.match(/^(\\d+)\\s+matching question/);
+    const clearedCountMatch=clearedCountText.match(/^(\d+)\s+matching question/);
     assert.ok(clearedCountMatch && Number(clearedCountMatch[1])>0,
       "Clear all filters must restore the full positive feed");
     assert.ok(await cards.count()>0,"Clear all filters must restore rendered questions");
