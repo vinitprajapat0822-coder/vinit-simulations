@@ -81,7 +81,7 @@ assert.equal(new Set(assetUrls).size, assetUrls.length, "Service worker assets s
 assert.match(offline,/navigator\.serviceWorker\.register/);
 assert.match(sw,/CACHE_NAME = "vsh-pyq-core-v7"/,"A changed PYQ asset set must advance the offline cache version");
 assert.match(sw,/NETWORK_FIRST_ASSETS/,"Verified PYQ runtime assets must use network-first caching");
-assert.doesNotMatch(sw,/ignoreSearch\\s*:\\s*true/,"Versioned app assets must not ignore cache query strings");
+assert.doesNotMatch(sw,/ignoreSearch\s*:\s*true/,"Versioned app assets must not ignore cache query strings");
 assert.match(css,/vsh-pyq-overview/);
 assert.match(css,/vsh-pyq-social-room/);
 assert.match(css,/max-width:680px/);
