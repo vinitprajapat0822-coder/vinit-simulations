@@ -1227,7 +1227,6 @@
         });
       return REMOTE_LOADS.all;
     }
-    subject.addEventListener("change", function () { rebuildChapters(); loadRemoteQuestions(); });
     [exam, year, chapter, topic, subtopic, paper, session, shift, format, difficulty, scope, multi, subject].forEach(function (node) {
       node.addEventListener("change", function () {
         if (node === subject) rebuildChapters();
@@ -1701,7 +1700,7 @@
     progressPanel.appendChild(verifiedBankLink);
     renderYearTrend(allQuestionRecords());
 
-    // Keep the historical archive discoverable without implying that linked PDFs    // Keep the historical archive discoverable without implying that linked PDFs
+    // Keep the historical archive discoverable without implying that linked PDFs
     // have been imported into the searchable, offline question bank.
     var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
     archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
