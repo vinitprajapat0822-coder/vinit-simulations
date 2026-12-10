@@ -57,7 +57,7 @@ assert.ok(privateSql.includes("to service_role;"));
 assert.ok(!privateSql.includes("to anon;"));
 assert.ok(!privateSql.includes("to authenticated;"));
 
-assert.ok(sql.includes("security definer"));
+assert.ok(sql.toLowerCase().includes("security definer"));
 assert.ok(sql.includes("set search_path to ''"));
 assert.ok(sql.includes("extensions.digest"));
 assert.ok(sql.includes("revoke all on function public.pyq_owner_practice"));
