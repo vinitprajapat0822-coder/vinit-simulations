@@ -23,20 +23,39 @@ const base=(process.env.VSH_BASE_URL||"https://vinit-simulation.is-a.dev").repla
       const node=document.getElementById("bank-status");
       return node&&/Public verified bank:|Only self-contained questions/.test(node.textContent);
     },null,{timeout:20000});
-    for(const selector of ["#filter-subject","#filter-year","#filter-chapter","#bank-disclosure"])
+    for(const selector of ["#filter-subject","#filter-year","#filter-chapter","#bank-disclosure","#active-filters","#clear-all-filters"])
       assert.ok(await page.locator(selector).isVisible(),selector+" must be visible");
     const cards=page.locator(".question-card");
     const count=await cards.count();
-    if(count){
-      assert.equal(await cards.first().locator(".answer-check").count(),1);
-      assert.equal(await cards.first().getByRole("button",{name:"Report an Issue"}).count(),1);
-    }else{
-      assert.match(await page.locator("#bank-status").innerText(),/Public verified bank: 0 matching questions/);
+    const countText=await page.locator("#bank-count").innerText();
+    const countMatch=countText.match(/^(\\d+)\\s+matching question/);
+    assert.ok(countMatch && Number(countMatch[1])>0,
+      "public verified feed must expose a positive exact question count; got: "+countText);
+    assert.ok(count>0,"public verified feed must render at least one question card");
+    assert.equal(await cards.first().locator(".answer-check").count(),1);
+    assert.equal(await cards.first().getByRole("button",{name:"Report an Issue"}).count(),1);
+
+    const firstChapter=await page.locator("#filter-chapter option").nth(1).getAttribute("value");
+    if(firstChapter){
+      await page.locator("#filter-chapter").selectOption(firstChapter);
+      await page.locator("#filter-subject").selectOption("Mathematics");
+      await page.waitForFunction(()=>document.querySelector("#filter-chapter").value==="");
     }
     await page.locator("#filter-subject").selectOption("Physics");
-    await page.locator("#filter-subject").selectOption("");
     await page.locator("#filter-year").selectOption("2026");
-    await page.locator("#filter-year").selectOption("");
+    await page.locator("#clear-all-filters").click();
+    await page.waitForFunction(()=>{
+      const value=document.querySelector("#bank-count")?.textContent||"";
+      return /^(\\d+)\\s+matching question/.test(value) &&
+        !document.querySelector("#filter-subject").value &&
+        !document.querySelector("#filter-year").value &&
+        !document.querySelector("#filter-chapter").value;
+    },null,{timeout:20000});
+    const clearedCountText=await page.locator("#bank-count").innerText();
+    const clearedCountMatch=clearedCountText.match(/^(\\d+)\\s+matching question/);
+    assert.ok(clearedCountMatch && Number(clearedCountMatch[1])>0,
+      "Clear all filters must restore the full positive feed");
+    assert.ok(await cards.count()>0,"Clear all filters must restore rendered questions");
     assert.deepEqual(pageErrors,[],"uncaught errors: "+pageErrors.join("\n"));
     assert.deepEqual(consoleErrors,[],"console errors: "+consoleErrors.join("\n"));
     assert.deepEqual(badResponses,[],"HTTP/RLS errors: "+badResponses.join("\n"));
