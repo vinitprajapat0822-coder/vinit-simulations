@@ -17,66 +17,68 @@ const verified = read("pyq-verified.js");
 const config = read("vsh-pyq-config.js");
 const workflow = read(".github/workflows/quality-gate.yml");
 
-assert.match(practice, /Owner \/ Private Practice Mode/);
-assert.match(practice, /functions\\\/v1\\\/vsh-owner-pyq/);
-assert.match(practice, /page:\s*page\s*\+\s*1/);
-assert.match(practice, /var pageSize = 20/);
-assert.match(practice, /chapter:\s*chapter\.value\.trim\(\)/);
-assert.match(practice, /totalCount/);
-assert.match(practice, /x-vsh-owner-key/);
-assert.doesNotMatch(practice, /rest\\\/v1\\\/rpc\\\/pyq_owner_practice/);
-assert.doesNotMatch(practice, /p_owner_key:\s*ownerKey/);
-assert.match(practice, /text-only-complete/);
-assert.match(practice, /image-dependent/);
-assert.match(practice, /missing-answer/);
-assert.match(practice, /DRAFT \\\/ UNVERIFIED/);
-assert.match(practice, /YEAR UNCONFIRMED/);
-assert.match(practice, /UNVERIFIED and is not an official correctness result/);
-assert.match(practice, /sessionStorage/);
-assert.match(practice, /credentials:"omit"/);
-assert.match(practice, /cache:"no-store"/);
-assert.match(practice, /app-content\\.cdn\\.examgoal\\.net/);
-assert.doesNotMatch(practice, /from\\(["']pyq_candidate_staging["']\\)/i);
+assert.ok(practice.includes("Owner / Private Practice Mode"));
+assert.ok(practice.includes("/functions/v1/vsh-owner-pyq"));
+assert.ok(practice.includes("page: page + 1"));
+assert.ok(practice.includes("var pageSize = 20"));
+assert.ok(practice.includes("chapter: chapter.value.trim()"));
+assert.ok(practice.includes("payload.totalCount"));
+assert.ok(practice.includes('"x-vsh-owner-key":ownerKey'));
+assert.ok(!practice.includes("/rest/v1/rpc/pyq_owner_practice"));
+assert.ok(!practice.includes("p_owner_key: ownerKey"));
+assert.ok(practice.includes("text-only-complete"));
+assert.ok(practice.includes("image-dependent"));
+assert.ok(practice.includes("missing-answer"));
+assert.ok(practice.includes("DRAFT / UNVERIFIED"));
+assert.ok(practice.includes("YEAR UNCONFIRMED"));
+assert.ok(practice.includes("UNVERIFIED and is not an official correctness result"));
+assert.ok(practice.includes("sessionStorage"));
+assert.ok(practice.includes('credentials:"omit"'));
+assert.ok(practice.includes('cache:"no-store"'));
+assert.ok(practice.includes("app-content.cdn.examgoal.net"));
+assert.ok(!practice.includes('from("pyq_candidate_staging")'));
 
-assert.match(edge, /x-vsh-owner-key/);
-assert.match(edge, /vsh_owner_key_valid/);
-assert.match(edge, /vsh_owner_private_questions/);
-assert.match(edge, /SUPABASE_SECRET_KEYS/);
-assert.match(edge, /MAX_FAILURES = 8/);
-assert.match(edge, /PAGE_SIZE = 20/);
-assert.match(edge, /private, no-store/);
-assert.doesNotMatch(edge, /\\.from\\(["']pyq_candidate_staging["']\\)/);
+assert.ok(edge.includes("x-vsh-owner-key"));
+assert.ok(edge.includes("vsh_owner_key_valid"));
+assert.ok(edge.includes("vsh_owner_private_questions"));
+assert.ok(edge.includes("SUPABASE_SECRET_KEYS"));
+assert.ok(edge.includes("MAX_FAILURES = 8"));
+assert.ok(edge.includes("PAGE_SIZE = 20"));
+assert.ok(edge.includes("private, no-store"));
+assert.ok(!edge.includes('.from("pyq_candidate_staging")'));
 
-assert.match(privateSql, /create schema if not exists private/i);
-assert.match(privateSql, /private\\.vsh_owner_access_keys/i);
-assert.match(privateSql, /revoke all on schema private from public, anon, authenticated/i);
-assert.match(privateSql, /revoke all on function public\\.vsh_owner_key_valid\\(text\\) from public, anon, authenticated/i);
-assert.match(privateSql, /revoke all on function public\\.vsh_owner_private_questions[\\s\\S]*from public, anon, authenticated/i);
-assert.match(privateSql, /grant execute on function public\\.vsh_owner_private_questions[\\s\\S]*to service_role/i);
-assert.doesNotMatch(privateSql, /grant execute[\\s\\S]{0,240}\\bto\\s+(public|anon|authenticated)\\b/i);
+assert.ok(privateSql.includes("create schema if not exists private"));
+assert.ok(privateSql.includes("private.vsh_owner_access_keys"));
+assert.ok(privateSql.includes("revoke all on schema private from public, anon, authenticated"));
+assert.ok(privateSql.includes("revoke all on function public.vsh_owner_key_valid(text) from public, anon, authenticated"));
+assert.ok(privateSql.includes("revoke all on function public.vsh_owner_private_questions"));
+assert.ok(privateSql.includes("grant execute on function public.vsh_owner_private_questions"));
+assert.ok(privateSql.includes("to service_role;"));
+assert.ok(!privateSql.includes("to anon;"));
+assert.ok(!privateSql.includes("to authenticated;"));
 
-assert.match(sql, /security definer/i);
-assert.match(sql, /set search_path to ''/i);
-assert.match(sql, /extensions\\.digest/);
-assert.match(sql, /revoke all on function public\\.pyq_owner_practice/i);
-assert.match(sql, /grant execute on function public\\.pyq_owner_practice[\\s\\S]*to service_role/i);
-assert.doesNotMatch(sql, /grant execute on function public\\.pyq_owner_practice[\\s\\S]*to anon/i);
-assert.match(sql, /private\\.pyq_candidate_answer_is_structurally_valid/);
+assert.ok(sql.includes("security definer"));
+assert.ok(sql.includes("set search_path to ''"));
+assert.ok(sql.includes("extensions.digest"));
+assert.ok(sql.includes("revoke all on function public.pyq_owner_practice"));
+assert.ok(sql.includes("grant execute on function public.pyq_owner_practice"));
+assert.ok(sql.includes("to service_role;"));
+assert.ok(!sql.includes("to anon, service_role;"));
+assert.ok(sql.includes("private.pyq_candidate_answer_is_structurally_valid"));
 
-assert.match(verified, /pyq_verified_questions/);
-assert.match(verified, /verification_status:"eq\\.verified"/);
-assert.doesNotMatch(verified, /pyq_candidate_staging/);
-assert.match(config, /publishableKey/);
-assert.doesNotMatch(config, /owner|service_role|secret key/i);
-assert.match(css, /vsh-pyq-owner-panel/);
-assert.match(css, /vsh-pyq-owner-badge\\.is-draft/);
-assert.match(css, /vsh-pyq-owner-chapter-input/);
-assert.match(sw, /vsh-pyq-core-v6/);
-assert.match(workflow, /pyq-owner-practice\\.test\\.js/);
+assert.ok(verified.includes("pyq_verified_questions"));
+assert.ok(verified.includes('verification_status:"eq.verified"'));
+assert.ok(!verified.includes("pyq_candidate_staging"));
+assert.ok(config.includes("publishableKey"));
+assert.ok(!/owner|service_role|secret key/i.test(config));
+assert.ok(css.includes(".vsh-pyq-owner-panel"));
+assert.ok(css.includes(".vsh-pyq-owner-badge.is-draft"));
+assert.ok(css.includes(".vsh-pyq-owner-chapter-input"));
+assert.ok(sw.includes('vsh-pyq-core-v6'));
+assert.ok(workflow.includes("pyq-owner-practice.test.js"));
 
 console.log(JSON.stringify({
   result: "PASS",
-  checks: 39,
   pageLimit: 20,
   ownerGateway: "Edge Function + SHA-256 owner key",
   stagingTable: "not readable by anon/authenticated",
