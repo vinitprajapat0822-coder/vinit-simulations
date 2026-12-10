@@ -1,29 +1,134 @@
-(function(){
-"use strict";
-var cfg=window.VSH_SUPABASE_CONFIG||{},size=20,page=0,total=0,busy=false;
-var status=document.getElementById("bank-status"),count=document.getElementById("bank-count"),list=document.getElementById("question-list");
-var subject=document.getElementById("filter-subject"),year=document.getElementById("filter-year"),chapter=document.getElementById("filter-chapter"),prev=document.getElementById("previous-page"),next=document.getElementById("next-page"),label=document.getElementById("page-label");
-function url(p){return String(cfg.url).replace(/\/+$/,"")+"/rest/v1/"+p;}
-function headers(range){var h={apikey:cfg.publishableKey,"Content-Type":"application/json",Prefer:"count=exact"};if(range){h["Range-Unit"]="items";h.Range=range;}return h;}
-async function get(p,range){var r=await fetch(url("pyq_verified_questions?"+p),{headers:headers(range),cache:"no-store"});if(!r.ok)throw new Error("Supabase HTTP "+r.status);var m=(r.headers.get("content-range")||"").match(/\/(\d+|\*)$/);return{rows:await r.json(),total:m&&m[1]!=="*"?+m[1]:null};}
-function el(parent,tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;n.textContent=value==null?"":String(value);parent.appendChild(n);return n;}
-function exam(e){return({"jee-main":"JEE Main · NTA","aieee":"AIEEE · CBSE","jee-advanced":"JEE Advanced","iit-jee":"IIT-JEE"})[e]||"Exam unconfirmed";}
-function render(q){
- var card=document.createElement("article");card.className="question-card";el(card,"p","question-meta",[q.year||"Year unknown",exam(q.exam_type),q.subject,q.chapter||"Chapter unknown",q.session||"",q.shift||""].filter(Boolean).join(" · "));el(card,"span","verified-badge","VERIFIED · RIGHTS CLEARED");el(card,"h2","","Question");el(card,"p","question-text",q.question_text);
- var area=el(card,"section","answer-area","Your answer"),selected=[],numeric=null,check=document.createElement("button"),feedback=el(area,"p","answer-feedback","");
- check.type="button";check.className="answer-check";check.textContent="Check answer";check.disabled=true;
- if(q.question_type==="integer"||q.question_type==="numerical-value"){var lab=document.createElement("label");lab.textContent="Numerical answer";numeric=document.createElement("input");numeric.type="text";numeric.inputMode="decimal";lab.appendChild(numeric);area.appendChild(lab);numeric.oninput=function(){check.disabled=!numeric.value.trim();};}
- else{var fs=document.createElement("fieldset");fs.className="answer-options";el(fs,"legend","",q.question_type==="multiple-correct-mcq"?"Select all correct options":"Select one option");(q.options||[]).forEach(function(o,i){var key=String(o.key||String.fromCharCode(65+i)),lab=document.createElement("label"),input=document.createElement("input");lab.className="answer-option";input.type=q.question_type==="multiple-correct-mcq"?"checkbox":"radio";input.name="answer-"+q.id;input.value=key;input.onchange=function(){selected=Array.from(fs.querySelectorAll("input:checked")).map(x=>x.value);check.disabled=!selected.length;};lab.appendChild(input);el(lab,"span","",key+". "+(o.text||""));fs.appendChild(lab);});area.appendChild(fs);}
- area.appendChild(check);check.onclick=async function(){check.disabled=true;feedback.textContent="Checking…";try{var r=await fetch(url("rpc/check_pyq_answer"),{method:"POST",headers:headers(),cache:"no-store",body:JSON.stringify({p_question_id:q.id,p_selected_answer:numeric?{kind:"numeric",value:numeric.value.trim()}:{kind:"option_keys",keys:selected}})});var d=await r.json();if(!r.ok)throw Error("Answer check HTTP "+r.status);if(!d.available){feedback.textContent="Question unavailable for checking.";return;}feedback.className="answer-feedback "+(d.correct?"is-right":"is-wrong");feedback.textContent=d.correct?"Right answer.":"Not quite. Try again.";}catch(e){feedback.textContent=e.message;check.disabled=false;}};
- var issue=el(card,"section","issue-report","Report a problem with this question"),toggle=document.createElement("button");toggle.type="button";toggle.className="issue-toggle";toggle.textContent="Report an Issue";issue.appendChild(toggle);var form=document.createElement("form");form.className="issue-form";form.hidden=true;var type=document.createElement("select");["typo","wrong-options","formatting","answer-disagreement","other"].forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;type.appendChild(o);});var detail=document.createElement("textarea");detail.maxLength=500;var send=document.createElement("button");send.type="submit";send.textContent="Send report";form.append(type,detail,send);var msg=el(form,"p","issue-feedback","");issue.appendChild(form);toggle.onclick=function(){form.hidden=!form.hidden;};form.onsubmit=async function(e){e.preventDefault();send.disabled=true;try{var r=await fetch(url("rpc/report_pyq_issue"),{method:"POST",headers:headers(),cache:"no-store",body:JSON.stringify({p_question_id:q.id,p_issue_type:type.value,p_details:detail.value.trim()})});var d=await r.json();if(!r.ok)throw Error("Report HTTP "+r.status);msg.textContent=d.message||"Report submitted.";if(d.submitted){type.disabled=detail.disabled=true;}else send.disabled=false;}catch(e){msg.textContent=e.message;send.disabled=false;}};
- return card;
-}
-async function chapters(){var p=new URLSearchParams({select:"chapter",chapter:"not.is.null",order:"chapter.asc",limit:"1000"}),d=await get(p,"0-999");Array.from(new Set(d.rows.map(x=>x.chapter).filter(Boolean))).sort().forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;chapter.appendChild(o);});}
-function pager(n){label.textContent="Page "+(page+1)+" of "+Math.max(1,Math.ceil(total/size));prev.disabled=busy||page===0;next.disabled=busy||(page+1)*size>=total||n<size;count.textContent=total+" publicly verified question(s)";}
-async function load(){if(busy)return;busy=true;prev.disabled=next.disabled=true;status.textContent="Loading publicly verified questions…";list.textContent="";try{var p=new URLSearchParams({select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift",order:"year.desc",limit:String(size),offset:String(page*size)});if(subject.value)p.set("subject","eq."+subject.value);if(year.value)p.set("year","eq."+year.value);if(chapter.value)p.set("chapter","eq."+chapter.value);var d=await get(p,page*size+"-"+(page*size+size-1));total=d.total==null?d.rows.length:d.total;if(!d.rows.length){el(list,"p","empty-state","No publicly cleared questions match these filters. Drafts, image-dependent questions, invalid-answer records and questions without reuse clearance are excluded.");status.textContent="Public verified bank: 0 matching questions. No draft records are shown.";}else{d.rows.forEach(q=>list.appendChild(render(q)));status.textContent="Showing questions with verified answers and documented reuse clearance.";}busy=false;pager(d.rows.length);}catch(e){busy=false;status.textContent="Public bank unavailable: "+e.message;pager(0);}}
-if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cfg.url||"")||!cfg.publishableKey){status.textContent="Supabase public configuration missing.";return;}
-for(var y=2026;y>=2006;y--){var o=document.createElement("option");o.value=o.textContent=y;year.appendChild(o);}
-chapters().then(load).catch(function(e){status.textContent=e.message;load();});
-document.getElementById("apply-filters").onclick=function(){page=0;load();};[subject,year,chapter].forEach(n=>n.onchange=function(){page=0;load();});
-prev.onclick=function(){if(page>0){page--;load();}};next.onclick=function(){if((page+1)*size<total){page++;load();}};
+(function () {
+  "use strict";
+  var PAGE_SIZE=20, config=window.VSH_SUPABASE_CONFIG||{};
+  var statusNode=document.getElementById("bank-status"), countNode=document.getElementById("bank-count");
+  var listNode=document.getElementById("question-list"), subjectNode=document.getElementById("filter-subject");
+  var yearNode=document.getElementById("filter-year"), chapterNode=document.getElementById("filter-chapter");
+  var previousButton=document.getElementById("previous-page"), nextButton=document.getElementById("next-page");
+  var pageLabel=document.getElementById("page-label"), pageIndex=0, exactCount=0, loading=false;
+  function status(s){statusNode.textContent=s;}
+  function text(parent,tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;n.textContent=value==null?"":String(value);parent.appendChild(n);return n;}
+  function endpoint(path){return String(config.url).replace(/\/+$/,"")+path;}
+  function headers(range,json){var h={apikey:config.publishableKey,Accept:"application/json"};if(range){h.Prefer="count=exact";h["Range-Unit"]="items";h.Range=range;}if(json)h["Content-Type"]="application/json";return h;}
+  async function fetchRows(params,range){
+    var r=await fetch(endpoint("/rest/v1/pyq_verified_questions")+"?"+params.toString(),{headers:headers(range,false)});
+    if(!r.ok)throw new Error("Supabase HTTP "+r.status+": "+(await r.text()).slice(0,220));
+    var cr=r.headers.get("content-range")||"",m=cr.match(/\/(\d+|\*)$/);
+    return {rows:await r.json(),total:m&&m[1]!=="*"?Number(m[1]):null};
+  }
+  async function rpc(name,payload){
+    var r=await fetch(endpoint("/rest/v1/rpc/"+name),{method:"POST",headers:headers(null,true),body:JSON.stringify(payload)});
+    var raw=await r.text(),data={};try{data=raw?JSON.parse(raw):{};}catch(e){data={message:raw};}
+    if(!r.ok)throw new Error("RPC HTTP "+r.status+": "+(data.message||raw.slice(0,220)));
+    return data;
+  }
+  function optText(o){return typeof o==="string"?o:(o&&(o.text||o.option_text))||"";}
+  function answerControls(row,card){
+    var section=document.createElement("section");section.className="answer-section";
+    text(section,"h3","","Your answer");
+    var choices=document.createElement("div");choices.className="answer-choices";
+    var numeric=null, opts=Array.isArray(row.options)?row.options:[];
+    if(row.question_type==="numerical-value"||row.question_type==="integer"){
+      var lab=text(choices,"label","numeric-label","Enter your numeric answer");
+      numeric=document.createElement("input");numeric.type="text";numeric.inputMode="decimal";numeric.maxLength=120;numeric.autocomplete="off";numeric.className="numeric-answer";numeric.setAttribute("aria-label","Numeric answer");lab.appendChild(numeric);
+    }else{
+      var multi=row.question_type==="multiple-correct-mcq";
+      opts.forEach(function(o){var key=o&&o.key?String(o.key):"",lab=document.createElement("label");lab.className="choice";
+        var input=document.createElement("input");input.type=multi?"checkbox":"radio";input.name="answer-"+row.id;input.value=key;
+        lab.appendChild(input);text(lab,"span","choice-key",key);text(lab,"span","choice-text",optText(o));choices.appendChild(lab);});
+      if(multi)text(section,"p","hint","Select every option you think is correct.");
+    }
+    section.appendChild(choices);
+    var actions=document.createElement("div");actions.className="card-actions";
+    var btn=text(actions,"button","primary-button","Check Answer");btn.type="button";
+    var feedback=text(actions,"p","answer-feedback","");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
+    btn.addEventListener("click",async function(){
+      var selected=numeric?numeric.value.trim():Array.from(choices.querySelectorAll("input:checked")).map(function(i){return i.value;}).filter(Boolean).join(",");
+      if(!selected){feedback.className="answer-feedback error";feedback.textContent="Select or enter an answer first.";return;}
+      btn.disabled=true;feedback.textContent="Checking this question…";
+      try{
+        var result=await rpc("check_pyq_answer",{p_question_id:row.id,p_selected_answer:selected});
+        if(typeof result.is_correct!=="boolean"||result.correct_answer==null){feedback.className="answer-feedback error";feedback.textContent="Answer checking is unavailable for this record.";}
+        else if(result.is_correct){feedback.className="answer-feedback success";feedback.textContent="Correct. Community key: "+result.correct_answer+" (unverified).";}
+        else{feedback.className="answer-feedback error";feedback.textContent="Not correct. Community key: "+result.correct_answer+" (unverified; cross-check it).";}
+      }catch(e){feedback.className="answer-feedback error";feedback.textContent="Could not check this answer. "+e.message;}
+      finally{btn.disabled=false;}
+    });
+    section.appendChild(actions);card.appendChild(section);
+  }
+  function reportControls(row,card){
+    var wrap=document.createElement("section");wrap.className="report-section";
+    var toggle=text(wrap,"button","text-button","Report an Issue");toggle.type="button";
+    var panel=document.createElement("div");panel.className="report-panel";panel.hidden=true;
+    var typeLabel=text(panel,"label","","Issue type"),select=document.createElement("select");
+    [["typo","Typo / question text"],["wrong-options","Incorrect or missing options"],["formatting","Formatting / notation"],["answer-disagreement","Answer-key disagreement"],["other","Other"]].forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];select.appendChild(o);});
+    typeLabel.appendChild(select);
+    var notesLabel=text(panel,"label","","Notes (optional, max 500 characters)"),notes=document.createElement("textarea");notes.maxLength=500;notes.rows=3;notes.placeholder="Describe the issue briefly.";notesLabel.appendChild(notes);
+    var send=text(panel,"button","primary-button","Send report");send.type="button";
+    var feedback=text(panel,"p","report-feedback","");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
+    toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;toggle.textContent=panel.hidden?"Report an Issue":"Close report";});
+    send.addEventListener("click",async function(){
+      send.disabled=true;feedback.textContent="Submitting report…";
+      try{
+        var result=await rpc("report_pyq_issue",{p_question_id:row.id,p_issue_type:select.value,p_notes:notes.value.trim()});
+        feedback.textContent=result.submitted?"Report submitted. Thank you.":(result.message||"Report was not accepted.");
+        if(result.submitted){notes.disabled=true;select.disabled=true;}
+      }catch(e){feedback.textContent="Could not submit report. "+e.message;}
+      finally{if(!notes.disabled)send.disabled=false;}
+    });
+    [typeLabel,notesLabel,send,feedback].forEach(function(n){panel.appendChild(n);});
+    wrap.appendChild(panel);card.appendChild(wrap);
+  }
+  function render(row){
+    var card=document.createElement("article");card.className="question-card";
+    var meta=[row.subject,row.year,row.chapter,row.exam_type].filter(Boolean);if(row.session)meta.push(row.session);if(row.shift)meta.push(row.shift);if(row.paper_code)meta.push("Paper "+row.paper_code);
+    text(card,"p","question-meta",meta.join(" · "));
+    text(card,"p","key-status","Community / Unverified Key Practice");
+    text(card,"h2","question-heading","Question");
+    var q=text(card,"p","question-text",row.question_text);q.setAttribute("dir","auto");
+    var opts=Array.isArray(row.options)?row.options:[];
+    if(opts.length){var list=document.createElement("ol");list.className="options";opts.forEach(function(o){var k=o&&o.key?String(o.key):"";text(list,"li","",(k?k+". ":"")+optText(o));});card.appendChild(list);}
+    answerControls(row,card);reportControls(row,card);return card;
+  }
+  function pager(rows){
+    var pages=Math.max(1,Math.ceil(exactCount/PAGE_SIZE));
+    pageLabel.textContent="Page "+(pageIndex+1)+" of "+pages;
+    previousButton.disabled=loading||pageIndex<=0;
+    nextButton.disabled=loading||pageIndex+1>=pages||rows<PAGE_SIZE;
+    countNode.textContent=exactCount+" matching question(s)";
+  }
+  async function chapters(){
+    var rows=[],params=new URLSearchParams({select:"chapter",chapter:"not.is.null",order:"chapter.asc",limit:"1000"});
+    var first=await fetchRows(params,"0-999");rows=first.rows||[];
+    var total=first.total==null?rows.length:first.total;
+    for(var off=1000;off<total&&off<10000;off+=1000){
+      var p=new URLSearchParams({select:"chapter",chapter:"not.is.null",order:"chapter.asc",limit:"1000",offset:String(off)});
+      var r=await fetchRows(p,off+"-"+(off+999));rows=rows.concat(r.rows||[]);if(!r.rows||!r.rows.length)break;
+    }
+    Array.from(new Set(rows.map(function(x){return x.chapter;}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b);}).forEach(function(ch){
+      var o=document.createElement("option");o.value=ch;o.textContent=ch;chapterNode.appendChild(o);
+    });
+  }
+  async function load(){
+    if(loading)return;loading=true;previousButton.disabled=true;nextButton.disabled=true;status("Loading community questions…");listNode.textContent="";
+    try{
+      var p=new URLSearchParams({select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at,practice_label",order:"year.desc,created_at.asc",limit:String(PAGE_SIZE),offset:String(pageIndex*PAGE_SIZE)});
+      if(subjectNode.value)p.set("subject","eq."+subjectNode.value);if(yearNode.value)p.set("year","eq."+yearNode.value);if(chapterNode.value)p.set("chapter","eq."+chapterNode.value);
+      var start=pageIndex*PAGE_SIZE,r=await fetchRows(p,start+"-"+(start+PAGE_SIZE-1));
+      exactCount=r.total==null?(r.rows||[]).length:r.total;
+      if(!r.rows||!r.rows.length){text(listNode,"p","empty-state","No community questions match these filters. Image-dependent, incomplete-answer and unknown-year rows remain hidden.");status("No questions found for the selected filters.");}
+      else{r.rows.forEach(function(row){listNode.appendChild(render(row));});status("Showing text-only community practice records. Answer keys are unverified.");}
+      loading=false;pager(r.rows?r.rows.length:0);
+    }catch(e){loading=false;status("Public question bank unavailable. "+e.message);text(listNode,"p","empty-state","Check the Supabase project URL, publishable key and public question view.");pager(0);}
+  }
+  function years(){for(var y=2026;y>=2006;y--){var o=document.createElement("option");o.value=String(y);o.textContent=String(y);yearNode.appendChild(o);}}
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url||""))||!String(config.publishableKey||"").trim()){
+    status("Supabase is not configured. Add the project URL and publishable/anon key to vsh-pyq-config.js. Never add a service-role key to browser code.");
+    text(listNode,"p","empty-state","The community practice bank is not connected in this build.");return;
+  }
+  years();chapters().then(load).catch(function(e){status("Chapter filter unavailable: "+e.message);load();});
+  document.getElementById("apply-filters").addEventListener("click",function(){pageIndex=0;load();});
+  [subjectNode,yearNode,chapterNode].forEach(function(n){n.addEventListener("change",function(){pageIndex=0;load();});});
+  previousButton.addEventListener("click",function(){if(pageIndex>0){pageIndex--;load();}});
+  nextButton.addEventListener("click",function(){if((pageIndex+1)*PAGE_SIZE<exactCount){pageIndex++;load();}});
 })();

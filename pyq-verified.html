@@ -3,52 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse reviewed, self-contained VSH JEE previous-year questions.">
-  <title>Verified PYQ Bank · Vinit Simulation Hub</title>
+  <meta name="description" content="Community / Unverified Key Practice for clean text-only JEE question candidates.">
+  <title>Community / Unverified Key Practice · Vinit Simulation Hub</title>
   <link rel="stylesheet" href="./pyq-verified.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./index.html">Vinit Simulation Hub</a>
-    <a href="./index.html">Back to Hub</a>
-  </header>
+  <header class="topbar"><a class="brand" href="./index.html">Vinit Simulation Hub</a><a href="./index.html">Back to Hub</a></header>
   <main class="page">
     <section class="intro">
-      <p class="eyebrow">REVIEWED QUESTION BANK</p>
-      <h1>Verified PYQ Bank</h1>
-      <p>Students can practice only self-contained questions whose answer has been verified and whose reuse rights are cleared. Answer keys are checked one question at a time on the server.</p>
-      <aside class="public-draft-notice" id="bank-disclosure"><strong>Public / verified feed only.</strong> Community drafts, unverified answer keys, missing-answer records, image-dependent questions and records with unreviewed reuse rights are not shown on this page.</aside>
+      <p class="eyebrow">COMMUNITY PRACTICE · UNVERIFIED ANSWER KEYS</p>
+      <h1>Community / Unverified Key Practice</h1>
+      <p class="disclaimer"><strong>Important:</strong> These are community practice records, not an official NTA or JEE answer-key publication. Answer keys have not been independently verified and may contain errors. Cross-check important answers against the original official paper/key. Only text-only records with a structurally usable answer are shown; image-dependent, incomplete-answer and unknown-year records remain hidden.</p>
     </section>
     <section class="filters" aria-label="Question filters">
-      <label>Subject
-        <select id="filter-subject">
-          <option value="">All subjects</option>
-          <option value="Physics">Physics</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="Mathematics">Mathematics</option>
-        </select>
-      </label>
-      <label>Year
-        <select id="filter-year"><option value="">All years</option></select>
-      </label>
-      <label>Chapter
-        <select id="filter-chapter"><option value="">All chapters</option></select>
-      </label>
+      <label>Subject<select id="filter-subject"><option value="">All</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></label>
+      <label>Year<select id="filter-year"><option value="">All years</option></select></label>
+      <label>Chapter<select id="filter-chapter"><option value="">All chapters</option></select></label>
       <button id="apply-filters" type="button">Apply filters</button>
     </section>
-    <div class="results-bar">
-      <p id="bank-status" role="status" aria-live="polite">Checking the reviewed online bank…</p>
-      <p id="bank-count"></p>
-    </div>
+    <div class="results-bar"><p id="bank-status" role="status" aria-live="polite">Connecting to the community practice bank…</p><p id="bank-count"></p></div>
     <section id="question-list" class="question-list" aria-live="polite"></section>
-    <nav class="pagination" aria-label="Question pages">
-      <button id="previous-page" type="button" disabled>Previous</button>
-      <span id="page-label">Page 1</span>
-      <button id="next-page" type="button" disabled>Next</button>
-    </nav>
-    <p class="privacy-note">Only verified, rights-cleared questions are public. Answer keys and imported solutions are not exposed in bulk. Use the question-level Report an Issue control to flag a typo or option problem.</p>
+    <nav class="pagination" aria-label="Question pages"><button id="previous-page" type="button" disabled>Previous</button><span id="page-label">Page 1</span><button id="next-page" type="button" disabled>Next</button></nav>
+    <p class="privacy-note">The public feed contains question text and options only. Correct answers are not included in list responses; they are returned only by the single-question Check Answer RPC. Worked solutions and third-party source metadata are not published.</p>
   </main>
-  <script src="./vsh-pyq-config.js"></script>
-  <script src="./pyq-verified.js"></script>
+  <script src="./vsh-pyq-config.js"></script><script src="./pyq-verified.js"></script>
 </body>
 </html>
