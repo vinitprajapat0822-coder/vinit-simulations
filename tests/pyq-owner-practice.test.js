@@ -47,6 +47,10 @@ assert.ok(edge.includes("apikey: apiKey"));
 assert.ok(!edge.includes("createClient("));
 assert.ok(edge.includes("MAX_FAILURES = 8"));
 assert.ok(edge.includes("PAGE_SIZE = 20"));
+assert.ok(edge.includes("async function callAdminRpc("));
+assert.ok(edge.includes("apikey: apiKey"));
+assert.ok(edge.includes('if (!apiKey.startsWith("sb_secret_"))'));
+assert.ok(edge.includes('headers.Authorization = "Bearer " + apiKey'));
 assert.ok(edge.includes("private, no-store"));
 assert.ok(!edge.includes('.from("pyq_candidate_staging")'));
 
