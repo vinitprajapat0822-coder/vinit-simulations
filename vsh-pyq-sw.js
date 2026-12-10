@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v6";
+var CACHE_NAME = "vsh-pyq-core-v7";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -26,6 +26,19 @@ var CORE_ASSETS = [
   "./data/jee-main/analytics/syllabus-edition-2027.json"
 ];
 
+var NETWORK_FIRST_ASSETS = [
+  "/pyq-verified.html",
+  "/pyq-verified.js",
+  "/pyq-verified.css",
+  "/vsh-pyq-config.js"
+];
+
+function isNetworkFirstAsset(url) {
+  return NETWORK_FIRST_ASSETS.some(function (assetPath) {
+    return url.pathname.endsWith(assetPath);
+  });
+}
+
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
@@ -49,30 +62,64 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   var request = event.request;
   if (request.method !== "GET") return;
+
   var url;
   try { url = new URL(request.url); } catch (error) { return; }
   if (url.origin !== self.location.origin) return;
+
+  // The public verified feed and its runtime configuration must be refreshed
+  // from the origin on every request. Cache is used only as an offline fallback.
+  if (isNetworkFirstAsset(url)) {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (!response || !response.ok) return response;
+        return caches.open(CACHE_NAME).then(function (cache) {
+          return cache.put(request, response.clone()).then(function () {
+            return response;
+          });
+        });
+      }).catch(function () {
+        return caches.match(request).then(function (cached) {
+          return cached || Response.error();
+        });
+      })
+    );
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put("./index.html", copy); });
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put("./index.html", copy);
+          });
         }
         return response;
       }).catch(function () {
-        return caches.match("./index.html").then(function (cached) { return cached || Response.error(); });
+        return caches.match(request).then(function (cached) {
+          if (cached) return cached;
+          return caches.match("./index.html").then(function (fallback) {
+            return fallback || Response.error();
+          });
+        });
       })
     );
     return;
   }
+
+  // Preserve the full request URL; versioned assets must not match stale
+  // cache entries whose query strings differ.
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+    caches.match(request).then(function (cached) {
       if (cached) return cached;
       return fetch(request).then(function (response) {
         if (response && response.ok && response.type === "basic") {
           var copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(request, copy);
+          });
         }
         return response;
       });
