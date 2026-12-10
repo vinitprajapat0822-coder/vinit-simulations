@@ -1122,7 +1122,7 @@
           });
           if (storedTests.length > 30) storedTests.length = 30;
           try { global.localStorage.setItem("vsh-pyq-custom-tests-v1", JSON.stringify(storedTests)); } catch (error) {}
-          savedTestStatus.textContent = "Saved this " + state.queue.length + "-question test locally. The loaded question bank currently has " + pool.length + " matching questions.";
+          savedTestStatus.textContent = "Saved this " + state.queue.length + "-question test locally from " + pool.length + " matching published questions.";
           var allRemote = state.queue.length > 0 && state.queue.every(function(q){
             return !!q.remoteQuestionId && !!q.appearanceId &&
               q.marks !== null && q.marks !== undefined &&
@@ -1616,7 +1616,7 @@
             keyInput.focus();
           }
           list.textContent = "";
-          list.appendChild(el("p","vsh-pyq-empty","Private records were not loaded. The public verified feed and bundled practice bank remain separate."));
+          list.appendChild(el("p","vsh-pyq-empty","Private records were not loaded. The public question feed and private staging records remain separate."));
         } finally {
           loading = false;
           previous.disabled = !unlocked || page <= 0;
