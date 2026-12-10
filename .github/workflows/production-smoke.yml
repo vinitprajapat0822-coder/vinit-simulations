@@ -21,7 +21,7 @@ permissions:
 
 concurrency:
   group: vsh-production-runtime-smoke
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   browser-smoke:
