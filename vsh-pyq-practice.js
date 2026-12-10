@@ -1071,7 +1071,7 @@
       var page = 0;
       var total = 0;
       var pageSize = 20;
-      var sessionName = "vsh-pyq-owner-session-key-v1";
+      var sessionName = "vsh-pyq-owner-session-key-v2";
       var config = global.VSH_SUPABASE_CONFIG || {};
 
       function safeUrl(value) {
@@ -1284,7 +1284,7 @@
               : "Private bank request failed ("+response.status+"): "+details.slice(0,180));
           }
           var payload = await response.json();
-          if (!payload || !Array.isArray(payload.rows) || !Number.isFinite(Number(payload.count))) {
+          if (!payload || !Array.isArray(payload.rows) || !Number.isFinite(Number(payload.totalCount))) {
             throw new Error("The private bank returned an invalid response.");
           }
           total = Number(payload.totalCount || 0);
