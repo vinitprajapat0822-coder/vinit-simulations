@@ -975,6 +975,370 @@
     } else {
       loadRemoteQuestions();
     }
+
+    function buildOwnerPracticePanel() {
+      var panel = el("section", "vsh-pyq-owner-panel");
+      panel.setAttribute("aria-labelledby", "vsh-pyq-owner-title");
+      var intro = el("div", "vsh-pyq-owner-intro");
+      intro.appendChild(el("span", "vsh-pyq-kicker", "PRIVATE REVIEW WORKSPACE"));
+      var title = el("h3", "", "Owner / Private Practice Mode");
+      title.id = "vsh-pyq-owner-title";
+      intro.appendChild(title);
+      intro.appendChild(el("p", "vsh-pyq-dashboard-note",
+        "Browse imported staging records without publishing them. Every row remains Draft / Unverified; stored answer keys and solutions are review material, not trusted grading data."));
+      panel.appendChild(intro);
+
+      var access = el("div", "vsh-pyq-owner-access");
+      var keyLabel = el("label", "vsh-pyq-owner-key-label");
+      keyLabel.appendChild(el("span", "", "Owner review key"));
+      var keyInput = el("input", "vsh-pyq-owner-key");
+      keyInput.type = "password";
+      keyInput.autocomplete = "off";
+      keyInput.spellcheck = false;
+      keyInput.maxLength = 64;
+      keyInput.placeholder = "Paste the 64-character owner key";
+      keyInput.setAttribute("aria-label", "64-character owner review key");
+      keyLabel.appendChild(keyInput);
+      access.appendChild(keyLabel);
+      var unlock = el("button", "vsh-pyq-owner-button", "Unlock private bank");
+      unlock.type = "button";
+      access.appendChild(unlock);
+      var lock = el("button", "vsh-pyq-owner-button is-secondary", "Lock");
+      lock.type = "button";
+      lock.hidden = true;
+      access.appendChild(lock);
+      panel.appendChild(access);
+
+      var status = el("p", "vsh-pyq-owner-status", "Locked. Enter the owner key to load staged questions.");
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      panel.appendChild(status);
+
+      var filters = el("div", "vsh-pyq-owner-filters");
+      var subject = makeSelect("Subject", "vsh-pyq-owner-subject", [
+        {value:"all",label:"All subjects"},{value:"Physics",label:"Physics"},
+        {value:"Chemistry",label:"Chemistry"},{value:"Mathematics",label:"Mathematics"}
+      ]).querySelector("select");
+      var years = [{value:"all",label:"All years"},{value:"unknown",label:"Year unconfirmed"}];
+      for (var y=2026;y>=2006;y--) years.push({value:String(y),label:String(y)});
+      var year = makeSelect("Year", "vsh-pyq-owner-year", years).querySelector("select");
+      var chapter = makeSelect("Chapter", "vsh-pyq-owner-chapter", [
+        {value:"all",label:"All chapters"}
+      ]).querySelector("select");
+      var statusFilter = makeSelect("Question status", "vsh-pyq-owner-status-filter", [
+        {value:"all-staged",label:"All staged"},
+        {value:"text-only-complete",label:"Text-only complete"},
+        {value:"image-dependent",label:"Image-dependent"},
+        {value:"missing-answer",label:"Missing / invalid answer"}
+      ]).querySelector("select");
+      filters.appendChild(subject.parentNode);
+      filters.appendChild(year.parentNode);
+      filters.appendChild(chapter.parentNode);
+      filters.appendChild(statusFilter.parentNode);
+      panel.appendChild(filters);
+
+      var resultsBar = el("div", "vsh-pyq-owner-results-bar");
+      var count = el("strong", "", "No records loaded");
+      var pageLabel = el("span", "", "Page 1");
+      resultsBar.appendChild(count);
+      resultsBar.appendChild(pageLabel);
+      panel.appendChild(resultsBar);
+      var list = el("div", "vsh-pyq-owner-list");
+      list.setAttribute("aria-live", "polite");
+      panel.appendChild(list);
+      var pager = el("nav", "vsh-pyq-owner-pagination");
+      pager.setAttribute("aria-label", "Private staged question pages");
+      var previous = el("button", "vsh-pyq-owner-button is-secondary", "Previous");
+      previous.type = "button";
+      previous.disabled = true;
+      var next = el("button", "vsh-pyq-owner-button is-secondary", "Next");
+      next.type = "button";
+      next.disabled = true;
+      pager.appendChild(previous);
+      pager.appendChild(next);
+      panel.appendChild(pager);
+      panel.appendChild(el("p", "vsh-pyq-owner-footnote",
+        "The key is kept in this browser tab's session storage only. The staging table itself is not readable by the anon role; this panel calls a key-gated database function and requests at most 20 records per page."));
+
+      var ownerKey = "";
+      var unlocked = false;
+      var loading = false;
+      var page = 0;
+      var total = 0;
+      var pageSize = 20;
+      var sessionName = "vsh-pyq-owner-session-key-v1";
+      var config = global.VSH_SUPABASE_CONFIG || {};
+
+      function safeUrl(value) {
+        try {
+          var parsed = new URL(String(value || ""));
+          return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+        } catch (error) { return ""; }
+      }
+      function appendSafeMarkup(target, markup) {
+        var parsed = new DOMParser().parseFromString(
+          "<!doctype html><html><body><div>" + String(markup || "") + "</div></body></html>", "text/html"
+        );
+        var sourceRoot = parsed.body.firstElementChild;
+        var allowed = {p:1,div:1,span:1,br:1,strong:1,b:1,em:1,i:1,sub:1,sup:1,ul:1,ol:1,li:1,
+          table:1,thead:1,tbody:1,tfoot:1,tr:1,td:1,th:1,blockquote:1,pre:1,code:1,hr:1,small:1};
+        var blocked = {script:1,style:1,iframe:1,object:1,embed:1,svg:1,math:1,form:1,input:1,
+          button:1,video:1,audio:1};
+        function copy(source, destination) {
+          if (source.nodeType === 3) {
+            destination.appendChild(document.createTextNode(source.nodeValue || ""));
+            return;
+          }
+          if (source.nodeType !== 1) return;
+          var tag = String(source.tagName || "").toLowerCase();
+          if (blocked[tag]) return;
+          if (tag === "img") {
+            var imageUrl = safeUrl(source.getAttribute("src") || source.getAttribute("data-orsrc"));
+            var fallback = el("span","vsh-pyq-owner-image-pending",source.getAttribute("alt") || "Referenced image unavailable");
+            if (!imageUrl || new URL(imageUrl).hostname !== "app-content.cdn.examgoal.net") {
+              destination.appendChild(fallback);
+              return;
+            }
+            var image = document.createElement("img");
+            image.className = "vsh-pyq-owner-image";
+            image.src = imageUrl;
+            image.alt = source.getAttribute("alt") || "Question image";
+            image.loading = "lazy";
+            image.decoding = "async";
+            image.referrerPolicy = "no-referrer";
+            image.addEventListener("error",function(){
+              image.hidden = true;
+              if (fallback.parentNode !== destination) destination.insertBefore(fallback,image.nextSibling);
+            });
+            destination.appendChild(image);
+            return;
+          }
+          if (tag === "a") {
+            var href = safeUrl(source.getAttribute("href"));
+            if (!href) {
+              Array.prototype.forEach.call(source.childNodes,function(child){copy(child,destination);});
+              return;
+            }
+            var anchor = document.createElement("a");
+            anchor.href = href; anchor.target = "_blank"; anchor.rel = "noopener noreferrer";
+            Array.prototype.forEach.call(source.childNodes,function(child){copy(child,anchor);});
+            destination.appendChild(anchor);
+            return;
+          }
+          if (allowed[tag]) {
+            var clean = document.createElement(tag);
+            Array.prototype.forEach.call(source.childNodes,function(child){copy(child,clean);});
+            destination.appendChild(clean);
+            return;
+          }
+          Array.prototype.forEach.call(source.childNodes,function(child){copy(child,destination);});
+        }
+        if (sourceRoot) Array.prototype.forEach.call(sourceRoot.childNodes,function(child){copy(child,target);});
+      }
+      function refreshChapters(values) {
+        var current = chapter.value || "all";
+        chapter.textContent = "";
+        var allOption = document.createElement("option");
+        allOption.value = "all"; allOption.textContent = "All chapters";
+        chapter.appendChild(allOption);
+        (Array.isArray(values) ? values : []).forEach(function(name){
+          var option = document.createElement("option");
+          option.value = name; option.textContent = name;
+          chapter.appendChild(option);
+        });
+        chapter.value = Array.prototype.some.call(chapter.options,function(o){return o.value===current;}) ? current : "all";
+      }
+      function renderQuestion(row) {
+        var card = el("article","vsh-pyq-owner-card");
+        card.appendChild(el("p","vsh-pyq-owner-meta",[
+          row.year === null || row.year === undefined ? "Year unconfirmed" : String(row.year),
+          row.exam_type || "Exam unconfirmed",row.subject || "Subject unconfirmed",
+          row.chapter || "Chapter unclassified"
+        ].join(" · ")));
+        var badges = el("div","vsh-pyq-owner-badges");
+        badges.appendChild(el("span","vsh-pyq-owner-badge is-draft","DRAFT / UNVERIFIED"));
+        if (row.is_image_dependent) badges.appendChild(el("span","vsh-pyq-owner-badge is-warning","IMAGE-DEPENDENT · CHECK FIGURE"));
+        if (row.year === null || row.year === undefined) badges.appendChild(el("span","vsh-pyq-owner-badge","YEAR UNCONFIRMED"));
+        badges.appendChild(el("span","vsh-pyq-owner-badge",row.answer_verification_status || "Answer unverified"));
+        card.appendChild(badges);
+
+        var questionNode = el("div","vsh-pyq-owner-question");
+        appendSafeMarkup(questionNode,row.question_text);
+        if (!questionNode.childNodes.length) questionNode.appendChild(el("p","","Question text is empty."));
+        card.appendChild(questionNode);
+        if (row.is_image_dependent) card.appendChild(el("p","vsh-pyq-owner-warning",
+          "A referenced image/figure is required. Images load only from the original question-image host; unavailable assets remain marked pending."));
+
+        var options = Array.isArray(row.options) ? row.options : [];
+        var selected = Object.create(null);
+        var optionArea = el("div","vsh-pyq-owner-options");
+        if (options.length) {
+          options.forEach(function(optionRow,index){
+            var key = optionRow && optionRow.key != null ? String(optionRow.key) : String.fromCharCode(65+index);
+            var optionText = optionRow && (optionRow.text || optionRow.option_text) ||
+              (typeof optionRow === "string" ? optionRow : "");
+            var button = el("button","vsh-pyq-owner-option",key + ". " + String(optionText));
+            button.type = "button"; button.setAttribute("aria-pressed","false");
+            button.addEventListener("click",function(){
+              if (row.question_type !== "multiple-correct-mcq") {
+                selected = Object.create(null);
+                optionArea.querySelectorAll("button").forEach(function(b){
+                  b.classList.remove("is-selected"); b.setAttribute("aria-pressed","false");
+                });
+              }
+              if (selected[key]) {
+                delete selected[key]; button.classList.remove("is-selected"); button.setAttribute("aria-pressed","false");
+              } else {
+                selected[key] = true; button.classList.add("is-selected"); button.setAttribute("aria-pressed","true");
+              }
+            });
+            optionArea.appendChild(button);
+          });
+          card.appendChild(optionArea);
+        } else {
+          card.appendChild(el("p","vsh-pyq-owner-warning","Structured options are not available for this record."));
+        }
+
+        var answer = row.correct_answer && typeof row.correct_answer === "object" ? row.correct_answer : {};
+        var answerKeys = answer.kind === "option_keys" && Array.isArray(answer.keys)
+          ? answer.keys.map(function(value){return String(value).toUpperCase();}) : [];
+        var usableAnswer = answerKeys.length > 0 && answerKeys.every(function(key){
+          return options.some(function(optionRow,index){
+            var optionKey = optionRow && optionRow.key != null ? String(optionRow.key).toUpperCase() : String.fromCharCode(65+index);
+            return optionKey === key;
+          });
+        });
+        var actions = el("div","vsh-pyq-owner-actions");
+        var check = el("button","vsh-pyq-owner-button","Check against staged key");
+        check.type = "button";
+        var feedback = el("p","vsh-pyq-owner-feedback");
+        feedback.hidden = true;
+        if (!usableAnswer || !options.length) {
+          check.disabled = true; feedback.hidden = false;
+          feedback.textContent = "No structurally usable answer key is attached. Answer pending.";
+        }
+        check.addEventListener("click",function(){
+          var chosen = Object.keys(selected).sort();
+          var expected = answerKeys.slice().sort();
+          feedback.hidden = false;
+          if (!chosen.length) { feedback.textContent = "Select an option first."; return; }
+          var match = chosen.length === expected.length && chosen.every(function(k,i){return k===expected[i];});
+          feedback.textContent = (match ? "Your selection matches" : "Your selection does not match") +
+            " the stored staged key (" + expected.join(", ") +
+            "). This key is UNVERIFIED and is not an official correctness result.";
+        });
+        actions.appendChild(check); actions.appendChild(feedback);
+        card.appendChild(actions);
+
+        var details = document.createElement("details");
+        details.className = "vsh-pyq-owner-solution";
+        var summary = document.createElement("summary");
+        summary.textContent = "Show imported solution (unverified)";
+        details.appendChild(summary);
+        var solution = el("div","vsh-pyq-owner-solution-content");
+        if (row.solution) appendSafeMarkup(solution,row.solution);
+        else solution.textContent = "No solution supplied in this staging record.";
+        details.appendChild(solution);
+        card.appendChild(details);
+        var source = safeUrl(row.source_url);
+        if (source) {
+          var sourceLink = el("a","vsh-pyq-owner-source","Open source record ↗");
+          sourceLink.href = source; sourceLink.target = "_blank"; sourceLink.rel = "noopener noreferrer";
+          card.appendChild(sourceLink);
+        }
+        return card;
+      }
+      async function loadPage(isUnlockAttempt) {
+        if (!ownerKey || loading) return;
+        loading = true; previous.disabled = true; next.disabled = true;
+        status.textContent = "Loading a 20-question page from private staging…";
+        list.textContent = "";
+        try {
+          var body = {
+            p_owner_key: ownerKey,
+            p_subject: subject.value === "all" ? null : subject.value,
+            p_year: year.value !== "all" && year.value !== "unknown" ? Number(year.value) : null,
+            p_unknown_year: year.value === "unknown",
+            p_chapter: chapter.value === "all" ? null : chapter.value,
+            p_status: statusFilter.value,
+            p_limit: pageSize,
+            p_offset: page * pageSize
+          };
+          var endpoint = String(config.url || "").replace(/\/+$/, "") + "/rest/v1/rpc/pyq_owner_practice";
+          var response = await fetch(endpoint,{
+            method:"POST",mode:"cors",credentials:"omit",cache:"no-store",
+            headers:{apikey:config.publishableKey,"Content-Type":"application/json",Accept:"application/json","Cache-Control":"no-store"},
+            body:JSON.stringify(body)
+          });
+          if (!response.ok) {
+            var details = await response.text();
+            throw new Error(response.status===401 || response.status===403
+              ? "Owner key rejected. Check the key and try again."
+              : "Private bank request failed ("+response.status+"): "+details.slice(0,180));
+          }
+          var payload = await response.json();
+          if (!payload || !Array.isArray(payload.rows) || !Number.isFinite(Number(payload.count))) {
+            throw new Error("The private bank returned an invalid response.");
+          }
+          total = Number(payload.count);
+          refreshChapters(payload.chapters || []);
+          if (!unlocked) {
+            unlocked = true; keyLabel.hidden = true; unlock.hidden = true; lock.hidden = false;
+            try { global.sessionStorage.setItem(sessionName,ownerKey); } catch (storageError) {}
+          }
+          payload.rows.forEach(function(row){list.appendChild(renderQuestion(row));});
+          if (!payload.rows.length) list.appendChild(el("p","vsh-pyq-empty","No staged records match these filters."));
+          var pages = Math.max(1,Math.ceil(total/pageSize));
+          count.textContent = total.toLocaleString()+" staged record(s) · 20 per page";
+          pageLabel.textContent = "Page "+(page+1)+" of "+pages;
+          status.textContent = (payload.verification_notice || "Private staging loaded.")+" Showing "+payload.rows.length+" record(s).";
+          if (global.MathJax && typeof global.MathJax.typesetPromise === "function") {
+            global.MathJax.typesetPromise([list]).catch(function(){});
+          }
+        } catch(error) {
+          status.textContent = String(error && error.message || "Private staging could not be loaded.");
+          if (isUnlockAttempt) {
+            ownerKey = ""; unlocked = false;
+            try { global.sessionStorage.removeItem(sessionName); } catch (storageError) {}
+            keyInput.focus();
+          }
+          list.textContent = "";
+          list.appendChild(el("p","vsh-pyq-empty","Private records were not loaded. The public verified feed and bundled practice bank remain separate."));
+        } finally {
+          loading = false;
+          previous.disabled = !unlocked || page <= 0;
+          next.disabled = !unlocked || (page+1)*pageSize >= total;
+        }
+      }
+      unlock.addEventListener("click",function(){
+        if (!/^[0-9a-f]{64}$/.test(keyInput.value.trim())) {
+          status.textContent = "Enter the 64-character owner key."; keyInput.focus(); return;
+        }
+        ownerKey = keyInput.value.trim(); page = 0; loadPage(true);
+      });
+      keyInput.addEventListener("keydown",function(event){if(event.key==="Enter") unlock.click();});
+      lock.addEventListener("click",function(){
+        unlocked=false; ownerKey=""; total=0; page=0; keyInput.value="";
+        keyLabel.hidden=false; unlock.hidden=false; lock.hidden=true;
+        list.textContent=""; count.textContent="No records loaded"; pageLabel.textContent="Page 1";
+        status.textContent="Locked. Private page data cleared from this view.";
+        try { global.sessionStorage.removeItem(sessionName); } catch (storageError) {}
+      });
+      [subject,year,chapter,statusFilter].forEach(function(node){
+        node.addEventListener("change",function(){if(!unlocked)return;page=0;loadPage(false);});
+      });
+      previous.addEventListener("click",function(){if(!unlocked||page<=0||loading)return;page--;loadPage(false);});
+      next.addEventListener("click",function(){if(!unlocked||(page+1)*pageSize>=total||loading)return;page++;loadPage(false);});
+      try {
+        var saved = global.sessionStorage.getItem(sessionName) || "";
+        if (/^[0-9a-f]{64}$/.test(saved)) { ownerKey=saved; loadPage(true); }
+      } catch (storageError) {}
+      return panel;
+    }
+
+    var ownerPracticePanel = buildOwnerPracticePanel();
+    wrapper.appendChild(ownerPracticePanel);
+
     var friendPanel = el("section", "vsh-pyq-friend-panel");
     friendPanel.id = "vsh-pyq-social-root";
     wrapper.appendChild(friendPanel);

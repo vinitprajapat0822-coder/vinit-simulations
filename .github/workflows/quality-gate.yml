@@ -105,6 +105,9 @@ jobs:
       - name: Validate PYQ practice interface and offline wiring
         run: node tests/pyq-ui-enhancement.test.js
 
+      - name: Validate private owner PYQ practice gate and pagination
+        run: node tests/pyq-owner-practice.test.js
+
       - name: Audit bundled PYQ starter records
         run: node tests/pyq-bank-audit.test.js
 
