@@ -18,3 +18,12 @@ Statuses: All staged, Text-only complete, Image-dependent, Missing / invalid ans
 Every staged record is labelled `Draft / Unverified`. Stored answer keys and imported solutions are not trusted grading data. Image-dependent rows identify their figure requirement; referenced images are loaded only from the pinned question-image host and unavailable images are shown as pending.
 
 The owner review feed does not update staging rows or change answer/reuse verification metadata. The public `pyq_verified_questions` view remains separate and unchanged. The anon and authenticated roles cannot read staging, use the private schema, or execute either private RPC.
+
+
+## Public release gate
+
+The existing `pyq_verified_questions` view definition remains unchanged. Its underlying `pyq_public_questions` RLS policy permits anonymous/authenticated reads only when the ID exists in private `pyq_public_release_registry`. Existing community-catalogue rows copied from unreviewed staging have no registry entry and remain invisible to browser roles.
+
+The public answer-check RPC returns only `available` and `correct` for released IDs; it does not return answer text. Unreleased IDs return `available: false`, and issue reports are rejected for unreleased records.
+
+Apply `supabase/pyq-public-release-registry.sql` before the promotion transaction. The safe promotion script creates registry entries only for the same batch that passes official-source, reuse-rights, and answer-verification checks. Do not add registry entries manually.

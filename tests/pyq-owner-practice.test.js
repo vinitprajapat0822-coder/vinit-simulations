@@ -12,6 +12,9 @@ const css = read("vsh-pyq-practice.css");
 const sw = read("vsh-pyq-sw.js");
 const sql = read("supabase/pyq-owner-practice.sql");
 const privateSql = read("supabase/pyq-owner-private-practice.sql");
+const publicReleaseSql = read("supabase/pyq-public-release-registry.sql");
+const promotionSql = read("supabase/pyq-safe-promotion.sql");
+
 const edge = read("supabase/functions/vsh-owner-pyq/index.ts");
 const verified = read("pyq-verified.js");
 const config = read("vsh-pyq-config.js");
@@ -63,6 +66,21 @@ assert.ok(privateSql.includes("grant execute on function public.vsh_owner_privat
 assert.ok(privateSql.includes("to service_role;"));
 assert.ok(!privateSql.includes("to anon;"));
 assert.ok(!privateSql.includes("to authenticated;"));
+const releaseLower = publicReleaseSql.toLowerCase();
+const promotionLower = promotionSql.toLowerCase();
+assert.ok(releaseLower.includes("private.pyq_public_release_registry"));
+assert.ok(releaseLower.includes("public.pyq_is_released(id)"));
+assert.ok(releaseLower.includes("security definer"));
+assert.ok(releaseLower.includes("set search_path = ''"));
+assert.ok(releaseLower.includes("'available',false,'correct',false"));
+assert.ok(releaseLower.includes("private.check_pyq_answer_text_impl"));
+assert.ok(promotionLower.includes("insert into private.pyq_public_release_registry"));
+assert.ok(promotionLower.includes("answer_source_url"));
+assert.ok(promotionLower.includes("reuse_rights_status"));
+assert.ok(verified.includes("result.available"));
+assert.ok(verified.includes("result.correct"));
+assert.ok(!verified.includes("result.correct_answer"));
+
 
 const sqlLower = sql.toLowerCase();
 assert.ok(sqlLower.includes("security definer"));

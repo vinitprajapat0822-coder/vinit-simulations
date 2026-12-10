@@ -126,6 +126,23 @@ select id,question_type,correct_answer from pyq_promoted_batch
 on conflict(question_id) do update set
   question_type=excluded.question_type,correct_answer=excluded.correct_answer;
 
+-- Register public visibility only for this fully eligible promotion batch.
+insert into private.pyq_public_release_registry(
+  question_id,source_url,answer_source_url,source_authority,
+  reuse_rights_status,answer_verification_status
+)
+select c.id,c.source_url,c.answer_source_url,c.source_authority,
+       c.reuse_rights_status,c.answer_verification_status
+from public.pyq_candidate_staging as c
+join pyq_promoted_batch as b on b.id=c.id
+on conflict(question_id) do update set
+  source_url=excluded.source_url,
+  answer_source_url=excluded.answer_source_url,
+  source_authority=excluded.source_authority,
+  reuse_rights_status=excluded.reuse_rights_status,
+  answer_verification_status=excluded.answer_verification_status,
+  released_at=now();
+
 select count(*) as promoted_and_published,
   count(*) filter(where subject='Physics') as physics,
   count(*) filter(where subject='Chemistry') as chemistry,
