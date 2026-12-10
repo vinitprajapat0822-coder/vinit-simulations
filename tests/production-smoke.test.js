@@ -2272,7 +2272,7 @@ async function checkVerifiedPyqFrontend(browser) {
     await page.waitForSelector("#bank-status", { timeout: 10000 });
     await page.waitForFunction(() => {
       const status = document.getElementById("bank-status");
-      return status && !/Checking the reviewed|Loading verified questions/i.test(status.textContent);
+      return status && !/Loading community questions|Checking the reviewed|Loading verified questions/i.test(status.textContent);
     }, null, { timeout: 20000 });
 
     const pageState = await page.evaluate(() => ({
@@ -2284,6 +2284,8 @@ async function checkVerifiedPyqFrontend(browser) {
       hasQuestionList: !!document.querySelector("#question-list"),
       status: document.querySelector("#bank-status")?.textContent || "",
       count: document.querySelector("#bank-count")?.textContent || "",
+      questionCards: document.querySelectorAll(".question-card").length,
+      hasClearFilters: !!document.querySelector("#clear-all-filters"),
       answerKeyFieldsInDom: [...document.querySelectorAll("[correct_answer]")].filter(node =>
         node.hasAttribute("correct_answer") || node.classList.contains("correct-answer")).length,
       correctAnswerTextVisible: /correct_answer|correct answer key/i.test(document.body.innerText)
@@ -2294,6 +2296,12 @@ async function checkVerifiedPyqFrontend(browser) {
       "public Supabase publishable key is missing from browser config");
     assert.equal(pageState.hasFilters, true, "verified PYQ subject/year/chapter filters are missing");
     assert.equal(pageState.hasQuestionList, true, "verified PYQ question-list container is missing");
+    assert.equal(pageState.hasClearFilters, true, "verified PYQ clear-all-filters control is missing");
+    const exactCountMatch = pageState.count.match(/^(\\d+)\\s+matching question/);
+    assert.ok(exactCountMatch && Number(exactCountMatch[1]) > 0,
+      "verified PYQ bank must return a positive exact count; got: " + pageState.count);
+    assert.ok(pageState.questionCards > 0,
+      "verified PYQ bank must render at least one question card");
     assert.equal(pageState.answerKeyFieldsInDom, 0, "answer-key field is exposed in the DOM");
     assert.equal(pageState.correctAnswerTextVisible, false, "answer key text is visible in the browser");
     assert.ok(!/unavailable|HTTP 4\d\d|HTTP 5\d\d|error/i.test(pageState.status),
