@@ -23,6 +23,7 @@ on:
       - "**/*.html"
       - "index.html"
       - "**/*.css"
+      - "**/*.ts"
       - "catalog.js"
       - ".github/workflows/quality-gate.yml"
   workflow_dispatch:
