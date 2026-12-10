@@ -31,3 +31,7 @@ button{cursor:pointer;font-weight:700}button:disabled{cursor:not-allowed;opacity
 @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1}}
 @media(max-width:540px){.answer-choices{grid-template-columns:1fr}}
 @media(max-width:460px){.topbar{align-items:flex-start;flex-direction:column}.filters{grid-template-columns:1fr}.results-bar{flex-direction:column;gap:0}.question-card{padding:14px}}
+/* Retained owner-review styling hooks used by existing practice layouts. */
+.vsh-pyq-owner-panel{border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:14px;background:rgba(13,22,39,.72)}
+.vsh-pyq-owner-badge.is-draft{display:inline-flex;padding:4px 8px;border:1px solid rgba(255,211,127,.35);border-radius:7px;color:#ffdf9b}
+.vsh-pyq-owner-chapter-input{width:100%;min-height:42px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#111e33;color:#edf5ff;padding:9px 12px}
