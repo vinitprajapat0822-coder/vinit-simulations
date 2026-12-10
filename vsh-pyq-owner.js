@@ -67,6 +67,7 @@
 
     var options = Array.isArray(row.options) ? row.options : [];
     var selectedKeys = [];
+    var isMulti = row.question_type === "multiple-correct-mcq";
     if (options.length) {
       var optionList = create("div", "vsh-pyq-owner-options");
       options.forEach(function (option, optionIndex) {
@@ -76,9 +77,16 @@
         choice.type = "button";
         choice.setAttribute("aria-pressed", "false");
         choice.addEventListener("click", function () {
-          selectedKeys = [key];
+          if (isMulti) {
+            var selectedIndex = selectedKeys.indexOf(key);
+            if (selectedIndex >= 0) selectedKeys.splice(selectedIndex, 1);
+            else selectedKeys.push(key);
+          } else {
+            selectedKeys = [key];
+          }
           optionList.querySelectorAll("button").forEach(function (button) {
-            var selected = button === choice;
+            var buttonKey = button.textContent.split(".")[0].trim().toUpperCase();
+            var selected = selectedKeys.indexOf(buttonKey) >= 0;
             button.classList.toggle("is-selected", selected);
             button.setAttribute("aria-pressed", selected ? "true" : "false");
           });
