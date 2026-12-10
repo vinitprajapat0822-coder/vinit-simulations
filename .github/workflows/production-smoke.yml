@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vsh-production-runtime-smoke
+  group: vsh-production-runtime-smoke-latest
   cancel-in-progress: true
 
 jobs:
