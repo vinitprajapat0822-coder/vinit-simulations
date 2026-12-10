@@ -17,8 +17,8 @@
     var cr=r.headers.get("content-range")||"",m=cr.match(/\/(\d+|\*)$/);
     return {rows:await r.json(),total:m&&m[1]!=="*"?Number(m[1]):null};
   }
-  async function rpc(name,payload){
-    var r=await fetch(endpoint("/rest/v1/rpc/"+name),{method:"POST",headers:headers(null,true),body:JSON.stringify(payload)});
+  async function rpc(path,payload){
+    var r=await fetch(endpoint(path),{method:"POST",headers:headers(null,true),body:JSON.stringify(payload)});
     var raw=await r.text(),data={};try{data=raw?JSON.parse(raw):{};}catch(e){data={message:raw};}
     if(!r.ok)throw new Error("RPC HTTP "+r.status+": "+(data.message||raw.slice(0,220)));
     return data;
@@ -48,7 +48,7 @@
       if(!selected){feedback.className="answer-feedback error";feedback.textContent="Select or enter an answer first.";return;}
       btn.disabled=true;feedback.textContent="Checking this question…";
       try{
-        var result=await rpc("check_pyq_answer",{p_question_id:row.id,p_selected_answer:selected});
+        var result=await rpc("/rest/v1/rpc/check_pyq_answer",{p_question_id:row.id,p_selected_answer:selected});
         var answerAvailable=result.available===true||typeof result.is_correct==="boolean";
         var answerIsCorrect=typeof result.is_correct==="boolean"?result.is_correct:result.correct;
         if(!answerAvailable||typeof answerIsCorrect!=="boolean"){feedback.className="answer-feedback error";feedback.textContent="Answer checking is unavailable for this unreleased record.";}
@@ -73,7 +73,7 @@
     send.addEventListener("click",async function(){
       send.disabled=true;feedback.textContent="Submitting report…";
       try{
-        var result=await rpc("report_pyq_issue",{p_question_id:row.id,p_issue_type:select.value,p_notes:notes.value.trim()});
+        var result=await rpc("/rest/v1/rpc/report_pyq_issue",{p_question_id:row.id,p_issue_type:select.value,p_notes:notes.value.trim()});
         feedback.textContent=result.submitted?"Report submitted. Thank you.":(result.message||"Report was not accepted.");
         if(result.submitted){notes.disabled=true;select.disabled=true;}
       }catch(e){feedback.textContent="Could not submit report. "+e.message;}
