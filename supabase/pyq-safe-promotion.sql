@@ -1,8 +1,11 @@
+BEGIN;
+DROP TABLE IF EXISTS pg_temp.pyq_promoted_batch;
 -- Deterministic promotion gate for manually reviewed VSH candidates.
 -- Run only after an authorized reviewer has populated official question/answer
 -- source URLs, cleared reuse rights, and marked the answer as source-verified
 -- or independently-double-checked. No source text or answers are invented here.
 
+create temp table pyq_promoted_batch on commit drop as
 with eligible_candidates as (
   select c.id
   from public.pyq_candidate_staging as c
@@ -95,9 +98,38 @@ with eligible_candidates as (
       )
     )
 )
+select
+  c.id,c.exam_type,c.year,c.subject,c.chapter,c.question_type,
+  c.question_text,c.options,c.session,c.paper_code,c.shift,c.correct_answer,c.created_at
+from public.pyq_candidate_staging as c
+join eligible_candidates as e on e.id=c.id;
+
+-- Status promotion and public release occur together inside this transaction.
 update public.pyq_candidate_staging as c
-set verification_status = 'verified',
-    needs_manual_review = false,
-    updated_at = now()
-where c.id in (select id from eligible_candidates)
-returning c.id, c.exam_type, c.year, c.subject, c.chapter, c.question_type;
+set verification_status='verified',needs_manual_review=false,updated_at=now()
+where c.id in (select id from pyq_promoted_batch);
+
+-- Public table receives only sanitized question content and approved exam metadata.
+insert into public.pyq_public_questions(
+  id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at
+)
+select id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at
+from pyq_promoted_batch
+on conflict(id) do update set
+  exam_type=excluded.exam_type,year=excluded.year,subject=excluded.subject,chapter=excluded.chapter,
+  question_type=excluded.question_type,question_text=excluded.question_text,options=excluded.options,
+  session=excluded.session,paper_code=excluded.paper_code,shift=excluded.shift;
+
+-- Correct answers stay in a non-public table for per-question server-side checking.
+insert into private.pyq_public_answer_keys(question_id,question_type,correct_answer)
+select id,question_type,correct_answer from pyq_promoted_batch
+on conflict(question_id) do update set
+  question_type=excluded.question_type,correct_answer=excluded.correct_answer;
+
+select count(*) as promoted_and_published,
+  count(*) filter(where subject='Physics') as physics,
+  count(*) filter(where subject='Chemistry') as chemistry,
+  count(*) filter(where subject='Mathematics') as mathematics
+from pyq_promoted_batch;
+
+commit;
