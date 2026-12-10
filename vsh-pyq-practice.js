@@ -1019,12 +1019,17 @@
         {value:"all",label:"All subjects"},{value:"Physics",label:"Physics"},
         {value:"Chemistry",label:"Chemistry"},{value:"Mathematics",label:"Mathematics"}
       ]).querySelector("select");
-      var years = [{value:"all",label:"All years"},{value:"unknown",label:"Year unconfirmed"}];
+      var years = [{value:"all",label:"All years"}];
       for (var y=2026;y>=2006;y--) years.push({value:String(y),label:String(y)});
       var year = makeSelect("Year", "vsh-pyq-owner-year", years).querySelector("select");
-      var chapter = makeSelect("Chapter", "vsh-pyq-owner-chapter", [
-        {value:"all",label:"All chapters"}
-      ]).querySelector("select");
+      var chapterWrap = el("label", "vsh-pyq-field");
+      chapterWrap.appendChild(el("span", "", "Chapter contains"));
+      var chapter = el("input", "vsh-pyq-owner-chapter-input");
+      chapter.type = "search";
+      chapter.maxLength = 120;
+      chapter.placeholder = "e.g. Electrostatics";
+      chapter.setAttribute("aria-label", "Filter private questions by chapter");
+      chapterWrap.appendChild(chapter);
       var statusFilter = makeSelect("Question status", "vsh-pyq-owner-status-filter", [
         {value:"all-staged",label:"All staged"},
         {value:"text-only-complete",label:"Text-only complete"},
@@ -1033,7 +1038,7 @@
       ]).querySelector("select");
       filters.appendChild(subject.parentNode);
       filters.appendChild(year.parentNode);
-      filters.appendChild(chapter.parentNode);
+      filters.appendChild(chapterWrap);
       filters.appendChild(statusFilter.parentNode);
       panel.appendChild(filters);
 
@@ -1255,19 +1260,21 @@
         list.textContent = "";
         try {
           var body = {
-            p_owner_key: ownerKey,
-            p_subject: subject.value === "all" ? null : subject.value,
-            p_year: year.value !== "all" && year.value !== "unknown" ? Number(year.value) : null,
-            p_unknown_year: year.value === "unknown",
-            p_chapter: chapter.value === "all" ? null : chapter.value,
-            p_status: statusFilter.value,
-            p_limit: pageSize,
-            p_offset: page * pageSize
+            page: page + 1,
+            subject: subject.value === "all" ? null : subject.value,
+            year: year.value === "all" ? null : Number(year.value),
+            chapter: chapter.value.trim(),
+            status: statusFilter.value
           };
-          var endpoint = String(config.url || "").replace(/\/+$/, "") + "/rest/v1/rpc/pyq_owner_practice";
+          var endpoint = String(config.url || "").replace(/\/+$/, "") + "/functions/v1/vsh-owner-pyq";
           var response = await fetch(endpoint,{
             method:"POST",mode:"cors",credentials:"omit",cache:"no-store",
-            headers:{apikey:config.publishableKey,"Content-Type":"application/json",Accept:"application/json","Cache-Control":"no-store"},
+            headers:{
+              apikey:config.publishableKey,
+              "Content-Type":"application/json",
+              "Cache-Control":"no-store",
+              "x-vsh-owner-key":ownerKey
+            },
             body:JSON.stringify(body)
           });
           if (!response.ok) {
@@ -1280,18 +1287,17 @@
           if (!payload || !Array.isArray(payload.rows) || !Number.isFinite(Number(payload.count))) {
             throw new Error("The private bank returned an invalid response.");
           }
-          total = Number(payload.count);
-          refreshChapters(payload.chapters || []);
+          total = Number(payload.totalCount || 0);
           if (!unlocked) {
             unlocked = true; keyLabel.hidden = true; unlock.hidden = true; lock.hidden = false;
             try { global.sessionStorage.setItem(sessionName,ownerKey); } catch (storageError) {}
           }
           payload.rows.forEach(function(row){list.appendChild(renderQuestion(row));});
           if (!payload.rows.length) list.appendChild(el("p","vsh-pyq-empty","No staged records match these filters."));
-          var pages = Math.max(1,Math.ceil(total/pageSize));
+          var pages = Math.max(1,Number(payload.pageCount || Math.ceil(total/pageSize)));
           count.textContent = total.toLocaleString()+" staged record(s) · 20 per page";
           pageLabel.textContent = "Page "+(page+1)+" of "+pages;
-          status.textContent = (payload.verification_notice || "Private staging loaded.")+" Showing "+payload.rows.length+" record(s).";
+          status.textContent = (payload.answerDisclosure || "Private staging loaded; candidate answers remain unverified.")+" Showing "+payload.rows.length+" record(s).";
           if (global.MathJax && typeof global.MathJax.typesetPromise === "function") {
             global.MathJax.typesetPromise([list]).catch(function(){});
           }
