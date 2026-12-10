@@ -110,6 +110,9 @@ jobs:
       - name: Validate private owner PYQ practice gate and pagination
         run: node tests/pyq-owner-practice.test.js
 
+      - name: Validate public verified PYQ feed and server-side answer checks
+        run: node tests/pyq-verified-public.test.js
+
       - name: Audit bundled PYQ starter records
         run: node tests/pyq-bank-audit.test.js
 
