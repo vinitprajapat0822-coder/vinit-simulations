@@ -80,7 +80,7 @@ async function callAdminRpc(
     "Content-Type": "application/json",
     "Cache-Control": "no-store",
   };
-  // New sb_secret keys are API keys, not JWTs. Send them only through apikey.
+  // Publishable/secret API keys are not JWTs. Only legacy service_role keys use Bearer auth.
   if (!apiKey.startsWith("sb_secret_")) headers.Authorization = "Bearer " + apiKey;
 
   const response = await fetch(projectUrl.replace(/\/+$/, "") + "/rest/v1/rpc/" + rpcName, {
@@ -98,7 +98,9 @@ Deno.serve(async (request: Request) => {
   if (origin && !allowedOrigins.has(origin)) {
     return jsonResponse({ error: "Origin is not allowed." }, 403, null);
   }
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
   if (request.method !== "POST") return jsonResponse({ error: "Method not allowed." }, 405, origin);
   if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
     return jsonResponse({ error: "Expected an application/json request." }, 415, origin);
@@ -136,15 +138,19 @@ Deno.serve(async (request: Request) => {
   if (subject && !["Physics", "Chemistry", "Mathematics"].includes(subject)) {
     return jsonResponse({ error: "Invalid subject filter." }, 400, origin);
   }
+
   const yearValue = body.year === "" || body.year == null ? null : Number(body.year);
   if (yearValue !== null && (!Number.isInteger(yearValue) || yearValue < 2006 || yearValue > 2026)) {
     return jsonResponse({ error: "Year must be 2006–2026, or left blank." }, 400, origin);
   }
+
   const chapter = body.chapter == null ? "" : String(body.chapter).trim();
   if (chapter.length > 120) return jsonResponse({ error: "Chapter filter is too long." }, 400, origin);
+
   const statuses = ["all-staged", "text-only-complete", "image-dependent", "missing-answer"];
   const status = body.status == null ? "all-staged" : String(body.status);
   if (!statuses.includes(status)) return jsonResponse({ error: "Invalid status filter." }, 400, origin);
+
   const page = body.page == null ? 1 : Number(body.page);
   if (!Number.isSafeInteger(page) || page < 1 || page > 50001) {
     return jsonResponse({ error: "Invalid page number." }, 400, origin);
@@ -153,7 +159,9 @@ Deno.serve(async (request: Request) => {
   try {
     const keyHash = await sha256Hex(ownerKey);
     const access = await callAdminRpc(supabaseUrl, secretKey, "vsh_owner_key_valid", { p_key_hash: keyHash });
-    if (!access.ok) return jsonResponse({ error: "Owner access check is temporarily unavailable." }, 503, origin);
+    if (!access.ok) {
+      return jsonResponse({ error: "Owner access check is temporarily unavailable." }, 503, origin);
+    }
     if (access.data !== true) {
       recordFailure(ip, Date.now());
       return jsonResponse({ error: "Owner key rejected." }, 401, origin);
@@ -168,7 +176,9 @@ Deno.serve(async (request: Request) => {
       p_limit: PAGE_SIZE,
       p_offset: (page - 1) * PAGE_SIZE,
     });
-    if (!result.ok) return jsonResponse({ error: "Private staged questions could not be loaded." }, 503, origin);
+    if (!result.ok) {
+      return jsonResponse({ error: "Private staged questions could not be loaded." }, 503, origin);
+    }
 
     const rows = Array.isArray(result.data) ? result.data : [];
     const totalCount = rows.length ? Number((rows[0] as Record<string, unknown>).total_count || 0) : 0;
