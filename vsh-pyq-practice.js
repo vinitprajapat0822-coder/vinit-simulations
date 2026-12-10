@@ -57,7 +57,7 @@
     return values;
   }
   function filteredBank(subject) {
-    return allQuestionRecords().filter(function (question) { return question.subject === subject; });
+    return allQuestionRecords().filter(function (question) { return subject === "all" || question.subject === subject; });
   }
   function chaptersFor(subject) {
     return Array.from(new Set(filteredBank(subject).map(function (question) { return question.chapter; }))).sort();
@@ -493,7 +493,7 @@
 
     function refreshMetadataFilters() {
       var rows = allQuestionRecords().filter(function (question) {
-        return question.subject === subject.value &&
+        return (subject.value === "all" || question.subject === subject.value) &&
           (exam.value === "all" || question.examId === exam.value) &&
           (year.value === "all" || String(question.year) === year.value) &&
           (chapter.value === "all" || question.chapter === chapter.value);
@@ -536,7 +536,7 @@
     function questionPool() {
       var selected = Array.prototype.map.call(multi.selectedOptions, function (option) { return option.value; });
       return allQuestionRecords().filter(function (question) {
-        if (question.subject !== subject.value) return false;
+        if (subject.value !== "all" && question.subject !== subject.value) return false;
         if (exam.value !== "all" && question.examId !== exam.value) return false;
         if (year.value !== "all" && String(question.year) !== year.value) return false;
         if (topic.value !== "all" && question.topicId !== topic.value) return false;
@@ -547,6 +547,11 @@
         var questionFormat = question.type === "multiple-mcq" ? "mcq" : question.type;
         if (format.value !== "all" && questionFormat !== format.value) return false;
         if (difficulty.value !== "all" && question.difficulty !== difficulty.value) return false;
+        var searchTerm = String(searchInput.value || "").trim().toLocaleLowerCase();
+        if (searchTerm) {
+          var searchable = [question.prompt, question.chapter, question.paper, question.examLabel, question.subject, question.year].join(" ").toLocaleLowerCase();
+          if (searchable.indexOf(searchTerm) < 0) return false;
+        }
         if (state.mode !== "test") {
           return chapter.value === "all" || question.chapter === chapter.value;
         }
@@ -556,19 +561,40 @@
       });
     }
 
+    function updateActiveTestFilterSummary() {
+      var active = [];
+      if (subject.value !== "all") active.push(subject.value);
+      if (year.value !== "all") active.push(year.value);
+      if (chapter.value !== "all") active.push(chapter.value);
+      if (exam.value !== "all") active.push(exam.options[exam.selectedIndex].textContent);
+      if (searchInput.value.trim()) active.push("Search: " + searchInput.value.trim());
+      activeFilterSummary.textContent = "Active filters · " + (active.length ? active.join(" / ") : "All published questions");
+    }
     function updatePool() {
+      updateActiveTestFilterSummary();
       var pool = questionPool();
       poolText.textContent = pool.length ? pool.length + " question" + (pool.length === 1 ? "" : "s") + " in this filter" : "No questions in this filter";
-      start.disabled = !pool.length;
+      start.disabled = remoteLoadState !== "ready" || !pool.length;
       card.textContent = "";
-      if (!pool.length) {
-        var text = state.mode === "test" && scope.value === "chapter" && chapter.value === "all"
+      if (!REMOTE_BANK_READY && remoteLoadState === "loading") {
+        card.className = "vsh-pyq-card vsh-pyq-card-loading";
+        var skeleton = el("div", "vsh-pyq-skeleton", "");
+        skeleton.appendChild(el("span", "vsh-pyq-skeleton-line is-wide", ""));
+        skeleton.appendChild(el("span", "vsh-pyq-skeleton-line", ""));
+        skeleton.appendChild(el("span", "vsh-pyq-skeleton-line is-short", ""));
+        skeleton.appendChild(el("span", "vsh-pyq-skeleton-block", ""));
+        card.appendChild(skeleton);
+      } else if (!pool.length) {
+        card.className = "vsh-pyq-card";
+        var text = remoteLoadState === "error"
+          ? "The published Supabase question bank could not be loaded. Check your connection and reload; the retired local starter bank is not used."
+          : (state.mode === "test" && scope.value === "chapter" && chapter.value === "all"
           ? "Choose a specific chapter for this test, or select Entire subject."
-          : "No imported question records match this exam, year, subject and chapter yet. This does not mean the exam had zero questions.";
+          : "No published question records match these filters. Reset filters to broaden the search.");
         card.appendChild(el("div", "vsh-pyq-empty", text));
       } else {
-        card.appendChild(el("div", "vsh-pyq-empty",
-          state.mode === "test" ? "Test filters ready. Start the test when you are set." : "Practice filters ready. Start a random question."));
+        card.className = "vsh-pyq-card";
+        card.appendChild(el("div", "vsh-pyq-empty", state.mode === "test" ? "Test filters ready. Start when you are set." : "Filters ready. Start practice to load a question."));
       }
     }
 
@@ -577,6 +603,13 @@
       practiceMode.setAttribute("aria-pressed", mode === "practice" ? "true" : "false");
       testMode.setAttribute("aria-pressed", mode === "test" ? "true" : "false");
       testOptions.hidden = mode !== "test";
+      if (mode === "test") {
+        testRunSlot.hidden = false;
+        testRunSlot.appendChild(card);
+      } else {
+        testRunSlot.hidden = true;
+        practicePanel.appendChild(card);
+      }
       start.textContent = mode === "test" ? "Start test" : "Start practice";
       updatePool();
     }
@@ -625,7 +658,7 @@
       }
       var top = el("div", "vsh-pyq-topline");
       top.appendChild(el("span", "vsh-pyq-index", state.mode === "test" ? "TEST " + index + " / " + total : "PRACTICE"));
-      top.appendChild(el("span", "vsh-pyq-date", question.date + " · " + question.shift));
+      top.appendChild(el("span", "vsh-pyq-date", [question.date, question.shift, question.session].filter(Boolean).join(" · ") || question.paper));
       card.appendChild(top);
       card.appendChild(el("h3", "vsh-pyq-prompt", question.prompt));
 
@@ -705,9 +738,13 @@
       var next = el("button", "vsh-pyq-secondary", "Next question");
       next.type = "button";
       next.hidden = true;
+      var randomButton = el("button", "vsh-pyq-secondary vsh-pyq-random", "Random");
+      randomButton.type = "button";
+      randomButton.hidden = state.mode === "test";
       actions.appendChild(previous);
       actions.appendChild(bookmark);
       actions.appendChild(check);
+      if (state.mode !== "test") actions.appendChild(randomButton);
       actions.appendChild(next);
       card.appendChild(actions);
       bookmark.addEventListener("click", function () {
@@ -720,6 +757,17 @@
         bookmark.textContent = nowSaved ? "★ Saved" : "☆ Save";
         bookmark.setAttribute("aria-pressed", nowSaved ? "true" : "false");
         bookmarkValue.textContent = String(currentBookmarks.length);
+      });
+      randomButton.addEventListener("click", function () {
+        var pool = questionPool();
+        if (!pool.length || state.mode === "test") return;
+        var alternatives = pool.filter(function (item) { return item.id !== question.id; });
+        var candidates = alternatives.length ? alternatives : pool;
+        var selectedRandom = candidates[Math.floor(Math.random() * candidates.length)];
+        state.practiceHistory = state.practiceHistory.slice(0, state.practiceIndex + 1);
+        state.practiceHistory.push(selectedRandom);
+        state.practiceIndex = state.practiceHistory.length - 1;
+        showQuestion(selectedRandom, state.practiceIndex + 1, state.practiceHistory.length);
       });
       previous.addEventListener("click", function () {
         if (state.mode === "test") {
@@ -1115,16 +1163,28 @@
     }
 
     async function loadRemoteQuestions() {
-      if (!global.VSHPYQSocial || typeof global.VSHPYQSocial.loadPublishedQuestionPool !== "function") return [];
+      if (!global.VSHPYQSocial || typeof global.VSHPYQSocial.loadPublishedQuestionPool !== "function") {
+        remoteLoadState = "error";
+        remoteStatus.textContent = "The Supabase question-feed module is unavailable in this page build.";
+        liveCountLabel.textContent = "count unavailable";
+        updatePool();
+        return [];
+      }
       if (REMOTE_LOADS.all) return REMOTE_LOADS.all;
-      var status = wrapper.querySelector(".vsh-pyq-remote-status");
+      var status = remoteStatus;
+      remoteLoadState = "loading";
+      liveCountValue.textContent = "—";
+      liveCountLabel.textContent = "loading live bank";
       if (status) status.textContent = "Loading the published JEE question bank from Supabase…";
+      updatePool();
       REMOTE_LOADS.all = global.VSHPYQSocial.loadPublishedQuestionPool()
         .then(function(rows) {
           if (!Array.isArray(rows)) throw new Error("Supabase returned an invalid published question list.");
           REMOTE_BANK = rows;
           REMOTE_BANK_READY = true;
+          remoteLoadState = "ready";
           var totalLoaded = rows.length;
+          liveCountValue.textContent = totalLoaded.toLocaleString();
           var count = wrapper.querySelector(".vsh-pyq-loaded-count");
           if (count) count.textContent = String(totalLoaded);
           var subjects = ["Physics", "Chemistry", "Mathematics"];
@@ -1136,6 +1196,7 @@
           var source = typeof global.VSHPYQSocial.getPublishedQuestionPoolSource === "function"
             ? global.VSHPYQSocial.getPublishedQuestionPoolSource()
             : "supabase";
+          liveCountLabel.textContent = totalLoaded.toLocaleString() + " published · " + (source === "offline-cache" ? "saved offline" : "Supabase live");
           if (status) {
             status.textContent = totalLoaded.toLocaleString() + " published questions loaded from " +
               (source === "offline-cache" ? "the saved offline bank" : "Supabase") +
@@ -1143,32 +1204,49 @@
           }
           if (coverageDetail) {
             coverageDetail.textContent = totalLoaded.toLocaleString() +
-              " published question records spanning 2006–2025 · " + subjectSummary +
+              " published question records spanning 2006–2026 · " + subjectSummary +
               ". Answer keys are kept server-side.";
           }
           rebuildChapters();
+          var refreshedDashboard = buildProgressDashboard(readStats());
+          if (dashboard.parentNode) dashboard.parentNode.replaceChild(refreshedDashboard, dashboard);
+          dashboard = refreshedDashboard;
+          renderYearTrend(rows);
           document.dispatchEvent(new Event("vsh-pyq-bank-loaded"));
           return rows;
         })
         .catch(function(error) {
           delete REMOTE_LOADS.all;
-          if (status) status.textContent =
-            "Supabase question bank unavailable. The bundled offline starter pack remains available. " +
-            String(error && error.message || "");
-          if (coverageDetail) {
-            coverageDetail.textContent = "Offline starter questions remain available while the published Supabase bank is unreachable.";
-          }
+          remoteLoadState = "error";
+          liveCountValue.textContent = "—";
+          liveCountLabel.textContent = "count unavailable";
+          if (status) status.textContent = "Supabase question bank unavailable. No local starter set is used as a substitute. " + String(error && error.message || "");
+          if (coverageDetail) coverageDetail.textContent = "The published feed is unavailable. This workspace does not substitute unverified local starter questions.";
+          updatePool();
           return [];
         });
       return REMOTE_LOADS.all;
     }
     subject.addEventListener("change", function () { rebuildChapters(); loadRemoteQuestions(); });
-    [exam, year, chapter, topic, subtopic, paper, session, shift, format, difficulty, scope, multi].forEach(function (node) {
+    [exam, year, chapter, topic, subtopic, paper, session, shift, format, difficulty, scope, multi, subject].forEach(function (node) {
       node.addEventListener("change", function () {
-        if (node === exam || node === year || node === chapter || node === topic) refreshMetadataFilters();
-        updatePool();
-        if (node === exam || node === year || node === shift) loadRemoteQuestions();
+        if (node === subject) rebuildChapters();
+        else {
+          if (node === exam || node === year || node === chapter || node === topic) refreshMetadataFilters();
+          updatePool();
+        }
       });
+    });
+    searchInput.addEventListener("input", updatePool);
+    resetFilters.addEventListener("click", function () {
+      [exam, year, topic, subtopic, paper, session, shift, format, difficulty, scope].forEach(function (node) { node.value = "all"; });
+      subject.value = "all";
+      searchInput.value = "";
+      multi.querySelectorAll("option").forEach(function (option) { option.selected = false; });
+      rebuildChapters();
+      advancedFilters.open = false;
+      updatePool();
+      subject.focus();
     });
     practiceMode.addEventListener("click", function () { selectMode("practice"); });
     testMode.addEventListener("click", function () { selectMode("test"); });
@@ -1177,7 +1255,7 @@
       updatePool();
     });
     multiLabel.hidden = true;
-    start.addEventListener("click", begin);
+    start.addEventListener("click", function () { activateTab("practice"); selectMode("practice"); begin(); });
     createCustomTest.addEventListener("click", function () {
       var countValue = Number(customBuilder.querySelector("#vsh-pyq-custom-count").value);
       var durationValue = Number(customBuilder.querySelector("#vsh-pyq-custom-duration").value);
@@ -1186,6 +1264,7 @@
         savedTestStatus.textContent = "No loaded questions match the current filters. Choose a subject/chapter with available questions.";
         return;
       }
+      activateTab("test");
       selectMode("test");
       begin(countValue, customTitleInput.value.trim() || "My JEE practice test", durationValue);
       if (state.queue.length < countValue) {
@@ -1194,17 +1273,13 @@
       card.scrollIntoView({behavior:"smooth",block:"start"});
     });
     rebuildChapters();
-    var verifiedBankLink = el("a","vsh-pyq-verified-bank-link","Browse the reviewed online question bank ↗");
-    verifiedBankLink.href = "./pyq-verified.html";
-    var remoteStatus = el("p","vsh-pyq-remote-status vsh-pyq-dashboard-note","Loading the published JEE question bank from Supabase…");
-    wrapper.insertBefore(verifiedBankLink,controls.nextSibling);
-    wrapper.insertBefore(remoteStatus,verifiedBankLink.nextSibling);
+    updateActiveTestFilterSummary();
     if (!global.VSH_SUPABASE_CONFIG || !global.VSH_SUPABASE_CONFIG.url || !global.VSH_SUPABASE_CONFIG.publishableKey) {
-      var subjectCoverage = ["Physics","Chemistry","Mathematics"].map(function (name) {
-        return name + ": " + filteredBank(name).length;
-      }).join(" · ");
-      remoteStatus.textContent = "Supabase is not configured. Offline starter bank: " + allQuestionRecords().length +
-        " questions (" + subjectCoverage + "). The published online question bank is unavailable on this device.";
+      remoteLoadState = "error";
+      liveCountValue.textContent = "—";
+      liveCountLabel.textContent = "count unavailable";
+      remoteStatus.textContent = "Supabase is not configured. The published question bank cannot be loaded in this page build.";
+      updatePool();
     } else {
       loadRemoteQuestions();
     }
@@ -1574,12 +1649,14 @@
       return panel;
     }
 
+    var secondaryTools = el("details", "vsh-pyq-secondary-tools");
+    secondaryTools.appendChild(el("summary", "", "Owner / Private Staging Review & Study Room"));
     var ownerPracticePanel = buildOwnerPracticePanel();
-    wrapper.appendChild(ownerPracticePanel);
+    secondaryTools.appendChild(ownerPracticePanel);
 
     var friendPanel = el("section", "vsh-pyq-friend-panel");
     friendPanel.id = "vsh-pyq-social-root";
-    wrapper.appendChild(friendPanel);
+    secondaryTools.appendChild(friendPanel);
     if (global.VSHPYQSocial && typeof global.VSHPYQSocial.render === "function") {
       global.VSHPYQSocial.render(friendPanel);
     } else {
@@ -1587,35 +1664,44 @@
       friendPanel.appendChild(el("p", "vsh-pyq-social-muted", "The online room module is loading. Local question practice remains available."));
     }
 
-    var loadedYearCounts = {};
-    BANK.questions.forEach(function (question) { loadedYearCounts[question.year] = (loadedYearCounts[question.year] || 0) + 1; });
-    var trend = el("section", "vsh-pyq-trend");
-    trend.appendChild(el("h3", "", "Year-wise loaded question records"));
-    trend.appendChild(el("p", "", "This chart counts only records currently bundled in VSH, not the total questions asked in each year's exam."));
-    var years = Object.keys(loadedYearCounts).map(Number).sort(function (a,b) { return a-b; });
-    var maxYearCount = Math.max.apply(Math, years.map(function (y) { return loadedYearCounts[y]; }).concat([1]));
-    years.forEach(function (y) {
-      var row = el("div", "vsh-pyq-trend-row");
-      row.appendChild(el("span", "vsh-pyq-trend-year", String(y)));
-      var track = el("span", "vsh-pyq-trend-track");
-      var bar = el("span", "vsh-pyq-trend-bar");
-      bar.style.width = (loadedYearCounts[y] / maxYearCount * 100) + "%";
-      track.appendChild(bar);
-      row.appendChild(track);
-      row.appendChild(el("strong", "vsh-pyq-trend-value", String(loadedYearCounts[y])));
-      trend.appendChild(row);
-    });
-    wrapper.insertBefore(trend, controls.nextSibling);
-
-    var analyticsPanel = el("section", "vsh-pyq-trend vsh-pyq-analytics-panel");
-    if (global.VSHPYQAnalytics && typeof global.VSHPYQAnalytics.render === "function") {
-      global.VSHPYQAnalytics.render(analyticsPanel, BANK.questions, []);
-    } else {
-      analyticsPanel.appendChild(el("p", "vsh-pyq-empty", "Verified chapter weightage analytics module is unavailable in this build."));
+    var yearTrendPanel = el("section", "vsh-pyq-trend vsh-pyq-year-trend");
+    yearTrendPanel.appendChild(el("h3", "", "Published questions by year"));
+    yearTrendPanel.appendChild(el("p", "vsh-pyq-social-muted", "Distribution of published question rows returned by Supabase; this is not a measure of total exam-question volume."));
+    var yearTrendList = el("div", "vsh-pyq-year-trend-list");
+    yearTrendPanel.appendChild(yearTrendList);
+    progressPanel.appendChild(yearTrendPanel);
+    function renderYearTrend(records) {
+      yearTrendList.textContent = "";
+      var countsByYear = {};
+      (Array.isArray(records) ? records : []).forEach(function (question) {
+        var yearValue = Number(question.year);
+        if (Number.isInteger(yearValue) && yearValue >= 2006 && yearValue <= 2026) countsByYear[yearValue] = (countsByYear[yearValue] || 0) + 1;
+      });
+      var years = Object.keys(countsByYear).map(Number).sort(function (a, b) { return b - a; });
+      if (!years.length) {
+        yearTrendList.appendChild(el("p", "vsh-pyq-empty", remoteLoadState === "loading" ? "Loading year distribution…" : "No year metadata is available from the published feed."));
+        return;
+      }
+      var maximum = Math.max.apply(Math, years.map(function (yearValue) { return countsByYear[yearValue]; }).concat([1]));
+      years.forEach(function (yearValue) {
+        var row = el("div", "vsh-pyq-trend-row");
+        row.appendChild(el("span", "vsh-pyq-trend-year", String(yearValue)));
+        var track = el("span", "vsh-pyq-trend-track");
+        var bar = el("span", "vsh-pyq-trend-bar");
+        bar.style.width = (countsByYear[yearValue] / maximum * 100) + "%";
+        track.appendChild(bar);
+        row.appendChild(track);
+        row.appendChild(el("strong", "vsh-pyq-trend-value", countsByYear[yearValue].toLocaleString()));
+        yearTrendList.appendChild(row);
+      });
     }
-    wrapper.insertBefore(analyticsPanel, controls.nextSibling);
+    progressPanel.appendChild(secondaryTools);
+    var verifiedBankLink = el("a", "vsh-pyq-verified-bank-link", "Open the standalone reviewed question feed ↗");
+    verifiedBankLink.href = "./pyq-verified.html";
+    progressPanel.appendChild(verifiedBankLink);
+    renderYearTrend(allQuestionRecords());
 
-    // Keep the historical archive discoverable without implying that linked PDFs
+    // Keep the historical archive discoverable without implying that linked PDFs    // Keep the historical archive discoverable without implying that linked PDFs
     // have been imported into the searchable, offline question bank.
     var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
     archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
@@ -1680,9 +1766,9 @@
         refreshArchive();
       })
       .catch(function () {
-        archiveStatus.textContent = "The paper-source index could not be loaded. Local starter questions remain available.";
+        archiveStatus.textContent = "The paper-source index could not be loaded. Published PYQ practice remains available when Supabase is reachable.";
       });
-    wrapper.insertBefore(archive, friendPanel);
+    progressPanel.appendChild(archive);
 
     return wrapper;
   }
