@@ -10,7 +10,7 @@ const PAGE_SIZE = 20;
 function corsHeaders(origin: string | null): Record<string, string> {
   const headers: Record<string, string> = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "apikey, content-type, x-vsh-owner-key",
+    "Access-Control-Allow-Headers": "apikey, content-type, x-vsh-owner-key, cache-control, pragma, x-client-info, x-supabase-api-version",
     "Access-Control-Max-Age": "86400",
     "Cache-Control": "private, no-store, max-age=0",
     "Vary": "Origin",
