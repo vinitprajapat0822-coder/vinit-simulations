@@ -207,4 +207,4 @@ end;
 $function$
 ;
 revoke all on function public.pyq_owner_practice(text,text,integer,boolean,text,text,integer,integer) from public, anon, authenticated;
-grant execute on function public.pyq_owner_practice(text,text,integer,boolean,text,text,integer,integer) to anon, service_role;
+grant execute on function public.pyq_owner_practice(text,text,integer,boolean,text,text,integer,integer) to service_role;
