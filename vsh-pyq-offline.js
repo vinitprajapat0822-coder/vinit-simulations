@@ -5,7 +5,7 @@
     var node = document.getElementById("vsh-pyq-offline-state");
     if (!node) return;
     var controlled = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
-    if (!navigator.onLine && controlled) node.textContent = "Offline · saved question pack and core workspace are available";
+    if (!navigator.onLine && controlled) node.textContent = "Offline · previously synced published questions are available when cached";
     else if (!navigator.onLine) node.textContent = "Offline · this browser has not finished caching the practice workspace yet";
     else if (controlled) node.textContent = "Offline cache ready · visited core question assets are saved on this device";
     else node.textContent = "Online · preparing the offline cache for future visits";
