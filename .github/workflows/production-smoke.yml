@@ -11,6 +11,7 @@ on:
       - "**/*.html"
       - "**/*.js"
       - "**/*.css"
+      - "**/*.ts"
   workflow_dispatch:
   schedule:
     - cron: "30 3 * * *"

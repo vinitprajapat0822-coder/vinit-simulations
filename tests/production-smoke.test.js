@@ -612,6 +612,45 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'PYQ Start practice must be enabled when the starter bank is loaded');
     assert.match(await page.locator('.vsh-pyq-pool-count').innerText(), /question/,
       'PYQ should report the number of questions available in the default pool');
+
+    const ownerPanel = page.locator('.vsh-pyq-owner-panel');
+    assert.equal(await ownerPanel.count(), 1, 'private owner practice panel must be integrated once');
+    const ownerKeyInput = ownerPanel.locator('.vsh-pyq-owner-key');
+    assert.equal(await ownerKeyInput.getAttribute('type'), 'password',
+      'owner access key must be masked');
+    assert.equal(await ownerKeyInput.isVisible(), true,
+      'owner key input must be visible while owner mode is locked');
+    assert.match(await ownerPanel.locator('.vsh-pyq-owner-status').innerText(), /^Locked\./,
+      'owner practice must start locked');
+    assert.equal(await ownerPanel.locator('.vsh-pyq-owner-list .vsh-pyq-owner-card').count(), 0,
+      'no staged cards may load before owner authentication');
+    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-subject').count(),
+      'private subject filter is missing');
+    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-year').count(),
+      'private year filter is missing');
+    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-chapter-input').count(),
+      'private chapter filter is missing');
+    assert.ok(await ownerPanel.locator('.vsh-pyq-owner-status-filter').count(),
+      'private staging-status filter is missing');
+
+    await ownerKeyInput.fill('0'.repeat(64));
+    await ownerPanel.getByRole('button', { name: 'Unlock private bank' }).click();
+    await page.waitForFunction(() => {
+      const status = document.querySelector('.vsh-pyq-owner-status');
+      return !!status && status.textContent.includes('Owner key rejected');
+    }, null, { timeout: 15000 });
+    assert.equal(await ownerPanel.locator('.vsh-pyq-owner-list .vsh-pyq-owner-card').count(), 0,
+      'invalid owner key must not return staged question records');
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('vsh-pyq-owner-session-key-v2')), null,
+      'invalid owner key must not persist in session storage');
+    summaries.push({
+      test: 'private-owner-pyq-gate',
+      result: 'PASS',
+      lockedByDefault: true,
+      invalidKeyRejected: true,
+      stagedRowsReturned: 0
+    });
+    console.log('PASS:', 'private-owner-pyq-gate', JSON.stringify(summaries[summaries.length - 1]));
     await page.locator('#vsh-pyq-start').click();
     await page.waitForSelector('.vsh-pyq-prompt', { state: 'visible', timeout: 10000 });
     assert.ok((await page.locator('.vsh-pyq-prompt').innerText()).trim().length > 10,
