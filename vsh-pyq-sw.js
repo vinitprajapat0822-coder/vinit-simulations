@@ -1,13 +1,12 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v9";
+var CACHE_NAME = "vsh-pyq-core-v10";
 var CORE_ASSETS = [
   "./",
   "./index.html",
-  "./vsh-pyq-bank.js",
-  "./vsh-pyq-analytics.js",
   "./vsh-pyq-practice.js",
   "./vsh-pyq-practice.css",
+  "./vsh-pyq-workspace.css",
   "./vsh-pyq-social.css",
   "./vsh-pyq-social.js",
   "./vsh-pyq-config.js",
@@ -32,8 +31,6 @@ var NETWORK_FIRST_ASSETS = [
   "/pyq-verified.html",
   "/pyq-verified.js",
   "/pyq-verified.css",
-  "/vsh-pyq-bank.js",
-  "/vsh-pyq-analytics.js",
   "/vsh-pyq-practice.js",
   "/vsh-pyq-practice.css",
   "/vsh-pyq-config.js",
@@ -65,7 +62,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (key) {
-        return key.indexOf("vsh-pyq-core-") === 0 && key !== CACHE_NAME;
+        return key.indexOf("vsh-pyq-") === 0 && key !== CACHE_NAME;
       }).map(function (key) { return caches.delete(key); }));
     }).then(function () { return self.clients.claim(); })
   );
