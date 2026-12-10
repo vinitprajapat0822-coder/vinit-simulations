@@ -1272,7 +1272,6 @@
             headers:{
               apikey:config.publishableKey,
               "Content-Type":"application/json",
-              "Cache-Control":"no-store",
               "x-vsh-owner-key":ownerKey
             },
             body:JSON.stringify(body)
