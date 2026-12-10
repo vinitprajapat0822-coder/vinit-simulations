@@ -57,14 +57,15 @@ assert.ok(privateSql.includes("to service_role;"));
 assert.ok(!privateSql.includes("to anon;"));
 assert.ok(!privateSql.includes("to authenticated;"));
 
-assert.ok(sql.toLowerCase().includes("security definer"));
-assert.ok(sql.includes("set search_path to ''"));
-assert.ok(sql.includes("extensions.digest"));
-assert.ok(sql.includes("revoke all on function public.pyq_owner_practice"));
-assert.ok(sql.includes("grant execute on function public.pyq_owner_practice"));
-assert.ok(sql.includes("to service_role;"));
-assert.ok(!sql.includes("to anon, service_role;"));
-assert.ok(sql.includes("private.pyq_candidate_answer_is_structurally_valid"));
+const sqlLower = sql.toLowerCase();
+assert.ok(sqlLower.includes("security definer"));
+assert.ok(sqlLower.includes("set search_path to ''"));
+assert.ok(sqlLower.includes("extensions.digest"));
+assert.ok(sqlLower.includes("revoke all on function public.pyq_owner_practice"));
+assert.ok(sqlLower.includes("grant execute on function public.pyq_owner_practice"));
+assert.ok(sqlLower.includes("to service_role;"));
+assert.ok(!sqlLower.includes("to anon, service_role;"));
+assert.ok(sqlLower.includes("private.pyq_candidate_answer_is_structurally_valid"));
 
 assert.ok(verified.includes("pyq_verified_questions"));
 assert.ok(verified.includes('verification_status:"eq.verified"'));
