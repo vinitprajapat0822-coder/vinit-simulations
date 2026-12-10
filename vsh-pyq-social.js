@@ -570,7 +570,7 @@
   }
   var publishedQuestionPoolPromise = null;
   var publishedQuestionPoolSource = "unavailable";
-  var PUBLISHED_QUESTION_CACHE_KEY = "published-verified-questions-v2";
+  var PUBLISHED_QUESTION_CACHE_KEY = "published-verified-questions-v3";
 
   function publicApiEndpoint(path) {
     var base = String(config.url || "");
