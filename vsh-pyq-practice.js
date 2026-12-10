@@ -1,17 +1,11 @@
 /* VSH JEE Main PYQ Practice — vanilla JS, responsive, local progress. */
 (function (global, document) {
   "use strict";
-  var BANK = global.VSH_PYQ_BANK;
   var REMOTE_BANK = [];
   var REMOTE_BANK_READY = false;
   var REMOTE_LOADS = Object.create(null);
   function allQuestionRecords() {
-    var byId = new Map();
-    var source = REMOTE_BANK_READY
-      ? REMOTE_BANK
-      : (BANK && Array.isArray(BANK.questions) ? BANK.questions : []);
-    source.forEach(function(q){byId.set(q.id,q);});
-    return Array.from(byId.values());
+    return REMOTE_BANK_READY ? REMOTE_BANK : [];
   }
   var STATS_KEY = "vsh-pyq-practiced-v1";
   var BOOKMARK_KEY = "vsh-pyq-bookmarks-v1";
@@ -76,7 +70,7 @@
     return Math.abs(actual - expected) <= tolerance;
   }
   function render(root) {
-    if (!root || !BANK || !Array.isArray(BANK.questions)) return;
+    if (!root) return;
     root.textContent = "";
     root.appendChild(build());
     document.dispatchEvent(new Event("vsh-pyq-rendered"));
@@ -89,20 +83,89 @@
       testTimer: null, testEndsAt: null, customTestTitle: null,
       mockSessionId: null, finishing: false
     };
-    var wrapper = el("section", "vsh-pyq");
+    var wrapper = el("section", "vsh-pyq vsh-pyq-workspace");
     wrapper.id = "vsh-pyq-root";
     var savedStats = readStats();
     var header = el("header", "vsh-pyq-header");
     var heading = el("div", "vsh-pyq-heading");
-    heading.appendChild(el("span", "vsh-pyq-kicker", "IIT-JEE · AIEEE · JEE MAIN · JEE ADVANCED · 2006–2026"));
-    heading.appendChild(el("h2", "", "Practice for JEE"));
-    heading.appendChild(el("p", "", "Practise published JEE question records from the VSH online bank, with an offline starter-pack fallback."));
+    heading.appendChild(el("span", "vsh-pyq-kicker", "VSH WORKSPACE · JEE PYQ PRACTICE · 2006–2026"));
+    heading.appendChild(el("h2", "", "JEE PYQ Practice"));
+    heading.appendChild(el("p", "", "A focused practice desk powered by the published Supabase question bank."));
     header.appendChild(heading);
+    var metrics = el("div", "vsh-pyq-header-metrics");
     var count = el("div", "vsh-pyq-count");
     count.appendChild(el("strong", "vsh-pyq-total", String(Number(savedStats.total || 0))));
-    count.appendChild(el("span", "", "practised"));
-    header.appendChild(count);
+    count.appendChild(el("span", "", "attempted"));
+    metrics.appendChild(count);
+    var liveCountBadge = el("div", "vsh-pyq-count vsh-pyq-live-count");
+    var liveCountValue = el("strong", "vsh-pyq-live-total", "—");
+    var liveCountLabel = el("span", "", "loading live bank");
+    liveCountBadge.appendChild(liveCountValue);
+    liveCountBadge.appendChild(liveCountLabel);
+    metrics.appendChild(liveCountBadge);
+    header.appendChild(metrics);
     wrapper.appendChild(header);
+
+    var tabNav = el("div", "vsh-pyq-tabs");
+    tabNav.setAttribute("role", "tablist");
+    tabNav.setAttribute("aria-label", "PYQ workspace views");
+    function makeTab(key, label, selected) {
+      var button = el("button", "vsh-pyq-tab", label);
+      button.type = "button";
+      button.id = "vsh-pyq-tab-" + key;
+      button.dataset.tab = key;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", "vsh-pyq-panel-" + key);
+      button.setAttribute("aria-selected", selected ? "true" : "false");
+      button.tabIndex = selected ? 0 : -1;
+      tabNav.appendChild(button);
+      return button;
+    }
+    var practiceTab = makeTab("practice", "Practice", true);
+    var testTab = makeTab("test", "Custom Test", false);
+    var progressTab = makeTab("progress", "Progress & Archive", false);
+    var practicePanel = el("section", "vsh-pyq-panel vsh-pyq-panel-practice");
+    practicePanel.id = "vsh-pyq-panel-practice";
+    practicePanel.setAttribute("role", "tabpanel");
+    practicePanel.setAttribute("aria-labelledby", practiceTab.id);
+    var testPanel = el("section", "vsh-pyq-panel vsh-pyq-panel-test");
+    testPanel.id = "vsh-pyq-panel-test";
+    testPanel.setAttribute("role", "tabpanel");
+    testPanel.setAttribute("aria-labelledby", testTab.id);
+    testPanel.hidden = true;
+    var progressPanel = el("section", "vsh-pyq-panel vsh-pyq-panel-progress");
+    progressPanel.id = "vsh-pyq-panel-progress";
+    progressPanel.setAttribute("role", "tabpanel");
+    progressPanel.setAttribute("aria-labelledby", progressTab.id);
+    progressPanel.hidden = true;
+    var testRunSlot = el("div", "vsh-pyq-test-run");
+    testRunSlot.hidden = true;
+    wrapper.appendChild(tabNav);
+    wrapper.appendChild(practicePanel);
+    wrapper.appendChild(testPanel);
+    wrapper.appendChild(progressPanel);
+    function activateTab(key) {
+      var map = {practice:practiceTab,test:testTab,progress:progressTab};
+      Object.keys(map).forEach(function(name) {
+        var active = name === key;
+        map[name].setAttribute("aria-selected", active ? "true" : "false");
+        map[name].tabIndex = active ? 0 : -1;
+        map[name].classList.toggle("is-active", active);
+        var panel = name === "practice" ? practicePanel : (name === "test" ? testPanel : progressPanel);
+        panel.hidden = !active;
+      });
+    }
+    [practiceTab,testTab,progressTab].forEach(function(button,index,buttons) {
+      button.addEventListener("click",function(){activateTab(button.dataset.tab);});
+      button.addEventListener("keydown",function(event) {
+        if(event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        var nextIndex = (index + (event.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
+        buttons[nextIndex].focus();
+        activateTab(buttons[nextIndex].dataset.tab);
+      });
+    });
+    var remoteLoadState = "loading";
 
     var overview = el("section", "vsh-pyq-overview");
     overview.setAttribute("aria-label", "PYQ practice progress summary");
@@ -126,7 +189,7 @@
     overview.appendChild(attemptedCard);
     overview.appendChild(accuracyCard);
     overview.appendChild(bookmarkCard);
-    wrapper.appendChild(overview);
+    progressPanel.appendChild(overview);
 
     function localDateKey(date) {
       var d = date || new Date();
@@ -221,7 +284,7 @@
       return section;
     }
     var dashboard = buildProgressDashboard(savedStats);
-    wrapper.appendChild(dashboard);
+    progressPanel.appendChild(dashboard);
 
     var coverageNotice = el("div", "vsh-pyq-coverage-notice");
     coverageNotice.appendChild(el("strong", "", "Published JEE PYQ bank"));
@@ -245,7 +308,7 @@
     offlineState.setAttribute("role", "status");
     offlineState.setAttribute("aria-live", "polite");
     coverageNotice.appendChild(offlineState);
-    wrapper.appendChild(coverageNotice);
+    progressPanel.appendChild(coverageNotice);
 
     var controls = el("div", "vsh-pyq-controls");
     controls.appendChild(makeSelect("Exam", "vsh-pyq-exam", [
@@ -259,6 +322,7 @@
     for (var archiveYear = 2026; archiveYear >= 2006; archiveYear--) yearRows.push({value:String(archiveYear),label:String(archiveYear)});
     controls.appendChild(makeSelect("Year", "vsh-pyq-year", yearRows));
     controls.appendChild(makeSelect("Subject", "vsh-pyq-subject", [
+      {value:"all",label:"All subjects"},
       {value:"Physics",label:"Physics"},
       {value:"Chemistry",label:"Chemistry"},
       {value:"Mathematics",label:"Mathematics"}
@@ -281,7 +345,6 @@
       {value:"Hard",label:"Hard"},
       {value:"Multi-conceptual",label:"Multi-conceptual"}
     ]));
-    wrapper.appendChild(controls);
 
     var exam = controls.querySelector("#vsh-pyq-exam");
     var year = controls.querySelector("#vsh-pyq-year");
@@ -294,6 +357,34 @@
     var shift = controls.querySelector("#vsh-pyq-shift");
     var format = controls.querySelector("#vsh-pyq-format");
     var difficulty = controls.querySelector("#vsh-pyq-difficulty");
+    var filterPanel = el("section", "vsh-pyq-filter-panel");
+    var filterGrid = el("div", "vsh-pyq-filter-grid");
+    filterGrid.appendChild(subject.parentNode);
+    filterGrid.appendChild(year.parentNode);
+    filterGrid.appendChild(chapter.parentNode);
+    var searchField = el("label", "vsh-pyq-field vsh-pyq-search-field");
+    searchField.appendChild(el("span", "", "Search questions"));
+    var searchInput = el("input", "vsh-pyq-search");
+    searchInput.type = "search";
+    searchInput.id = "vsh-pyq-search";
+    searchInput.maxLength = 160;
+    searchInput.placeholder = "Search a concept, question or paper…";
+    searchInput.autocomplete = "off";
+    searchField.appendChild(searchInput);
+    filterGrid.appendChild(searchField);
+    var resetFilters = el("button", "vsh-pyq-secondary vsh-pyq-reset", "Reset filters");
+    resetFilters.type = "button";
+    filterGrid.appendChild(resetFilters);
+    filterPanel.appendChild(filterGrid);
+    var advancedFilters = el("details", "vsh-pyq-advanced-filters");
+    advancedFilters.appendChild(el("summary", "", "More filters · exam, paper, session, format"));
+    advancedFilters.appendChild(controls);
+    filterPanel.appendChild(advancedFilters);
+    practicePanel.appendChild(filterPanel);
+    var remoteStatus = el("p", "vsh-pyq-remote-status vsh-pyq-dashboard-note", "Connecting to the live Supabase question bank…");
+    remoteStatus.setAttribute("role", "status");
+    remoteStatus.setAttribute("aria-live", "polite");
+    practicePanel.appendChild(remoteStatus);
     var modebar = el("div", "vsh-pyq-modebar");
     var modecopy = el("div", "vsh-pyq-mode-copy");
     modecopy.appendChild(el("strong", "", "Choose practice mode"));
@@ -313,10 +404,12 @@
     segment.appendChild(practiceMode);
     segment.appendChild(testMode);
     modebar.appendChild(segment);
-    wrapper.appendChild(modebar);
+    modebar.hidden = true;
+    modebar.setAttribute("aria-hidden", "true");
+    testPanel.appendChild(modebar);
 
     var testOptions = el("div", "vsh-pyq-test-options");
-    testOptions.hidden = true;
+    testOptions.hidden = false;
     testOptions.appendChild(makeSelect("Test scope", "vsh-pyq-scope", [
       {value:"chapter",label:"Current chapter"},
       {value:"subject",label:"Entire subject"},
@@ -333,11 +426,11 @@
     multi.size = 4;
     multiLabel.appendChild(multi);
     testOptions.appendChild(multiLabel);
-    wrapper.appendChild(testOptions);
+    testPanel.appendChild(testOptions);
 
     var customBuilder = el("section", "vsh-pyq-custom-builder");
     customBuilder.appendChild(el("h3", "", "Create Your Own Test"));
-    customBuilder.appendChild(el("p", "vsh-pyq-dashboard-note", "Build a timed test from the current exam, year, subject and chapter filters. Your test template is saved on this device for offline use."));
+    customBuilder.appendChild(el("p", "vsh-pyq-dashboard-note", "Build a timed test from the active Practice filters. The test template is saved on this device."));
     var customFields = el("div", "vsh-pyq-controls vsh-pyq-custom-fields");
     var customTitle = el("label", "vsh-pyq-field");
     customTitle.appendChild(el("span", "", "Test name"));
@@ -362,9 +455,12 @@
     var savedTestStatus = el("p", "vsh-pyq-dashboard-note", "");
     var createCustomTest = el("button", "vsh-pyq-primary", "Create my test");
     createCustomTest.type = "button";
+    var activeFilterSummary = el("p", "vsh-pyq-active-filter-summary", "Active filters · loading question metadata…");
+    customBuilder.appendChild(activeFilterSummary);
     customBuilder.appendChild(createCustomTest);
     customBuilder.appendChild(savedTestStatus);
-    wrapper.appendChild(customBuilder);
+    testPanel.appendChild(customBuilder);
+    testPanel.appendChild(testRunSlot);
     var startRow = el("div", "vsh-pyq-start-row");
     var start = el("button", "vsh-pyq-primary", "Start practice");
     start.type = "button";
@@ -372,12 +468,12 @@
     var poolText = el("span", "vsh-pyq-pool-count");
     startRow.appendChild(start);
     startRow.appendChild(poolText);
-    wrapper.appendChild(startRow);
+    practicePanel.appendChild(startRow);
 
     var card = el("article", "vsh-pyq-card");
     card.id = "vsh-pyq-question-card";
-    wrapper.appendChild(card);
-    wrapper.appendChild(el("p", "vsh-pyq-note", "Question text and data are paraphrased from public shift papers. No screenshots or question images are used. Practice count is stored on this device."));
+    practicePanel.appendChild(card);
+    practicePanel.appendChild(el("p", "vsh-pyq-note", "Answer keys stay server-side. Answer checks use the published Supabase RPC; bookmarks and progress are stored on this device."));
 
     function fillDynamicSelect(select, values, allLabel) {
       var current = select.value;
