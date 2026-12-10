@@ -34,7 +34,7 @@
   }
 
   function endpoint(path) {
-    return String(config.url).replace(/\\/+$/, "") + path;
+    return String(config.url).replace(/\/+$/, "") + path;
   }
 
   function headers(range, json) {
@@ -58,7 +58,7 @@
         (await response.text()).slice(0, 220));
     }
     var contentRange = response.headers.get("content-range") || "";
-    var match = contentRange.match(/\\/(\\d+|\\*)$/);
+    var match = contentRange.match(/\/(\d+|\*)$/);
     var total = match && match[1] !== "*" ? Number(match[1]) : null;
     var rows = await response.json();
     return {
@@ -435,7 +435,7 @@
     load();
   }
 
-  if (!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(String(config.url || "")) ||
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url || "")) ||
       !String(config.publishableKey || "").trim()) {
     status("Supabase is not configured. Add the project URL and publishable/anon key to vsh-pyq-config.js. Never add a service-role key to browser code.");
     text(listNode, "p", "empty-state",
