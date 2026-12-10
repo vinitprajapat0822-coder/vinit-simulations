@@ -30,3 +30,21 @@ button:disabled{cursor:not-allowed;opacity:.4}
 .privacy-note{margin-top:34px;color:#8293ae;font-size:12px;line-height:1.7}
 @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1}}
 @media(max-width:460px){.topbar{align-items:flex-start;flex-direction:column}.filters{grid-template-columns:1fr}.results-bar{flex-direction:column;gap:0}}
+
+.public-draft-notice{margin:16px 0;padding:13px 15px;border:1px solid rgba(255,215,138,.25);border-radius:12px;background:rgba(255,215,138,.06);color:#f0d8a7;font-size:12px;line-height:1.6}
+.public-draft-notice strong{color:#ffe2a5}
+.verified-badge{display:inline-flex;margin:0 0 8px;padding:4px 8px;border:1px solid rgba(125,224,174,.28);border-radius:99px;color:#a5edc6;background:rgba(125,224,174,.06);font-size:9px;font-weight:850;letter-spacing:.08em}
+.answer-area{display:grid;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.1)}
+.answer-area>label{display:grid;gap:7px;color:#b6c4d9;font-size:12px}
+.answer-area input[type=text],.issue-form textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#0d182b;color:#edf5ff;font:inherit}
+.answer-options{display:grid;gap:8px;margin:0;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.answer-options legend{padding:0 5px;color:#b6c4d9;font-size:12px}
+.answer-option{display:flex;align-items:flex-start;gap:9px;padding:8px;border-radius:8px;background:rgba(255,255,255,.025);line-height:1.55}
+.answer-option input{margin-top:3px;accent-color:#83e9ff}
+.answer-check,.issue-toggle{justify-self:start;min-height:38px;padding:8px 13px;border:1px solid rgba(131,233,255,.32);border-radius:9px;background:rgba(25,120,150,.15);color:#eafaff;font-size:11px;font-weight:800}
+.answer-feedback,.issue-feedback{margin:0;color:#b9c9df;font-size:11px;line-height:1.55}
+.answer-feedback.is-right{color:#9be4bb}.answer-feedback.is-wrong{color:#ffd18c}
+.issue-report{display:grid;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.issue-form{display:grid;gap:9px}.issue-form label{display:grid;gap:6px;color:#b6c4d9;font-size:11px}
+.issue-form textarea{resize:vertical;min-height:70px}
+@media(max-width:460px){.public-draft-notice{font-size:11px}.question-card{padding:14px}}
