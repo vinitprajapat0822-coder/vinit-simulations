@@ -1,186 +1,29 @@
-(function () {
-  "use strict";
-  var PAGE_SIZE = 20;
-  var config = window.VSH_SUPABASE_CONFIG || {};
-  var statusNode = document.getElementById("bank-status");
-  var countNode = document.getElementById("bank-count");
-  var listNode = document.getElementById("question-list");
-  var subjectNode = document.getElementById("filter-subject");
-  var yearNode = document.getElementById("filter-year");
-  var chapterNode = document.getElementById("filter-chapter");
-  var previousButton = document.getElementById("previous-page");
-  var nextButton = document.getElementById("next-page");
-  var pageLabel = document.getElementById("page-label");
-  var pageIndex = 0;
-  var exactCount = 0;
-  var loading = false;
-
-  function setStatus(message) { statusNode.textContent = message; }
-  function safeHttpUrl(value) {
-    try {
-      var parsed = new URL(value);
-      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
-    } catch (error) { return ""; }
-  }
-  function apiUrl(params) {
-    return String(config.url).replace(/\/+$/, "") + "/rest/v1/pyq_verified_questions?" + params.toString();
-  }
-  function requestHeaders(range) {
-    return {
-      // Publishable keys are API keys, not JWT bearer tokens.
-      // PostgREST receives the key through apikey and maps it to the anon role.
-      apikey: config.publishableKey,
-      Prefer: "count=exact",
-      "Range-Unit": "items",
-      Range: range
-    };
-  }
-  async function fetchRows(params, range) {
-    var response = await fetch(apiUrl(params), {method:"GET",headers:requestHeaders(range)});
-    if (!response.ok) {
-      var body = await response.text();
-      throw new Error("Supabase returned HTTP " + response.status + ": " + body.slice(0, 300));
-    }
-    var contentRange = response.headers.get("content-range") || "";
-    var totalMatch = contentRange.match(/\/(\d+|\*)$/);
-    return {
-      rows: await response.json(),
-      total: totalMatch && totalMatch[1] !== "*" ? Number(totalMatch[1]) : null
-    };
-  }
-  function addText(parent, tag, className, value) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    node.textContent = value == null ? "" : String(value);
-    parent.appendChild(node);
-    return node;
-  }
-  function renderQuestion(row) {
-    var card = document.createElement("article");
-    card.className = "question-card";
-    var metadata = [
-      row.year == null ? "Year unconfirmed" : row.year,
-      row.exam_type || "Exam unconfirmed",
-      row.subject || "Subject unconfirmed",
-      row.chapter || "Chapter unclassified"
-    ];
-    if (row.session) metadata.push(row.session);
-    if (row.shift) metadata.push(row.shift);
-    if (row.paper_code) metadata.push("Paper " + row.paper_code);
-    addText(card, "p", "question-meta", metadata.join(" · "));
-    if (row.question_type) addText(card, "p", "question-meta", "Format: " + row.question_type);
-    addText(card, "h2", "", "Question");
-    var question = addText(card, "p", "question-text", row.question_text);
-    question.setAttribute("dir", "auto");
-
-    if (row.is_image_dependent) {
-      addText(card, "p", "image-warning", "This record references a figure or diagram and is not suitable for verified display.");
-    }
-    var options = Array.isArray(row.options) ? row.options : [];
-    if (options.length) {
-      var list = document.createElement("ol");
-      list.className = "options";
-      options.forEach(function (option) {
-        var text = typeof option === "string" ? option : (option && (option.text || option.option_text)) || "";
-        addText(list, "li", "", text);
-      });
-      card.appendChild(list);
-    }
-    addText(card, "p", "solution", "Answer keys and worked solutions are not included in this public feed.");
-    return card;
-  }
-  function updatePagination(rowsOnPage) {
-    var totalPages = Math.max(1, Math.ceil(exactCount / PAGE_SIZE));
-    pageLabel.textContent = "Page " + (pageIndex + 1) + " of " + totalPages;
-    previousButton.disabled = loading || pageIndex <= 0;
-    nextButton.disabled = loading || pageIndex + 1 >= totalPages || rowsOnPage < PAGE_SIZE;
-    countNode.textContent = exactCount + " published question(s)";
-  }
-  async function loadChapters() {
-    var params = new URLSearchParams({
-      select:"chapter", chapter:"not.is.null", order:"chapter.asc", limit:"1000"
-    });
-    var result = await fetchRows(params, "0-999");
-    var values = Array.from(new Set((result.rows || []).map(function (row) { return row.chapter; }).filter(Boolean)));
-    values.sort(function (a, b) { return a.localeCompare(b); });
-    values.forEach(function (chapter) {
-      var option = document.createElement("option");
-      option.value = chapter;
-      option.textContent = chapter;
-      chapterNode.appendChild(option);
-    });
-  }
-  async function loadPage() {
-    if (loading) return;
-    loading = true;
-    previousButton.disabled = true;
-    nextButton.disabled = true;
-    setStatus("Loading published questions…");
-    listNode.textContent = "";
-    try {
-      var params = new URLSearchParams({
-        select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at",
-        order:"year.desc,created_at.desc",
-        limit:String(PAGE_SIZE),
-        offset:String(pageIndex * PAGE_SIZE)
-      });
-      if (subjectNode.value) params.set("subject", "eq." + subjectNode.value);
-      if (yearNode.value) params.set("year", "eq." + yearNode.value);
-      if (chapterNode.value) params.set("chapter", "eq." + chapterNode.value);
-      var start = pageIndex * PAGE_SIZE;
-      var result = await fetchRows(params, start + "-" + (start + PAGE_SIZE - 1));
-      exactCount = result.total == null ? (result.rows || []).length : result.total;
-
-      if (!result.rows || !result.rows.length) {
-        addText(listNode, "p", "empty-state",
-          "No published public questions match these filters. Staged and unreviewed candidates remain private.");
-        setStatus("No published questions found for the selected filters.");
-      } else {
-        result.rows.forEach(function (row) {
-          listNode.appendChild(renderQuestion(row));
-        });
-        setStatus("Showing only records from the released public-question catalogue.");
-      }
-      loading = false;
-      updatePagination(result.rows ? result.rows.length : 0);
-    } catch (error) {
-      loading = false;
-      setStatus("Online public question bank unavailable. " + error.message);
-      addText(listNode, "p", "empty-state",
-        "Check the Supabase project URL, public publishable key and released-question view.");
-      updatePagination(0);
-    }
-  }
-  function populateYears() {
-    for (var year = 2026; year >= 2006; year -= 1) {
-      var option = document.createElement("option");
-      option.value = String(year);
-      option.textContent = String(year);
-      yearNode.appendChild(option);
-    }
-  }
-
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(config.url || "")) ||
-      !String(config.publishableKey || "").trim()) {
-    setStatus("Supabase is not configured. Add project URL and publishable/anon key to vsh-pyq-config.js. Never put the service-role key in this file.");
-    addText(listNode, "p", "empty-state", "The reviewed online bank is not connected in this build.");
-    return;
-  }
-  populateYears();
-  Promise.resolve().then(loadChapters).then(loadPage).catch(function (error) {
-    setStatus("Could not load chapter filters: " + error.message);
-    loadPage();
-  });
-  document.getElementById("apply-filters").addEventListener("click", function () {
-    pageIndex = 0; loadPage();
-  });
-  [subjectNode, yearNode, chapterNode].forEach(function (node) {
-    node.addEventListener("change", function () { pageIndex = 0; loadPage(); });
-  });
-  previousButton.addEventListener("click", function () {
-    if (pageIndex > 0) { pageIndex -= 1; loadPage(); }
-  });
-  nextButton.addEventListener("click", function () {
-    if ((pageIndex + 1) * PAGE_SIZE < exactCount) { pageIndex += 1; loadPage(); }
-  });
+(function(){
+"use strict";
+var cfg=window.VSH_SUPABASE_CONFIG||{},size=20,page=0,total=0,busy=false;
+var status=document.getElementById("bank-status"),count=document.getElementById("bank-count"),list=document.getElementById("question-list");
+var subject=document.getElementById("filter-subject"),year=document.getElementById("filter-year"),chapter=document.getElementById("filter-chapter"),prev=document.getElementById("previous-page"),next=document.getElementById("next-page"),label=document.getElementById("page-label");
+function url(p){return String(cfg.url).replace(/\/+$/,"")+"/rest/v1/"+p;}
+function headers(range){var h={apikey:cfg.publishableKey,"Content-Type":"application/json",Prefer:"count=exact"};if(range){h["Range-Unit"]="items";h.Range=range;}return h;}
+async function get(p,range){var r=await fetch(url("pyq_verified_questions?"+p),{headers:headers(range),cache:"no-store"});if(!r.ok)throw new Error("Supabase HTTP "+r.status);var m=(r.headers.get("content-range")||"").match(/\/(\d+|\*)$/);return{rows:await r.json(),total:m&&m[1]!=="*"?+m[1]:null};}
+function el(parent,tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;n.textContent=value==null?"":String(value);parent.appendChild(n);return n;}
+function exam(e){return({"jee-main":"JEE Main · NTA","aieee":"AIEEE · CBSE","jee-advanced":"JEE Advanced","iit-jee":"IIT-JEE"})[e]||"Exam unconfirmed";}
+function render(q){
+ var card=document.createElement("article");card.className="question-card";el(card,"p","question-meta",[q.year||"Year unknown",exam(q.exam_type),q.subject,q.chapter||"Chapter unknown",q.session||"",q.shift||""].filter(Boolean).join(" · "));el(card,"span","verified-badge","VERIFIED · RIGHTS CLEARED");el(card,"h2","","Question");el(card,"p","question-text",q.question_text);
+ var area=el(card,"section","answer-area","Your answer"),selected=[],numeric=null,check=document.createElement("button"),feedback=el(area,"p","answer-feedback","");
+ check.type="button";check.className="answer-check";check.textContent="Check answer";check.disabled=true;
+ if(q.question_type==="integer"||q.question_type==="numerical-value"){var lab=document.createElement("label");lab.textContent="Numerical answer";numeric=document.createElement("input");numeric.type="text";numeric.inputMode="decimal";lab.appendChild(numeric);area.appendChild(lab);numeric.oninput=function(){check.disabled=!numeric.value.trim();};}
+ else{var fs=document.createElement("fieldset");fs.className="answer-options";el(fs,"legend","",q.question_type==="multiple-correct-mcq"?"Select all correct options":"Select one option");(q.options||[]).forEach(function(o,i){var key=String(o.key||String.fromCharCode(65+i)),lab=document.createElement("label"),input=document.createElement("input");lab.className="answer-option";input.type=q.question_type==="multiple-correct-mcq"?"checkbox":"radio";input.name="answer-"+q.id;input.value=key;input.onchange=function(){selected=Array.from(fs.querySelectorAll("input:checked")).map(x=>x.value);check.disabled=!selected.length;};lab.appendChild(input);el(lab,"span","",key+". "+(o.text||""));fs.appendChild(lab);});area.appendChild(fs);}
+ area.appendChild(check);check.onclick=async function(){check.disabled=true;feedback.textContent="Checking…";try{var r=await fetch(url("rpc/check_pyq_answer"),{method:"POST",headers:headers(),cache:"no-store",body:JSON.stringify({p_question_id:q.id,p_selected_answer:numeric?{kind:"numeric",value:numeric.value.trim()}:{kind:"option_keys",keys:selected}})});var d=await r.json();if(!r.ok)throw Error("Answer check HTTP "+r.status);if(!d.available){feedback.textContent="Question unavailable for checking.";return;}feedback.className="answer-feedback "+(d.correct?"is-right":"is-wrong");feedback.textContent=d.correct?"Right answer.":"Not quite. Try again.";}catch(e){feedback.textContent=e.message;check.disabled=false;}};
+ var issue=el(card,"section","issue-report","Report a problem with this question"),toggle=document.createElement("button");toggle.type="button";toggle.className="issue-toggle";toggle.textContent="Report an Issue";issue.appendChild(toggle);var form=document.createElement("form");form.className="issue-form";form.hidden=true;var type=document.createElement("select");["typo","wrong-options","formatting","answer-disagreement","other"].forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;type.appendChild(o);});var detail=document.createElement("textarea");detail.maxLength=500;var send=document.createElement("button");send.type="submit";send.textContent="Send report";form.append(type,detail,send);var msg=el(form,"p","issue-feedback","");issue.appendChild(form);toggle.onclick=function(){form.hidden=!form.hidden;};form.onsubmit=async function(e){e.preventDefault();send.disabled=true;try{var r=await fetch(url("rpc/report_pyq_issue"),{method:"POST",headers:headers(),cache:"no-store",body:JSON.stringify({p_question_id:q.id,p_issue_type:type.value,p_details:detail.value.trim()})});var d=await r.json();if(!r.ok)throw Error("Report HTTP "+r.status);msg.textContent=d.message||"Report submitted.";if(d.submitted){type.disabled=detail.disabled=true;}else send.disabled=false;}catch(e){msg.textContent=e.message;send.disabled=false;}};
+ return card;
+}
+async function chapters(){var p=new URLSearchParams({select:"chapter",chapter:"not.is.null",order:"chapter.asc",limit:"1000"}),d=await get(p,"0-999");Array.from(new Set(d.rows.map(x=>x.chapter).filter(Boolean))).sort().forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;chapter.appendChild(o);});}
+function pager(n){label.textContent="Page "+(page+1)+" of "+Math.max(1,Math.ceil(total/size));prev.disabled=busy||page===0;next.disabled=busy||(page+1)*size>=total||n<size;count.textContent=total+" publicly verified question(s)";}
+async function load(){if(busy)return;busy=true;prev.disabled=next.disabled=true;status.textContent="Loading publicly verified questions…";list.textContent="";try{var p=new URLSearchParams({select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift",order:"year.desc",limit:String(size),offset:String(page*size)});if(subject.value)p.set("subject","eq."+subject.value);if(year.value)p.set("year","eq."+year.value);if(chapter.value)p.set("chapter","eq."+chapter.value);var d=await get(p,page*size+"-"+(page*size+size-1));total=d.total==null?d.rows.length:d.total;if(!d.rows.length){el(list,"p","empty-state","No publicly cleared questions match these filters. Drafts, image-dependent questions, invalid-answer records and questions without reuse clearance are excluded.");status.textContent="Public verified bank: 0 matching questions. No draft records are shown.";}else{d.rows.forEach(q=>list.appendChild(render(q)));status.textContent="Showing questions with verified answers and documented reuse clearance.";}busy=false;pager(d.rows.length);}catch(e){busy=false;status.textContent="Public bank unavailable: "+e.message;pager(0);}}
+if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cfg.url||"")||!cfg.publishableKey){status.textContent="Supabase public configuration missing.";return;}
+for(var y=2026;y>=2006;y--){var o=document.createElement("option");o.value=o.textContent=y;year.appendChild(o);}
+chapters().then(load).catch(function(e){status.textContent=e.message;load();});
+document.getElementById("apply-filters").onclick=function(){page=0;load();};[subject,year,chapter].forEach(n=>n.onchange=function(){page=0;load();});
+prev.onclick=function(){if(page>0){page--;load();}};next.onclick=function(){if((page+1)*size<total){page++;load();}};
 })();
