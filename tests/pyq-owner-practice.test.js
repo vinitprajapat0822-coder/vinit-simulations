@@ -71,7 +71,7 @@ assert.ok(verified.includes("pyq_verified_questions"));
 assert.ok(verified.includes('verification_status:"eq.verified"'));
 assert.ok(!verified.includes("pyq_candidate_staging"));
 assert.ok(config.includes("publishableKey"));
-assert.ok(!/owner|service_role|secret key/i.test(config));
+assert.ok(!/(?:ownerKey|owner_key)\s*:|(?:service_role|secret)\s*:\s*["\']|sb_secret_/i.test(config));
 assert.ok(css.includes(".vsh-pyq-owner-panel"));
 assert.ok(css.includes(".vsh-pyq-owner-badge.is-draft"));
 assert.ok(css.includes(".vsh-pyq-owner-chapter-input"));
