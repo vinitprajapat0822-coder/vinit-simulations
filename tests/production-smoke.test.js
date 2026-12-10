@@ -2297,7 +2297,7 @@ async function checkVerifiedPyqFrontend(browser) {
     assert.equal(pageState.hasFilters, true, "verified PYQ subject/year/chapter filters are missing");
     assert.equal(pageState.hasQuestionList, true, "verified PYQ question-list container is missing");
     assert.equal(pageState.hasClearFilters, true, "verified PYQ clear-all-filters control is missing");
-    const exactCountMatch = pageState.count.match(/^(\\d+)\\s+matching question/);
+    const exactCountMatch = pageState.count.match(/^(\d+)\s+matching question/);
     assert.ok(exactCountMatch && Number(exactCountMatch[1]) > 0,
       "verified PYQ bank must return a positive exact count; got: " + pageState.count);
     assert.ok(pageState.questionCards > 0,
