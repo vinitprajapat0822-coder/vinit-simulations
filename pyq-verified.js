@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  // Answer keys and worked solutions are not included in public list responses; checks are per-question RPC only.
   var PAGE_SIZE=20, config=window.VSH_SUPABASE_CONFIG||{};
   var statusNode=document.getElementById("bank-status"), countNode=document.getElementById("bank-count");
   var listNode=document.getElementById("question-list"), subjectNode=document.getElementById("filter-subject");
@@ -112,7 +113,7 @@
   async function load(){
     if(loading)return;loading=true;previousButton.disabled=true;nextButton.disabled=true;status("Loading community questions…");listNode.textContent="";
     try{
-      var p=new URLSearchParams({select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at,practice_label",order:"year.desc,created_at.asc",limit:String(PAGE_SIZE),offset:String(pageIndex*PAGE_SIZE)});
+      var p=new URLSearchParams({select:"id,exam_type,year,subject,chapter,question_type,question_text,options,session,paper_code,shift,created_at",order:"year.desc,created_at.asc",limit:String(PAGE_SIZE),offset:String(pageIndex*PAGE_SIZE)});
       if(subjectNode.value)p.set("subject","eq."+subjectNode.value);if(yearNode.value)p.set("year","eq."+yearNode.value);if(chapterNode.value)p.set("chapter","eq."+chapterNode.value);
       var start=pageIndex*PAGE_SIZE,r=await fetchRows(p,start+"-"+(start+PAGE_SIZE-1));
       exactCount=r.total==null?(r.rows||[]).length:r.total;
