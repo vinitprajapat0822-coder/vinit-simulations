@@ -36,6 +36,8 @@
   var stars = null;
   var grid = null;
   var material = null;
+  var wireMaterial = null;
+  var THREE = null;
   var resizeObserver = null;
   var lastFrameTime = 0;
   var frameInterval = mobile ? 1000 / 24 : 1000 / 30;
@@ -171,6 +173,9 @@
       paletteA = new THREE.Color("#62e7ff");
       paletteB = new THREE.Color("#a78bfa");
     }
+    phaseA = [paletteA.clone(), paletteB.clone()];
+    phaseB = [paletteA.clone().lerp(new THREE.Color("#65d7cb"), .34), paletteB.clone().lerp(new THREE.Color("#6fa8ee"), .38)];
+    phaseC = [paletteA.clone().lerp(new THREE.Color("#dfbd79"), .42), paletteB.clone().lerp(new THREE.Color("#86d7dc"), .46)];
     if (material && material.uniforms) {
       material.uniforms.uColorA.value.copy(paletteA);
       material.uniforms.uColorB.value.copy(paletteB);
@@ -285,12 +290,13 @@
     model.add(core);
 
     var wireGeometry = new THREE.WireframeGeometry(new THREE.SphereGeometry(1.045, mobile ? 18 : 28, mobile ? 12 : 18));
-    var wire = new THREE.LineSegments(wireGeometry, new THREE.LineBasicMaterial({
+    wireMaterial = new THREE.LineBasicMaterial({
       color: 0xb9eaff,
       transparent: true,
       opacity: .22,
       depthWrite: false
-    }));
+    });
+    var wire = new THREE.LineSegments(wireGeometry, wireMaterial);
     model.add(wire);
 
     orbitGroup = new THREE.Group();
@@ -383,12 +389,13 @@
     camera.position.x += ((cameraA.x + (cameraB.x - cameraA.x) * smoothMix) - camera.position.x) * .045;
     camera.position.y += ((cameraA.y + (cameraB.y - cameraA.y) * smoothMix) - camera.position.y) * .045;
     camera.position.z += ((cameraA.z + (cameraB.z - cameraA.z) * smoothMix) - camera.position.z) * .045;
-    camera.lookAt(model.position.x, model.position.y, 0);
+    camera.lookAt(model.position.x * .2, model.position.y * .2, 0);
 
     var time = timestamp * .001;
     var morph = .12 + .78 * Math.sin(currentProgress * Math.PI);
     material.uniforms.uTime.value = time;
     material.uniforms.uMorph.value = morph;
+    if (wireMaterial) wireMaterial.opacity = .23 - morph * .15;
     model.rotation.y += .0017;
     model.rotation.x = Math.sin(time * .18) * .055 + currentProgress * .08;
     model.position.y = (mobile ? .65 : .02) + Math.sin(time * .42) * .045;
@@ -435,11 +442,9 @@
   function loadThree() {
     if (modulePromise || reducedMotion || lowPower || destroyed) return modulePromise;
     modulePromise = import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js")
-      .then(function (THREE) {
+      .then(function (moduleTHREE) {
         if (destroyed || !document.body.contains(canvas)) return;
-        phaseA = [new THREE.Color("#58d8f3"), new THREE.Color("#9b91f4")];
-        phaseB = [new THREE.Color("#57d7c9"), new THREE.Color("#77a9f5")];
-        phaseC = [new THREE.Color("#e4c47b"), new THREE.Color("#82d6df")];
+        THREE = moduleTHREE;
         createScene(THREE);
       })
       .catch(function () {
