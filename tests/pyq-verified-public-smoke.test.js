@@ -55,6 +55,8 @@ const base=(process.env.VSH_BASE_URL||"https://vinit-simulation.is-a.dev").repla
     const clearedCountMatch=clearedCountText.match(/^(\d+)\s+matching question/);
     assert.ok(clearedCountMatch && Number(clearedCountMatch[1])>0,
       "Clear all filters must restore the full positive feed");
+    await page.waitForFunction(() => document.querySelectorAll(".question-card").length > 0,
+      null, { timeout: 20000 });
     assert.ok(await cards.count()>0,"Clear all filters must restore rendered questions");
     assert.deepEqual(pageErrors,[],"uncaught errors: "+pageErrors.join("\n"));
     assert.deepEqual(consoleErrors,[],"console errors: "+consoleErrors.join("\n"));
