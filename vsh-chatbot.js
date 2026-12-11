@@ -30,26 +30,151 @@ var ALIASES={
 "magnetic force":["lorentz force","wire force","right hand rule"],
 "induced emf":["faraday law","lenz law","magnetic flux"]
 };
-function norm(v){return String(v==null?"":v).toLowerCase().replace(/½/g," half ").replace(/π/g," pi ").replace(/θ/g," theta ").replace(/ω/g," omega ").replace(/λ/g," lambda ").replace(/μ/g," mu ").replace(/²/g," squared ").replace(/³/g," cubed ").replace(/[^a-z0-9.+*/= -]/g," ").replace(/[+*/=]/g," ").replace(/\s+/g," ").trim();}
+
+function norm(v){return String(v==null?"":v).toLowerCase().replace(/½/g," half ").replace(/π/g," pi ").replace(/θ/g," theta ").replace(/ω/g," omega ").replace(/λ/g," lambda ").replace(/μ/g," mu ").replace(/²/g," squared ").replace(/³/g," cubed ").replace(/−/g,"-").replace(/[^a-z0-9.+*/= -]/g," ").replace(/[+*/=]/g," ").replace(/\s+/g," ").trim();}
 function words(v){return norm(v).split(" ").filter(function(w){return w.length>1&&!STOP.has(w);});}
-function expand(q){var base=norm(q),all=[base];Object.keys(ALIASES).forEach(function(k){if(base.indexOf(k)!==-1)all=all.concat(ALIASES[k]);});var set=new Set();all.forEach(function(x){words(x).forEach(function(w){set.add(w);});});return {phrase:base,terms:Array.from(set)};}
-var CORPUS=(K.entries||[]).map(function(entry){var text=[entry.title,entry.text,entry.description,entry.formula,(entry.aliases||[]).join(" "),(entry.tags||[]).join(" "),entry.chapter,entry.subject].join(" ");return {entry:entry,terms:new Set(words(text)),text:norm(text)};});
+var SYNONYMS={
+"newton second law":["newton laws","net force","f ma","acceleration"],
+"free body diagram":["fbd","force diagram","newton laws","normal reaction"],
+"projectile motion":["projectile","oblique projection","range","time of flight"],
+"constant acceleration":["suvat","equations of motion","kinematics"],
+"simple harmonic motion":["shm","restoring force","spring mass","time period"],
+"mole concept":["stoichiometry","moles","molar mass","limiting reagent"],
+"chemical equilibrium":["kc","kp","reaction quotient","le chatelier"],
+"organic chemistry":["goc","inductive effect","resonance","hyperconjugation"],
+"electric potential":["potential difference","electric field","electrostatics"],
+"magnetic induction":["faraday law","lenz law","induced emf"],
+"previous year questions":["pyq","past papers","question bank","archive"],
+"past papers":["previous year questions","pyq","exam paper"],
+"question bank":["pyq","verified questions","practice"],
+"calculus":["differentiation","integration","limits","continuity"],
+"matrix inverse":["matrices","determinants","adjoint"],
+"probability":["permutation","combination","conditional probability"]
+};
+function normalizeQuery(q){var base=norm(q);Object.keys(SYNONYMS).forEach(function(key){if(base.indexOf(key)!==-1){base+=" "+SYNONYMS[key].join(" ");}});return base;}
+function classifyIntent(q){
+  var raw=norm(q);
+  if(/\b(pyq|previous year|past paper|question bank|verified question|archive|7989|2461|2109|3419|question count|question total|inventory)\b/.test(raw))return "pyq-stats";
+  if(/\b(compare|comparison|difference|versus|\bvs\b|pitfall|mistake|common error|trap|when not to use)\b/.test(raw))return "comparison";
+  if(/\b(formula|equation|relation|identity|derive formula|units of|dimensional formula)\b/.test(raw))return "formula";
+  if(/\b(step by step|steps|how to|how do i|procedure|method|solve|calculate|work out|derive)\b/.test(raw))return "steps";
+  if(/\b(hint|clue|nudge|small hint|without solution)\b/.test(raw))return "hint";
+  return "brief";
+}
+function expand(q){
+  var base=normalizeQuery(q),all=[base],raw=norm(q);
+  Object.keys(ALIASES).forEach(function(k){if(raw.indexOf(k)!==-1)all=all.concat(ALIASES[k]);});
+  Object.keys(SYNONYMS).forEach(function(k){if(raw.indexOf(k)!==-1)all=all.concat(SYNONYMS[k]);});
+  (K.entries||[]).forEach(function(entry){
+    (entry.aliases||[]).forEach(function(alias){
+      var a=norm(alias);
+      if(a.length>2&&raw.indexOf(a)!==-1)all.push(entry.title,entry.subject||"",entry.chapter||"",entry.topic||"");
+    });
+  });
+  var set=new Set();all.forEach(function(x){words(x).forEach(function(w){set.add(w);});});
+  return {phrase:raw,terms:Array.from(set)};
+}
+function corpusText(entry){return [entry.title,entry.text,entry.description,entry.summary,entry.meaning,entry.formula,(entry.formulas||[]).join(" "),(entry.aliases||[]).join(" "),(entry.tags||[]).join(" "),(entry.keyPoints||[]).join(" "),(entry.pitfalls||[]).join(" "),entry.chapter,entry.topic,entry.subject].join(" ");}
+var CORPUS=(K.entries||[]).map(function(entry){var text=corpusText(entry);return {entry:entry,terms:new Set(words(text)),text:norm(text)};});
 var df=Object.create(null);CORPUS.forEach(function(d){d.terms.forEach(function(t){df[t]=(df[t]||0)+1;});});
-function rank(q,ctx){var ex=expand(q),c=ctx||{};return CORPUS.map(function(d){var e=d.entry,score=0,title=norm(e.title||"");if(ex.phrase&&title.indexOf(ex.phrase)!==-1)score+=9;if(ex.phrase&&d.text.indexOf(ex.phrase)!==-1)score+=4;ex.terms.forEach(function(t){if(!d.terms.has(t))return;var idf=1+Math.log((CORPUS.length+1)/(1+(df[t]||0)));score+=idf*(title.split(" ").indexOf(t)!==-1?3.5:1);});(e.aliases||[]).map(norm).forEach(function(a){if(a&&ex.phrase.indexOf(a)!==-1)score+=5;});if(c.subject&&e.subject&&norm(c.subject)===norm(e.subject))score*=1.12;if(c.section&&e.chapter&&norm(c.section.title).indexOf(norm(e.chapter))!==-1)score*=1.3;if(c.lab&&e.id===c.lab.id)score+=2.5;if(e.kind==="concept")score*=1.08;return {entry:e,score:score};}).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,7);}
+function rank(q,ctx){
+  var ex=expand(q),c=ctx||{},intent=classifyIntent(q);
+  return CORPUS.map(function(d){
+    var e=d.entry,score=0,title=norm(e.title||""),aliasHit=false;
+    if(ex.phrase&&title.indexOf(ex.phrase)!==-1)score+=12;
+    if(ex.phrase&&d.text.indexOf(ex.phrase)!==-1)score+=3;
+    ex.terms.forEach(function(t){if(!d.terms.has(t))return;var idf=1+Math.log((CORPUS.length+1)/(1+(df[t]||0)));score+=idf*(title.split(" ").indexOf(t)!==-1?3.8:1);});
+    (e.aliases||[]).forEach(function(alias){var a=norm(alias);if(a&&ex.phrase.indexOf(a)!==-1){score+=6;aliasHit=true;}});
+    (e.tags||[]).forEach(function(tag){if(ex.phrase.indexOf(norm(tag))!==-1)score+=1.4;});
+    if(intent==="formula"&&(e.formulas||[]).length)score*=1.25;
+    if(intent==="comparison"&&(e.pitfalls||[]).length)score*=1.2;
+    if(intent==="pyq-stats"&&e.pyqMeta&&e.pyqMeta.liveInventoryTotal)score*=1.3;
+    if(intent==="steps"&&(e.steps||e.solutionOutline||[]).length)score*=1.15;
+    if(c.subject&&e.subject&&norm(c.subject)===norm(e.subject))score*=1.16;
+    if(c.section&&e.chapter&&norm(c.section.title).indexOf(norm(e.chapter))!==-1)score*=1.25;
+    if(c.lab&&e.id===c.lab.id)score+=3;
+    if(e.kind==="concept")score*=1.1;
+    return {entry:e,score:score,aliasHit:aliasHit};
+  }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,10);
+}
 function contextNow(){try{return typeof global.getVshContext==="function"?global.getVshContext():global.VSH_CONTEXT||{};}catch(_){return global.VSH_CONTEXT||{};}}
 function contextLabel(c){var a=[];if(c.lab&&c.lab.title)a.push(c.lab.title);else if(c.section&&c.section.title)a.push(c.section.title);else if(c.title)a.push(c.title);if(c.subject)a.push(c.subject);return a.slice(0,2).join(" · ")||"Hub learning context";}
 function relatedLab(entry){if(!entry)return null;if(entry.kind==="lab")return K.catalog.find(function(x){return x.id===entry.id&&x.status==="live";})||null;var s=K.syllabus.find(function(x){return norm(x.name)===norm(entry.subject);});if(!s)return null;var chapter=s.chapters.find(function(x){return norm(x.name)===norm(entry.chapter||entry.title);});if(!chapter)return null;var ids=K.chapterLabMap[chapter.id]||[];for(var i=0;i<ids.length;i++){var item=K.catalog.find(function(x){return x.id===ids[i]&&x.status==="live"&&x.url&&x.url!=="#";});if(item)return item;}return null;}
-function makeAnswer(q,ctx){var ranked=rank(q,ctx),best=ranked[0]&&ranked[0].entry,concept=best&&best.kind==="concept"?K.concepts.find(function(x){return x.id===best.id;}):null;if(!concept){var cm=ranked.find(function(x){return x.entry.kind==="concept";});if(cm&&(!ranked[0]||ranked[0].score<cm.score*1.55))concept=K.concepts.find(function(x){return x.id===cm.entry.id;});}
-var lab=best&&best.kind==="lab"?K.catalog.find(function(x){return x.id===best.id;})||null:null;if(!lab&&ctx&&ctx.lab)lab=K.catalog.find(function(x){return x.id===ctx.lab.id;})||null;var feature=best&&best.kind==="feature"?K.uiGuides.find(function(x){return x.id===best.id;})||null:null;var topic=best&&/chapter|topic|subtopic/.test(best.kind)?best:null;if(!lab)lab=relatedLab(concept||topic||best);
-var visibleControls=(ctx&&ctx.controls||[]).slice(0,7).map(function(x){return x.label+(x.value?" = "+x.value:"");});
-var a={title:concept?concept.title:(lab?lab.title:(feature?feature.title:(topic?topic.title:(best&&best.title)||"Let's narrow the question"))),hint:"",explanation:"",formula:"",formulaConditions:concept&&concept.formulaConditions||"",steps:[],example:"",pitfall:"",action:lab&&lab.url&&lab.url!=="#"?{label:"Open related lab",url:lab.url}:null,matched:best?{id:best.id,kind:best.kind}:null,context:contextLabel(ctx||{}),related:concept&&concept.relatedTopics?concept.relatedTopics.slice(0,4):ranked.slice(0,4).map(function(x){return x.entry.title;})};
-if(concept){a.hint=concept.hint;a.explanation=concept.meaning;a.formula=concept.formula||"";a.steps=concept.steps||[];a.example=concept.example||"";a.pitfall=concept.pitfall||"";}
-else if(lab){a.hint="Before moving a control, predict how the output should change. Which single parameter would isolate the effect you want to test?";a.explanation="The "+lab.title+" is a "+(lab.status==="live"?"live":"planned")+" VSH activity. "+(lab.description||"Use the lab to connect the model with its visible behaviour.")+" The tutor reads visible control labels and safe numeric/select values, but never changes the simulation.";a.steps=["Record the starting parameter values and displayed result.","Change one control at a time; keep other parameters fixed.","Observe the direction and size of the change in the graph, canvas or readout.","Repeat with another value and compare the trend with the governing law.","Reset the lab and verify the baseline before testing another variable."];if(visibleControls.length)a.example="Controls currently visible: "+visibleControls.join("; ")+".";
-a.pitfall="Changing several controls together makes cause and effect difficult to identify. Keep units and sign conventions consistent.";}
-else if(feature){a.hint=feature.hint||"Which part of the workflow are you completing: navigation, setup, practice, review or revision?";a.explanation=feature.summary;a.formula=feature.formula||"";a.steps=feature.steps||["Open the relevant workspace or section from hub navigation.","Check the active mode and filters before starting.","Use visible controls and status messages to confirm what is selected.","Distinguish locally saved study progress from the published live question feed."];a.example=feature.example||"";a.pitfall=feature.pitfall||"Theme and appearance settings change presentation only; they do not modify a scientific model or verified question records.";}
-else if(topic){a.hint="Can you restate the exact quantity being asked and list the given information? That identifies the relevant rule.";a.explanation=topic.subject+" → "+(topic.chapter||topic.title)+(topic.kind!=="chapter"?" → "+topic.title:"")+" is part of the JEE Main 2027 syllabus index. Translate the wording into a diagram, definition or algebraic relation before substituting values.";a.steps=["Identify the exact subtopic and write its definition.","List givens, unknowns and units.","Select the governing law or identity and state its assumptions.","Solve symbolically first, then substitute values.","Check dimensions, sign, domain and limiting cases."];a.pitfall="Do not choose a formula only because the question contains a familiar keyword; verify its conditions.";}
-else{a.hint="Which subject and chapter is this from? Identify what is given and what the question asks you to find.";a.explanation="The offline tutor searched the local VSH catalog, JEE syllabus taxonomy, concept guides and workspace instructions. It did not find a reliable worked guide for this wording, so it will not invent a formula or final answer.";a.steps=["Name the subject and exact chapter/topic.","List the given values with units.","State the target quantity or statement to prove.","Share the question wording without personal information to narrow the local concept match."];a.pitfall="A low retrieval match does not mean the topic is absent from the syllabus; try a chapter name or formula keyword.";}
-a.rank=ranked.slice(0,5).map(function(x){return {kind:x.entry.kind,title:x.entry.title,score:Number(x.score.toFixed(2))};});return a;}
+
+function uniqueText(values,limit){var seen=Object.create(null),out=[];(values||[]).forEach(function(value){var text=String(value==null?"":value).replace(/\s+/g," ").trim(),key=norm(text);if(!text||!key||seen[key])return;seen[key]=true;out.push(text);});return out.slice(0,limit||8);}
+function asksExternal(q){return /\b(latest|today|tonight|current|right now|real time|internet|online|web search|news|weather|stock price|market price|cutoff|result declared|seat matrix|official notice)\b/.test(norm(q));}
+function makeAnswer(q,ctx){
+  var ranked=rank(q,ctx),intent=classifyIntent(q),topScore=ranked[0]?ranked[0].score:0;
+  var docs=ranked.filter(function(item,index){return index<4&&(index===0||item.score>=topScore*0.34);}).map(function(item){return item.entry;});
+  var best=docs[0]||ranked[0]&&ranked[0].entry||null;
+  var concept=docs.find(function(entry){return entry.kind==="concept";})||null;
+  var lab=docs.find(function(entry){return entry.kind==="lab";})||null;
+  if(!lab&&ctx&&ctx.lab)lab=K.catalog.find(function(item){return item.id===ctx.lab.id;})||null;
+  var feature=docs.find(function(entry){return entry.kind==="feature";})||null;
+  var topic=docs.find(function(entry){return /chapter|topic|subtopic/.test(entry.kind);})||null;
+  if(!lab)lab=relatedLab(concept||topic||best);
+  var subjectNames=["Physics","Chemistry","Mathematics"],subject=subjectNames.find(function(name){return new RegExp("\\b"+name.toLowerCase()+"\\b").test(norm(q));});
+  var summaryParts=uniqueText(docs.map(function(entry){return entry.summary||entry.meaning||entry.description||entry.title;}),2);
+  var keyPoints=uniqueText(docs.reduce(function(all,entry){return all.concat(entry.keyPoints||[],entry.pitfalls||[]);},[]),5);
+  var formulas=uniqueText(docs.reduce(function(all,entry){return all.concat(entry.formulas||[],entry.formula?[entry.formula]:[]);},[]),5);
+  var pitfalls=uniqueText(docs.reduce(function(all,entry){return all.concat(entry.pitfalls||[],entry.pitfall?[entry.pitfall]:[]);},[]),4);
+  var steps=uniqueText(docs.reduce(function(all,entry){return all.concat(entry.solutionOutline||[],entry.steps||[]);},[]),7);
+  var related=uniqueText(docs.reduce(function(all,entry){return all.concat(entry.relatedTopics||[],entry.title||[]);},[]).concat(ranked.slice(0,5).map(function(item){return item.entry.title;})),6);
+  var controls=(ctx&&ctx.controls||[]).slice(0,5).map(function(item){return item.label+(item.value?" = "+item.value:"");});
+  var pyq=K.pyq&&K.pyq.liveInventory||K.pyq||{},pyqCounts=pyq.bySubject||K.pyq&&K.pyq.bySubject||{};
+  var pyqMeta=subject?{subject:subject,count:pyqCounts[subject]||null,total:pyq.total||pyq.liveInventoryTotal||7989}:{
+    total:pyq.total||pyq.liveInventoryTotal||7989,bySubject:pyqCounts,
+    liveFromYear:pyq.liveFromYear||pyq.fromYear||2006,liveToYear:pyq.liveToYear||pyq.toYear||2025
+  };
+  var title=concept&&concept.title||lab&&lab.title||feature&&feature.title||topic&&topic.title||best&&best.title||"V-AI local knowledge";
+  var summary=summaryParts.join(" ")||"No close local knowledge entry matched this wording. V-AI will not invent a formula or factual answer.";
+  var nextStep=lab?"Open the matched lab and vary one control at a time, recording the prediction and observed result."
+    :intent==="pyq-stats"?"Open JEE PYQ Practice, select the exam/year and subject filters, then verify the exact server total before starting."
+    :concept?"Attempt one focused question using the listed relation and check its assumptions."
+    :feature?"Open the relevant workspace section and verify its active filters or mode."
+    :"Name the exact subject, chapter and target quantity to narrow the local match.";
+  var pyqAnswer=intent==="pyq-stats"||docs.some(function(entry){return entry.id==="pyq-practice"||entry.id==="pyq-live-feed";});
+  if(pyqAnswer){
+    summary="The local PYQ metadata records 7,989 published live-feed questions across 2006–2025; the workspace archive index spans 2006–2026.";
+    keyPoints=["Physics: 2,461 questions.","Chemistry: 2,109 questions.","Mathematics: 3,419 questions.","The offline tutor retains aggregate counts and taxonomy only, not question rows or answer keys."];
+    if(subject)summary+=" "+subject+" inventory: "+(pyqCounts[subject]||"not available in the aggregate metadata")+".";
+    nextStep="Open PYQ Practice and apply exam, year, subject and chapter filters; check the server-provided exact count before attempting questions.";
+    formulas=["Live inventory: 7,989 = 2,461 Physics + 2,109 Chemistry + 3,419 Mathematics."];
+    pitfalls=["A loaded page/card count is not necessarily the full bank total; use a server-provided exact count."];
+  }
+  var external=asksExternal(q);
+  var offlineNote="";
+  if(external){
+    var closest=ranked.slice(0,3).map(function(item){return item.entry.title;});
+    offlineNote="V-AI runs entirely on this site’s local study knowledge. It cannot fetch or verify live internet information. "+(closest.length?"Closest local matches: "+uniqueText(closest,3).join(", ")+".":"No close local topic matched; try a JEE subject, chapter, formula, simulation or PYQ filter.");
+    if(closest.length)keyPoints=uniqueText(keyPoints.concat(["Closest local matches: "+closest.join(", ")+"."]),5);
+  }
+  if(!docs.length&& !pyqAnswer){
+    keyPoints=["The local index covers VSH simulations, JEE concepts, site workflows and PYQ metadata.","It does not perform web searches or access a live question feed while offline."];
+  }
+  var explanation=uniqueText(docs.map(function(entry){return entry.summary||entry.meaning||entry.description||"";}),3).join(" ");
+  var formula=uniqueText(formulas,5).join("  |  ");
+  var mainGuide=concept||feature||best;
+  var formulaConditions=mainGuide&&mainGuide.formulaConditions||"Check the model assumptions, sign convention, domain and units before substituting values.";
+  var hint=concept&&concept.hint||feature&&feature.hint||"Identify the known quantities and target first. Which definition or governing relation connects them?";
+  var example=docs.map(function(entry){return entry.example||"";}).find(Boolean)||"";
+  var pitfall=pitfalls[0]||best&&best.pitfall||"Check assumptions, units, sign convention and limiting cases.";
+  var matched=best?{id:best.id,kind:best.kind}:null;
+  var targetSelector=docs.map(function(entry){return entry.targetSelector;}).find(function(selector){return /^#[A-Za-z][A-Za-z0-9_:-]*$/.test(String(selector||""));})||null;
+  var action=lab&&lab.url&&lab.url!=="#"?{label:"Open related lab",url:lab.url}:null;
+  var a={
+    title:title,summary:summary,keyPoints:keyPoints,quickNextStep:nextStep,offlineNote:offlineNote,
+    intent:intent,hint:hint,explanation:explanation||summary,formula:formula,formulas:formulas,
+    formulaConditions:formulaConditions,steps:steps,example:example,pitfall:pitfall,pitfalls:pitfalls,
+    action:action,matched:matched,targetSelector:targetSelector,context:contextLabel(ctx||{}),
+    related:related.slice(0,5),pyqMeta:pyqMeta,
+    documents:docs.map(function(entry){return {kind:entry.kind,title:entry.title,subject:entry.subject||"",chapter:entry.chapter||"",topic:entry.topic||""};}),
+    rank:ranked.slice(0,6).map(function(item){return {kind:item.entry.kind,title:item.entry.title,score:Number(item.score.toFixed(2))};})
+  };
+  if(controls.length&&lab)a.keyPoints=uniqueText(a.keyPoints.concat(["Visible lab controls: "+controls.join("; ")+"."]),5);
+  if(intent==="comparison"&&pitfalls.length)a.keyPoints=uniqueText(a.keyPoints.concat(pitfalls.map(function(item){return "Pitfall: "+item;})),5);
+  return a;
+}
 
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
 function btn(text,cls,label){var n=el("button",cls,text);n.type="button";if(label)n.setAttribute("aria-label",label);return n;}
@@ -58,13 +183,13 @@ var header=el("header","vsh-ai-header"),brand=el("div","vsh-ai-brand"),mark=el("
 var actions=el("div","vsh-ai-header-actions"),clear=btn("Clear","vsh-ai-header-button","Clear chat"),savedBtn=btn("Saved notes","vsh-ai-header-button","Open session-saved notes"),close=btn("×","vsh-ai-header-button vsh-ai-close","Close tutor");actions.appendChild(clear);actions.appendChild(savedBtn);actions.appendChild(close);header.appendChild(brand);header.appendChild(actions);
 var contextBar=el("div","vsh-ai-context-bar"),contextText=el("span","vsh-ai-context-text","Hub learning context");contextBar.appendChild(el("span","vsh-ai-context-dot",""));contextBar.appendChild(contextText);
 var toolbar=el("div","vsh-ai-toolbar"),responseModes=el("div","vsh-ai-response-modes"),responseButtons={};
-["Hint","Solution","Formula"].forEach(function(label){var b=btn(label,"vsh-ai-response-tab");b.setAttribute("aria-pressed",String(label==="Hint"));b.addEventListener("click",function(){setResponseMode(label);});responseButtons[label]=b;responseModes.appendChild(b);});
+["Brief","Hint","Solution","Formula"].forEach(function(label){var b=btn(label,"vsh-ai-response-tab");b.setAttribute("aria-pressed",String(label==="Brief"));b.addEventListener("click",function(){setResponseMode(label);});responseButtons[label]=b;responseModes.appendChild(b);});
 var mode=btn("Hint-only: off","vsh-ai-mode","Toggle hint-only mode");mode.setAttribute("aria-pressed","false");toolbar.appendChild(el("span","","Answer mode"));toolbar.appendChild(responseModes);toolbar.appendChild(mode);
 var messages=el("div","vsh-ai-messages");messages.setAttribute("role","log");messages.setAttribute("aria-live","polite");messages.setAttribute("aria-relevant","additions text");
 var chips=el("div","vsh-ai-chips"),form=el("form","vsh-ai-composer"),input=el("textarea","vsh-ai-input");input.rows=2;input.maxLength=1200;input.placeholder="Ask about a concept, formula, lab control or PYQ topic…";input.setAttribute("aria-label","Ask V-AI a question");var send=el("button","vsh-ai-send","Send");send.type="submit";form.appendChild(input);form.appendChild(send);
 var foot=el("div","vsh-ai-foot","Offline answers use the local VSH knowledge base. Chat is stored only for this tab session.");
 [header,contextBar,toolbar,messages,chips,form,foot].forEach(function(n){panel.appendChild(n);});root.appendChild(panel);root.appendChild(fab);(document.body||document.documentElement).appendChild(root);
-var history=[],hintOnly=false,responseMode="Hint",notesView=false,savedNotes=[],typing=null,closeTimer=null,NOTES_KEY="vsh-ai-saved-notes-v1";
+var history=[],hintOnly=false,responseMode="Brief",notesView=false,savedNotes=[],typing=null,closeTimer=null,NOTES_KEY="vsh-ai-saved-notes-v1";
 function store(){try{var value=JSON.stringify(history.slice(-MAX));while(value.length>LIMIT&&history.length>2){history.shift();value=JSON.stringify(history.slice(-MAX));}global.sessionStorage.setItem(KEY,value);}catch(_){}}
 function restore(){try{var data=JSON.parse(global.sessionStorage.getItem(KEY)||"[]");if(Array.isArray(data))history=data.filter(function(x){return x&&(x.role==="user"&&typeof x.text==="string"||x.role==="assistant"&&x.answer&&typeof x.answer==="object");}).slice(-MAX);}catch(_){history=[];}}
 function persistNotes(){try{global.sessionStorage.setItem(NOTES_KEY,JSON.stringify(savedNotes.slice(0,50)));}catch(_){}}
@@ -74,45 +199,63 @@ function renderSavedNotes(){messages.textContent="";messages.appendChild(el("div
 function renderConversation(){notesView=false;savedBtn.textContent="Saved notes";messages.textContent="";if(!history.length)welcome();else history.forEach(function(item){if(item.role==="user")renderUser(item.text);else renderAnswer(item.answer);});}
 function setNotesView(open){notesView=!!open;if(notesView){savedBtn.textContent="Back to chat";renderSavedNotes();}else renderConversation();}
 function updateResponseModeButtons(){Object.keys(responseButtons).forEach(function(label){responseButtons[label].setAttribute("aria-pressed",String(responseMode===label));});}
-function setResponseMode(label){if(["Hint","Solution","Formula"].indexOf(label)<0)return;responseMode=label;if(label==="Solution")hintOnly=false;updateResponseModeButtons();if(!notesView)renderConversation();}
-function toText(a){return [a.title,"Try This First: "+a.hint,"Detailed Explanation: "+a.explanation,a.formula?"Formula: "+a.formula:"",(a.steps||[]).map(function(x,i){return (i+1)+". "+x;}).join("\n"),a.example?"Worked example: "+a.example:"",a.pitfall?"Common trap: "+a.pitfall:"",a.action?"Next step: "+a.action.label:""].filter(Boolean).join("\n\n");}
+function setResponseMode(label){if(["Brief","Hint","Solution","Formula"].indexOf(label)<0)return;responseMode=label;try{global.sessionStorage.setItem("vsh-ai-response-mode-v1",label);}catch(_){}if(label==="Solution")hintOnly=false;updateResponseModeButtons();if(!notesView)renderConversation();}
+function toText(a){return [a.title,"Brief Summary: "+(a.summary||""),"Key Points: "+(a.keyPoints||[]).join("; "),"Quick Next Step: "+(a.quickNextStep||""),a.offlineNote||"","Hint: "+a.hint,"Detailed Explanation: "+a.explanation,(a.formulas||[]).map(function(x){return "Formula: "+x;}).join("\n"),(a.steps||[]).map(function(x,i){return (i+1)+". "+x;}).join("\n"),a.example?"Worked example: "+a.example:"",(a.pitfalls||[]).map(function(x){return "Common pitfall: "+x;}).join("\n"),a.action?"Next step: "+a.action.label:""].filter(Boolean).join("\n\n");}
 function copyFallback(value,node,done){var t=el("textarea","vsh-ai-copy-buffer");t.value=value;t.setAttribute("readonly","");document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(_){}t.remove();if(ok)done();else node.textContent="Copy unavailable";}
 function copyText(value,node){function done(){node.textContent="Copied";node.classList.add("is-copied");global.setTimeout(function(){node.textContent="Copy";node.classList.remove("is-copied");},1300);}if(global.navigator&&global.navigator.clipboard&&global.navigator.clipboard.writeText)global.navigator.clipboard.writeText(value).then(done).catch(function(){copyFallback(value,node,done);});else copyFallback(value,node,done);}
 function findJumpNode(answer){
   if(!document||!answer)return null;
-  var ids=[];if(answer.matched&&answer.matched.id)ids.push(String(answer.matched.id));
+  var ids=[];if(answer.targetSelector&&/^#[A-Za-z][A-Za-z0-9_:-]*$/.test(answer.targetSelector)){try{var selected=document.querySelector&&document.querySelector(answer.targetSelector);if(selected)return selected;}catch(_){}}if(answer.matched&&answer.matched.id)ids.push(String(answer.matched.id));
   if(answer.action&&answer.action.url){try{var targetUrl=new URL(answer.action.url,global.location&&global.location.href||"https://vsh.invalid/"),path=global.location&&global.location.pathname||"/",origin=global.location&&global.location.origin||targetUrl.origin;if(targetUrl.origin===origin&&targetUrl.pathname===path&&targetUrl.hash)ids.push(decodeURIComponent(targetUrl.hash.slice(1)));}catch(_){}}
   for(var i=0;i<ids.length;i++){var node=null;try{node=document.getElementById&&document.getElementById(ids[i]);}catch(_){}if(node)return node;}
   var candidates=[];try{candidates=document.querySelectorAll?document.querySelectorAll("[data-vsh-topic-id], [data-topic-id], [data-vsh-view], section[id]"):[];}catch(_){}
   for(var j=0;j<candidates.length;j++){var candidate=candidates[j],value="";try{value=candidate.getAttribute("data-vsh-topic-id")||candidate.getAttribute("data-topic-id")||candidate.getAttribute("data-vsh-view")||candidate.id||"";}catch(_){}if(ids.indexOf(String(value))!==-1)return candidate;}
   return null;
 }
+
 function renderAnswer(a){
   var card=el("article","vsh-ai-message vsh-ai-assistant"),heading=el("div","vsh-ai-answer-heading");
   heading.appendChild(el("strong","",a.title||"V-AI response"));
   var topCopy=btn("Copy","vsh-ai-copy");topCopy.addEventListener("click",function(){copyText(toText(a),topCopy);});heading.appendChild(topCopy);card.appendChild(heading);
-  var hint=el("section","vsh-ai-hint-block"),hintText=el("p","",a.hint||"Identify the knowns and unknown.");hint.appendChild(el("h4","","Try This First"));hint.appendChild(hintText);
-  if(responseMode!=="Formula")card.appendChild(hint);
-  if(responseMode==="Formula"){var formulaOnly=el("section","vsh-ai-detail-block");formulaOnly.appendChild(el("h4","","Key formula and conditions"));formulaOnly.appendChild(el("p","vsh-ai-formula",a.formula||"No single formula is safe to infer from this match."));if(a.formulaConditions)formulaOnly.appendChild(el("p","",a.formulaConditions));if(a.pitfall)formulaOnly.appendChild(el("p","vsh-ai-pitfall",a.pitfall));card.appendChild(formulaOnly);}
-  if(responseMode==="Solution"&&!hintOnly){
-    var detail=el("section","vsh-ai-detail-block");detail.appendChild(el("h4","","Detailed Explanation"));detail.appendChild(el("p","",a.explanation||""));
-    if(a.formula){var f=el("div","vsh-ai-formula");f.appendChild(el("span","","Governing relation"));f.appendChild(el("p","",a.formula));detail.appendChild(f);}
-    if(a.steps&&a.steps.length){detail.appendChild(el("h4","","Step-by-step method"));var ol=el("ol","vsh-ai-steps");a.steps.forEach(function(step){ol.appendChild(el("li","",step));});detail.appendChild(ol);}
-    if(a.example){var ex=el("div","vsh-ai-example");ex.appendChild(el("h4","","Worked example"));ex.appendChild(el("p","",a.example));detail.appendChild(ex);}
-    if(a.pitfall){var trap=el("div","vsh-ai-pitfall");trap.appendChild(el("strong","","Common trap"));trap.appendChild(el("p","",a.pitfall));detail.appendChild(trap);}card.appendChild(detail);
+  if(responseMode==="Brief"){
+    var brief=el("section","vsh-ai-brief-block");brief.appendChild(el("h4","","Brief Summary"));brief.appendChild(el("p","",a.summary||a.explanation||"No concise local summary is available for this match."));card.appendChild(brief);
+    if(a.keyPoints&&a.keyPoints.length){var points=el("section","vsh-ai-key-points");points.appendChild(el("h4","","Key Points"));var list=el("ul","vsh-ai-steps");a.keyPoints.slice(0,5).forEach(function(point){list.appendChild(el("li","",point));});points.appendChild(list);card.appendChild(points);}
+    if(a.intent==="formula"&&a.formula){var formulaBrief=el("div","vsh-ai-formula");formulaBrief.appendChild(el("span","","Relevant formula"));formulaBrief.appendChild(el("p","",a.formula));card.appendChild(formulaBrief);}
+    if(a.intent==="comparison"&&a.pitfalls&&a.pitfalls.length){var comparison=el("section","vsh-ai-pitfall");comparison.appendChild(el("strong","","Pitfall to check"));comparison.appendChild(el("p","",a.pitfalls[0]));card.appendChild(comparison);}
+    if(a.quickNextStep){var next=el("section","vsh-ai-quick-next");next.appendChild(el("h4","","Quick Next Step"));next.appendChild(el("p","",a.quickNextStep));card.appendChild(next);}
   }
+  if(responseMode==="Hint"){
+    var hint=el("section","vsh-ai-hint-block"),hintText=el("p","",a.hint||"Identify the knowns and unknown.");hint.appendChild(el("h4","","Try This First"));hint.appendChild(hintText);card.appendChild(hint);
+  }
+  if(responseMode==="Formula"){
+    var formulaOnly=el("section","vsh-ai-detail-block");formulaOnly.appendChild(el("h4","","Key formulas and conditions"));
+    if(a.formulas&&a.formulas.length){a.formulas.slice(0,5).forEach(function(item){formulaOnly.appendChild(el("p","vsh-ai-formula",item));});}
+    else formulaOnly.appendChild(el("p","", "No specific formula is safe to infer from this match."));
+    if(a.formulaConditions)formulaOnly.appendChild(el("p","",a.formulaConditions));
+    if(a.pitfall)formulaOnly.appendChild(el("p","vsh-ai-pitfall",a.pitfall));card.appendChild(formulaOnly);
+  }
+  if(responseMode==="Solution"&&!hintOnly){
+    var detail=el("section","vsh-ai-detail-block");detail.appendChild(el("h4","","Detailed Explanation"));detail.appendChild(el("p","",a.explanation||a.summary||""));
+    if(a.formulas&&a.formulas.length){var f=el("div","vsh-ai-formula");f.appendChild(el("span","","Governing relations"));a.formulas.slice(0,5).forEach(function(item){f.appendChild(el("p","",item));});detail.appendChild(f);}
+    if(a.steps&&a.steps.length){detail.appendChild(el("h4","","Step-by-step method"));var ol=el("ol","vsh-ai-steps");a.steps.slice(0,7).forEach(function(step){ol.appendChild(el("li","",step));});detail.appendChild(ol);}
+    if(a.example){var ex=el("div","vsh-ai-example");ex.appendChild(el("h4","","Worked example"));ex.appendChild(el("p","",a.example));detail.appendChild(ex);}
+    if(a.pitfalls&&a.pitfalls.length){var trap=el("div","vsh-ai-pitfall");trap.appendChild(el("strong","","Common pitfalls"));var pitfallList=el("ul","vsh-ai-steps");a.pitfalls.slice(0,4).forEach(function(item){pitfallList.appendChild(el("li","",item));});trap.appendChild(pitfallList);detail.appendChild(trap);}card.appendChild(detail);
+  }
+  if(a.offlineNote)card.appendChild(el("div","vsh-ai-offline-note",a.offlineNote));
   if(a.action&&a.action.url){var safe=null;try{var u=new URL(a.action.url,global.location&&global.location.href||"https://vsh.invalid/"),origin=global.location&&global.location.origin||u.origin;if(u.origin===origin&&!/^javascript:/i.test(a.action.url))safe=u.href;}catch(_){}if(safe){var link=el("a","vsh-ai-action",a.action.label||"Open related lab");link.href=safe;card.appendChild(link);}}
   var controls=el("div","vsh-ai-followups"),hintIndex=0,moreHint=btn("Another Hint","vsh-ai-followup");
-  moreHint.addEventListener("click",function(){var sequence=[a.hint].concat(a.steps||[]).filter(Boolean);if(sequence.length>1){hintIndex=Math.min(hintIndex+1,sequence.length-1);hintText.textContent=sequence[hintIndex];}else hintText.textContent="Check assumptions and sign convention, then identify the equation connecting the knowns to the target.";});
+  moreHint.addEventListener("click",function(){var sequence=[a.hint].concat(a.steps||[]).filter(Boolean);if(sequence.length>1){hintIndex=Math.min(hintIndex+1,sequence.length-1);var old=card.querySelector(".vsh-ai-hint-block p");if(old)old.textContent=sequence[hintIndex];else{var h=el("section","vsh-ai-hint-block");h.appendChild(el("h4","","Try This First"));h.appendChild(el("p","",sequence[hintIndex]));card.insertBefore(h,controls);}}else{var nextHint=card.querySelector(".vsh-ai-hint-block p");if(nextHint)nextHint.textContent="Check assumptions and sign convention, then identify the equation connecting the knowns to the target.";else input.value="Give me a focused hint for "+a.title;}});
   var full=btn("Full Solution","vsh-ai-followup vsh-ai-followup-primary");full.addEventListener("click",function(){hintOnly=false;mode.textContent="Hint-only: off";mode.setAttribute("aria-pressed","false");setResponseMode("Solution");});
   var copyAnswer=btn("Copy","vsh-ai-followup");copyAnswer.addEventListener("click",function(){copyText(toText(a),copyAnswer);});
   var pin=btn("Pin / Save","vsh-ai-followup");pin.addEventListener("click",function(){saveNote(a,pin);});
   controls.appendChild(moreHint);controls.appendChild(full);controls.appendChild(copyAnswer);controls.appendChild(pin);
   var jumpNode=findJumpNode(a);if(jumpNode){var jump=btn("Jump to section / lab","vsh-ai-followup");jump.addEventListener("click",function(){try{jumpNode.scrollIntoView({behavior:"smooth",block:"start"});if(jumpNode.focus)jumpNode.focus({preventScroll:true});}catch(_){}});controls.appendChild(jump);}
   card.appendChild(controls);
-  if(a.related&&a.related.length){var related=el("div","vsh-ai-related");related.appendChild(el("span","","Related topics"));a.related.slice(0,4).forEach(function(topic){var chip=btn(topic,"vsh-ai-related-chip");chip.addEventListener("click",function(){submitQuestion("Explain "+topic);});related.appendChild(chip);});card.appendChild(related);}
-  if(a.context)card.appendChild(el("div","vsh-ai-answer-context","Context: "+a.context));messages.appendChild(card);messages.scrollTop=messages.scrollHeight;
+  if(a.related&&a.related.length){var related=el("div","vsh-ai-related");related.appendChild(el("span","","Related topics"));a.related.slice(0,5).forEach(function(topic){var chip=btn(topic,"vsh-ai-related-chip");chip.addEventListener("click",function(){submitQuestion("Explain "+topic);});related.appendChild(chip);});card.appendChild(related);}
+  if(a.context)card.appendChild(el("div","vsh-ai-answer-context","Context: "+a.context));
+  messages.appendChild(card);messages.scrollTop=messages.scrollHeight;
 }
+
 function renderUser(text){var card=el("article","vsh-ai-message vsh-ai-user");card.appendChild(el("p","",text));messages.appendChild(card);messages.scrollTop=messages.scrollHeight;}
 function welcome(){var w=el("article","vsh-ai-message vsh-ai-welcome");w.appendChild(el("strong","","Ask V-AI about the active lab or a JEE concept."));w.appendChild(el("p","","Choose Hint, Solution or Formula for the response format. Answers stay local to this tab; saved notes are session-scoped."));messages.appendChild(w);}
 function contextUpdate(){var ctx=contextNow();contextText.textContent=contextLabel(ctx);return ctx;}
@@ -129,5 +272,5 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidd
 ["change","input","click","scroll"].forEach(function(type){document.addEventListener(type,function(){if(!panel.hidden&&panel.getAttribute("aria-hidden")!=="true")contextUpdate();},{passive:type==="scroll"});});
 ["hashchange","popstate","vsh-pyq-rendered","vsh-experience-render-end","vsh-view-change"].forEach(function(type){global.addEventListener(type,contextUpdate);});
 restore();restoreNotes();renderConversation();updateResponseModeButtons();var initial=contextUpdate();suggest(initial);
-global.VSH_CHATBOT_ENGINE={normalize:norm,rank:function(q){return rank(q,contextNow()).map(function(x){return {kind:x.entry.kind,id:x.entry.id,title:x.entry.title,score:x.score};});},answer:function(q){return makeAnswer(q,contextNow());},setResponseMode:setResponseMode,saveNote:function(q){var answer=makeAnswer(q,contextNow());saveNote(answer,null);return savedNotes.length;},savedNotes:function(){return savedNotes.slice();},clear:function(){history=[];renderConversation();store();}};
+global.VSH_CHATBOT_ENGINE={normalize:norm,classifyIntent:classifyIntent,rank:function(q){return rank(q,contextNow()).map(function(x){return {kind:x.entry.kind,id:x.entry.id,title:x.entry.title,score:x.score};});},answer:function(q){return makeAnswer(q,contextNow());},setResponseMode:setResponseMode,saveNote:function(q){var answer=makeAnswer(q,contextNow());saveNote(answer,null);return savedNotes.length;},savedNotes:function(){return savedNotes.slice();},clear:function(){history=[];renderConversation();store();}};
 })(window, document);

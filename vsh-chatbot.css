@@ -147,3 +147,26 @@
   .vsh-ai-followup{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){.vsh-ai-typing span{animation:none!important}}
+
+
+/* Compact synthesis: default Brief Summary / Key Points / Quick Next Step. */
+.vsh-ai-brief-block,.vsh-ai-key-points,.vsh-ai-quick-next{
+  margin-top:8px;padding:10px 11px;border:1px solid rgba(103,232,249,.18);border-radius:11px;
+  background:linear-gradient(125deg,rgba(14,37,57,.62),rgba(37,25,66,.46));
+}
+.vsh-ai-brief-block{border-left:2px solid rgba(103,232,249,.72)}
+.vsh-ai-key-points{border-color:rgba(167,139,250,.22);background:rgba(139,92,246,.065)}
+.vsh-ai-quick-next{border-color:rgba(103,232,249,.26);background:rgba(34,211,238,.07)}
+.vsh-ai-brief-block h4,.vsh-ai-key-points h4,.vsh-ai-quick-next h4{margin:0 0 5px;color:#a5f3fc;font-size:10px;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+.vsh-ai-brief-block p,.vsh-ai-quick-next p{margin:0;color:#e0eafa;font-size:12px;line-height:1.65}
+.vsh-ai-key-points .vsh-ai-steps{margin-top:3px}
+.vsh-ai-offline-note{margin-top:9px;padding:9px 10px;border:1px solid rgba(251,191,36,.22);border-radius:10px;background:rgba(180,115,22,.08);color:#f7d99b;font-size:10px;line-height:1.6}
+.vsh-ai-response-tab{min-width:54px}
+@media(max-width:520px){
+  .vsh-ai-brief-block,.vsh-ai-key-points,.vsh-ai-quick-next{padding:9px 10px}
+  .vsh-ai-response-modes{gap:3px}
+  .vsh-ai-response-tab{padding-inline:7px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vsh-ai-brief-block,.vsh-ai-key-points,.vsh-ai-quick-next,.vsh-ai-offline-note{scroll-behavior:auto}
+}

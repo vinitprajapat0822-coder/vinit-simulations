@@ -87,11 +87,188 @@
     allEntries.push({kind:"feature",id:item.id,title:item.title,aliases:item.aliases,text:[item.title,item.summary,(item.aliases||[]).join(" "),item.hint,item.formula,(item.steps||[]).join(" "),item.example,item.pitfall].join(" ")});
   });
   var knowledge = {
-    version:"1.0.0",
+    version:"2.0.0",
     site:{name:"Vinit Simulation Hub",subjects:["Physics","Chemistry","Mathematics"],description:"Interactive JEE learning hub with simulations, learning pathways and a verified PYQ workspace."},
     inventory:{catalogEntries:catalog.length,liveLabs:catalog.filter(function(x){return x.status==="live";}).length,comingSoon:catalog.filter(function(x){return x.status!=="live";}).length,categories:categories.length,syllabusChapters:syllabusEntries.filter(function(x){return x.kind==="chapter";}).length,syllabusTopics:syllabusEntries.filter(function(x){return x.kind==="topic";}).length,syllabusSubtopics:syllabusEntries.filter(function(x){return x.kind==="subtopic";}).length,conceptGuides:SEED.concepts.length,chapterLabMappings:Object.keys(SEED.chapterLabMap).length},
     catalog:catalog,categories:categories,syllabus:SEED.syllabus,chapterLabMap:SEED.chapterLabMap,concepts:SEED.concepts,uiGuides:SEED.uiGuides,pyq:SEED.pyq,learningBlueprint:SEED.learningBlueprint,navigation:SEED.navigation,entries:allEntries
   };
+
+  /* Structured, local-only metadata shared by the tutor and study UI. */
+  var FEATURE_TARGETS = {
+    "home-navigation":"#home",
+    "catalog-filters":"#simulations",
+    "visual-themes":"#experience-deck",
+    "pyq-practice":"#vsh-pyq-root",
+    "pyq-live-feed":"#vsh-pyq-root"
+  };
+  var chapterForLab = Object.create(null);
+  Object.keys(SEED.chapterLabMap || {}).forEach(function (chapterId) {
+    (SEED.chapterLabMap[chapterId] || []).forEach(function (labId) { chapterForLab[labId] = chapterId; });
+  });
+  function listOf(value) {
+    if (Array.isArray(value)) return value.map(clean).filter(Boolean);
+    if (typeof value === "string") return value.split(/[;,|]/).map(clean).filter(Boolean);
+    return [];
+  }
+  function uniqueList(values, limit) {
+    var seen = Object.create(null), out = [];
+    (values || []).forEach(function (value) {
+      var item = clean(value), key = slugWords(item);
+      if (!item || !key || seen[key]) return;
+      seen[key] = true;
+      out.push(item);
+    });
+    return typeof limit === "number" ? out.slice(0, limit) : out;
+  }
+  function validTargetSelector(value) {
+    var selector = clean(value);
+    return /^#[A-Za-z][A-Za-z0-9_:-]*$/.test(selector) ? selector : null;
+  }
+  function chapterDetails(entry) {
+    var id = entry ? chapterForLab[entry.id] : "";
+    for (var i = 0; i < SEED.syllabus.length; i++) {
+      var subject = SEED.syllabus[i];
+      for (var j = 0; j < subject.chapters.length; j++) {
+        var chapter = subject.chapters[j];
+        if ((id && chapter.id === id) || (!id && entry && entry.subject && slugWords(subject.name) === slugWords(entry.subject) && entry.chapter && slugWords(chapter.name) === slugWords(entry.chapter))) {
+          return { subject: subject.name, chapter: chapter.name, id: chapter.id };
+        }
+      }
+    }
+    return null;
+  }
+  function enrichMetadata(entry) {
+    if (!entry || typeof entry !== "object") return entry;
+    var catalogItem = catalog.find(function (item) { return item.id === entry.id; }) || null;
+    if (!entry.kind && catalogItem) entry.kind = "lab";
+    var details = chapterDetails(entry);
+    var related = SEED.concepts.filter(function (guide) {
+      return entry.subject && slugWords(guide.subject) === slugWords(entry.subject) &&
+        (entry.chapter && slugWords(guide.chapter) === slugWords(entry.chapter) || details && slugWords(guide.chapter) === slugWords(details.chapter));
+    });
+    if (!entry.subject && details) entry.subject = details.subject;
+    if (!entry.chapter && details) entry.chapter = details.chapter;
+    if (!entry.topic && (entry.kind === "topic" || entry.kind === "subtopic")) entry.topic = entry.title;
+    if (!entry.topic && related.length && related[0].relatedTopics && related[0].relatedTopics.length) entry.topic = related[0].relatedTopics[0];
+    var aliases = uniqueList(listOf(entry.aliases).concat(catalogItem ? [catalogItem.title, catalogItem.category] : []), 18);
+    var tags = uniqueList(listOf(entry.tags).concat(catalogItem ? catalogItem.tags : [], [entry.subject, entry.chapter, entry.topic, entry.kind]), 28);
+    var formulas = uniqueList(listOf(entry.formulas).concat(entry.formula ? [entry.formula] : [], related.map(function (guide) { return guide.formula; })), 8);
+    var keyPoints = uniqueList(listOf(entry.keyPoints).concat(listOf(entry.steps), listOf(entry.solutionOutline), listOf(entry.commonErrors)), 6);
+    var pitfalls = uniqueList(listOf(entry.pitfalls).concat(entry.pitfall ? [entry.pitfall] : [], listOf(entry.commonErrors), related.map(function (guide) { return guide.pitfall; })), 6);
+    var summary = clean(entry.summary || entry.meaning || entry.description || entry.text || entry.title);
+    if (!keyPoints.length) keyPoints = entry.kind === "lab"
+      ? ["Identify the variable being tested and its units.", "Change one control at a time and observe the output.", "Compare the result with the governing model and its assumptions."]
+      : ["Identify the definition and conditions before applying a rule.", "Write known quantities, target quantities and units.", "Check signs, dimensions and limiting cases."];
+    var target = validTargetSelector(entry.targetSelector) || (catalogItem && validTargetSelector(catalogItem.targetSelector));
+    if (!target && entry.kind === "feature") target = validTargetSelector(FEATURE_TARGETS[entry.id]);
+    if (!target && entry.kind === "feature") {
+      var nav = (SEED.navigation || []).find(function (item) { return item.id === entry.id; });
+      target = nav ? validTargetSelector(nav.route) : null;
+    }
+    var subjectCounts = SEED.pyq.bySubject || {};
+    var subjectTotal = entry.subject && subjectCounts[entry.subject] != null ? subjectCounts[entry.subject] : null;
+    var pyqMeta = entry.pyqMeta || {};
+    entry.aliases = aliases;
+    entry.tags = tags;
+    entry.summary = summary;
+    entry.keyPoints = keyPoints;
+    entry.formulas = formulas;
+    entry.pitfalls = pitfalls;
+    entry.pyqMeta = {
+      archiveFromYear: Number(SEED.pyq.archive && SEED.pyq.archive.fromYear) || 2006,
+      archiveToYear: Number(SEED.pyq.archive && SEED.pyq.archive.toYear) || 2026,
+      liveFromYear: Number(SEED.pyq.fromYear) || 2006,
+      liveToYear: Number(SEED.pyq.toYear) || 2025,
+      liveInventoryTotal: Number(SEED.pyq.total) || 0,
+      subjectInventoryTotal: subjectTotal,
+      topicQuestionCount: pyqMeta.topicQuestionCount == null ? null : pyqMeta.topicQuestionCount,
+      aggregateOnly: true,
+      questionRowsStored: 0
+    };
+    entry.targetSelector = target;
+    entry.relatedTopics = uniqueList(listOf(entry.relatedTopics).concat(related.map(function (guide) { return guide.title; })), 8);
+    return entry;
+  }
+  catalog.forEach(enrichMetadata);
+  SEED.concepts.forEach(enrichMetadata);
+  SEED.uiGuides.forEach(enrichMetadata);
+  syllabusEntries.forEach(enrichMetadata);
+  allEntries.forEach(enrichMetadata);
+  var featurePyqMeta = {
+    archiveFromYear: Number(SEED.pyq.archive && SEED.pyq.archive.fromYear) || 2006,
+    archiveToYear: Number(SEED.pyq.archive && SEED.pyq.archive.toYear) || 2026,
+    liveFromYear: Number(SEED.pyq.fromYear) || 2006,
+    liveToYear: Number(SEED.pyq.toYear) || 2025,
+    liveInventoryTotal: Number(SEED.pyq.total) || 0,
+    bySubject: Object.assign({}, SEED.pyq.bySubject),
+    aggregateOnly: true,
+    questionRowsStored: 0
+  };
+  function matchesFilter(entry, filters) {
+    filters = filters || {};
+    return ["subject", "chapter", "topic", "kind"].every(function (key) {
+      if (!filters[key]) return true;
+      return slugWords(entry[key] || "").indexOf(slugWords(filters[key])) !== -1;
+    }) && (!filters.tag || (entry.tags || []).some(function (tag) { return slugWords(tag).indexOf(slugWords(filters.tag)) !== -1; }));
+  }
+  function metadataQuery(options) {
+    if (typeof options === "string") options = { q: options };
+    options = options || {};
+    var q = slugWords(options.q || options.query || "");
+    var terms = q.split(" ").filter(Boolean);
+    var source = (knowledge.entries || []).filter(function (entry) { return matchesFilter(entry, options); });
+    if (!terms.length) return source.slice(0, Math.max(1, Number(options.limit) || 30));
+    return source.map(function (entry) {
+      var haystack = slugWords([entry.title, entry.summary, entry.subject, entry.chapter, entry.topic,
+        (entry.aliases || []).join(" "), (entry.tags || []).join(" "),
+        (entry.keyPoints || []).join(" "), (entry.formulas || []).join(" "),
+        (entry.pitfalls || []).join(" ")].join(" "));
+      var score = terms.reduce(function (sum, term) {
+        return sum + (haystack.indexOf(term) !== -1 ? (slugWords(entry.title).indexOf(term) !== -1 ? 3 : 1) : 0);
+      }, 0);
+      return { entry: entry, score: score };
+    }).filter(function (item) { return item.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .slice(0, Math.max(1, Number(options.limit) || 30))
+      .map(function (item) { return item.entry; });
+  }
+  function metadataSummary(records) {
+    var source = Array.isArray(records) ? records : knowledge.entries;
+    var byKind = Object.create(null), bySubject = Object.create(null), tagCounts = Object.create(null), formulas = 0, pitfalls = 0;
+    source.forEach(function (entry) {
+      byKind[entry.kind] = (byKind[entry.kind] || 0) + 1;
+      if (entry.subject) bySubject[entry.subject] = (bySubject[entry.subject] || 0) + 1;
+      formulas += (entry.formulas || []).length;
+      pitfalls += (entry.pitfalls || []).length;
+      (entry.tags || []).forEach(function (tag) { tagCounts[tag] = (tagCounts[tag] || 0) + 1; });
+    });
+    return {
+      totalEntries: source.length, byKind: byKind, bySubject: bySubject,
+      topTags: Object.keys(tagCounts).sort(function (a, b) { return tagCounts[b] - tagCounts[a]; }).slice(0, 16),
+      formulaRecords: formulas, pitfallRecords: pitfalls,
+      pyq: {
+        liveInventoryTotal: featurePyqMeta.liveInventoryTotal,
+        bySubject: Object.assign({}, featurePyqMeta.bySubject),
+        liveFromYear: featurePyqMeta.liveFromYear, liveToYear: featurePyqMeta.liveToYear,
+        archiveFromYear: featurePyqMeta.archiveFromYear, archiveToYear: featurePyqMeta.archiveToYear,
+        aggregateOnly: true
+      }
+    };
+  }
+  knowledge.metadataSchemaVersion = 2;
+  knowledge.pyq.liveInventory = featurePyqMeta;
+  knowledge.query = metadataQuery;
+  knowledge.filter = function (filters) {
+    filters = filters || {};
+    return knowledge.entries.filter(function (entry) { return matchesFilter(entry, filters); });
+  };
+  knowledge.getById = function (id) {
+    var wanted = clean(id);
+    return knowledge.entries.find(function (entry) { return entry.id === wanted; }) || null;
+  };
+  knowledge.summarizeMetadata = metadataSummary;
+  knowledge.metadataSummary = metadataSummary();
+
   function visible(node) {
     if (!node || node.hidden) return false;
     var style=null,rect=null;
