@@ -81,7 +81,7 @@ assert.match(css, /390px|520px/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v15/);
+assert.match(sw, /vsh-pyq-core-v16/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
@@ -89,7 +89,7 @@ assert.match(sw, /\/data\/jee-main\/pyq\//);
 assert.match(sw, /NETWORK_FIRST_ASSETS/);
 const html = read("index.html");
 assert.ok(sw.includes("./vsh-knowledge.js?v=1"));
-assert.ok(sw.includes("./vsh-chatbot.css?v=2"));
+assert.ok(sw.includes("./vsh-chatbot.css?v=3"));
 assert.ok(sw.includes("./vsh-chatbot.js?v=1"));
 assert.match(html, /vsh-chatbot\.css\?v=1/);
 assert.match(html, /vsh-knowledge\.js\?v=1/);
@@ -119,5 +119,5 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   offlineNetworkCalls: 0,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v15"
+  serviceWorkerCache: "vsh-pyq-core-v16"
 }, null, 2));

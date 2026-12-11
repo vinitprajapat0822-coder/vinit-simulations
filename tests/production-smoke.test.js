@@ -282,7 +282,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-config.js?v=2"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
-          !!document.querySelector('link[href*="vsh-chatbot.css?v=2"]') &&
+          !!document.querySelector('link[href*="vsh-chatbot.css?v=3"]') &&
           !!document.querySelector('script[src*="vsh-knowledge.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-chatbot.js?v=1"]') &&
           !!window.VSH_KNOWLEDGE &&
@@ -326,6 +326,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         fabRect.top + fabRect.height / 2);
       return {
         rootPosition: getComputedStyle(root).position,
+        rootZIndex: getComputedStyle(root).zIndex,
         fabPosition: style.position,
         fabDisplay: style.display,
         fabVisibility: style.visibility,
@@ -334,6 +335,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         fabRect: {left:fabRect.left,top:fabRect.top,right:fabRect.right,bottom:fabRect.bottom,width:fabRect.width,height:fabRect.height},
         viewport: {width:innerWidth,height:innerHeight},
         hitIsFab: hit === fab || fab.contains(hit),
+        hit: hit ? {tag:hit.tagName,id:hit.id,className:String(hit.className||''),position:getComputedStyle(hit).position,zIndex:getComputedStyle(hit).zIndex,pointerEvents:getComputedStyle(hit).pointerEvents} : null,
         panelHidden: panel.hidden,
         cssLoaded: Array.from(document.styleSheets).some(sheet =>
           !!sheet.href && sheet.href.includes('vsh-chatbot.css'))
@@ -341,6 +343,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     });
     assert.ok(tutorClosed, 'V-AI DOM root, FAB and panel must be mounted');
     assert.equal(tutorClosed.rootPosition, 'fixed', 'V-AI root must be viewport anchored');
+    assert.equal(tutorClosed.rootZIndex, '9998', 'V-AI root must stack above the themed body-child layer');
     assert.ok(['relative','static'].includes(tutorClosed.fabPosition),
       'V-AI FAB must retain its root-anchored positioning');
     assert.notEqual(tutorClosed.fabDisplay, 'none', 'V-AI FAB must not be display-hidden');
