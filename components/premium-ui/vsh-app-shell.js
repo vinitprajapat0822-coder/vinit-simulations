@@ -6,7 +6,8 @@
 
   var body = document.body;
   var nav = document.querySelector(".nav-wrap .nav");
-  var main = document.querySelector("main");
+  var workspaceMain = document.querySelector("body > main") || document.querySelector("main");
+  var main = workspaceMain;
   var searchRow = document.querySelector(".catalog-search-row");
   var searchInput = document.getElementById("search");
   var themePicker = document.querySelector(".theme-picker");
@@ -236,11 +237,59 @@
     movedNodes = [];
   }
 
-  function setModalBackgroundInert(inert, activeLayer) {
+  function inertSnapshotFor(node) {
+    for (var i = 0; i < inertSnapshots.length; i++) {
+      if (inertSnapshots[i].node === node) return inertSnapshots[i];
+    }
+    var snapshot = {
+      node: node,
+      wasInert: !!node.inert,
+      hadInertAttribute: node.hasAttribute("inert"),
+      inertAttributeValue: node.getAttribute("inert"),
+      hadAriaHiddenAttribute: node.hasAttribute("aria-hidden"),
+      ariaHiddenValue: node.getAttribute("aria-hidden")
+    };
+    inertSnapshots.push(snapshot);
+    return snapshot;
+  }
+
+  function restoreInertSnapshot(snapshot) {
+    if (!snapshot || !snapshot.node) return;
+    snapshot.node.inert = snapshot.wasInert;
+    if (snapshot.hadInertAttribute) {
+      snapshot.node.setAttribute("inert", snapshot.inertAttributeValue || "");
+    } else {
+      snapshot.node.removeAttribute("inert");
+    }
+    if (snapshot.hadAriaHiddenAttribute) {
+      snapshot.node.setAttribute("aria-hidden", snapshot.ariaHiddenValue === null ? "" : snapshot.ariaHiddenValue);
+    } else {
+      snapshot.node.removeAttribute("aria-hidden");
+    }
+  }
+
+  function setModalBackgroundInert() {
+    var lockBackground = viewIsOpen || sidebarIsOpen;
+    if (!lockBackground) {
+      inertSnapshots.forEach(restoreInertSnapshot);
+      inertSnapshots = [];
+      return;
+    }
+
+    // A workspace and its navigation drawer can coexist. Keep both active layers
+    // interactive while the legacy page surface remains inert underneath them.
+    var activeLayers = [];
+    if (viewIsOpen) {
+      activeLayers.push(nav.closest(".nav-wrap"), viewRoot, sidebar, sidebarLauncher);
+    }
+    if (sidebarIsOpen) {
+      activeLayers.push(sidebar, sidebarBackdrop);
+    }
+
     var targets = [
       document.querySelector(".nav-wrap"),
       document.querySelector(".appearance-bar"),
-      main,
+      workspaceMain,
       document.querySelector("footer"),
       document.querySelector(".footer"),
       document.getElementById("vsh-back-to-top"),
@@ -248,16 +297,32 @@
       sidebarBackdrop,
       sidebarLauncher,
       viewRoot
-    ].filter(function (node) { return node && (Array.isArray(activeLayer) ? activeLayer.indexOf(node) < 0 : node !== activeLayer); });
-    inertSnapshots.forEach(function (entry) {
-      if (entry.node) entry.node.inert = entry.wasInert;
-    });
-    inertSnapshots = [];
-    if (!inert) return;
+    ].filter(function (node) { return !!node; });
+
     targets.forEach(function (node) {
-      if (!node) return;
-      inertSnapshots.push({ node: node, wasInert: !!node.inert });
-      node.inert = true;
+      var snapshot = inertSnapshotFor(node);
+      var shouldInert = activeLayers.indexOf(node) < 0;
+      if (node === workspaceMain && viewIsOpen) shouldInert = true;
+
+      if (shouldInert) {
+        node.inert = true;
+        node.setAttribute("inert", "");
+      } else {
+        node.inert = snapshot.wasInert;
+        if (snapshot.hadInertAttribute) {
+          node.setAttribute("inert", snapshot.inertAttributeValue || "");
+        } else {
+          node.removeAttribute("inert");
+        }
+      }
+
+      if (node === workspaceMain && shouldInert) {
+        node.setAttribute("aria-hidden", "true");
+      } else if (snapshot.hadAriaHiddenAttribute) {
+        node.setAttribute("aria-hidden", snapshot.ariaHiddenValue === null ? "" : snapshot.ariaHiddenValue);
+      } else {
+        node.removeAttribute("aria-hidden");
+      }
     });
   }
 
@@ -334,8 +399,7 @@
 
   function setWorkspaceBackgroundInert() {
     viewRoot.setAttribute("aria-modal", "false");
-    var activeLayers = [nav.closest(".nav-wrap"), viewRoot, sidebar, sidebarLauncher];
-    setModalBackgroundInert(true, activeLayers);
+    setModalBackgroundInert();
   }
 
   function setSidebarExpanded(expanded) {
@@ -363,7 +427,7 @@
       icon.setAttribute("data-vsh-icon", "close");
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "close");
     }
-    setModalBackgroundInert(true, [sidebar, sidebarBackdrop]);
+    setModalBackgroundInert();
   }
 
   function closeSidebar(restoreFocus) {
@@ -379,7 +443,7 @@
       icon.setAttribute("data-vsh-icon", "menu");
       if (window.VSHIconSystem) window.VSHIconSystem.render(icon, "menu");
     }
-    setModalBackgroundInert(false);
+    setModalBackgroundInert();
     if (restoreFocus !== false) menuButton.focus();
   }
 

@@ -557,10 +557,29 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         'Escape should close the desktop shortcut dialog');
     }
 
+    const assertBodyMainInert = async stage => {
+      const state = await page.locator('body > main').evaluate(node => ({
+        inert: node.inert,
+        inertAttribute: node.hasAttribute('inert'),
+        ariaHidden: node.getAttribute('aria-hidden')
+      }));
+      assert.deepEqual(state, { inert: true, inertAttribute: true, ariaHidden: 'true' },
+        stage + ' must keep body > main inert: ' + JSON.stringify(state));
+    };
+    const assertBodyMainRestored = async stage => {
+      const state = await page.locator('body > main').evaluate(node => ({
+        inert: node.inert,
+        inertAttribute: node.hasAttribute('inert'),
+        ariaHidden: node.getAttribute('aria-hidden')
+      }));
+      assert.deepEqual(state, { inert: false, inertAttribute: false, ariaHidden: null },
+        stage + ' must restore body > main after closing the workspace: ' + JSON.stringify(state));
+    };
     const openNavigation = async () => {
       if (mobile) await page.locator('.vsh-sidebar-launcher').click();
       else await page.locator('.nav-toggle').click();
       await page.waitForFunction(() => document.body.classList.contains('vsh-sidebar-open'));
+      await assertBodyMainInert('open sidebar');
     };
 
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="physics"]').count(), 'Physics route is missing');
@@ -573,8 +592,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'sidebar must contain exactly six workspace links');
     assert.equal(await page.locator('#vsh-sidebar [data-vsh-classic-view]').count(), 0,
       'Classic View must not exist');
-    assert.equal(await page.locator('body > main').evaluate(node => node.inert), true,
-      'legacy Explore/Catalog main surface must be inert while the workspace overlay is open');
+    await assertBodyMainInert('initial workspace overlay');
     assert.equal(await page.locator('#vsh-sidebar').isVisible(), false,
       'sidebar must start closed on desktop and mobile');
     if (mobile) {
@@ -652,6 +670,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-sidebar [data-vsh-view="physics"]').click();
     await page.waitForSelector('#vsh-view-root #simulations #experience-stage .hg-card', { state: 'visible', timeout: 15000 });
     await page.waitForFunction(() => document.body.dataset.subject === 'physics' && document.body.dataset.vshWorkspace === 'physics');
+    await assertBodyMainInert('workspace remains active after the sidebar closes');
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').click();
@@ -678,6 +697,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+    await assertBodyMainRestored('workspace close');
 
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="profile"]').click();
@@ -757,6 +777,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       false, 'opening the sidebar must not auto-focus its internal search');
     await page.locator('#vsh-sidebar [data-vsh-view="settings"]').click();
     await page.waitForFunction(() => document.body.classList.contains('vsh-view-open'));
+    await assertBodyMainInert('settings view after sidebar closes');
     assert.equal(await page.locator('#vsh-view-root .vsh-theme-choice').count(), 4,
       'unified Settings did not expose the four existing theme tiles');
     assert.ok(await page.locator('#vsh-view-root .vsh-appearance-panel').count(),
