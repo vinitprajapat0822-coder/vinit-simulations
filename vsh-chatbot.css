@@ -247,7 +247,7 @@
   --vsh-text:#f8fafc;
 }
 .vsh-intro-overlay{
-  position:fixed;inset:0;z-index:9999 !important;display:flex;flex-direction:column;
+  position:fixed !important;inset:0 !important;top:0 !important;right:0 !important;bottom:0 !important;left:0 !important;z-index:9999 !important;display:flex;flex-direction:column;width:100vw !important;height:100vh !important;height:100dvh !important;min-height:100vh;box-sizing:border-box;
   align-items:center;justify-content:center;gap:14px;padding:24px;
   background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.16),rgba(168,85,247,.10) 45%,rgba(6,10,20,.92));
   backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);

@@ -277,7 +277,17 @@ function runVshCalligraphyIntro(onComplete){
     return node;
   }
   var overlay=document.createElement("div");
-  overlay.className="vsh-intro-overlay";overlay.style.setProperty("z-index","9999","important");
+  overlay.className="vsh-intro-overlay";
+  overlay.style.setProperty("position","fixed","important");
+  overlay.style.setProperty("inset","0","important");
+  overlay.style.setProperty("top","0","important");
+  overlay.style.setProperty("right","0","important");
+  overlay.style.setProperty("bottom","0","important");
+  overlay.style.setProperty("left","0","important");
+  overlay.style.setProperty("width","100vw","important");
+  overlay.style.setProperty("height","100vh","important");
+  overlay.style.setProperty("height","100dvh","important");
+  overlay.style.setProperty("z-index","9999","important");
   overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-label","V AI Tutor Intro");overlay.setAttribute("tabindex","-1");
   var svg=svgNode("svg",{viewBox:"0 0 420 110",class:"vsh-calligraphy-svg",role:"img","aria-label":"V AI Tutor",focusable:"false"});
@@ -315,7 +325,7 @@ function runVshCalligraphyIntro(onComplete){
   overlay.addEventListener("click",function(){finish(true);});
   skipBtn.addEventListener("click",function(event){event.stopPropagation();finish(true);});
   overlay.appendChild(svg);overlay.appendChild(greeting);overlay.appendChild(skipBtn);
-  (document.body||document.documentElement).appendChild(overlay);
+  (document.documentElement||document.body).appendChild(overlay);
   activeIntroFinish=finish;document.addEventListener("keydown",onKeyDown,true);
   var raf=global.requestAnimationFrame||function(callback){global.setTimeout(callback,0);};
   raf(function(){if(!finished)overlay.classList.add("is-active");});

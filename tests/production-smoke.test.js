@@ -282,9 +282,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-config.js?v=2"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
-          !!document.querySelector('link[href*="vsh-chatbot.css?v=8"]') &&
+          !!document.querySelector('link[href*="vsh-chatbot.css?v=9"]') &&
           !!document.querySelector('script[src*="vsh-knowledge.js?v=3"]') &&
-          !!document.querySelector('script[src*="vsh-chatbot.js?v=6"]') &&
+          !!document.querySelector('script[src*="vsh-chatbot.js?v=7"]') &&
           !!window.VSH_KNOWLEDGE &&
           !!window.VSH_CHATBOT_ENGINE &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
