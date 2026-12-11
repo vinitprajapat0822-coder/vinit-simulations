@@ -334,16 +334,23 @@ function runVshCalligraphyIntro(onComplete){
   finishTimer=global.setTimeout(function(){finish(false);},2850);
   return finish;
 }
+function focusVshComposer(attempt){
+  if(panel.hidden||panel.getAttribute("aria-hidden")!=="false")return;
+  try{input.focus({preventScroll:true});}catch(_){input.focus();}
+  if(document.activeElement!==input&&(attempt||0)<12){
+    global.setTimeout(function(){focusVshComposer((attempt||0)+1);},180);
+  }
+}
+panel.addEventListener("transitionend",function(event){
+  if(event.target===panel&&event.propertyName==="opacity")focusVshComposer(0);
+});
 function openVshChatPanel(){
   if(closeTimer){global.clearTimeout(closeTimer);closeTimer=null;}
   panel.hidden=false;panel.setAttribute("aria-hidden","false");
   var raf=global.requestAnimationFrame||function(callback){global.setTimeout(callback,0);};
-  raf(function(){panel.classList.add("is-open");input.focus();});
-  global.setTimeout(function(){
-    if(!panel.hidden&&panel.getAttribute("aria-hidden")==="false"){
-      try{input.focus({preventScroll:true});}catch(_){input.focus();}
-    }
-  },360);
+  raf(function(){panel.classList.add("is-open");focusVshComposer(0);});
+  global.setTimeout(function(){focusVshComposer(0);},350);
+  global.setTimeout(function(){focusVshComposer(0);},950);
   fab.classList.add("is-open");fab.setAttribute("aria-expanded","true");
   fab.setAttribute("aria-label","Close V-AI offline tutor");fab.textContent="✕ Close V-AI";
   contextUpdate();
