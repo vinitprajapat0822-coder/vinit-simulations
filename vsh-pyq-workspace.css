@@ -438,3 +438,13 @@
     transition:none!important;
   }
 }
+/* Formula-aware question and answer-option typography. */
+.vsh-pyq-workspace .vsh-pyq-prompt,.vsh-pyq-workspace .vsh-pyq-hint,.vsh-pyq-workspace .vsh-pyq-feedback p {line-height:1.78;overflow-wrap:anywhere;word-break:normal}
+.vsh-pyq-workspace .vsh-pyq-prompt sup,.vsh-pyq-workspace .vsh-pyq-prompt sub,.vsh-pyq-workspace .vsh-pyq-option sup,.vsh-pyq-workspace .vsh-pyq-option sub,.vsh-pyq-workspace .vsh-pyq-hint sup,.vsh-pyq-workspace .vsh-pyq-hint sub,.vsh-pyq-workspace .vsh-pyq-feedback sup,.vsh-pyq-workspace .vsh-pyq-feedback sub {font-size:.76em;line-height:0;position:relative;vertical-align:baseline}
+.vsh-pyq-workspace .vsh-pyq-prompt sup,.vsh-pyq-workspace .vsh-pyq-option sup {top:-.48em}
+.vsh-pyq-workspace .vsh-pyq-prompt sub,.vsh-pyq-workspace .vsh-pyq-option sub {bottom:-.2em}
+.vsh-pyq-workspace .vsh-pyq-option {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.7rem;min-height:54px;padding:.9rem 1rem;line-height:1.72;text-align:left;white-space:normal;overflow:visible}
+.vsh-pyq-workspace .vsh-pyq-option-key {display:inline-flex;min-width:1.65rem;min-height:1.65rem;align-items:center;justify-content:center;border:1px solid var(--vsh-border-subtle);border-radius:.45rem;color:var(--vsh-accent-primary);font-weight:850;line-height:1}
+.vsh-pyq-workspace .vsh-pyq-option-text {min-width:0;overflow-wrap:anywhere;white-space:normal}
+.vsh-pyq-workspace .vsh-pyq-meta .vsh-pyq-tag,.vsh-pyq-workspace .vsh-pyq-source {line-height:1.55;overflow-wrap:anywhere}
+@media (max-width:560px) {.vsh-pyq-workspace .vsh-pyq-option {gap:.55rem;padding:.8rem .75rem}}

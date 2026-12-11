@@ -34,6 +34,50 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
+
+  function escapePyqHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function formatPyqText(rawText) {
+    var text = String(rawText == null ? "" : rawText);
+    text = text.replace(/\\\[/g, "").replace(/\\\]/g, "").replace(/\\\(/g, "").replace(/\\\)/g, "")
+      .replace(/\\(?:displaystyle|left|right|,|;|!|quad|qquad)\b/g, " ")
+      .replace(/\\(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}/g, "$1")
+      .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)")
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)")
+      .replace(/\\(?:cdot|cdotp)\b/g, "·").replace(/\\times\b/g, "×").replace(/\\div\b/g, "÷")
+      .replace(/\\rightarrow\b|\\to\b/g, "→").replace(/\\leftarrow\b/g, "←").replace(/\\Rightarrow\b/g, "⇒")
+      .replace(/\\leq?\b/g, "≤").replace(/\\geq?\b/g, "≥").replace(/\\neq\b|\\ne\b/g, "≠")
+      .replace(/\\approx\b/g, "≈").replace(/\\pm\b/g, "±").replace(/\\infty\b/g, "∞")
+      .replace(/\\degree\b|\\circ\b/g, "°").replace(/\\parallel\b/g, "∥").replace(/\\perp\b/g, "⊥")
+      .replace(/\\sum\b/g, "Σ").replace(/\\int\b/g, "∫")
+      .replace(/\\pi\b/g, "π").replace(/\\theta\b/g, "θ").replace(/\\alpha\b/g, "α")
+      .replace(/\\beta\b/g, "β").replace(/\\gamma\b/g, "γ").replace(/\\omega\b/g, "ω")
+      .replace(/\\mu\b/g, "μ").replace(/\\lambda\b/g, "λ").replace(/\\Delta\b/g, "Δ")
+      .replace(/\\phi\b/g, "φ").replace(/\\epsilon\b/g, "ε").replace(/\\sigma\b/g, "σ")
+      .replace(/\\[,;!]/g, " ");
+    text = text.replace(/\$\$([\s\S]*?)\$\$/g, "$1").replace(/\$([^\n$]+)\$/g, "$1");
+    text = escapePyqHtml(text);
+    return text.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>").replace(/\^([A-Za-z0-9+-])/g, "<sup>$1</sup>")
+      .replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>").replace(/_([A-Za-z0-9])/g, "<sub>$1</sub>")
+      .replace(/\r?\n/g, "<br>");
+  }
+  function normalizePyqSearch(value) {
+    var text = String(value == null ? "" : value).toLocaleLowerCase();
+    var supers = {"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-","⁺":"+"};
+    text = text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, function (c) { return supers[c] || c; });
+    return text.replace(/\$\$?/g, "").replace(/\\[()[\]]/g, "")
+      .replace(/\\(?:times|cdot)/g, " ").replace(/\\(pi|theta|alpha|beta|gamma|omega|mu|lambda)\b/g, "$1")
+      .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "$1 $2").replace(/\\sqrt\s*\{([^{}]*)\}/g, "$1")
+      .replace(/\^{?([A-Za-z0-9+-]+)}?/g, "$1").replace(/_{?([A-Za-z0-9]+)}?/g, "$1")
+      .replace(/π/g,"pi").replace(/θ/g,"theta").replace(/α/g,"alpha").replace(/β/g,"beta")
+      .replace(/γ/g,"gamma").replace(/ω/g,"omega").replace(/μ/g,"mu").replace(/λ/g,"lambda")
+      .replace(/×/g," ").replace(/≤/g," le ").replace(/≥/g," ge ")
+      .replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+  }
+
   function makeSelect(label, id, rows) {
     var wrap = el("label", "vsh-pyq-field");
     wrap.appendChild(el("span", "", label));
@@ -551,9 +595,13 @@
         var questionFormat = question.type === "multiple-mcq" ? "mcq" : question.type;
         if (format.value !== "all" && questionFormat !== format.value) return false;
         if (difficulty.value !== "all" && question.difficulty !== difficulty.value) return false;
-        var searchTerm = String(searchInput.value || "").trim().toLocaleLowerCase();
+        var searchTerm = normalizePyqSearch(searchInput.value);
         if (searchTerm) {
-          var searchable = [question.prompt, question.chapter, question.paper, question.examLabel, question.subject, question.year].join(" ").toLocaleLowerCase();
+          var searchable = normalizePyqSearch([
+            question.prompt, question.options && question.options.join(" "), question.hint,
+            question.explanation, question.chapter, question.paper, question.examLabel,
+            question.subject, question.year
+          ].join(" "));
           if (searchable.indexOf(searchTerm) < 0) return false;
         }
         if (practiceFiltersOnly || state.mode !== "test") {
@@ -649,9 +697,9 @@
       state.current = question;
       card.textContent = "";
       var meta = el("div", "vsh-pyq-meta");
-      meta.appendChild(el("span", "vsh-pyq-tag", question.chapter));
-      meta.appendChild(el("span", "vsh-pyq-tag vsh-pyq-difficulty", question.difficulty));
-      meta.appendChild(el("span", "vsh-pyq-source", (question.examLabel || "JEE") + " · " + question.year + " · " + question.session));
+      var chapterTag = el("span", "vsh-pyq-tag"); chapterTag.innerHTML = formatPyqText(question.chapter); meta.appendChild(chapterTag);
+      var difficultyTag = el("span", "vsh-pyq-tag vsh-pyq-difficulty"); difficultyTag.innerHTML = formatPyqText(question.difficulty); meta.appendChild(difficultyTag);
+      var sourceTag = el("span", "vsh-pyq-source"); sourceTag.innerHTML = formatPyqText((question.examLabel || "JEE") + " · " + question.year + " · " + question.session); meta.appendChild(sourceTag);
       card.appendChild(meta);
       if (state.mode === "test" && state.testEndsAt) {
         var timer = el("span","vsh-pyq-test-timer","Time left");
@@ -663,9 +711,9 @@
       }
       var top = el("div", "vsh-pyq-topline");
       top.appendChild(el("span", "vsh-pyq-index", state.mode === "test" ? "TEST " + index + " / " + total : "PRACTICE"));
-      top.appendChild(el("span", "vsh-pyq-date", [question.date, question.shift, question.session].filter(Boolean).join(" · ") || question.paper));
+      var dateMeta = el("span", "vsh-pyq-date"); dateMeta.innerHTML = formatPyqText([question.date, question.shift, question.session].filter(Boolean).join(" · ") || question.paper); top.appendChild(dateMeta);
       card.appendChild(top);
-      card.appendChild(el("h3", "vsh-pyq-prompt", question.prompt));
+      var promptNode = el("h3", "vsh-pyq-prompt"); promptNode.innerHTML = formatPyqText(question.prompt); card.appendChild(promptNode);
 
       var answerArea = el("div", "vsh-pyq-answer-area");
       var selected = null;
@@ -675,7 +723,8 @@
         var multipleChoice = question.type === "multiple-mcq";
         options = el("div", "vsh-pyq-options");
         question.options.forEach(function (label, optionIndex) {
-          var option = el("button", "vsh-pyq-option", String.fromCharCode(65 + optionIndex) + ". " + label);
+          var option = el("button", "vsh-pyq-option");
+          option.innerHTML = '<span class="vsh-pyq-option-key">' + String.fromCharCode(65 + optionIndex) + '.</span><span class="vsh-pyq-option-text">' + formatPyqText(label) + '</span>';
           option.type = "button";
           option.dataset.index = String(optionIndex);
           option.setAttribute("aria-pressed", "false");
@@ -717,7 +766,7 @@
         var hintButton = el("button", "vsh-pyq-hint-button", "Show one-line hint");
         hintButton.id = "vsh-pyq-hint-button";
         hintButton.type = "button";
-        var hint = el("p", "vsh-pyq-hint", question.hint || "Identify the governing relation before substituting values.");
+        var hint = el("p", "vsh-pyq-hint"); hint.innerHTML = formatPyqText(question.hint || "Identify the governing relation before substituting values.");
         hint.hidden = true;
         hintButton.addEventListener("click", function () {
           hint.hidden = false;
@@ -800,7 +849,7 @@
         feedback.hidden = false;
         feedback.className = "vsh-pyq-feedback " + (priorResult.correct ? "is-correct" : "is-wrong");
         feedback.appendChild(el("strong", "", priorResult.correct ? "Already answered · Correct" : "Already answered · Review"));
-        feedback.appendChild(el("p", "", question.explanation));
+        var priorExplanation = el("p", ""); priorExplanation.innerHTML = formatPyqText(question.explanation || ""); feedback.appendChild(priorExplanation);
         if (question.type === "numeric") {
           selected.value = priorResult.selectedValue;
           selected.disabled = true;
@@ -1022,7 +1071,7 @@
         feedback.className = "vsh-pyq-feedback " + (correct ? "is-correct" : "is-wrong");
         feedback.hidden = false;
         feedback.appendChild(el("strong", "", correct ? "Correct" : "Not quite"));
-        feedback.appendChild(el("p", "", explanation));
+        var explanationNode = el("p", ""); explanationNode.innerHTML = formatPyqText(explanation); feedback.appendChild(explanationNode);
         if (question.type === "numeric" && !question.remoteQuestionId) {
           feedback.appendChild(el("small", "", "Answer: " + question.answer));
         }
