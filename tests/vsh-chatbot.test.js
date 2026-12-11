@@ -42,6 +42,8 @@ assert.equal(k.inventory.syllabusChapters, 54);
 assert.equal(k.inventory.syllabusTopics, 169);
 assert.equal(k.inventory.syllabusSubtopics, 457);
 assert.equal(k.inventory.conceptGuides, 42);
+assert.ok(k.concepts.find((x) => x.id === "physics-newton-laws").relatedTopics.length >= 3);
+assert.match(k.uiGuides.find((x) => x.id === "pyq-practice").pitfall, /2006–2026/);
 assert.equal(k.inventory.chapterLabMappings, 31);
 assert.equal(k.pyq.total, 7989);
 assert.deepEqual(
@@ -64,6 +66,12 @@ assert.doesNotMatch(tutor, /\bfetch\s*\(/, "tutor must not make network requests
 assert.doesNotMatch(tutor, /XMLHttpRequest|WebSocket|EventSource/, "tutor must not use remote transports");
 assert.match(tutor, /sessionStorage/);
 assert.match(tutor, /Hint-only/);
+assert.match(tutor, /vsh-ai-response-tab/);
+assert.match(tutor, /Another Hint/);
+assert.match(tutor, /Full Solution/);
+assert.match(tutor, /Pin \/ Save/);
+assert.match(tutor, /NOTES_KEY/);
+assert.match(tutor, /findJumpNode/);
 assert.match(tutor, /Try This First/);
 assert.match(tutor, /Step-by-step method/);
 assert.match(tutor, /Worked example/);
@@ -74,28 +82,29 @@ assert.match(tutor, /Copied/);
 assert.match(tutor, /VSH_CHATBOT_ENGINE/);
 
 const css = read("vsh-chatbot.css");
-assert.match(css, /blur\(20px\) saturate\(160%\)/);
+assert.match(css, /blur\(22px\) saturate\(165%\)/);
+assert.match(css, /vsh-ai-response-modes/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /safe-area-inset-bottom/);
 assert.match(css, /390px|520px/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v16/);
+assert.match(sw, /vsh-pyq-core-v17/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
 assert.match(sw, /\/data\/jee-main\/pyq\//);
 assert.match(sw, /NETWORK_FIRST_ASSETS/);
 const html = read("index.html");
-assert.ok(sw.includes("./vsh-knowledge.js?v=1"));
-assert.ok(sw.includes("./vsh-chatbot.css?v=3"));
-assert.ok(sw.includes("./vsh-chatbot.js?v=1"));
-assert.match(html, /vsh-chatbot\.css\?v=3/);
-assert.match(html, /vsh-knowledge\.js\?v=1/);
-assert.match(html, /vsh-chatbot\.js\?v=1/);
-assert.match(html, /vsh-chatbot\.css\?v=3/);
-assert.match(html, /vsh-knowledge\.js\?v=1/);
+assert.ok(sw.includes("./vsh-knowledge.js?v=2"));
+assert.ok(sw.includes("./vsh-chatbot.css?v=4"));
+assert.ok(sw.includes("./vsh-chatbot.js?v=2"));
+assert.match(html, /vsh-chatbot\.css\?v=4/);
+assert.match(html, /vsh-knowledge\.js\?v=2/);
+assert.match(html, /vsh-chatbot\.js\?v=2/);
+assert.match(html, /vsh-chatbot\.css\?v=4/);
+assert.match(html, /vsh-knowledge\.js\?v=2/);
 assert.match(html, /vsh-pyq-config\.js\?v=2/);
 assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*vsh-pyq-bank\.js/);
 assert.match(practice, /VSHPYQSocial\.loadPublishedQuestionPool/);
@@ -119,5 +128,5 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   offlineNetworkCalls: 0,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v16"
+  serviceWorkerCache: "vsh-pyq-core-v17"
 }, null, 2));
