@@ -79,13 +79,16 @@ assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /safe-area-inset-bottom/);
 assert.match(css, /390px|520px/);
 const sw = read("vsh-pyq-sw.js");
-assert.match(sw, /vsh-pyq-core-v13/);
+assert.match(sw, /vsh-pyq-core-v14/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
 assert.match(sw, /\/data\/jee-main\/pyq\//);
 assert.match(sw, /NETWORK_FIRST_ASSETS/);
 const html = read("index.html");
+assert.ok(sw.includes("./vsh-knowledge.js?v=1"));
+assert.ok(sw.includes("./vsh-chatbot.css?v=1"));
+assert.ok(sw.includes("./vsh-chatbot.js?v=1"));
 assert.match(html, /vsh-chatbot\.css\?v=1/);
 assert.match(html, /vsh-knowledge\.js\?v=1/);
 assert.match(html, /vsh-chatbot\.js\?v=1/);
@@ -104,5 +107,5 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   offlineNetworkCalls: 0,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v13"
+  serviceWorkerCache: "vsh-pyq-core-v14"
 }, null, 2));
