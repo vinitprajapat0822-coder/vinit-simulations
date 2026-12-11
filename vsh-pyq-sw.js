@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v11";
+var CACHE_NAME = "vsh-pyq-core-v12";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -59,10 +59,11 @@ self.addEventListener("install", function (event) {
 });
 
 self.addEventListener("activate", function (event) {
+  // Purge all older vsh-pyq- cache namespaces on activation.
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (key) {
-        return key.indexOf("vsh-pyq-") === 0 && key !== CACHE_NAME;
+        return /^vsh-pyq-/.test(key) && key !== CACHE_NAME;
       }).map(function (key) { return caches.delete(key); }));
     }).then(function () { return self.clients.claim(); })
   );

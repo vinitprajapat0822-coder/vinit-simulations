@@ -78,6 +78,18 @@
       .replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
   }
 
+  function appendSolutionToggle(target,rawText) {
+    var source = String(rawText == null ? "" : rawText).trim();
+    if (!source) return null;
+    var details = el("details","vsh-pyq-solution");
+    details.appendChild(el("summary","","View solution / explanation"));
+    var content = el("p","vsh-pyq-solution-content");
+    content.innerHTML = formatPyqText(source);
+    details.appendChild(content);
+    target.appendChild(details);
+    return details;
+  }
+
   function makeSelect(label, id, rows) {
     var wrap = el("label", "vsh-pyq-field");
     wrap.appendChild(el("span", "", label));
@@ -149,7 +161,19 @@
     metrics.appendChild(liveCountBadge);
     header.appendChild(metrics);
     wrapper.appendChild(header);
-
+    var toast = el("div", "vsh-pyq-toast");
+    toast.hidden = true;
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    wrapper.appendChild(toast);
+    var toastTimer = null;
+    function notifyToast(message, tone) {
+      toast.textContent = String(message || "");
+      toast.className = "vsh-pyq-toast" + (tone ? " is-" + tone : "");
+      toast.hidden = !toast.textContent;
+      if (toastTimer) global.clearTimeout(toastTimer);
+      if (!toast.hidden) toastTimer = global.setTimeout(function () { toast.hidden = true; toastTimer = null; }, 2600);
+    }
     var tabNav = el("div", "vsh-pyq-tabs");
     tabNav.setAttribute("role", "tablist");
     tabNav.setAttribute("aria-label", "PYQ workspace views");
@@ -407,6 +431,8 @@
     filterGrid.appendChild(subject.parentNode);
     filterGrid.appendChild(year.parentNode);
     filterGrid.appendChild(chapter.parentNode);
+    filterGrid.appendChild(exam.parentNode);
+    filterGrid.appendChild(format.parentNode);
     var searchField = el("label", "vsh-pyq-field vsh-pyq-search-field");
     searchField.appendChild(el("span", "", "Search questions"));
     var searchInput = el("input", "vsh-pyq-search");
@@ -421,6 +447,11 @@
     resetFilters.type = "button";
     filterGrid.appendChild(resetFilters);
     filterPanel.appendChild(filterGrid);
+    var activeFilterChips = el("div", "vsh-filter-chips");
+    activeFilterChips.hidden = true;
+    activeFilterChips.setAttribute("aria-label", "Active question filters");
+    activeFilterChips.setAttribute("aria-live", "polite");
+    filterPanel.appendChild(activeFilterChips);
     var advancedFilters = el("details", "vsh-pyq-advanced-filters");
     advancedFilters.appendChild(el("summary", "", "More filters · exam, paper, session, format"));
     advancedFilters.appendChild(controls);
@@ -621,6 +652,49 @@
       });
       if (searchInput.value.trim()) active.push("Search: " + searchInput.value.trim());
       activeFilterSummary.textContent = "Active filters · " + (active.length ? active.join(" / ") : "All published questions");
+      renderActiveFilterChips();
+    }
+    function renderActiveFilterChips() {
+      activeFilterChips.textContent = "";
+      var definitions = [
+        ["subject","Subject",subject],["year","Year",year],["chapter","Chapter",chapter],
+        ["exam","Exam",exam],["format","Format",format],["topic","Topic",topic],
+        ["subtopic","Subtopic",subtopic],["paper","Paper",paper],["session","Session",session],
+        ["shift","Shift",shift],["difficulty","Difficulty",difficulty]
+      ];
+      var active = definitions.filter(function (entry) { return entry[2].value && entry[2].value !== "all"; })
+        .map(function (entry) {
+          var node = entry[2];
+          return {key:entry[0],label:entry[1],value:node.options[node.selectedIndex] ? node.options[node.selectedIndex].textContent : node.value};
+        });
+      if (searchInput.value.trim()) active.push({key:"search",label:"Search",value:searchInput.value.trim()});
+      activeFilterChips.hidden = !active.length;
+      if (!active.length) return;
+      active.forEach(function (entry) {
+        var chip = el("span","vsh-filter-chip");
+        chip.appendChild(el("span","",entry.label + ": " + entry.value));
+        var remove = el("button","","×");
+        remove.type = "button";
+        remove.dataset.filterKey = entry.key;
+        remove.setAttribute("aria-label","Remove " + entry.label + " filter");
+        remove.addEventListener("click",function(){removeActiveFilter(entry.key);});
+        chip.appendChild(remove);
+        activeFilterChips.appendChild(chip);
+      });
+      var resetAll = el("button","vsh-reset-chips-btn","Reset all");
+      resetAll.type = "button";
+      resetAll.addEventListener("click",function(){resetFilters.click();});
+      activeFilterChips.appendChild(resetAll);
+    }
+    function removeActiveFilter(key) {
+      if (key === "search") { searchInput.value = ""; updatePool(); return; }
+      var nodes = {subject:subject,year:year,chapter:chapter,exam:exam,format:format,topic:topic,subtopic:subtopic,paper:paper,session:session,shift:shift,difficulty:difficulty};
+      var node = nodes[key];
+      if (!node) return;
+      node.value = "all";
+      if (node === subject) { rebuildChapters(); return; }
+      if (node === exam || node === year || node === chapter || node === topic) refreshMetadataFilters();
+      updatePool();
     }
     function updatePool() {
       updateActiveTestFilterSummary();
@@ -697,9 +771,21 @@
       state.current = question;
       card.textContent = "";
       var meta = el("div", "vsh-pyq-meta");
-      var chapterTag = el("span", "vsh-pyq-tag"); chapterTag.innerHTML = formatPyqText(question.chapter); meta.appendChild(chapterTag);
-      var difficultyTag = el("span", "vsh-pyq-tag vsh-pyq-difficulty"); difficultyTag.innerHTML = formatPyqText(question.difficulty); meta.appendChild(difficultyTag);
-      var sourceTag = el("span", "vsh-pyq-source"); sourceTag.innerHTML = formatPyqText((question.examLabel || "JEE") + " · " + question.year + " · " + question.session); meta.appendChild(sourceTag);
+      var subjectTag = el("span","vsh-pyq-tag vsh-pyq-tag-subject");
+      subjectTag.innerHTML = formatPyqText(question.subject || "JEE"); meta.appendChild(subjectTag);
+      var examTag = el("span","vsh-pyq-tag vsh-pyq-tag-exam");
+      examTag.innerHTML = formatPyqText(question.examLabel || question.examId || "JEE"); meta.appendChild(examTag);
+      var yearTag = el("span","vsh-pyq-tag vsh-pyq-tag-year");
+      yearTag.innerHTML = formatPyqText(question.year == null ? "Year n/a" : String(question.year)); meta.appendChild(yearTag);
+      var chapterTag = el("span","vsh-pyq-tag");
+      chapterTag.innerHTML = formatPyqText(question.chapter || "Chapter not mapped"); meta.appendChild(chapterTag);
+      if (question.difficulty) {
+        var difficultyTag = el("span","vsh-pyq-tag vsh-pyq-difficulty");
+        difficultyTag.innerHTML = formatPyqText(question.difficulty); meta.appendChild(difficultyTag);
+      }
+      var sourceTag = el("span","vsh-pyq-source");
+      sourceTag.innerHTML = formatPyqText([question.session,question.shift].filter(Boolean).join(" · ") || question.paper || "");
+      meta.appendChild(sourceTag);
       card.appendChild(meta);
       if (state.mode === "test" && state.testEndsAt) {
         var timer = el("span","vsh-pyq-test-timer","Time left");
@@ -710,7 +796,9 @@
         card.appendChild(el("p","vsh-pyq-custom-test-title",state.customTestTitle));
       }
       var top = el("div", "vsh-pyq-topline");
-      top.appendChild(el("span", "vsh-pyq-index", state.mode === "test" ? "TEST " + index + " / " + total : "PRACTICE"));
+      top.appendChild(el("span","vsh-pyq-index",state.mode === "test"
+        ? "TEST · QUESTION " + index + " / " + total
+        : "PRACTICE · QUESTION " + index + " / " + Math.max(total,index)));
       var dateMeta = el("span", "vsh-pyq-date"); dateMeta.innerHTML = formatPyqText([question.date, question.shift, question.session].filter(Boolean).join(" · ") || question.paper); top.appendChild(dateMeta);
       card.appendChild(top);
       var promptNode = el("h3", "vsh-pyq-prompt"); promptNode.innerHTML = formatPyqText(question.prompt); card.appendChild(promptNode);
@@ -761,23 +849,27 @@
       }
       card.appendChild(answerArea);
 
-      var hintRow = el("div", "vsh-pyq-hint-row");
+      var hintRow = el("div","vsh-pyq-hint-row");
+      var hintButton = null;
       if (state.mode === "practice") {
-        var hintButton = el("button", "vsh-pyq-hint-button", "Show one-line hint");
+        hintButton = el("button","vsh-pyq-hint-button","Hint");
         hintButton.id = "vsh-pyq-hint-button";
         hintButton.type = "button";
-        var hint = el("p", "vsh-pyq-hint"); hint.innerHTML = formatPyqText(question.hint || "Identify the governing relation before substituting values.");
+        hintButton.setAttribute("aria-controls","vsh-pyq-hint-content");
+        hintButton.setAttribute("aria-expanded","false");
+        var hint = el("p","vsh-pyq-hint");
+        hint.id = "vsh-pyq-hint-content";
+        hint.innerHTML = formatPyqText(question.hint || "Identify the governing relation before substituting values.");
         hint.hidden = true;
-        hintButton.addEventListener("click", function () {
-          hint.hidden = false;
-          hintButton.hidden = true;
+        hintButton.addEventListener("click",function(){
+          hint.hidden = !hint.hidden;
+          hintButton.textContent = hint.hidden ? "Hint" : "Hide hint";
+          hintButton.setAttribute("aria-expanded",hint.hidden ? "false" : "true");
         });
-        hintRow.appendChild(hintButton);
         hintRow.appendChild(hint);
       }
       card.appendChild(hintRow);
-
-      var actions = el("div", "vsh-pyq-actions");
+      var actions = el("div","vsh-pyq-actions");
       var previous = el("button", "vsh-pyq-secondary", "Previous");
       previous.type = "button";
       previous.hidden = state.mode === "test" ? state.queueIndex <= 0 : state.practiceIndex <= 0;
@@ -798,8 +890,9 @@
       actions.appendChild(previous);
       actions.appendChild(bookmark);
       actions.appendChild(check);
-      if (state.mode !== "test") actions.appendChild(randomButton);
+      if (hintButton) actions.appendChild(hintButton);
       actions.appendChild(next);
+      if (state.mode !== "test") actions.appendChild(randomButton);
       card.appendChild(actions);
       bookmark.addEventListener("click", function () {
         var currentBookmarks = readBookmarks();
@@ -811,6 +904,7 @@
         bookmark.textContent = nowSaved ? "★ Saved" : "☆ Save";
         bookmark.setAttribute("aria-pressed", nowSaved ? "true" : "false");
         bookmarkValue.textContent = String(currentBookmarks.length);
+        notifyToast(nowSaved ? "Question saved to bookmarks." : "Question removed from bookmarks.","info");
       });
       randomButton.addEventListener("click", function () {
         var pool = questionPool();
@@ -849,7 +943,7 @@
         feedback.hidden = false;
         feedback.className = "vsh-pyq-feedback " + (priorResult.correct ? "is-correct" : "is-wrong");
         feedback.appendChild(el("strong", "", priorResult.correct ? "Already answered · Correct" : "Already answered · Review"));
-        var priorExplanation = el("p", ""); priorExplanation.innerHTML = formatPyqText(question.explanation || ""); feedback.appendChild(priorExplanation);
+        appendSolutionToggle(feedback,question.explanation || "");
         if (question.type === "numeric") {
           selected.value = priorResult.selectedValue;
           selected.disabled = true;
@@ -868,7 +962,8 @@
               : optionIndex === selected;
             button.disabled = true;
             if (chosen) button.classList.add("is-selected");
-            if (!question.remoteQuestionId && optionIndex === question.answerIndex) button.classList.add("is-correct");
+            if ((!question.remoteQuestionId && optionIndex === question.answerIndex) ||
+                (question.remoteQuestionId && chosen && priorResult.correct)) button.classList.add("is-correct");
             else if (chosen && !priorResult.correct) button.classList.add("is-wrong");
           });
         }
@@ -927,6 +1022,7 @@
           );
           if (result && result.submitted) {
             reportFeedback.textContent = result.message || "Report submitted. Thank you.";
+            notifyToast("Issue report submitted.","success");
             reportNotes.disabled = true;
             reportType.disabled = true;
           } else {
@@ -940,7 +1036,7 @@
         reportPanel.appendChild(reportNotesLabel);
         reportPanel.appendChild(reportSend);
         reportPanel.appendChild(reportFeedback);
-        reportWrap.appendChild(reportToggle);
+        actions.insertBefore(reportToggle,next);
         reportWrap.appendChild(reportPanel);
         card.appendChild(reportWrap);
       }
@@ -1070,8 +1166,8 @@
         feedback.textContent = "";
         feedback.className = "vsh-pyq-feedback " + (correct ? "is-correct" : "is-wrong");
         feedback.hidden = false;
-        feedback.appendChild(el("strong", "", correct ? "Correct" : "Not quite"));
-        var explanationNode = el("p", ""); explanationNode.innerHTML = formatPyqText(explanation); feedback.appendChild(explanationNode);
+        feedback.appendChild(el("strong","",correct ? "Correct" : "Not quite"));
+        appendSolutionToggle(feedback,explanation);
         if (question.type === "numeric" && !question.remoteQuestionId) {
           feedback.appendChild(el("small", "", "Answer: " + question.answer));
         }
@@ -1080,12 +1176,17 @@
         if (options) {
           options.querySelectorAll("button").forEach(function (button) {
             var optionIndex = Number(button.dataset.index);
-            if (!question.remoteQuestionId && optionIndex === question.answerIndex) button.classList.add("is-correct");
+            if ((!question.remoteQuestionId && optionIndex === question.answerIndex) ||
+                (question.remoteQuestionId && button.classList.contains("is-selected") && correct)) button.classList.add("is-correct");
             else if (button.classList.contains("is-selected") && !correct) button.classList.add("is-wrong");
             button.disabled = true;
           });
-        } else selected.disabled = true;
+        } else {
+          selected.disabled = true;
+          selected.classList.add(correct ? "is-correct" : "is-wrong");
+        }
         next.hidden = false;
+        notifyToast(correct ? "Correct answer." : "Answer checked. Review the explanation.",correct ? "success" : "warning");
       });
 
       next.addEventListener("click", function () {
@@ -1703,14 +1804,17 @@
       return panel;
     }
 
-    var secondaryTools = el("details", "vsh-pyq-secondary-tools");
-    secondaryTools.appendChild(el("summary", "", "Owner / Private Staging Review & Study Room"));
+    var ownerAccordion = el("details","vsh-pyq-secondary-tools vsh-pyq-owner-accordion");
+    ownerAccordion.appendChild(el("summary","","Owner / Private Staging Review"));
     var ownerPracticePanel = buildOwnerPracticePanel();
-    secondaryTools.appendChild(ownerPracticePanel);
+    ownerAccordion.appendChild(ownerPracticePanel);
+    progressPanel.appendChild(ownerAccordion);
 
-    var friendPanel = el("section", "vsh-pyq-friend-panel");
+    var studyRoomAccordion = el("details","vsh-pyq-secondary-tools vsh-pyq-study-room-accordion");
+    studyRoomAccordion.appendChild(el("summary","","Study Room"));
+    var friendPanel = el("section","vsh-pyq-friend-panel");
     friendPanel.id = "vsh-pyq-social-root";
-    secondaryTools.appendChild(friendPanel);
+    studyRoomAccordion.appendChild(friendPanel);
     if (global.VSHPYQSocial && typeof global.VSHPYQSocial.render === "function") {
       global.VSHPYQSocial.render(friendPanel);
     } else {
@@ -1749,8 +1853,8 @@
         yearTrendList.appendChild(row);
       });
     }
-    progressPanel.appendChild(secondaryTools);
-    var verifiedBankLink = el("a", "vsh-pyq-verified-bank-link", "Open the standalone reviewed question feed ↗");
+    progressPanel.appendChild(studyRoomAccordion);
+    var verifiedBankLink = el("a","vsh-pyq-verified-bank-link","Open the standalone reviewed question feed ↗");
     verifiedBankLink.href = "./pyq-verified.html";
     progressPanel.appendChild(verifiedBankLink);
     renderYearTrend(allQuestionRecords());
@@ -1758,7 +1862,7 @@
     // Keep the historical archive discoverable without implying that linked PDFs
     // have been imported into the searchable, offline question bank.
     var archive = el("section", "vsh-pyq-trend vsh-pyq-archive-index");
-    archive.appendChild(el("h3", "", "Historical paper archive · 2006–2026"));
+    archive.appendChild(el("h3","","Paper source index"));
     archive.appendChild(el("p", "", "Paper-level source links with exam, year, paper and language metadata. These links do not mean each question has been imported into the searchable bank."));
     var archiveFilters = el("div", "vsh-pyq-controls vsh-pyq-archive-filters");
     archiveFilters.appendChild(makeSelect("Exam track", "vsh-pyq-archive-exam", [
@@ -1822,7 +1926,10 @@
       .catch(function () {
         archiveStatus.textContent = "The paper-source index could not be loaded. Published PYQ practice remains available when Supabase is reachable.";
       });
-    progressPanel.appendChild(archive);
+    var archiveAccordion = el("details","vsh-pyq-secondary-tools vsh-pyq-archive-accordion");
+    archiveAccordion.appendChild(el("summary","","Historical Paper Archive · 2006–2026"));
+    archiveAccordion.appendChild(archive);
+    progressPanel.appendChild(archiveAccordion);
 
     return wrapper;
   }
