@@ -277,7 +277,7 @@ function runVshCalligraphyIntro(onComplete){
     return node;
   }
   var overlay=document.createElement("div");
-  overlay.className="vsh-intro-overlay";
+  overlay.className="vsh-intro-overlay";overlay.style.setProperty("z-index","9999","important");
   overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-label","V AI Tutor Intro");overlay.setAttribute("tabindex","-1");
   var svg=svgNode("svg",{viewBox:"0 0 420 110",class:"vsh-calligraphy-svg",role:"img","aria-label":"V AI Tutor",focusable:"false"});
@@ -286,7 +286,7 @@ function runVshCalligraphyIntro(onComplete){
   grad.appendChild(svgNode("stop",{offset:"0%","stop-color":"#38bdf8"}));
   grad.appendChild(svgNode("stop",{offset:"100%","stop-color":"#c084fc"}));
   defs.appendChild(grad);
-  var label=svgNode("text",{x:"50%",y:"72","text-anchor":"middle",class:"vsh-calligraphy-text"});
+  var label=svgNode("text",{x:"50%",y:"72","text-anchor":"middle",class:"vsh-calligraphy-text","stroke-dasharray":"520","stroke-dashoffset":"520"});
   label.textContent="V AI Tutor";svg.appendChild(defs);svg.appendChild(label);
   var greeting=document.createElement("div");
   greeting.className="vsh-greeting-text";greeting.textContent="Hey your Studybudy is here <3";
