@@ -52,7 +52,7 @@ assert.match(practice,/archiveAccordion/);
 assert.match(practice,/ownerAccordion/);
 assert.match(practice,/studyRoomAccordion/);
 assert.match(html,/vsh-pyq-workspace\.css\?v=3/);
-assert.match(html,/vsh-chatbot\.css\?v=1/);
+assert.match(html,/vsh-chatbot\.css\?v=2/);
 assert.match(html,/vsh-knowledge\.js\?v=1/);
 assert.match(html,/vsh-chatbot\.js\?v=1/);
 assert.match(html,/vsh-pyq-practice\.js\?v=11/);
