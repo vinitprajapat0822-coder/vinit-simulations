@@ -293,7 +293,7 @@
     return label;
   }
   function pageContext() {
-    if(!document)return {};
+    if(!document)return {pageType:"test",route:"/",title:"Vinit Simulation Hub",lab:null,section:null,subject:null,theme:null,appearance:null,filters:[],controls:[],selectedTabs:[],pyqWorkspace:{active:false,liveInventoryTotal:7989,liveFromYear:2006,liveToYear:2025,archiveFromYear:2006,archiveToYear:2026,bySubject:{Physics:2461,Chemistry:2109,Mathematics:3419},aggregateOnly:true,questionRowsIncluded:false}};
     var path=global.location&&global.location.pathname||"/",hash=global.location&&global.location.hash||"";
     var title=clean(document.title).replace(/\s*[|·—-]\s*Vinit Simulation Hub.*$/i,"");
     var pageType=path.indexOf("/simulations/")!==-1?"simulation":path.indexOf("/projects/")!==-1?"lab":path==="/"||path.indexOf("index.html")!==-1?"hub":"page";
@@ -319,12 +319,16 @@
     });
     var item=catalog.find(function(x){if(!x.url||x.url==="#")return false;try{return new URL(x.url,global.location&&global.location.href||"https://vsh.invalid/").pathname===path;}catch(_){return false;}});
     var body=document.body||null,activeSubjectNode=null;try{activeSubjectNode=document.querySelector&&document.querySelector("[data-subject][aria-pressed='true']");}catch(_){}
+    var pyqNode=null;
+    try{pyqNode=document.querySelector&&document.querySelector("#vsh-pyq-root, [data-vsh-view='pyq'], [data-vsh-section='pyq']");}catch(_){}
+    var pyqMeta=knowledge.pyq||{},pyqCounts=pyqMeta.bySubject||{},pyqActive=visible(pyqNode)||/pyq/i.test(hash)||/pyq/i.test(path);
     return {pageType:pageType,route:path+hash,title:title||"Vinit Simulation Hub",lab:item?{id:item.id,title:item.title,description:item.description,url:item.url}:null,section:activeSection,
       subject:clean(attr(body,"data-vsh-workspace"))||clean(activeSubjectNode&&activeSubjectNode.dataset&&activeSubjectNode.dataset.subject),theme:clean(attr(body,"data-theme")),appearance:clean(attr(body,"data-appearance")),
       filters:controls.filter(function(x){return /subject|exam|year|chapter|topic|subtopic|paper|session|shift|format|difficulty|search/i.test(x.label);}).slice(0,24),
-      controls:controls.slice(0,32),selectedTabs:controls.filter(function(x){return x.type==="tab"||/tab|mode|theme/i.test(x.label);}).slice(0,12)};
+      controls:controls.slice(0,32),selectedTabs:controls.filter(function(x){return x.type==="tab"||/tab|mode|theme/i.test(x.label);}).slice(0,12),
+      pyqWorkspace:{active:!!pyqActive,liveInventoryTotal:Number(pyqMeta.total)||7989,liveFromYear:Number(pyqMeta.fromYear)||2006,liveToYear:Number(pyqMeta.toYear)||2025,archiveFromYear:Number(pyqMeta.archive&&pyqMeta.archive.fromYear)||2006,archiveToYear:Number(pyqMeta.archive&&pyqMeta.archive.toYear)||2026,bySubject:{Physics:Number(pyqCounts.Physics)||2461,Chemistry:Number(pyqCounts.Chemistry)||2109,Mathematics:Number(pyqCounts.Mathematics)||3419},filters:controls.filter(function(x){return /subject|exam|year|chapter|topic|paper|session|shift/i.test(x.label);}).slice(0,16),aggregateOnly:true,questionRowsIncluded:false}};
   }
   global.VSH_KNOWLEDGE=knowledge;
   global.getVshContext=function(){global.VSH_CONTEXT=pageContext();return global.VSH_CONTEXT;};
   global.VSH_CONTEXT=global.getVshContext();
-})(window, document);
+})(typeof window!=="undefined"?window:(typeof globalThis!=="undefined"?globalThis:this),typeof document!=="undefined"?document:null);

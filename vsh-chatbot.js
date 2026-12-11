@@ -2,7 +2,7 @@
 (function (global, document) {
 "use strict";
 if (!document || !global.VSH_KNOWLEDGE) return;
-var K=global.VSH_KNOWLEDGE, KEY="vsh-ai-chat-session-v1", LIMIT=24000, MAX=32;
+var K=global.VSH_KNOWLEDGE, B=global.VSH_GEMINI_BRIDGE, KEY="vsh-ai-chat-session-v1", LIMIT=24000, MAX=32;
 var STOP=new Set("a an and are as at be by can do for from how i in is it of on or the this to was what when where which who why with show explain please me my your".split(" "));
 var ALIASES={
 "suvat":["kinematics","constant acceleration","equations of motion"],
@@ -180,16 +180,68 @@ function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=c
 function btn(text,cls,label){var n=el("button",cls,text);n.type="button";if(label)n.setAttribute("aria-label",label);return n;}
 var root=el("div","vsh-ai-root"),fab=btn("✨ Ask V-AI","vsh-ai-fab","Open V-AI offline tutor"),panel=el("section","vsh-ai-panel");
 fab.setAttribute("aria-expanded","false");panel.setAttribute("role","dialog");panel.setAttribute("aria-label","V-AI offline tutor");panel.setAttribute("aria-hidden","true");panel.hidden=true;
-var header=el("header","vsh-ai-header"),brand=el("div","vsh-ai-brand"),mark=el("span","vsh-ai-brand-mark","✦"),copy=el("div","vsh-ai-brand-copy");copy.appendChild(el("strong","","V-AI · OFFLINE TUTOR"));copy.appendChild(el("small","","Local knowledge · no external AI"));brand.appendChild(mark);brand.appendChild(copy);
-var actions=el("div","vsh-ai-header-actions"),clear=btn("Clear","vsh-ai-header-button","Clear chat"),savedBtn=btn("Saved notes","vsh-ai-header-button","Open session-saved notes"),close=btn("×","vsh-ai-header-button vsh-ai-close","Close tutor");actions.appendChild(clear);actions.appendChild(savedBtn);actions.appendChild(close);header.appendChild(brand);header.appendChild(actions);
+var header=el("header","vsh-ai-header"),brand=el("div","vsh-ai-brand"),mark=el("span","vsh-ai-brand-mark","✦"),copy=el("div","vsh-ai-brand-copy");copy.appendChild(el("strong","","V-AI · JEE STEM TUTOR"));copy.appendChild(el("small","","Gemini BYOK · grounded local fallback"));brand.appendChild(mark);brand.appendChild(copy);
+var actions=el("div","vsh-ai-header-actions"),settingsBtn=btn("API Key","vsh-ai-header-button","Open Gemini API settings"),clear=btn("Clear","vsh-ai-header-button","Clear chat"),savedBtn=btn("Saved notes","vsh-ai-header-button","Open session-saved notes"),close=btn("×","vsh-ai-header-button vsh-ai-close","Close tutor");actions.appendChild(settingsBtn);actions.appendChild(clear);actions.appendChild(savedBtn);actions.appendChild(close);header.appendChild(brand);header.appendChild(actions);
 var contextBar=el("div","vsh-ai-context-bar"),contextText=el("span","vsh-ai-context-text","Hub learning context");contextBar.appendChild(el("span","vsh-ai-context-dot",""));contextBar.appendChild(contextText);
-var toolbar=el("div","vsh-ai-toolbar"),responseModes=el("div","vsh-ai-response-modes"),responseButtons={};
+var toolbar=el("div","vsh-ai-toolbar"),responseModes=el("div","vsh-ai-response-modes"),responseButtons={},statusPill=el("span","vsh-ai-mode-pill","Offline Mode"),quotaPill=el("span","vsh-ai-quota-pill","Today 0 / 20");
 ["Brief","Hint","Solution","Formula"].forEach(function(label){var b=btn(label,"vsh-ai-response-tab");b.setAttribute("aria-pressed",String(label==="Brief"));b.addEventListener("click",function(){setResponseMode(label);});responseButtons[label]=b;responseModes.appendChild(b);});
-var mode=btn("Hint-only: off","vsh-ai-mode","Toggle hint-only mode");mode.setAttribute("aria-pressed","false");toolbar.appendChild(el("span","","Answer mode"));toolbar.appendChild(responseModes);toolbar.appendChild(mode);
+var mode=btn("Hint-only: off","vsh-ai-mode","Toggle hint-only mode");mode.setAttribute("aria-pressed","false");toolbar.appendChild(el("span","","Answer mode"));toolbar.appendChild(responseModes);toolbar.appendChild(mode);toolbar.appendChild(statusPill);toolbar.appendChild(quotaPill);
 var messages=el("div","vsh-ai-messages");messages.setAttribute("role","log");messages.setAttribute("aria-live","polite");messages.setAttribute("aria-relevant","additions text");
 var chips=el("div","vsh-ai-chips"),form=el("form","vsh-ai-composer"),input=el("textarea","vsh-ai-input");input.rows=2;input.maxLength=1200;input.placeholder="Ask about a concept, formula, lab control or PYQ topic…";input.setAttribute("aria-label","Ask V-AI a question");var send=el("button","vsh-ai-send","Send");send.type="submit";form.appendChild(input);form.appendChild(send);
-var foot=el("div","vsh-ai-foot","Offline answers use the local VSH knowledge base. Chat is stored only for this tab session.");
+var foot=el("div","vsh-ai-foot","Optional Gemini BYOK · Local VSH knowledge fallback · Chat stored only for this tab session.");
 [header,contextBar,toolbar,messages,chips,form,foot].forEach(function(n){panel.appendChild(n);});root.appendChild(panel);root.appendChild(fab);(document.body||document.documentElement).appendChild(root);
+
+var settingsOverlay=el("div","vsh-ai-settings"),settingsCard=el("section","vsh-ai-settings-card");
+settingsOverlay.hidden=true;settingsOverlay.setAttribute("aria-hidden","true");
+settingsCard.setAttribute("role","dialog");settingsCard.setAttribute("aria-modal","true");settingsCard.setAttribute("aria-label","Gemini API key settings");
+var settingsHead=el("div","vsh-ai-settings-heading"),settingsClose=btn("×","vsh-ai-settings-close","Close API settings");
+settingsHead.appendChild(el("strong","","Gemini API Settings"));settingsHead.appendChild(settingsClose);
+var settingsIntro=el("p","vsh-ai-settings-intro","Bring your own key. It stays in this browser’s localStorage and is never committed to the repository. localStorage is not encrypted; use a trusted device.");
+var keyLabel=el("label","vsh-ai-settings-label","Gemini API key"),keyInput=el("input","vsh-ai-settings-input");keyInput.type="password";keyInput.autocomplete="off";keyInput.placeholder="Paste Gemini API key";keyInput.setAttribute("aria-label","Gemini API key");
+var keyState=el("div","vsh-ai-settings-state","No key saved");
+var modelLabel=el("label","vsh-ai-settings-label","Gemini model"),modelSelect=el("select","vsh-ai-settings-select");
+B.models.forEach(function(modelName){var option=el("option","",modelName);option.value=modelName;modelSelect.appendChild(option);});
+var capLabel=el("label","vsh-ai-settings-label","Daily Gemini request limit"),capInput=el("input","vsh-ai-settings-input");capInput.type="number";capInput.min="1";capInput.max="100";capInput.step="1";
+var capHelp=el("small","vsh-ai-settings-help","Default 20/day · Maximum 100 · 5-second cooldown between live requests.");
+var modeState=el("div","vsh-ai-settings-state","Offline Mode"),settingsNotice=el("p","vsh-ai-settings-notice","Local VSH tutoring remains available when Live AI is unavailable.");settingsNotice.setAttribute("role","status");settingsNotice.setAttribute("aria-live","polite");
+var settingsActions=el("div","vsh-ai-settings-actions"),testKey=btn("Test Key","vsh-ai-settings-button"),clearKey=btn("Clear Key","vsh-ai-settings-button"),cancelSettings=btn("Cancel","vsh-ai-settings-button"),saveSettings=btn("Save Settings","vsh-ai-settings-button vsh-ai-settings-primary");
+[settingsHead,settingsIntro,keyLabel,keyInput,keyState,modelLabel,modelSelect,capLabel,capInput,capHelp,modeState,settingsNotice,settingsActions].forEach(function(node){settingsCard.appendChild(node);});
+[testKey,clearKey,cancelSettings,saveSettings].forEach(function(node){settingsActions.appendChild(node);});
+settingsOverlay.appendChild(settingsCard);panel.appendChild(settingsOverlay);
+function refreshHybridStatus(forceMode){
+ var status=B.status(),quota=B.quota(),settings=B.settings(),selected=forceMode||status.mode;
+ statusPill.textContent=selected;statusPill.setAttribute("data-mode",selected==="Live AI"?"live":"offline");
+ quotaPill.textContent="Today "+quota.count+" / "+settings.dailyLimit;
+ foot.textContent=(status.hasKey?"Gemini key saved locally. ":"No Gemini key saved. ")+(status.online?"Online · guarded Live AI available for JEE/STEM. ":"Offline · local knowledge fallback active. ")+"Chat remains in this tab session.";
+}
+function refreshSettings(){
+ var setting=B.settings(),status=B.status(),quota=B.quota();
+ keyState.textContent=B.hasKey()?"Saved key · "+B.maskedKey():"No key saved";
+ modelSelect.value=setting.model;capInput.value=String(setting.dailyLimit);
+ modeState.textContent="Mode: "+status.mode+" · Today "+quota.count+" / "+setting.dailyLimit+" requests";
+ refreshHybridStatus();
+}
+function openSettings(){refreshSettings();settingsOverlay.hidden=false;settingsOverlay.setAttribute("aria-hidden","false");settingsOverlay.classList.add("is-open");try{keyInput.focus({preventScroll:true});}catch(_){keyInput.focus();}}
+function closeSettings(){settingsOverlay.classList.remove("is-open");settingsOverlay.hidden=true;settingsOverlay.setAttribute("aria-hidden","true");}
+function saveSettingsPanel(){
+ var candidate=keyInput.value.trim(),limit=Number(capInput.value);
+ if(candidate&&!B.saveKey(candidate)){settingsNotice.textContent="Key not saved. Check its length (16–256 characters) and remove spaces.";return;}
+ if(!isFinite(limit)||limit<1||limit>100){settingsNotice.textContent="Daily limit must be between 1 and 100.";return;}
+ if(!B.saveSettings({model:modelSelect.value,dailyLimit:limit})){settingsNotice.textContent="Browser storage is unavailable; settings were not saved.";return;}
+ keyInput.value="";settingsNotice.textContent="Settings saved locally. Each live call still passes the STEM and quota guards.";refreshSettings();
+}
+settingsBtn.addEventListener("click",openSettings);settingsClose.addEventListener("click",closeSettings);cancelSettings.addEventListener("click",closeSettings);
+settingsOverlay.addEventListener("click",function(event){if(event.target===settingsOverlay)closeSettings();});
+saveSettings.addEventListener("click",saveSettingsPanel);
+clearKey.addEventListener("click",function(){B.clearKey();keyInput.value="";settingsNotice.textContent="Saved API key cleared from this browser.";refreshSettings();});
+testKey.addEventListener("click",function(){
+ if(!B.hasKey()){settingsNotice.textContent="Save an API key before testing it.";return;}
+ testKey.disabled=true;settingsNotice.textContent="Testing Gemini with a short STEM prompt. This uses one daily request.";
+ B.ask("Evaluate 2 + 2. Reply with the result only.",contextNow(),makeAnswer("Evaluate 2 + 2.",contextNow())).then(function(result){
+  settingsNotice.textContent=result.source==="live"?"Gemini connection successful. One daily request was used.":"Test was not live ("+result.reason+"). Local fallback remains available.";refreshSettings();
+ }).then(function(){testKey.disabled=false;});
+});
+
 var history=[],hintOnly=false,responseMode="Brief",notesView=false,savedNotes=[],typing=null,closeTimer=null,activeIntroFinish=null,NOTES_KEY="vsh-ai-saved-notes-v1";
 function store(){try{var value=JSON.stringify(history.slice(-MAX));while(value.length>LIMIT&&history.length>2){history.shift();value=JSON.stringify(history.slice(-MAX));}global.sessionStorage.setItem(KEY,value);}catch(_){}}
 function restore(){try{var data=JSON.parse(global.sessionStorage.getItem(KEY)||"[]");if(Array.isArray(data))history=data.filter(function(x){return x&&(x.role==="user"&&typeof x.text==="string"||x.role==="assistant"&&x.answer&&typeof x.answer==="object");}).slice(-MAX);}catch(_){history=[];}}
@@ -262,7 +314,19 @@ function welcome(){var w=el("article","vsh-ai-message vsh-ai-welcome");w.appendC
 function contextUpdate(){var ctx=contextNow();contextText.textContent=contextLabel(ctx);return ctx;}
 function suggest(ctx){chips.textContent="";var data=[];if(ctx.lab&&ctx.lab.title){data.push(["Explain lab controls","Explain how to use the "+ctx.lab.title+" controls"]);data.push(["What should I observe?","What should I observe in the "+ctx.lab.title+" lab?"]);}if(ctx.section&&ctx.section.title)data.push(["Explain active topic","Explain "+ctx.section.title]);data.push(["Formula + assumptions","Give me the formula and its conditions for this topic"],["Common JEE trap","What is the common JEE mistake in this concept?"],["Solve a worked example","Give me one worked example with steps"]);data.slice(0,5).forEach(function(pair){var b=btn(pair[0],"vsh-ai-chip");b.addEventListener("click",function(){submitQuestion(pair[1]);});chips.appendChild(b);});}
 function typingShow(){typing=el("div","vsh-ai-typing");typing.setAttribute("aria-label","V-AI is preparing an answer");for(var i=0;i<3;i++)typing.appendChild(el("span","",""));messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;}
-function submitQuestion(raw){var q=String(raw||"").trim();if(!q)return;if(notesView)setNotesView(false);renderUser(q);history.push({role:"user",text:q});input.value="";var ctx=contextUpdate();typingShow();global.setTimeout(function(){if(typing){typing.remove();typing=null;}var a=makeAnswer(q,ctx);renderAnswer(a);history.push({role:"assistant",answer:a});store();suggest(ctx);},220);store();}
+var requestInFlight=false,requestId=0;
+function submitQuestion(raw){
+ var q=String(raw||"").trim();if(!q||requestInFlight)return;if(notesView)setNotesView(false);
+ renderUser(q);history.push({role:"user",text:q});input.value="";var ctx=contextUpdate(),id=++requestId,local=makeAnswer(q,ctx);
+ typingShow();requestInFlight=true;send.disabled=true;store();
+ global.setTimeout(function(){
+  B.ask(q,ctx,local).then(function(result){
+   if(id!==requestId)return;if(typing){typing.remove();typing=null;}
+   var a=result&&result.answer?result.answer:local;renderAnswer(a);history.push({role:"assistant",answer:a});store();suggest(ctx);
+   refreshHybridStatus(result&&result.source==="live"?"Live AI":"Offline Mode");
+  }).then(function(){if(id===requestId){requestInFlight=false;send.disabled=false;refreshHybridStatus();}});
+ },100);
+}
 function prefersReducedMotion(){
   try{return !!(global.matchMedia&&global.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(_){return false;}
 }
@@ -352,13 +416,14 @@ function openVshChatPanel(){
   global.setTimeout(function(){focusVshComposer(0);},350);
   global.setTimeout(function(){focusVshComposer(0);},950);
   fab.classList.add("is-open");fab.setAttribute("aria-expanded","true");
-  fab.setAttribute("aria-label","Close V-AI offline tutor");fab.textContent="✕ Close V-AI";
+  fab.setAttribute("aria-label","Close V-AI STEM tutor");fab.textContent="✕ Close V-AI";
   contextUpdate();
 }
 function closeVshChatPanel(){
+  closeSettings();
   panel.classList.remove("is-open");panel.setAttribute("aria-hidden","true");
   fab.classList.remove("is-open");fab.setAttribute("aria-expanded","false");
-  fab.setAttribute("aria-label","Open V-AI offline tutor");fab.textContent="✨ Ask V-AI";
+  fab.setAttribute("aria-label","Open V-AI STEM tutor");fab.textContent="✨ Ask V-AI";
   closeTimer=global.setTimeout(function(){panel.hidden=true;closeTimer=null;},280);
 }
 function openVshChatWithIntro(){
@@ -376,9 +441,9 @@ clear.addEventListener("click",function(){history=[];renderConversation();store(
 savedBtn.addEventListener("click",function(){setNotesView(!notesView);});
 mode.addEventListener("click",function(){hintOnly=!hintOnly;mode.textContent=hintOnly?"Hint-only: on":"Hint-only: off";mode.setAttribute("aria-pressed",String(hintOnly));if(!notesView)renderConversation();});
 form.addEventListener("submit",function(e){e.preventDefault();submitQuestion(input.value);});input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitQuestion(input.value);}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden&&panel.getAttribute("aria-hidden")!=="true")closeVshChatPanel();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!settingsOverlay.hidden){e.preventDefault();e.stopImmediatePropagation();closeSettings();return;}if(e.key==="Escape"&&!panel.hidden&&panel.getAttribute("aria-hidden")!=="true")closeVshChatPanel();});
 ["change","input","click","scroll"].forEach(function(type){document.addEventListener(type,function(){if(!panel.hidden&&panel.getAttribute("aria-hidden")!=="true")contextUpdate();},{passive:type==="scroll"});});
 ["hashchange","popstate","vsh-pyq-rendered","vsh-experience-render-end","vsh-view-change"].forEach(function(type){global.addEventListener(type,contextUpdate);});
-restore();restoreNotes();renderConversation();updateResponseModeButtons();var initial=contextUpdate();suggest(initial);
-global.VSH_CHATBOT_ENGINE={normalize:norm,classifyIntent:classifyIntent,rank:function(q){return rank(q,contextNow()).map(function(x){return {kind:x.entry.kind,id:x.entry.id,title:x.entry.title,score:x.score};});},answer:function(q){return makeAnswer(q,contextNow());},setResponseMode:setResponseMode,openVshChatWithIntro:openVshChatWithIntro,saveNote:function(q){var answer=makeAnswer(q,contextNow());saveNote(answer,null);return savedNotes.length;},savedNotes:function(){return savedNotes.slice();},clear:function(){history=[];renderConversation();store();}};
+restore();restoreNotes();renderConversation();updateResponseModeButtons();var initial=contextUpdate();suggest(initial);refreshHybridStatus();
+global.VSH_CHATBOT_ENGINE={normalize:norm,classifyIntent:classifyIntent,rank:function(q){return rank(q,contextNow()).map(function(x){return {kind:x.entry.kind,id:x.entry.id,title:x.entry.title,score:x.score};});},answer:function(q){return makeAnswer(q,contextNow());},setResponseMode:setResponseMode,openVshChatWithIntro:openVshChatWithIntro,saveNote:function(q){var answer=makeAnswer(q,contextNow());saveNote(answer,null);return savedNotes.length;},savedNotes:function(){return savedNotes.slice();},clear:function(){history=[];renderConversation();store();},hybrid:B,ask:function(q){var c=contextNow();return B.ask(q,c,makeAnswer(q,c));}};
 })(window, document);

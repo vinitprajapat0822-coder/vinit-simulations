@@ -288,3 +288,29 @@
   .vsh-intro-overlay,.vsh-greeting-text{transition:none!important}
   .vsh-calligraphy-text{animation:none!important;stroke-dashoffset:0!important;fill:#f8fafc!important}
 }
+
+/* BYOK Gemini controls and guard status. */
+.vsh-ai-mode-pill,.vsh-ai-quota-pill{display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:4px 9px;border:1px solid rgba(103,232,249,.24);border-radius:999px;background:rgba(34,211,238,.075);color:#baf7ff;font-size:10px;font-weight:850;white-space:nowrap}
+.vsh-ai-mode-pill[data-mode="offline"]{border-color:rgba(167,139,250,.3);background:rgba(139,92,246,.1);color:#d8cbff}
+.vsh-ai-quota-pill{border-color:rgba(148,163,184,.2);background:rgba(255,255,255,.035);color:#b7c5dc}
+.vsh-ai-settings[hidden]{display:none!important}
+.vsh-ai-settings{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:12px;overflow:auto;border-radius:inherit;background:rgba(2,7,18,.93)}
+.vsh-ai-settings-card{width:min(100%,390px);max-height:100%;overflow:auto;padding:16px;border:1px solid rgba(103,232,249,.28);border-radius:18px;background:#0b1428;background:rgba(8,15,31,.98);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 28px rgba(34,211,238,.11)}
+.vsh-ai-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.vsh-ai-settings-heading strong{color:#f0fbff;font-size:14px}
+.vsh-ai-settings-close{width:34px;height:34px;border:1px solid rgba(148,163,184,.2);border-radius:10px;background:rgba(255,255,255,.045);color:#eef7ff;font-size:20px;cursor:pointer}
+.vsh-ai-settings-intro{margin:0 0 13px;color:#9fb0cb;font-size:10px;line-height:1.6}
+.vsh-ai-settings-label{display:block;margin:12px 0 6px;color:#c4d5ed;font-size:10px;font-weight:850;letter-spacing:.045em;text-transform:uppercase}
+.vsh-ai-settings-input,.vsh-ai-settings-select{display:block;width:100%;min-height:42px;padding:9px 11px;border:1px solid rgba(148,163,184,.25);border-radius:10px;background:#101c33;color:#f3f8ff;font:inherit;font-size:12px}
+.vsh-ai-settings-state{margin-top:7px;padding:7px 9px;border:1px solid rgba(103,232,249,.16);border-radius:9px;background:rgba(34,211,238,.055);color:#a8ecf6;font-size:10px}
+.vsh-ai-settings-help{display:block;margin-top:6px;color:#8fa1bd;font-size:10px;line-height:1.55}
+.vsh-ai-settings-notice{min-height:32px;margin:11px 0 0;color:#c8d5e9;font-size:10px;line-height:1.55}
+.vsh-ai-settings-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.vsh-ai-settings-button{min-height:38px;padding:7px 10px;border:1px solid rgba(148,163,184,.23);border-radius:9px;background:rgba(255,255,255,.055);color:#dbe8fb;font-size:11px;font-weight:800;cursor:pointer}
+.vsh-ai-settings-button:hover{border-color:rgba(103,232,249,.48);background:rgba(34,211,238,.085)}
+.vsh-ai-settings-primary{border-color:rgba(103,232,249,.4);background:linear-gradient(115deg,rgba(8,100,123,.45),rgba(91,58,147,.48));color:#f0fcff}
+.vsh-ai-settings-card button:focus-visible,.vsh-ai-settings-card input:focus-visible,.vsh-ai-settings-card select:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){.vsh-ai-settings{background:rgba(2,7,18,.78);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}.vsh-ai-settings-card{background:rgba(8,15,31,.94);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}}
+@media(max-width:520px){.vsh-ai-header-actions{gap:4px}.vsh-ai-header-button{padding-inline:7px;font-size:10px}.vsh-ai-toolbar{gap:6px}.vsh-ai-mode-pill,.vsh-ai-quota-pill{font-size:9px;min-height:25px}.vsh-ai-settings{padding:10px}.vsh-ai-settings-card{padding:14px}}
+@media(max-width:390px){.vsh-ai-header-actions .vsh-ai-header-button{padding-inline:6px}.vsh-ai-settings-actions{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.vsh-ai-settings,.vsh-ai-settings-card,.vsh-ai-mode-pill,.vsh-ai-settings-button{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

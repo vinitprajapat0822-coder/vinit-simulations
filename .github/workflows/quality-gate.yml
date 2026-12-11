@@ -107,7 +107,7 @@ jobs:
       - name: Validate PYQ practice interface and offline wiring
         run: node tests/pyq-ui-enhancement.test.js
 
-      - name: Validate offline V-AI knowledge and tutor engine
+      - name: Validate hybrid BYOK Gemini, offline V-AI and JEE/STEM guards
         run: node tests/vsh-chatbot.test.js
 
       - name: Validate private owner PYQ practice gate and pagination

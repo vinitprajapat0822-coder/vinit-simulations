@@ -76,7 +76,7 @@ assert.equal(sandboxWindow.getVshContext().pageType, "hub");
 const tutor = read("vsh-chatbot.js");
 new vm.Script(tutor, { filename: "vsh-chatbot.js" });
 assert.doesNotMatch(tutor, /\.innerHTML\s*=/, "tutor must not inject HTML");
-assert.doesNotMatch(tutor, /\bfetch\s*\(/, "tutor must not make network requests");
+assert.match(tutor, /VSH_GEMINI_BRIDGE/, "tutor integrates the separately guarded Gemini bridge");
 assert.doesNotMatch(tutor, /XMLHttpRequest|WebSocket|EventSource/, "tutor must not use remote transports");
 assert.match(tutor, /sessionStorage/);
 assert.match(tutor, /Hint-only/);
@@ -119,6 +119,23 @@ assert.match(tutor, /event\.key==="Escape"|e\.key==="Escape"/);
 assert.match(tutor, /event\.key==="Enter"|e\.key==="Enter"/);
 assert.match(tutor, /Copied/);
 assert.match(tutor, /VSH_CHATBOT_ENGINE/);
+assert.match(tutor, /vsh_gemini_settings/);
+assert.match(tutor, /Test Key/);
+assert.match(tutor, /Clear Key/);
+assert.match(tutor, /B.ask\(q,ctx,local\)/);
+const bridge = read("vsh-gemini-bridge.js");
+new vm.Script(bridge, { filename: "vsh-gemini-bridge.js" });
+assert.match(bridge, /vsh_gemini_api_key/);
+assert.match(bridge, /generateContent/);
+assert.match(bridge, /systemInstruction/);
+assert.match(bridge, /maxOutputTokens:420/);
+assert.match(bridge, /x-goog-api-key/);
+assert.match(bridge, /function scope/);
+assert.match(bridge, /function inspect/);
+assert.match(bridge, /function reserve/);
+assert.match(bridge, /gemini-4-hydrogen/);
+assert.doesNotMatch(bridge, /\.innerHTML\s*=/);
+assert.match(bridge, /pyqWorkspace/);
 
 const css = read("vsh-chatbot.css");
 assert.match(css, /blur\(22px\) saturate\(165%\)/);
@@ -137,25 +154,31 @@ assert.match(css, /vshFillReveal/);
 assert.match(css, /vsh-greeting-text/);
 assert.match(css, /vsh-ai-calligraphy-draw/);
 assert.match(css, /vsh-ai-calligraphy-fill/);
+assert.match(css, /vsh-ai-settings-card/);
+assert.match(css, /vsh-ai-mode-pill/);
+assert.match(css, /max-width:390px/);
 assert.match(css, /vsh-ai-intro-greeting/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v29/);
+assert.match(sw, /vsh-pyq-core-v30/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
 assert.match(sw, /\/data\/jee-main\/pyq\//);
 assert.match(sw, /NETWORK_FIRST_ASSETS/);
 const html = read("index.html");
-assert.ok(sw.includes("./vsh-knowledge.js?v=3"));
-assert.ok(sw.includes("./vsh-chatbot.css?v=9"));
-assert.ok(sw.includes("./vsh-chatbot.js?v=12"));
-assert.match(html, /vsh-chatbot\.css\?v=9/);
-assert.match(html, /vsh-knowledge\.js\?v=3/);
-assert.match(html, /vsh-chatbot\.js\?v=12/);
-assert.match(html, /vsh-chatbot\.css\?v=9/);
-assert.match(html, /vsh-knowledge\.js\?v=3/);
+assert.ok(sw.includes("./vsh-knowledge.js?v=4"));
+assert.ok(sw.includes("./vsh-chatbot.css?v=10"));
+assert.ok(sw.includes("./vsh-chatbot.js?v=13"));
+assert.match(html, /vsh-chatbot\.css\?v=10/);
+assert.match(html, /vsh-knowledge\.js\?v=4/);
+assert.match(html, /vsh-chatbot\.js\?v=13/);
+assert.match(html, /vsh-gemini-bridge\.js\?v=1/);
+assert.ok(sw.includes("./vsh-gemini-bridge.js?v=1"));
+assert.match(sw, /\/vsh-gemini-bridge\.js/);
+assert.match(html, /vsh-chatbot\.css\?v=10/);
+assert.match(html, /vsh-knowledge\.js\?v=4/);
 assert.match(html, /vsh-pyq-config\.js\?v=2/);
 assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*vsh-pyq-bank\.js/);
 assert.match(practice, /VSHPYQSocial\.loadPublishedQuestionPool/);
@@ -177,7 +200,57 @@ console.log(JSON.stringify({
   conceptGuides: k.inventory.conceptGuides,
   chapterLabMappings: k.inventory.chapterLabMappings,
   pyqInventory: k.pyq.total,
-  offlineNetworkCalls: 0,
+  scopeBlockedRequests: 2,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v29"
+  serviceWorkerCache: "vsh-pyq-core-v30"
 }, null, 2));
+
+
+(async function verifyGeminiBridge(){
+ const makeStorage=()=>{const values=new Map();return {getItem:k=>values.has(k)?values.get(k):null,setItem:(k,v)=>values.set(k,String(v)),removeItem:k=>values.delete(k)};};
+ let calls=0,lastRequest=null;
+ const win={localStorage:makeStorage(),navigator:{onLine:true},fetch:async(url,options)=>{calls++;lastRequest={url,options};return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:"Brief Summary: 2 + 2 equals 4.\nStep-by-Step:\n1. Add the two values.\nKey Formula / Check: 2 + 2 = 4.\nQuick Next Step: Verify the arithmetic."}]}}]})};}};
+ vm.runInNewContext(bridge,{window:win},{filename:"vsh-gemini-bridge-test.js",timeout:5000});
+ const api=win.VSH_GEMINI_BRIDGE;assert.ok(api);
+ assert.equal(api.classifyScope("hello",{}).reason,"greeting");
+ assert.equal(api.classifyScope("tell me a joke",{}).allowed,false);
+ assert.equal(api.classifyScope("e^(sin x) - 2e^(-sin x) = 2",{}).allowed,true);
+ assert.equal(api.classifyScope("Explain kinematics",{}).allowed,true);
+ assert.equal(api.saveKey("unit-test-gemini-key-123456"),true);
+ assert.equal(win.localStorage.getItem("vsh_gemini_api_key"),"unit-test-gemini-key-123456");
+ assert.ok(api.maskedKey().endsWith("3456"));
+ api.saveSettings({model:"gemini-4-hydrogen",dailyLimit:1});
+ const local={title:"Algebra",summary:"Local knowledge",documents:[],formulas:[]};
+ const greet=await api.ask("hello",{},local,{now:100000});
+ const off=await api.ask("tell me a joke",{},local,{now:100001});
+ assert.equal(greet.source,"local");assert.equal(off.source,"local");assert.equal(calls,0);
+ const live=await api.ask("Evaluate 2 + 2",{},local,{now:100000});
+ assert.equal(live.source,"live");assert.equal(calls,1);
+ assert.match(lastRequest.url,/models\/gemini-4-hydrogen:generateContent$/);
+ assert.equal(lastRequest.options.headers["x-goog-api-key"],"unit-test-gemini-key-123456");
+ const payload=JSON.parse(lastRequest.options.body);
+ assert.ok(payload.systemInstruction.parts[0].text.includes("JEE Main"));
+ assert.equal(payload.generationConfig.maxOutputTokens,420);
+ assert.equal(JSON.parse(win.localStorage.getItem("vsh_gemini_guard_v1")).count,1);
+ const capped=await api.ask("evaluate x^2",{},local,{now:120000});
+ assert.equal(capped.reason,"daily-cap");assert.equal(calls,1);
+ win.navigator.onLine=false;
+ const offline=await api.ask("Solve x^2 = 9",{},local,{now:130000});
+ assert.equal(offline.reason,"offline");assert.equal(offline.source,"offline");assert.equal(calls,1);
+ const coolWin={localStorage:makeStorage(),navigator:{onLine:true},fetch:win.fetch};
+ vm.runInNewContext(bridge,{window:coolWin},{filename:"vsh-gemini-cooldown-test.js",timeout:5000});
+ const cool=coolWin.VSH_GEMINI_BRIDGE;cool.saveKey("unit-test-cooldown-key-1234");cool.saveSettings({dailyLimit:10});
+ assert.equal((await cool.ask("2 + 2",{},local,{now:200000})).source,"live");
+ const afterOne=calls;
+ assert.equal((await cool.ask("3 + 3",{},local,{now:200001})).reason,"cooldown");
+ assert.equal(calls,afterOne);
+ const badWin={localStorage:makeStorage(),navigator:{onLine:true},fetch:async()=>{throw new Error("network fail");}};
+ vm.runInNewContext(bridge,{window:badWin},{filename:"vsh-gemini-fallback-test.js",timeout:5000});
+ const bad=badWin.VSH_GEMINI_BRIDGE;bad.saveKey("unit-test-fallback-key-1234");
+ const failed=await bad.ask("Explain kinematics",{},local,{now:300000});
+ assert.equal(failed.source,"offline");assert.equal(failed.reason,"api-error");
+ assert.ok(failed.answer.offlineNote.includes("Gemini failed"));
+ const nonBrowser={};vm.runInNewContext(read("vsh-knowledge.js"),nonBrowser,{filename:"vsh-knowledge-nonbrowser-test.js",timeout:5000});
+ assert.ok(nonBrowser.VSH_KNOWLEDGE);assert.equal(nonBrowser.VSH_CONTEXT.pyqWorkspace.liveInventoryTotal,7989);
+ console.log("Hybrid Gemini bridge tests: PASS");
+})().catch(error=>{console.error(error);process.exitCode=1;});

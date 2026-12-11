@@ -1,17 +1,18 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v29";
+var CACHE_NAME = "vsh-pyq-core-v30";
 var CORE_ASSETS = [
   "./",
   "./index.html",
   "./vsh-pyq-practice.js",
   "./vsh-pyq-analytics.js",
   "./vsh-knowledge.js",
-  "./vsh-knowledge.js?v=3",
+  "./vsh-knowledge.js?v=4",
   "./vsh-chatbot.css",
-  "./vsh-chatbot.css?v=9",
+  "./vsh-chatbot.css?v=10",
   "./vsh-chatbot.js",
-  "./vsh-chatbot.js?v=12",
+  "./vsh-chatbot.js?v=13",
+  "./vsh-gemini-bridge.js?v=1",
   "./vsh-pyq-practice.css",
   "./vsh-pyq-workspace.css",
   "./vsh-pyq-social.css",
@@ -48,6 +49,7 @@ var NETWORK_FIRST_ASSETS = [
   "/vsh-knowledge.js",
   "/vsh-chatbot.css",
   "/vsh-chatbot.js",
+  "/vsh-gemini-bridge.js",
   "/components/premium-ui/vsh-app-shell.js"
 ];
 
