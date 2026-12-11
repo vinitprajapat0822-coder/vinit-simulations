@@ -333,7 +333,7 @@ check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   }
   assert.ok(shell.includes('aria-modal'));
   assert.ok(shell.includes('setWorkspaceBackgroundInert()'));
-  assert.ok(shell.includes('setModalBackgroundInert(true, [sidebar, sidebarBackdrop])'));
+  assert.ok(shell.includes('setModalBackgroundInert()'));
   assert.ok(shell.includes('vsh-view-open'));
   assert.ok(shell.includes('history.pushState'));
 });
@@ -348,6 +348,8 @@ check('VSH sidebar and subpages preserve the active interactive layer and inert 
   assert.ok(shell.includes('node.setAttribute("inert", "")'));
   assert.ok(shell.includes('node.setAttribute("aria-hidden", "true")'));
   assert.ok(shell.includes('if (node === workspaceMain && viewIsOpen) shouldInert = true'));
+  assert.ok(shell.includes('snapshot.node.removeAttribute("inert")'));
+  assert.ok(shell.includes('snapshot.node.removeAttribute("aria-hidden")'));
   assert.ok(shell.includes('sidebarBackdrop.addEventListener("click"'));
   assert.ok(shell.includes('focusable'));
 });
