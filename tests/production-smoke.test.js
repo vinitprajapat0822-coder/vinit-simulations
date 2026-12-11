@@ -314,6 +314,21 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'shared responsive system stylesheet is missing');
 
     // Verify the offline V-AI launcher remains visible and interactive at each viewport.
+    const logWorkspaceModalState = async stage => {
+      const state = await page.evaluate(() => {
+        const main = document.querySelector('body > main');
+        const view = document.querySelector('#vsh-view-root');
+        return {
+          mainInert: !!(main && main.inert),
+          viewOpen: !!(view && view.classList.contains('is-open')),
+          viewHidden: !!(view && view.hidden),
+          bodyViewOpen: document.body.classList.contains('vsh-view-open'),
+          bodySidebarOpen: document.body.classList.contains('vsh-sidebar-open')
+        };
+      });
+      console.log('DEBUG V-AI workspace state · ' + label + ' · ' + stage + ': ' + JSON.stringify(state));
+    };
+    await logWorkspaceModalState('before-intro');
     await page.waitForSelector('.vsh-ai-fab', { state: 'visible', timeout: 10000 });
     const tutorClosed = await page.evaluate(() => {
       const root = document.querySelector('.vsh-ai-root');
@@ -440,6 +455,10 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
         document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
       console.log('PASS: V-AI handoff stage · ' + label);
+      await logWorkspaceModalState('after-reduced-motion');
+      await logWorkspaceModalState('after-skip-button');
+      await logWorkspaceModalState('after-escape');
+      await logWorkspaceModalState('after-overlay-tap');
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
@@ -479,6 +498,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       overlayTapSkip:true,escapeSkip:true,buttonSkip:true,reducedMotionBypass:mobile
     });
     console.log('PASS:','homepage-offline-vai-tutor',JSON.stringify(summaries[summaries.length-1]));
+    await logWorkspaceModalState('after-all-vai-tests');
     const layoutMetrics = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
