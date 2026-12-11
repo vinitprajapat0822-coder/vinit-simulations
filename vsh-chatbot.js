@@ -178,7 +178,24 @@ function makeAnswer(q,ctx){
 
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
 function btn(text,cls,label){var n=el("button",cls,text);n.type="button";if(label)n.setAttribute("aria-label",label);return n;}
-var root=el("div","vsh-ai-root"),fab=btn("✨ Ask V-AI","vsh-ai-fab","Open V-AI offline tutor"),panel=el("section","vsh-ai-panel");fab.setAttribute("aria-expanded","false");panel.setAttribute("role","dialog");panel.setAttribute("aria-label","V-AI offline tutor");panel.setAttribute("aria-hidden","true");panel.hidden=true;
+var root=el("div","vsh-ai-root"),fab=btn("✨ Ask V-AI","vsh-ai-fab","Open V-AI offline tutor"),panel=el("section","vsh-ai-panel");
+var SVG_NS="http://www.w3.org/2000/svg";
+function svgNode(tag,attrs){var node=document.createElementNS(SVG_NS,tag);Object.keys(attrs||{}).forEach(function(key){node.setAttribute(key,String(attrs[key]));});return node;}
+var intro=el("div","vsh-ai-intro"),introVisual=el("div","vsh-ai-intro-visual");
+intro.hidden=true;intro.setAttribute("aria-hidden","true");intro.setAttribute("role","group");intro.setAttribute("aria-label","V-AI introduction");
+var introSvg=svgNode("svg",{viewBox:"0 0 460 150",role:"img","aria-label":"V AI Tutor",focusable:"false","preserveAspectRatio":"xMidYMid meet",class:"vsh-ai-intro-svg"});
+var introDefs=svgNode("defs",{});
+var introGradient=svgNode("linearGradient",{id:"vsh-ai-intro-gradient",x1:"0%",y1:"0%",x2:"100%",y2:"0%"});
+introGradient.appendChild(svgNode("stop",{offset:"0%","stop-color":"#67e8f9"}));
+introGradient.appendChild(svgNode("stop",{offset:"52%","stop-color":"#a5b4fc"}));
+introGradient.appendChild(svgNode("stop",{offset:"100%","stop-color":"#c4b5fd"}));
+introDefs.appendChild(introGradient);introSvg.appendChild(introDefs);
+var introLettering=svgNode("text",{x:"50%",y:"53%","text-anchor":"middle","dominant-baseline":"middle","font-family":"Segoe Script, Brush Script MT, cursive","font-size":"66","font-weight":"600",fill:"url(#vsh-ai-intro-gradient)","fill-opacity":"0",stroke:"url(#vsh-ai-intro-gradient)","stroke-width":"1.55","stroke-linecap":"round","stroke-linejoin":"round","paint-order":"stroke fill","stroke-dasharray":"520","stroke-dashoffset":"520",class:"vsh-ai-intro-lettering"});
+introLettering.textContent="V AI Tutor";introSvg.appendChild(introLettering);introVisual.appendChild(introSvg);
+var introGreeting=el("p","vsh-ai-intro-greeting","Hey you Studybudy is here <3");
+introGreeting.setAttribute("aria-live","polite");introGreeting.setAttribute("aria-atomic","true");
+var skipIntro=btn("Skip","vsh-ai-intro-skip","Skip intro and open chat");
+intro.appendChild(introVisual);intro.appendChild(introGreeting);intro.appendChild(skipIntro);panel.appendChild(intro);fab.setAttribute("aria-expanded","false");panel.setAttribute("role","dialog");panel.setAttribute("aria-label","V-AI offline tutor");panel.setAttribute("aria-hidden","true");panel.hidden=true;
 var header=el("header","vsh-ai-header"),brand=el("div","vsh-ai-brand"),mark=el("span","vsh-ai-brand-mark","✦"),copy=el("div","vsh-ai-brand-copy");copy.appendChild(el("strong","","V-AI · OFFLINE TUTOR"));copy.appendChild(el("small","","Local knowledge · no external AI"));brand.appendChild(mark);brand.appendChild(copy);
 var actions=el("div","vsh-ai-header-actions"),clear=btn("Clear","vsh-ai-header-button","Clear chat"),savedBtn=btn("Saved notes","vsh-ai-header-button","Open session-saved notes"),close=btn("×","vsh-ai-header-button vsh-ai-close","Close tutor");actions.appendChild(clear);actions.appendChild(savedBtn);actions.appendChild(close);header.appendChild(brand);header.appendChild(actions);
 var contextBar=el("div","vsh-ai-context-bar"),contextText=el("span","vsh-ai-context-text","Hub learning context");contextBar.appendChild(el("span","vsh-ai-context-dot",""));contextBar.appendChild(contextText);
@@ -189,7 +206,7 @@ var messages=el("div","vsh-ai-messages");messages.setAttribute("role","log");mes
 var chips=el("div","vsh-ai-chips"),form=el("form","vsh-ai-composer"),input=el("textarea","vsh-ai-input");input.rows=2;input.maxLength=1200;input.placeholder="Ask about a concept, formula, lab control or PYQ topic…";input.setAttribute("aria-label","Ask V-AI a question");var send=el("button","vsh-ai-send","Send");send.type="submit";form.appendChild(input);form.appendChild(send);
 var foot=el("div","vsh-ai-foot","Offline answers use the local VSH knowledge base. Chat is stored only for this tab session.");
 [header,contextBar,toolbar,messages,chips,form,foot].forEach(function(n){panel.appendChild(n);});root.appendChild(panel);root.appendChild(fab);(document.body||document.documentElement).appendChild(root);
-var history=[],hintOnly=false,responseMode="Brief",notesView=false,savedNotes=[],typing=null,closeTimer=null,NOTES_KEY="vsh-ai-saved-notes-v1";
+var history=[],hintOnly=false,responseMode="Brief",notesView=false,savedNotes=[],typing=null,closeTimer=null,introActive=false,introTimers=[],NOTES_KEY="vsh-ai-saved-notes-v1";
 function store(){try{var value=JSON.stringify(history.slice(-MAX));while(value.length>LIMIT&&history.length>2){history.shift();value=JSON.stringify(history.slice(-MAX));}global.sessionStorage.setItem(KEY,value);}catch(_){}}
 function restore(){try{var data=JSON.parse(global.sessionStorage.getItem(KEY)||"[]");if(Array.isArray(data))history=data.filter(function(x){return x&&(x.role==="user"&&typeof x.text==="string"||x.role==="assistant"&&x.answer&&typeof x.answer==="object");}).slice(-MAX);}catch(_){history=[];}}
 function persistNotes(){try{global.sessionStorage.setItem(NOTES_KEY,JSON.stringify(savedNotes.slice(0,50)));}catch(_){}}
@@ -262,8 +279,53 @@ function contextUpdate(){var ctx=contextNow();contextText.textContent=contextLab
 function suggest(ctx){chips.textContent="";var data=[];if(ctx.lab&&ctx.lab.title){data.push(["Explain lab controls","Explain how to use the "+ctx.lab.title+" controls"]);data.push(["What should I observe?","What should I observe in the "+ctx.lab.title+" lab?"]);}if(ctx.section&&ctx.section.title)data.push(["Explain active topic","Explain "+ctx.section.title]);data.push(["Formula + assumptions","Give me the formula and its conditions for this topic"],["Common JEE trap","What is the common JEE mistake in this concept?"],["Solve a worked example","Give me one worked example with steps"]);data.slice(0,5).forEach(function(pair){var b=btn(pair[0],"vsh-ai-chip");b.addEventListener("click",function(){submitQuestion(pair[1]);});chips.appendChild(b);});}
 function typingShow(){typing=el("div","vsh-ai-typing");typing.setAttribute("aria-label","V-AI is preparing an answer");for(var i=0;i<3;i++)typing.appendChild(el("span","",""));messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;}
 function submitQuestion(raw){var q=String(raw||"").trim();if(!q)return;if(notesView)setNotesView(false);renderUser(q);history.push({role:"user",text:q});input.value="";var ctx=contextUpdate();typingShow();global.setTimeout(function(){if(typing){typing.remove();typing=null;}var a=makeAnswer(q,ctx);renderAnswer(a);history.push({role:"assistant",answer:a});store();suggest(ctx);},220);store();}
-function setOpen(open){if(closeTimer){global.clearTimeout(closeTimer);closeTimer=null;}if(open){panel.hidden=false;panel.setAttribute("aria-hidden","false");var raf=global.requestAnimationFrame||function(cb){global.setTimeout(cb,0);};raf(function(){panel.classList.add("is-open");});fab.classList.add("is-open");fab.setAttribute("aria-expanded","true");fab.textContent="✕ Close V-AI";contextUpdate();input.focus();}else{panel.classList.remove("is-open");panel.setAttribute("aria-hidden","true");fab.classList.remove("is-open");fab.setAttribute("aria-expanded","false");fab.textContent="✨ Ask V-AI";closeTimer=global.setTimeout(function(){panel.hidden=true;closeTimer=null;},280);}}
-fab.addEventListener("click",function(){setOpen(panel.hidden||panel.getAttribute("aria-hidden")==="true");});close.addEventListener("click",function(){setOpen(false);});
+function prefersReducedMotion(){try{return !!(global.matchMedia&&global.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(_){return false;}}
+function clearIntroTimers(){introTimers.forEach(function(timer){global.clearTimeout(timer);});introTimers=[];}
+function finishIntro(restoreFocus){
+  if(!introActive)return;
+  introActive=false;clearIntroTimers();
+  intro.classList.remove("is-playing","is-greeting");intro.hidden=true;intro.setAttribute("aria-hidden","true");
+  panel.classList.remove("is-intro");
+  fab.textContent="✕ Close V-AI";fab.setAttribute("aria-label","Close V-AI offline tutor");
+  if(restoreFocus!==false&&!panel.hidden){try{input.focus({preventScroll:true});}catch(_){input.focus();}}
+}
+function runIntro(){
+  if(prefersReducedMotion())return false;
+  introActive=true;intro.hidden=false;intro.setAttribute("aria-hidden","false");
+  intro.classList.remove("is-playing","is-greeting");panel.classList.add("is-intro");
+  fab.textContent="Skip intro";fab.setAttribute("aria-label","Skip V-AI intro");
+  var raf=global.requestAnimationFrame||function(cb){global.setTimeout(cb,0);};
+  raf(function(){
+    if(!introActive)return;
+    var measured=0;try{measured=introLettering.getComputedTextLength();}catch(_){}
+    var dash=Math.max(420,Math.ceil(measured||520));
+    introLettering.setAttribute("stroke-dasharray",String(dash));
+    introLettering.setAttribute("stroke-dashoffset",String(dash));
+    introLettering.style.setProperty("--vsh-ai-dash-length",String(dash));
+    intro.classList.add("is-playing");
+  });
+  introTimers.push(global.setTimeout(function(){if(introActive){intro.classList.remove("is-playing");intro.classList.add("is-greeting");}},2500));
+  introTimers.push(global.setTimeout(function(){finishIntro(true);},3600));
+  return true;
+}
+function setOpen(open){
+  if(closeTimer){global.clearTimeout(closeTimer);closeTimer=null;}
+  if(open){
+    panel.hidden=false;panel.setAttribute("aria-hidden","false");
+    var raf=global.requestAnimationFrame||function(cb){global.setTimeout(cb,0);};
+    raf(function(){panel.classList.add("is-open");});
+    fab.classList.add("is-open");fab.setAttribute("aria-expanded","true");
+    contextUpdate();
+    if(!runIntro()){intro.hidden=true;intro.setAttribute("aria-hidden","true");panel.classList.remove("is-intro");fab.textContent="✕ Close V-AI";fab.setAttribute("aria-label","Close V-AI offline tutor");input.focus();}
+  }else{
+    if(introActive)finishIntro(false);
+    panel.classList.remove("is-open","is-intro");panel.setAttribute("aria-hidden","true");
+    fab.classList.remove("is-open");fab.setAttribute("aria-expanded","false");
+    fab.textContent="✨ Ask V-AI";fab.setAttribute("aria-label","Open V-AI offline tutor");
+    closeTimer=global.setTimeout(function(){panel.hidden=true;closeTimer=null;},280);
+  }
+}
+fab.addEventListener("click",function(){if(introActive){finishIntro(true);return;}setOpen(panel.hidden||panel.getAttribute("aria-hidden")==="true");});skipIntro.addEventListener("click",function(event){event.stopPropagation();finishIntro(true);});close.addEventListener("click",function(){setOpen(false);});
 clear.addEventListener("click",function(){history=[];renderConversation();store();contextUpdate();});
 savedBtn.addEventListener("click",function(){setNotesView(!notesView);});
 mode.addEventListener("click",function(){hintOnly=!hintOnly;mode.textContent=hintOnly?"Hint-only: on":"Hint-only: off";mode.setAttribute("aria-pressed",String(hintOnly));if(!notesView)renderConversation();});

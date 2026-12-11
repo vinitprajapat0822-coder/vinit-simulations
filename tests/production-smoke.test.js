@@ -282,9 +282,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-config.js?v=2"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
-          !!document.querySelector('link[href*="vsh-chatbot.css?v=5"]') &&
+          !!document.querySelector('link[href*="vsh-chatbot.css?v=6"]') &&
           !!document.querySelector('script[src*="vsh-knowledge.js?v=3"]') &&
-          !!document.querySelector('script[src*="vsh-chatbot.js?v=3"]') &&
+          !!document.querySelector('script[src*="vsh-chatbot.js?v=4"]') &&
           !!window.VSH_KNOWLEDGE &&
           !!window.VSH_CHATBOT_ENGINE &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
@@ -369,6 +369,13 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         getComputedStyle(panel).visibility === 'visible' &&
         Number(getComputedStyle(panel).opacity) > 0.9;
     }, null, { timeout: 5000 });
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.vsh-ai-panel');
+      const intro = document.querySelector('.vsh-ai-intro');
+      return !!panel && !!intro && intro.hidden &&
+        !panel.classList.contains('is-intro') &&
+        intro.querySelector('.vsh-ai-intro-greeting')?.textContent === 'Hey you Studybudy is here <3';
+    }, null, { timeout: 8000 });
     const tutorOpen = await page.locator('.vsh-ai-panel').evaluate(panel => {
       const rect = panel.getBoundingClientRect();
       return {
@@ -377,7 +384,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         opacity: Number(getComputedStyle(panel).opacity),
         rect: {left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom,width:rect.width,height:rect.height},
         viewport: {width:innerWidth,height:innerHeight},
-        heading: panel.querySelector('.vsh-ai-brand-copy strong')?.textContent || ''
+        heading: panel.querySelector('.vsh-ai-brand-copy strong')?.textContent || '',
+        greeting: panel.querySelector('.vsh-ai-intro-greeting')?.textContent || '',
+        introHidden: panel.querySelector('.vsh-ai-intro')?.hidden === true
       };
     });
     assert.notEqual(tutorOpen.display, 'none', 'V-AI panel must be displayed after opening');
@@ -389,7 +398,37 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       tutorOpen.rect.bottom <= tutorOpen.viewport.height,
       'V-AI panel must fit inside the viewport: ' + JSON.stringify(tutorOpen));
     assert.match(tutorOpen.heading, /V-AI.*OFFLINE TUTOR/);
+    assert.equal(tutorOpen.greeting, 'Hey you Studybudy is here <3');
+    assert.equal(tutorOpen.introHidden, true, 'calligraphy intro must hand off to the full chat panel');
+
+    // A second FAB tap skips the sequence immediately.
     await page.locator('.vsh-ai-close').click();
+    await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+    await page.locator('.vsh-ai-fab').click();
+    await page.waitForFunction(() => {
+      const intro = document.querySelector('.vsh-ai-intro');
+      return !!intro && !intro.hidden && intro.classList.contains('is-playing');
+    }, null, { timeout: 2500 });
+    await page.locator('.vsh-ai-fab').click();
+    await page.waitForFunction(() => {
+      const intro = document.querySelector('.vsh-ai-intro');
+      const panel = document.querySelector('.vsh-ai-panel');
+      return !!intro && intro.hidden && !!panel && !panel.classList.contains('is-intro');
+    }, null, { timeout: 1500 });
+
+    // Reduced motion opens directly into the chat panel.
+    await page.locator('.vsh-ai-close').click();
+    await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator('.vsh-ai-fab').click();
+    await page.waitForFunction(() => {
+      const intro = document.querySelector('.vsh-ai-intro');
+      const panel = document.querySelector('.vsh-ai-panel');
+      return !!intro && intro.hidden && !!panel && panel.classList.contains('is-open');
+    }, null, { timeout: 2500 });
+    await page.locator('.vsh-ai-close').click();
+    await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.waitForFunction(() => {
       const panel = document.querySelector('.vsh-ai-panel');
       return !!panel && panel.hidden && panel.getAttribute('aria-hidden') === 'true';
