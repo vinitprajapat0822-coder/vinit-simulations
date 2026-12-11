@@ -449,7 +449,7 @@ check('PYQ bank and mobile-first practice module retain per-question subjects', 
   assert.match(module, /multiple-mcq/);
   assert.match(module, /checkPublishedAnswer/);
   assert.match(module, /reportPublishedIssue/);
-  assert.match(serviceWorker, /vsh-pyq-core-v16/);
+  assert.match(serviceWorker, /vsh-pyq-core-v17/);
   assert.match(serviceWorker, /NETWORK_FIRST_ASSETS/);
   assert.match(serviceWorker, /cache: "no-store"/);
   assert.match(bank, /p26a2q28/);
