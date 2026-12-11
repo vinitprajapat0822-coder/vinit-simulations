@@ -1231,6 +1231,9 @@
 
     window.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
+        // V-AI's full-screen intro owns Escape until it hands off to chat.
+        // This shell listener is registered before the tutor's dynamically mounted listener.
+        if (document.querySelector(".vsh-intro-overlay")) return;
         // Let the desktop keyboard-help dialog consume Escape first.
         var shortcutGuide = document.getElementById("vsh-shortcuts-dialog");
         if (shortcutGuide && shortcutGuide.open) return;

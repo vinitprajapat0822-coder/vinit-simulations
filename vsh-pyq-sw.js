@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v27";
+var CACHE_NAME = "vsh-pyq-core-v28";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -20,6 +20,7 @@ var CORE_ASSETS = [
   "./vsh-pyq-offline.js",
   "./hub-home-themes.css",
   "./components/premium-ui/vsh-app-shell.js",
+  "./components/premium-ui/vsh-app-shell.js?v=17",
   "./components/premium-ui/vsh-app-shell.css",
   "./vsh-learn.js",
   "./vsh-learn.css",
@@ -46,7 +47,8 @@ var NETWORK_FIRST_ASSETS = [
   "/vsh-pyq-offline.js",
   "/vsh-knowledge.js",
   "/vsh-chatbot.css",
-  "/vsh-chatbot.js"
+  "/vsh-chatbot.js",
+  "/components/premium-ui/vsh-app-shell.js"
 ];
 
 function isNetworkFirstAsset(url) {

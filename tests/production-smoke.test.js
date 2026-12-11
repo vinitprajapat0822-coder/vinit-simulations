@@ -466,6 +466,12 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
       console.log('PASS: V-AI handoff stage · ' + label);
       await logWorkspaceModalState('after-escape');
+      await page.waitForFunction(() => {
+        const main = document.querySelector('body > main');
+        const view = document.querySelector('#vsh-view-root');
+        return !!main && main.inert && !!view && view.classList.contains('is-open');
+      }, null, {timeout:5000});
+      console.log('PASS: V-AI Escape skip preserves the active workspace · ' + label);
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
