@@ -365,7 +365,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForFunction(() => {
       const panel = document.querySelector('.vsh-ai-panel');
       return !!panel && !panel.hidden && panel.classList.contains('is-open') &&
-        panel.getAttribute('aria-hidden') === 'false';
+        panel.getAttribute('aria-hidden') === 'false' &&
+        getComputedStyle(panel).visibility === 'visible' &&
+        Number(getComputedStyle(panel).opacity) > 0.9;
     }, null, { timeout: 5000 });
     const tutorOpen = await page.locator('.vsh-ai-panel').evaluate(panel => {
       const rect = panel.getBoundingClientRect();
