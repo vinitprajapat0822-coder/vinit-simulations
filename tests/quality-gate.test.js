@@ -275,10 +275,10 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=17'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=18'));
   assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
   assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
-  assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=17"'), 'Learn runtime must load before the app shell');
+  assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=18"'), 'Learn runtime must load before the app shell');
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -319,7 +319,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=17'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=18'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
 });
@@ -338,10 +338,16 @@ check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   assert.ok(shell.includes('history.pushState'));
 });
 
-check('VSH sidebar and subpages preserve the active interactive layer', () => {
+check('VSH sidebar and subpages preserve the active interactive layer and inert background state', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  assert.ok(shell.includes('Array.isArray(activeLayer)'));
-  assert.ok(shell.includes('activeLayer.indexOf(node) < 0'));
+  assert.ok(shell.includes('function inertSnapshotFor(node)'));
+  assert.ok(shell.includes('function restoreInertSnapshot(snapshot)'));
+  assert.ok(shell.includes('var lockBackground = viewIsOpen || sidebarIsOpen;'));
+  assert.ok(shell.includes('activeLayers.indexOf(node) < 0'));
+  assert.ok(shell.includes('document.querySelector("body > main")'));
+  assert.ok(shell.includes('node.setAttribute("inert", "")'));
+  assert.ok(shell.includes('node.setAttribute("aria-hidden", "true")'));
+  assert.ok(shell.includes('if (node === workspaceMain && viewIsOpen) shouldInert = true'));
   assert.ok(shell.includes('sidebarBackdrop.addEventListener("click"'));
   assert.ok(shell.includes('focusable'));
 });
@@ -451,8 +457,8 @@ check('PYQ bank and mobile-first practice module retain per-question subjects', 
   assert.match(module, /multiple-mcq/);
   assert.match(module, /checkPublishedAnswer/);
   assert.match(module, /reportPublishedIssue/);
-  assert.match(serviceWorker, /vsh-pyq-core-v28/);
-  assert.ok(serviceWorker.includes('"./components/premium-ui/vsh-app-shell.js?v=17"'));
+  assert.match(serviceWorker, /vsh-pyq-core-v29/);
+  assert.ok(serviceWorker.includes('"./components/premium-ui/vsh-app-shell.js?v=18"'));
   assert.ok(serviceWorker.includes('"/components/premium-ui/vsh-app-shell.js"'));
   assert.match(serviceWorker, /NETWORK_FIRST_ASSETS/);
   assert.match(serviceWorker, /cache: "no-store"/);
