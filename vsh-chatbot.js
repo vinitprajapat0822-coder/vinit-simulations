@@ -338,10 +338,10 @@ function openVshChatPanel(){
   if(closeTimer){global.clearTimeout(closeTimer);closeTimer=null;}
   panel.hidden=false;panel.setAttribute("aria-hidden","false");
   var raf=global.requestAnimationFrame||function(callback){global.setTimeout(callback,0);};
-  raf(function(){panel.classList.add("is-open");});
+  raf(function(){panel.classList.add("is-open");input.focus();});
   fab.classList.add("is-open");fab.setAttribute("aria-expanded","true");
   fab.setAttribute("aria-label","Close V-AI offline tutor");fab.textContent="✕ Close V-AI";
-  contextUpdate();input.focus();
+  contextUpdate();
 }
 function closeVshChatPanel(){
   panel.classList.remove("is-open");panel.setAttribute("aria-hidden","true");
