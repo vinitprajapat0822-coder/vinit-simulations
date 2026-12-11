@@ -119,7 +119,7 @@ assert.match(tutor, /event\.key==="Escape"|e\.key==="Escape"/);
 assert.match(tutor, /event\.key==="Enter"|e\.key==="Enter"/);
 assert.match(tutor, /Copied/);
 assert.match(tutor, /VSH_CHATBOT_ENGINE/);
-assert.match(tutor, /vsh_gemini_settings/);
+assert.match(tutor, /B\.settings\(\)/);
 assert.match(tutor, /Test Key/);
 assert.match(tutor, /Clear Key/);
 assert.match(tutor, /B.ask\(q,ctx,local\)/);
