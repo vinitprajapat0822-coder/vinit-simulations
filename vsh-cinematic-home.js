@@ -22,6 +22,7 @@
   var labels = ["PROJECTILE MOTION", "FORCES & FIELDS", "CONSERVATION"];
   var targetProgress = 0;
   var currentProgress = 0;
+  var scrollUpdateQueued = false;
   var active = false;
   var destroyed = false;
   var modulePromise = null;
@@ -78,6 +79,15 @@
     }
     if (caption) caption.textContent = labels[activeIndex];
     if (progressBar) progressBar.style.width = (targetProgress * 100).toFixed(1) + "%";
+  }
+
+  function scheduleScrollState() {
+    if (scrollUpdateQueued) return;
+    scrollUpdateQueued = true;
+    window.requestAnimationFrame(function () {
+      scrollUpdateQueued = false;
+      updateScrollState();
+    });
   }
 
   function setVisible(visible) {
@@ -475,13 +485,15 @@
     }, { threshold: 0, rootMargin: "0px" });
     visibilityObserver.observe(story);
 
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState, { passive: true });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stopLoop();
       else if (active) startLoop();
     });
   }
+
+  window.addEventListener("scroll", scheduleScrollState, { passive: true });
+  window.addEventListener("resize", scheduleScrollState, { passive: true });
+  updateScrollState();
 
   if (motionQuery && motionQuery.addEventListener) {
     motionQuery.addEventListener("change", function (event) {
