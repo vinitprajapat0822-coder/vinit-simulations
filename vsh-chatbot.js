@@ -309,7 +309,7 @@ function runVshCalligraphyIntro(onComplete){
     if(finished)return;finished=true;
     if(greetingTimer!==null)global.clearTimeout(greetingTimer);
     if(finishTimer!==null)global.clearTimeout(finishTimer);
-    document.removeEventListener("keydown",onKeyDown,true);
+    global.removeEventListener("keydown",onKeyDown,true);
     overlay.classList.remove("is-active");activeIntroFinish=null;
     function complete(){
       if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
@@ -320,13 +320,13 @@ function runVshCalligraphyIntro(onComplete){
   }
   function onKeyDown(event){
     if(event.key!=="Escape")return;
-    event.preventDefault();event.stopPropagation();finish(true);
+    event.preventDefault();event.stopImmediatePropagation();event.stopPropagation();finish(true);
   }
   overlay.addEventListener("click",function(event){event.stopPropagation();finish(true);});
   skipBtn.addEventListener("click",function(event){event.stopPropagation();finish(true);});
   overlay.appendChild(svg);overlay.appendChild(greeting);overlay.appendChild(skipBtn);
   (document.documentElement||document.body).appendChild(overlay);
-  activeIntroFinish=finish;document.addEventListener("keydown",onKeyDown,true);
+  activeIntroFinish=finish;global.addEventListener("keydown",onKeyDown,true);
   var raf=global.requestAnimationFrame||function(callback){global.setTimeout(callback,0);};
   raf(function(){if(!finished)overlay.classList.add("is-active");});
   try{skipBtn.focus({preventScroll:true});}catch(_){skipBtn.focus();}
