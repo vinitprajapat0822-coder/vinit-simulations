@@ -280,8 +280,13 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('link[href*="hub-experiences.css?v=23"]') &&
           !!document.querySelector('script[src*="hub-experiences.js?v=45"]') &&
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
-          !!document.querySelector('script[src*="vsh-pyq-bank.js"]') &&
+          !!document.querySelector('script[src*="vsh-pyq-config.js?v=2"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
+          !!document.querySelector('link[href*="vsh-chatbot.css?v=1"]') &&
+          !!document.querySelector('script[src*="vsh-knowledge.js?v=1"]') &&
+          !!document.querySelector('script[src*="vsh-chatbot.js?v=1"]') &&
+          !!window.VSH_KNOWLEDGE &&
+          !!window.VSH_CHATBOT_ENGINE &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
           !!document.querySelector('script[src*="vsh-desktop-guide.js?v=4"]') &&
           !!document.querySelector('script[src*="vsh-boot-experience.js?v=5"]'),
@@ -307,6 +312,91 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'desktop keyboard guide script is missing');
     assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=2"]').count(),
       'shared responsive system stylesheet is missing');
+
+    // Verify the offline V-AI launcher remains visible and interactive at each viewport.
+    await page.waitForSelector('.vsh-ai-fab', { state: 'visible', timeout: 10000 });
+    const tutorClosed = await page.evaluate(() => {
+      const root = document.querySelector('.vsh-ai-root');
+      const fab = document.querySelector('.vsh-ai-fab');
+      const panel = document.querySelector('.vsh-ai-panel');
+      if (!root || !fab || !panel) return null;
+      const fabRect = fab.getBoundingClientRect();
+      const style = getComputedStyle(fab);
+      const hit = document.elementFromPoint(fabRect.left + fabRect.width / 2,
+        fabRect.top + fabRect.height / 2);
+      return {
+        rootPosition: getComputedStyle(root).position,
+        fabPosition: style.position,
+        fabDisplay: style.display,
+        fabVisibility: style.visibility,
+        fabOpacity: Number(style.opacity),
+        fabText: fab.textContent,
+        fabRect: {left:fabRect.left,top:fabRect.top,right:fabRect.right,bottom:fabRect.bottom,width:fabRect.width,height:fabRect.height},
+        viewport: {width:innerWidth,height:innerHeight},
+        hitIsFab: hit === fab || fab.contains(hit),
+        panelHidden: panel.hidden,
+        cssLoaded: Array.from(document.styleSheets).some(sheet =>
+          !!sheet.href && sheet.href.includes('vsh-chatbot.css'))
+      };
+    });
+    assert.ok(tutorClosed, 'V-AI DOM root, FAB and panel must be mounted');
+    assert.equal(tutorClosed.rootPosition, 'fixed', 'V-AI root must be viewport anchored');
+    assert.ok(['relative','static'].includes(tutorClosed.fabPosition),
+      'V-AI FAB must retain its root-anchored positioning');
+    assert.notEqual(tutorClosed.fabDisplay, 'none', 'V-AI FAB must not be display-hidden');
+    assert.equal(tutorClosed.fabVisibility, 'visible', 'V-AI FAB must be visible');
+    assert.ok(tutorClosed.fabOpacity > 0.9, 'V-AI FAB must not be transparent');
+    assert.match(tutorClosed.fabText, /Ask V-AI/);
+    assert.ok(tutorClosed.fabRect.width >= 44 && tutorClosed.fabRect.height >= 44,
+      'V-AI FAB must have a usable tap target: ' + JSON.stringify(tutorClosed));
+    assert.ok(tutorClosed.fabRect.left >= 0 && tutorClosed.fabRect.top >= 0 &&
+      tutorClosed.fabRect.right <= tutorClosed.viewport.width &&
+      tutorClosed.fabRect.bottom <= tutorClosed.viewport.height,
+      'V-AI FAB must not be clipped by the viewport: ' + JSON.stringify(tutorClosed));
+    assert.equal(tutorClosed.hitIsFab, true,
+      'V-AI FAB must receive pointer events above homepage bars/overlays: ' + JSON.stringify(tutorClosed));
+    assert.equal(tutorClosed.panelHidden, true, 'V-AI panel should start closed');
+    assert.equal(tutorClosed.cssLoaded, true, 'V-AI glass stylesheet must be loaded');
+
+    await page.locator('.vsh-ai-fab').click();
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.vsh-ai-panel');
+      return !!panel && !panel.hidden && panel.classList.contains('is-open') &&
+        panel.getAttribute('aria-hidden') === 'false';
+    }, null, { timeout: 5000 });
+    const tutorOpen = await page.locator('.vsh-ai-panel').evaluate(panel => {
+      const rect = panel.getBoundingClientRect();
+      return {
+        display: getComputedStyle(panel).display,
+        visibility: getComputedStyle(panel).visibility,
+        opacity: Number(getComputedStyle(panel).opacity),
+        rect: {left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom,width:rect.width,height:rect.height},
+        viewport: {width:innerWidth,height:innerHeight},
+        heading: panel.querySelector('.vsh-ai-brand-copy strong')?.textContent || ''
+      };
+    });
+    assert.notEqual(tutorOpen.display, 'none', 'V-AI panel must be displayed after opening');
+    assert.equal(tutorOpen.visibility, 'visible', 'V-AI panel must be visible after opening');
+    assert.ok(tutorOpen.opacity > 0.9, 'V-AI panel must complete its open transition');
+    assert.ok(tutorOpen.rect.width >= 280 && tutorOpen.rect.height >= 340 &&
+      tutorOpen.rect.left >= 0 && tutorOpen.rect.top >= 0 &&
+      tutorOpen.rect.right <= tutorOpen.viewport.width &&
+      tutorOpen.rect.bottom <= tutorOpen.viewport.height,
+      'V-AI panel must fit inside the viewport: ' + JSON.stringify(tutorOpen));
+    assert.match(tutorOpen.heading, /V-AI.*OFFLINE TUTOR/);
+    await page.locator('.vsh-ai-close').click();
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.vsh-ai-panel');
+      return !!panel && panel.hidden && panel.getAttribute('aria-hidden') === 'true';
+    }, null, { timeout: 5000 });
+    summaries.push({
+      test: 'homepage-offline-vai-tutor',
+      result: 'PASS',
+      viewport: label,
+      fabVisibleAndClickable: true,
+      panelOpensAndCloses: true
+    });
+    console.log('PASS:', 'homepage-offline-vai-tutor', JSON.stringify(summaries[summaries.length - 1]));
     const layoutMetrics = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
@@ -597,6 +687,31 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="practice"]').click();
     await page.waitForSelector('#vsh-pyq-root', { state: 'visible', timeout: 10000 });
+    await page.waitForFunction(() => {
+      const status = document.querySelector('.vsh-pyq-remote-status');
+      const count = document.querySelector('.vsh-pyq-loaded-count');
+      return !!status && /loaded from Supabase/.test(status.textContent) &&
+        Number(String(count && count.textContent || '').replace(/,/g, '')) === 7989;
+    }, null, { timeout: 30000 });
+    const embeddedPublishedPool = await page.evaluate(async () => {
+      const rows = await window.VSHPYQSocial.loadPublishedQuestionPool();
+      const bySubject = {Physics:0,Chemistry:0,Mathematics:0};
+      rows.forEach(row => {
+        if (Object.prototype.hasOwnProperty.call(bySubject,row.subject)) bySubject[row.subject]++;
+      });
+      return {
+        source:window.VSHPYQSocial.getPublishedQuestionPoolSource(),
+        total:rows.length,
+        bySubject:bySubject
+      };
+    });
+    assert.equal(embeddedPublishedPool.source, 'supabase',
+      'main PYQ workspace must load the live Supabase feed, not a local starter bundle');
+    assert.equal(embeddedPublishedPool.total, 7989,
+      'main PYQ workspace must load all 7,989 published rows');
+    assert.deepEqual(embeddedPublishedPool.bySubject,
+      {Physics:2461,Chemistry:2109,Mathematics:3419},
+      'main PYQ subject distribution must match the published live feed');
     assert.ok(await page.locator('#vsh-pyq-subject').isVisible(), 'PYQ subject selector is missing');
     assert.ok(await page.locator('#vsh-pyq-chapter').isVisible(), 'PYQ chapter selector is missing');
     assert.ok(await page.locator('#vsh-pyq-difficulty').isVisible(), 'PYQ difficulty selector is missing');

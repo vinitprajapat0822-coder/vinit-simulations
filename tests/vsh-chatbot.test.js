@@ -79,6 +79,8 @@ assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /safe-area-inset-bottom/);
 assert.match(css, /390px|520px/);
 const sw = read("vsh-pyq-sw.js");
+const social = read("vsh-pyq-social.js");
+const practice = read("vsh-pyq-practice.js");
 assert.match(sw, /vsh-pyq-core-v14/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
@@ -92,6 +94,16 @@ assert.ok(sw.includes("./vsh-chatbot.js?v=1"));
 assert.match(html, /vsh-chatbot\.css\?v=1/);
 assert.match(html, /vsh-knowledge\.js\?v=1/);
 assert.match(html, /vsh-chatbot\.js\?v=1/);
+assert.match(html, /vsh-chatbot\.css\?v=1/);
+assert.match(html, /vsh-knowledge\.js\?v=1/);
+assert.match(html, /vsh-pyq-config\.js\?v=2/);
+assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*vsh-pyq-bank\.js/);
+assert.match(practice, /VSHPYQSocial\.loadPublishedQuestionPool/);
+assert.match(practice, /VSHPYQSocial\.checkPublishedAnswer/);
+assert.match(practice, /VSHPYQSocial\.reportPublishedIssue/);
+assert.match(social, /pyq_verified_questions/);
+assert.match(social, /check_pyq_answer/);
+assert.match(social, /report_pyq_issue/);
 console.log(JSON.stringify({
   result: "PASS",
   searchableEntries: k.entries.length,

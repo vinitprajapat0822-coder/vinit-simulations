@@ -105,7 +105,7 @@ assert.ok(!/(?:ownerKey|owner_key)\s*:|(?:service_role|secret)\s*:\s*["\']|sb_se
 assert.ok(css.includes(".vsh-pyq-owner-panel"));
 assert.ok(css.includes(".vsh-pyq-owner-badge.is-draft"));
 assert.ok(css.includes(".vsh-pyq-owner-chapter-input"));
-assert.ok(sw.includes('vsh-pyq-core-v9'));
+assert.match(sw,/CACHE_NAME\s*=\s*"vsh-pyq-core-v14"/);
 assert.ok(workflow.includes("pyq-owner-practice.test.js"));
 
 console.log(JSON.stringify({
