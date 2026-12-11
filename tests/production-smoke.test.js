@@ -455,9 +455,6 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
         document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
       console.log('PASS: V-AI handoff stage · ' + label);
-      await logWorkspaceModalState('after-reduced-motion');
-      await logWorkspaceModalState('after-skip-button');
-      await logWorkspaceModalState('after-escape');
       await logWorkspaceModalState('after-overlay-tap');
 
       await page.locator('.vsh-ai-close').click();
@@ -468,6 +465,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
         document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
       console.log('PASS: V-AI handoff stage · ' + label);
+      await logWorkspaceModalState('after-escape');
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
@@ -477,6 +475,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
         document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
       console.log('PASS: V-AI handoff stage · ' + label);
+      await logWorkspaceModalState('after-skip-button');
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
@@ -485,6 +484,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
         document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
       console.log('PASS: V-AI handoff stage · ' + label);
+      await logWorkspaceModalState('after-reduced-motion');
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
       await page.emulateMedia({reducedMotion:'no-preference'});
