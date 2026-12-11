@@ -816,18 +816,23 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       return !!hint && !hint.hidden;
     }, null, { timeout: 5000 });
     assert.ok(await page.locator('.vsh-pyq-hint').isVisible(), 'Practice Mode hint did not reveal');
-    await page.locator('#vsh-pyq-mode-test').click();
-    assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
-      'switching to Test Mode must immediately clear any Practice hint');
-    assert.equal(await page.locator('#vsh-pyq-scope').inputValue(), 'subject',
-      'Test mode should default to the entire subject when chapter is All');
-    assert.equal(await page.locator('#vsh-pyq-start').isEnabled(), true,
-      'Test mode must remain startable with the default All chapters filter');
-    assert.match(await page.locator('.vsh-pyq-pool-count').innerText(), /question/,
-      'Test mode should show the available subject question pool');
-    await page.locator('#vsh-pyq-start').click();
-    assert.equal(await page.locator('#vsh-pyq-hint-button').count(), 0,
-      'Test Mode must not render hints');
+    // Custom Test is a separate workspace tab; the legacy in-panel mode
+    // segmented control is intentionally hidden in this UI architecture.
+    await page.locator('#vsh-pyq-tab-test').click();
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('#vsh-pyq-panel-test');
+      return !!panel && !panel.hidden;
+    });
+    assert.ok(await page.locator('.vsh-pyq-custom-builder').isVisible(),
+      'Custom Test builder must be visible in its dedicated tab');
+    assert.ok(await page.locator('#vsh-pyq-custom-count').isVisible(),
+      'Custom Test question-count control is missing');
+    assert.ok(await page.locator('#vsh-pyq-custom-duration').isVisible(),
+      'Custom Test time-limit control is missing');
+    assert.ok(await page.getByRole('button', { name: 'Create my test' }).isVisible(),
+      'Custom Test creation action is missing');
+    assert.equal(await page.locator('#vsh-pyq-hint-button').isVisible(), false,
+      'Practice hints must not be visible while Custom Test is active');
 
     await page.locator('#vsh-view-root [data-vsh-view-back]').click();
     await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
