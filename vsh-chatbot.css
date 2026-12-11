@@ -3,7 +3,7 @@
   --vsh-ai-bg:#081020;--vsh-ai-panel:rgba(11,18,35,.96);--vsh-ai-panel-glass:rgba(11,18,35,.84);
   --vsh-ai-line:rgba(148,163,184,.19);--vsh-ai-text:#f1f5ff;--vsh-ai-muted:#a5b3cb;
   --vsh-ai-cyan:#67e8f9;--vsh-ai-purple:#a78bfa;
-  position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));
+  position:fixed !important;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));
   z-index:9998;color:var(--vsh-ai-text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
   isolation:isolate;pointer-events:none;
 }
