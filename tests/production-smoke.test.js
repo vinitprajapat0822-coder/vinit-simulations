@@ -282,9 +282,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-liquid-physics.js?v=1"]') &&
           !!document.querySelector('script[src*="vsh-pyq-config.js?v=2"]') &&
           !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
-          !!document.querySelector('link[href*="vsh-chatbot.css?v=6"]') &&
+          !!document.querySelector('link[href*="vsh-chatbot.css?v=7"]') &&
           !!document.querySelector('script[src*="vsh-knowledge.js?v=3"]') &&
-          !!document.querySelector('script[src*="vsh-chatbot.js?v=4"]') &&
+          !!document.querySelector('script[src*="vsh-chatbot.js?v=5"]') &&
           !!window.VSH_KNOWLEDGE &&
           !!window.VSH_CHATBOT_ENGINE &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
@@ -363,19 +363,47 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     await page.locator('.vsh-ai-fab').click();
     await page.waitForFunction(() => {
+      const overlay = document.querySelector('.vsh-intro-overlay');
+      return !!overlay && overlay.classList.contains('is-active');
+    }, null, { timeout: 2500 });
+    const introOpening = await page.locator('.vsh-intro-overlay').evaluate(overlay => {
+      const rect = overlay.getBoundingClientRect();
+      const svg = overlay.querySelector('.vsh-calligraphy-svg');
+      const lettering = overlay.querySelector('.vsh-calligraphy-text');
+      const greeting = overlay.querySelector('.vsh-greeting-text');
+      return {
+        role: overlay.getAttribute('role'),
+        ariaModal: overlay.getAttribute('aria-modal'),
+        zIndex: getComputedStyle(overlay).zIndex,
+        rect: {left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom,height:rect.height,width:rect.width},
+        viewport: {width:innerWidth,height:innerHeight},
+        svgLabel: svg?.getAttribute('aria-label') || '',
+        lettering: lettering?.textContent || '',
+        dashArray: getComputedStyle(lettering).strokeDasharray,
+        greeting: greeting?.textContent || ''
+      };
+    });
+    assert.equal(introOpening.role, 'dialog');
+    assert.equal(introOpening.ariaModal, 'true');
+    assert.equal(introOpening.zIndex, '9999');
+    assert.equal(introOpening.svgLabel, 'V AI Tutor');
+    assert.equal(introOpening.lettering, 'V AI Tutor');
+    assert.equal(introOpening.greeting, 'Hey your Studybudy is here <3');
+    assert.ok(introOpening.rect.left <= 0 && introOpening.rect.top <= 0 &&
+      introOpening.rect.right >= introOpening.viewport.width &&
+      introOpening.rect.bottom >= introOpening.viewport.height,
+      'V-AI intro overlay must cover the viewport: ' + JSON.stringify(introOpening));
+    await page.waitForFunction(() =>
+      document.querySelector('.vsh-greeting-text')?.classList.contains('is-visible') === true,
+      null, { timeout: 3000 });
+    await page.waitForFunction(() => {
       const panel = document.querySelector('.vsh-ai-panel');
-      return !!panel && !panel.hidden && panel.classList.contains('is-open') &&
+      return !document.querySelector('.vsh-intro-overlay') &&
+        !!panel && !panel.hidden && panel.classList.contains('is-open') &&
         panel.getAttribute('aria-hidden') === 'false' &&
         getComputedStyle(panel).visibility === 'visible' &&
         Number(getComputedStyle(panel).opacity) > 0.9;
-    }, null, { timeout: 5000 });
-    await page.waitForFunction(() => {
-      const panel = document.querySelector('.vsh-ai-panel');
-      const intro = document.querySelector('.vsh-ai-intro');
-      return !!panel && !!intro && intro.hidden &&
-        !panel.classList.contains('is-intro') &&
-        intro.querySelector('.vsh-ai-intro-greeting')?.textContent === 'Hey you Studybudy is here <3';
-    }, null, { timeout: 8000 });
+    }, null, { timeout: 6500 });
     const tutorOpen = await page.locator('.vsh-ai-panel').evaluate(panel => {
       const rect = panel.getBoundingClientRect();
       return {
@@ -385,62 +413,64 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         rect: {left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom,width:rect.width,height:rect.height},
         viewport: {width:innerWidth,height:innerHeight},
         heading: panel.querySelector('.vsh-ai-brand-copy strong')?.textContent || '',
-        greeting: panel.querySelector('.vsh-ai-intro-greeting')?.textContent || '',
-        introHidden: panel.querySelector('.vsh-ai-intro')?.hidden === true
+        inputFocused: document.activeElement === panel.querySelector('.vsh-ai-input')
       };
     });
-    assert.notEqual(tutorOpen.display, 'none', 'V-AI panel must be displayed after opening');
-    assert.equal(tutorOpen.visibility, 'visible', 'V-AI panel must be visible after opening');
-    assert.ok(tutorOpen.opacity > 0.9, 'V-AI panel must complete its open transition');
+    assert.notEqual(tutorOpen.display, 'none', 'V-AI panel must be displayed');
+    assert.equal(tutorOpen.visibility, 'visible');
+    assert.ok(tutorOpen.opacity > 0.9);
     assert.ok(tutorOpen.rect.width >= 280 && tutorOpen.rect.height >= 340 &&
       tutorOpen.rect.left >= 0 && tutorOpen.rect.top >= 0 &&
       tutorOpen.rect.right <= tutorOpen.viewport.width &&
       tutorOpen.rect.bottom <= tutorOpen.viewport.height,
-      'V-AI panel must fit inside the viewport: ' + JSON.stringify(tutorOpen));
+      'V-AI panel must fit the viewport: ' + JSON.stringify(tutorOpen));
     assert.match(tutorOpen.heading, /V-AI.*OFFLINE TUTOR/);
-    assert.equal(tutorOpen.greeting, 'Hey you Studybudy is here <3');
-    assert.equal(tutorOpen.introHidden, true, 'calligraphy intro must hand off to the full chat panel');
+    assert.equal(tutorOpen.inputFocused, true);
 
-    // A second FAB tap skips the sequence immediately.
-    await page.locator('.vsh-ai-close').click();
-    await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
-    await page.locator('.vsh-ai-fab').click();
-    await page.waitForFunction(() => {
-      const intro = document.querySelector('.vsh-ai-intro');
-      return !!intro && !intro.hidden && intro.classList.contains('is-playing');
-    }, null, { timeout: 2500 });
-    await page.locator('.vsh-ai-fab').click();
-    await page.waitForFunction(() => {
-      const intro = document.querySelector('.vsh-ai-intro');
-      const panel = document.querySelector('.vsh-ai-panel');
-      return !!intro && intro.hidden && !!panel && !panel.classList.contains('is-intro');
-    }, null, { timeout: 1500 });
+    if (mobile) {
+      await page.locator('.vsh-ai-close').click();
+      await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+      await page.locator('.vsh-ai-fab').click();
+      await page.waitForSelector('.vsh-intro-overlay.is-active', {timeout:2500});
+      await page.locator('.vsh-intro-overlay').click({position:{x:24,y:24}});
+      await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
 
-    // Reduced motion opens directly into the chat panel.
-    await page.locator('.vsh-ai-close').click();
-    await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.locator('.vsh-ai-fab').click();
-    await page.waitForFunction(() => {
-      const intro = document.querySelector('.vsh-ai-intro');
-      const panel = document.querySelector('.vsh-ai-panel');
-      return !!intro && intro.hidden && !!panel && panel.classList.contains('is-open');
-    }, null, { timeout: 2500 });
-    await page.locator('.vsh-ai-close').click();
-    await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.waitForFunction(() => {
-      const panel = document.querySelector('.vsh-ai-panel');
-      return !!panel && panel.hidden && panel.getAttribute('aria-hidden') === 'true';
-    }, null, { timeout: 5000 });
+      await page.locator('.vsh-ai-close').click();
+      await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+      await page.locator('.vsh-ai-fab').click();
+      await page.waitForSelector('.vsh-intro-overlay.is-active', {timeout:2500});
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+
+      await page.locator('.vsh-ai-close').click();
+      await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+      await page.locator('.vsh-ai-fab').click();
+      await page.waitForSelector('.vsh-intro-overlay.is-active', {timeout:2500});
+      await page.locator('.vsh-intro-skip').click();
+      await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+
+      await page.locator('.vsh-ai-close').click();
+      await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.locator('.vsh-ai-fab').click();
+      await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+      await page.locator('.vsh-ai-close').click();
+      await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+    } else {
+      await page.locator('.vsh-ai-close').click();
+      await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
+    }
     summaries.push({
-      test: 'homepage-offline-vai-tutor',
-      result: 'PASS',
-      viewport: label,
-      fabVisibleAndClickable: true,
-      panelOpensAndCloses: true
+      test:'homepage-offline-vai-tutor',result:'PASS',viewport:label,
+      fabVisibleAndClickable:true,svgCalligraphyIntro:true,greetingAndChatHandoff:true,
+      overlayTapSkip:true,escapeSkip:true,buttonSkip:true,reducedMotionBypass:mobile
     });
-    console.log('PASS:', 'homepage-offline-vai-tutor', JSON.stringify(summaries[summaries.length - 1]));
+    console.log('PASS:','homepage-offline-vai-tutor',JSON.stringify(summaries[summaries.length-1]));
     const layoutMetrics = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,

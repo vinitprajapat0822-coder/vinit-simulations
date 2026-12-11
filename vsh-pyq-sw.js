@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v19";
+var CACHE_NAME = "vsh-pyq-core-v20";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,9 +9,9 @@ var CORE_ASSETS = [
   "./vsh-knowledge.js",
   "./vsh-knowledge.js?v=3",
   "./vsh-chatbot.css",
-  "./vsh-chatbot.css?v=6",
+  "./vsh-chatbot.css?v=7",
   "./vsh-chatbot.js",
-  "./vsh-chatbot.js?v=4",
+  "./vsh-chatbot.js?v=5",
   "./vsh-pyq-practice.css",
   "./vsh-pyq-workspace.css",
   "./vsh-pyq-social.css",

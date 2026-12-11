@@ -239,3 +239,52 @@
   .vsh-ai-intro-lettering{stroke-dashoffset:0;fill-opacity:1}
   .vsh-ai-intro-greeting{opacity:1;transform:none}
 }
+
+/* Full-screen glassmorphic V-AI SVG calligraphy intro. */
+:root{
+  --vsh-bg-glass:rgba(9,14,28,.78);
+  --vsh-border-glow:rgba(56,189,248,.35);
+  --vsh-text:#f8fafc;
+}
+.vsh-intro-overlay{
+  position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:24px;
+  background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.16),rgba(168,85,247,.10) 45%,rgba(6,10,20,.92));
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;
+}
+.vsh-intro-overlay.is-active{opacity:1;visibility:visible}
+.vsh-calligraphy-svg{display:block;width:min(340px,86vw);height:auto;overflow:visible;filter:drop-shadow(0 0 18px rgba(56,189,248,.35))}
+.vsh-calligraphy-text{
+  font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;
+  font-size:54px;fill:transparent;stroke:url(#vshGrad);stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;
+}
+.vsh-intro-overlay.is-active .vsh-calligraphy-text{
+  animation:vshStrokeDraw 2.1s cubic-bezier(.22,1,.36,1) forwards,
+    vshFillReveal .65s ease 1.75s forwards;
+}
+.vsh-greeting-text{
+  margin:0;font-size:clamp(1rem,3.6vw,1.2rem);font-weight:600;color:var(--vsh-text);
+  letter-spacing:.2px;text-align:center;opacity:0;transform:translateY(10px);
+  transition:opacity .45s ease,transform .45s ease;
+}
+.vsh-greeting-text.is-visible{opacity:1;transform:translateY(0)}
+.vsh-intro-skip{
+  margin-top:6px;min-height:36px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--vsh-border-glow);background:var(--vsh-bg-glass);
+  color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;
+}
+.vsh-intro-skip:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+@keyframes vshStrokeDraw{to{stroke-dashoffset:0}}
+@keyframes vshFillReveal{to{fill:#f8fafc}}
+@media(max-width:520px){
+  .vsh-intro-overlay{gap:12px;padding:24px max(20px,env(safe-area-inset-right)) 24px max(20px,env(safe-area-inset-left))}
+  .vsh-calligraphy-svg{width:min(340px,86vw)}
+  .vsh-calligraphy-text{font-size:48px}
+  .vsh-greeting-text{max-width:100%;text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){
+  .vsh-intro-overlay,.vsh-greeting-text{transition:none!important}
+  .vsh-calligraphy-text{animation:none!important;stroke-dashoffset:0!important;fill:#f8fafc!important}
+}

@@ -87,10 +87,18 @@ assert.match(tutor, /var docs=ranked\.filter/);
 assert.match(tutor, /Brief Summary/);
 assert.match(tutor, /Quick Next Step/);
 assert.match(tutor, /vsh-ai-offline-note/);
+assert.match(tutor, /function runVshCalligraphyIntro/);
+assert.match(tutor, /function openVshChatWithIntro/);
+assert.match(tutor, /global\\.openVshChatWithIntro=openVshChatWithIntro/);
+assert.match(tutor, /vsh-intro-overlay/);
+assert.match(tutor, /createElementNS/);
+assert.match(tutor, /Hey your Studybudy is here <3/);
+assert.match(tutor, /aria-modal/);
+assert.match(tutor, /stopPropagation/);
 assert.match(tutor, /document\.createElementNS/);
 assert.match(tutor, /stroke-dasharray/);
 assert.match(tutor, /stroke-dashoffset/);
-assert.match(tutor, /Hey you Studybudy is here <3/);
+assert.match(tutor, /Hey your Studybudy is here <3/);
 assert.match(tutor, /Skip intro/);
 assert.match(tutor, /prefers-reduced-motion: reduce/);
 
@@ -115,14 +123,21 @@ assert.match(css, /vsh-ai-brief-block/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.match(css, /safe-area-inset-bottom/);
 assert.match(css, /390px|520px/);
-assert.match(css, /vsh-ai-intro-lettering/);
+assert.match(css, /--vsh-bg-glass/);
+assert.match(css, /--vsh-border-glow/);
+assert.match(css, /--vsh-text/);
+assert.match(css, /vsh-intro-overlay/);
+assert.match(css, /vsh-calligraphy-text/);
+assert.match(css, /vshStrokeDraw/);
+assert.match(css, /vshFillReveal/);
+assert.match(css, /vsh-greeting-text/);
 assert.match(css, /vsh-ai-calligraphy-draw/);
 assert.match(css, /vsh-ai-calligraphy-fill/);
 assert.match(css, /vsh-ai-intro-greeting/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v19/);
+assert.match(sw, /vsh-pyq-core-v20/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
@@ -130,12 +145,12 @@ assert.match(sw, /\/data\/jee-main\/pyq\//);
 assert.match(sw, /NETWORK_FIRST_ASSETS/);
 const html = read("index.html");
 assert.ok(sw.includes("./vsh-knowledge.js?v=3"));
-assert.ok(sw.includes("./vsh-chatbot.css?v=6"));
-assert.ok(sw.includes("./vsh-chatbot.js?v=4"));
-assert.match(html, /vsh-chatbot\.css\?v=6/);
+assert.ok(sw.includes("./vsh-chatbot.css?v=7"));
+assert.ok(sw.includes("./vsh-chatbot.js?v=5"));
+assert.match(html, /vsh-chatbot\.css\?v=7/);
 assert.match(html, /vsh-knowledge\.js\?v=3/);
-assert.match(html, /vsh-chatbot\.js\?v=4/);
-assert.match(html, /vsh-chatbot\.css\?v=6/);
+assert.match(html, /vsh-chatbot\.js\?v=5/);
+assert.match(html, /vsh-chatbot\.css\?v=7/);
 assert.match(html, /vsh-knowledge\.js\?v=3/);
 assert.match(html, /vsh-pyq-config\.js\?v=2/);
 assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*vsh-pyq-bank\.js/);
@@ -160,5 +175,5 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   offlineNetworkCalls: 0,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v18"
+  serviceWorkerCache: "vsh-pyq-core-v20"
 }, null, 2));
