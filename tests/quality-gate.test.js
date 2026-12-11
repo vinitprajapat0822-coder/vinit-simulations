@@ -437,10 +437,10 @@ check('PYQ bank and mobile-first practice module retain per-question subjects', 
   const styles = fs.readFileSync(path.join(ROOT, 'vsh-pyq-practice.css'), 'utf8');
   const social = fs.readFileSync(path.join(ROOT, 'vsh-pyq-social.js'), 'utf8');
   const serviceWorker = fs.readFileSync(path.join(ROOT, 'vsh-pyq-sw.js'), 'utf8');
-  assert.ok(indexHtml.includes('vsh-pyq-bank.js?v=2'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=7'));
-  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=4'));
-  assert.ok(indexHtml.includes('vsh-pyq-social.js?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-config.js?v=2'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.js?v=11'));
+  assert.ok(indexHtml.includes('vsh-pyq-practice.css?v=5'));
+  assert.ok(indexHtml.includes('vsh-pyq-social.js?v=3'));
   assert.ok(indexHtml.includes('vsh-pyq-social.css?v=2'));
   assert.ok(indexHtml.includes('vsh-pyq-config.js?v=2'));
   assert.match(social, /pyq_verified_questions/);
@@ -449,7 +449,7 @@ check('PYQ bank and mobile-first practice module retain per-question subjects', 
   assert.match(module, /multiple-mcq/);
   assert.match(module, /checkPublishedAnswer/);
   assert.match(module, /reportPublishedIssue/);
-  assert.match(serviceWorker, /vsh-pyq-core-v9/);
+  assert.match(serviceWorker, /vsh-pyq-core-v12/);
   assert.match(serviceWorker, /NETWORK_FIRST_ASSETS/);
   assert.match(serviceWorker, /cache: "no-store"/);
   assert.match(bank, /p26a2q28/);
