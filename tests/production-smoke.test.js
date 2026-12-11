@@ -719,7 +719,13 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       'main PYQ subject distribution must match the published live feed');
     assert.ok(await page.locator('#vsh-pyq-subject').isVisible(), 'PYQ subject selector is missing');
     assert.ok(await page.locator('#vsh-pyq-chapter').isVisible(), 'PYQ chapter selector is missing');
-    assert.ok(await page.locator('#vsh-pyq-difficulty').isVisible(), 'PYQ difficulty selector is missing');
+    const advancedFilters = page.locator('.vsh-pyq-advanced-filters');
+    assert.equal(await advancedFilters.count(), 1, 'PYQ advanced filters group must exist');
+    await advancedFilters.locator('summary').click();
+    assert.equal(await advancedFilters.evaluate(node => node.open), true,
+      'PYQ advanced filters must open when requested');
+    assert.ok(await page.locator('#vsh-pyq-difficulty').isVisible(),
+      'PYQ difficulty selector must be visible inside expanded advanced filters');
     const loadedQuestionCount = Number(await page.locator('.vsh-pyq-loaded-count').innerText());
     assert.ok(loadedQuestionCount > 0, 'PYQ page must show its searchable loaded question count');
     assert.equal(await page.locator('#vsh-pyq-chapter').inputValue(), 'all',
