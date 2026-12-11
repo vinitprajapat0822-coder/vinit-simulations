@@ -284,7 +284,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-pyq-practice.js"]') &&
           !!document.querySelector('link[href*="vsh-chatbot.css?v=9"]') &&
           !!document.querySelector('script[src*="vsh-knowledge.js?v=3"]') &&
-          !!document.querySelector('script[src*="vsh-chatbot.js?v=8"]') &&
+          !!document.querySelector('script[src*="vsh-chatbot.js?v=9"]') &&
           !!window.VSH_KNOWLEDGE &&
           !!window.VSH_CHATBOT_ENGINE &&
           !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
@@ -404,6 +404,9 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         getComputedStyle(panel).visibility === 'visible' &&
         Number(getComputedStyle(panel).opacity) > 0.9;
     }, null, { timeout: 6500 });
+    await page.waitForFunction(() =>
+      document.activeElement === document.querySelector('.vsh-ai-input'),
+      null, { timeout: 1500 });
     const tutorOpen = await page.locator('.vsh-ai-panel').evaluate(panel => {
       const rect = panel.getBoundingClientRect();
       return {

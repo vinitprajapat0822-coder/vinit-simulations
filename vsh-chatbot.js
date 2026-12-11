@@ -339,6 +339,11 @@ function openVshChatPanel(){
   panel.hidden=false;panel.setAttribute("aria-hidden","false");
   var raf=global.requestAnimationFrame||function(callback){global.setTimeout(callback,0);};
   raf(function(){panel.classList.add("is-open");input.focus();});
+  global.setTimeout(function(){
+    if(!panel.hidden&&panel.getAttribute("aria-hidden")==="false"){
+      try{input.focus({preventScroll:true});}catch(_){input.focus();}
+    }
+  },360);
   fab.classList.add("is-open");fab.setAttribute("aria-expanded","true");
   fab.setAttribute("aria-label","Close V-AI offline tutor");fab.textContent="✕ Close V-AI";
   contextUpdate();
