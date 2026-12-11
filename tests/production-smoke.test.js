@@ -739,6 +739,17 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     assert.match(await page.locator('.vsh-pyq-pool-count').innerText(), /question/,
       'PYQ should report the number of questions available in the default pool');
 
+    // Private review lives under Progress & Archive and is intentionally collapsed.
+    await page.locator('#vsh-pyq-tab-progress').click();
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('#vsh-pyq-panel-progress');
+      return !!panel && !panel.hidden;
+    });
+    const ownerAccordion = page.locator('.vsh-pyq-owner-accordion');
+    assert.equal(await ownerAccordion.count(), 1, 'private owner review accordion must exist');
+    await ownerAccordion.locator('summary').click();
+    assert.equal(await ownerAccordion.evaluate(node => node.open), true,
+      'private owner review accordion must open on request');
     const ownerPanel = page.locator('.vsh-pyq-owner-panel');
     assert.equal(await ownerPanel.count(), 1, 'private owner practice panel must be integrated once');
     const ownerKeyInput = ownerPanel.locator('.vsh-pyq-owner-key');
@@ -777,6 +788,11 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       stagedRowsReturned: 0
     });
     console.log('PASS:', 'private-owner-pyq-gate', JSON.stringify(summaries[summaries.length - 1]));
+    await page.locator('#vsh-pyq-tab-practice').click();
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('#vsh-pyq-panel-practice');
+      return !!panel && !panel.hidden;
+    });
     await page.locator('#vsh-pyq-start').click();
     await page.waitForSelector('.vsh-pyq-prompt', { state: 'visible', timeout: 10000 });
     assert.ok((await page.locator('.vsh-pyq-prompt').innerText()).trim().length > 10,
