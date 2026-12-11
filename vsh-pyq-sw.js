@@ -1,10 +1,13 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v12";
+var CACHE_NAME = "vsh-pyq-core-v13";
 var CORE_ASSETS = [
   "./",
   "./index.html",
   "./vsh-pyq-practice.js",
+  "./vsh-knowledge.js",
+  "./vsh-chatbot.css",
+  "./vsh-chatbot.js",
   "./vsh-pyq-practice.css",
   "./vsh-pyq-workspace.css",
   "./vsh-pyq-social.css",
@@ -36,7 +39,10 @@ var NETWORK_FIRST_ASSETS = [
   "/vsh-pyq-config.js",
   "/vsh-pyq-social.js",
   "/vsh-pyq-social.css",
-  "/vsh-pyq-offline.js"
+  "/vsh-pyq-offline.js",
+  "/vsh-knowledge.js",
+  "/vsh-chatbot.css",
+  "/vsh-chatbot.js"
 ];
 
 function isNetworkFirstAsset(url) {
@@ -45,6 +51,9 @@ function isNetworkFirstAsset(url) {
   }) || (
     url.pathname.indexOf("/vsh-pyq-") === 0 &&
     (url.pathname.slice(-3) === ".js" || url.pathname.slice(-4) === ".css")
+  ) || (
+    url.pathname.indexOf("/data/jee-main/pyq/") === 0 &&
+    url.pathname.slice(-5) === ".json"
   );
 }
 

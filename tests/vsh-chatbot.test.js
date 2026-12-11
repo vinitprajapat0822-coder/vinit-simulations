@@ -1,0 +1,108 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = path.resolve(__dirname, "..");
+const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
+const catalogContext = { window: {} };
+vm.runInNewContext(read("catalog.js"), catalogContext, { filename: "catalog.js", timeout: 3000 });
+const sandboxWindow = {
+  CATALOG: catalogContext.window.CATALOG,
+  CATEGORIES: catalogContext.window.CATEGORIES,
+  location: { pathname: "/", hash: "", href: "https://vsh.invalid/", origin: "https://vsh.invalid" },
+  innerHeight: 900
+};
+if (!sandboxWindow.CATALOG.some((item) => item.id === "chemistry-atomic-structure")) {
+  sandboxWindow.CATALOG.push({
+    id: "chemistry-atomic-structure",
+    title: "Chemistry — Atomic Structure",
+    desc: "Explore radial probability curves, 3D orbitals, the photoelectric effect, Bohr spectra and quantum models.",
+    category: "chem-physical",
+    tags: "chemistry atomic structure hydrogen orbitals probability Bohr quantum",
+    status: "live",
+    url: "simulations/chemistry/atomic-structure/index.html",
+    icon: "⚛️"
+  });
+}
+const fakeDocument = {
+  title: "Vinit Simulation Hub",
+  body: { getAttribute: () => null },
+  querySelectorAll: () => []
+};
+vm.runInNewContext(read("vsh-knowledge.js"), { window: sandboxWindow, document: fakeDocument, URL }, {
+  filename: "vsh-knowledge.js", timeout: 5000
+});
+const k = sandboxWindow.VSH_KNOWLEDGE;
+assert.ok(k, "knowledge base must export window.VSH_KNOWLEDGE");
+assert.equal(k.inventory.catalogEntries, 150);
+assert.equal(k.inventory.liveLabs, 131);
+assert.equal(k.inventory.categories, 18);
+assert.equal(k.inventory.syllabusChapters, 54);
+assert.equal(k.inventory.syllabusTopics, 169);
+assert.equal(k.inventory.syllabusSubtopics, 457);
+assert.equal(k.inventory.conceptGuides, 42);
+assert.equal(k.inventory.chapterLabMappings, 31);
+assert.equal(k.pyq.total, 7989);
+assert.deepEqual(
+  [k.pyq.bySubject.Physics, k.pyq.bySubject.Chemistry, k.pyq.bySubject.Mathematics],
+  [2461, 2109, 3419]
+);
+assert.ok(k.entries.length >= 881, "search corpus includes catalog, full syllabus hierarchy, concepts and UI guides");
+assert.ok(k.catalog.some((x) => x.id === "projectile"));
+assert.ok(k.concepts.some((x) => x.id === "physics-projectile" && x.steps.length >= 4));
+assert.ok(k.concepts.some((x) => x.id === "chem-goc"));
+assert.ok(k.concepts.some((x) => x.id === "math-integration"));
+assert.equal(Object.keys(k.chapterLabMap).length, 31);
+assert.equal(typeof sandboxWindow.getVshContext, "function");
+assert.equal(sandboxWindow.getVshContext().pageType, "hub");
+
+const tutor = read("vsh-chatbot.js");
+new vm.Script(tutor, { filename: "vsh-chatbot.js" });
+assert.doesNotMatch(tutor, /\.innerHTML\s*=/, "tutor must not inject HTML");
+assert.doesNotMatch(tutor, /\bfetch\s*\(/, "tutor must not make network requests");
+assert.doesNotMatch(tutor, /XMLHttpRequest|WebSocket|EventSource/, "tutor must not use remote transports");
+assert.match(tutor, /sessionStorage/);
+assert.match(tutor, /Hint-only/);
+assert.match(tutor, /Try This First/);
+assert.match(tutor, /Step-by-step method/);
+assert.match(tutor, /Worked example/);
+assert.match(tutor, /Common trap/);
+assert.match(tutor, /event\.key==="Escape"|e\.key==="Escape"/);
+assert.match(tutor, /event\.key==="Enter"|e\.key==="Enter"/);
+assert.match(tutor, /Copied/);
+assert.match(tutor, /VSH_CHATBOT_ENGINE/);
+
+const css = read("vsh-chatbot.css");
+assert.match(css, /blur\(20px\) saturate\(160%\)/);
+assert.match(css, /prefers-reduced-motion:reduce/);
+assert.match(css, /safe-area-inset-bottom/);
+assert.match(css, /390px|520px/);
+const sw = read("vsh-pyq-sw.js");
+assert.match(sw, /vsh-pyq-core-v13/);
+assert.match(sw, /\/vsh-knowledge\.js/);
+assert.match(sw, /\/vsh-chatbot\.css/);
+assert.match(sw, /\/vsh-chatbot\.js/);
+assert.match(sw, /\/data\/jee-main\/pyq\//);
+assert.match(sw, /NETWORK_FIRST_ASSETS/);
+const html = read("index.html");
+assert.match(html, /vsh-chatbot\.css\?v=1/);
+assert.match(html, /vsh-knowledge\.js\?v=1/);
+assert.match(html, /vsh-chatbot\.js\?v=1/);
+console.log(JSON.stringify({
+  result: "PASS",
+  searchableEntries: k.entries.length,
+  catalogEntries: k.inventory.catalogEntries,
+  liveLabs: k.inventory.liveLabs,
+  syllabus: {
+    chapters: k.inventory.syllabusChapters,
+    topics: k.inventory.syllabusTopics,
+    subtopics: k.inventory.syllabusSubtopics
+  },
+  conceptGuides: k.inventory.conceptGuides,
+  chapterLabMappings: k.inventory.chapterLabMappings,
+  pyqInventory: k.pyq.total,
+  offlineNetworkCalls: 0,
+  safeDom: true,
+  serviceWorkerCache: "vsh-pyq-core-v13"
+}, null, 2));
