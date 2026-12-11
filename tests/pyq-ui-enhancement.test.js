@@ -55,7 +55,7 @@ assert.match(html,/vsh-pyq-workspace\.css\?v=3/);
 assert.match(html,/vsh-pyq-practice\.js\?v=11/);
 assert.match(sw,/vsh-pyq-core-v12/);
 assert.match(practice,/vsh-pyq-bookmarks-v1/);
-assert.match(practice,/Historical paper archive · 2006–2026/);
+assert.match(practice,/Historical Paper Archive · 2006–2026/);
 assert.match(practice,/Verifying your answer securely/);
 assert.match(practice,/loadRemoteQuestions/);
 assert.match(practice,/startTestTimer/);
