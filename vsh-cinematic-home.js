@@ -41,7 +41,7 @@
   var THREE = null;
   var resizeObserver = null;
   var lastFrameTime = 0;
-  var frameInterval = mobile ? 1000 / 24 : 1000 / 30;
+  var frameInterval = mobile ? 1000 / 30 : 1000 / 45;
   var paletteA = null;
   var paletteB = null;
   var phaseA = null;
