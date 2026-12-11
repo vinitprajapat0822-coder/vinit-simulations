@@ -102,11 +102,12 @@
       try { return new URL(x.url,global.location&&global.location.href||"https://vsh.invalid/").pathname===path; } catch (_) { return false; }
     });
     var body=document.body;
+    var activeSubjectNode = document.querySelector ? document.querySelector("[data-subject][aria-pressed='true']") : null;
     return {
       pageType:pageType,route:route,title:title||"Vinit Simulation Hub",
       lab:item?{id:item.id,title:item.title,description:item.description,url:item.url}:null,
       section:activeSection,
-      subject:clean(body&&body.getAttribute("data-vsh-workspace"))||clean((document.querySelector("[data-subject][aria-pressed='true']")||{}).dataset&&document.querySelector("[data-subject][aria-pressed='true']").dataset.subject),
+      subject:clean(body&&body.getAttribute("data-vsh-workspace"))||clean(activeSubjectNode&&activeSubjectNode.dataset&&activeSubjectNode.dataset.subject),
       theme:clean(body&&body.getAttribute("data-theme")),
       appearance:clean(body&&body.getAttribute("data-appearance")),
       filters:controls.filter(function(x){return /subject|exam|year|chapter|topic|subtopic|paper|session|shift|format|difficulty|search/i.test(x.label);}).slice(0,24),
