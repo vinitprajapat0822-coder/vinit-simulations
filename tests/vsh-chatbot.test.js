@@ -137,7 +137,7 @@ assert.match(css, /vsh-ai-intro-greeting/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v20/);
+assert.match(sw, /vsh-pyq-core-v21/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
@@ -147,10 +147,10 @@ const html = read("index.html");
 assert.ok(sw.includes("./vsh-knowledge.js?v=3"));
 assert.ok(sw.includes("./vsh-chatbot.css?v=7"));
 assert.ok(sw.includes("./vsh-chatbot.js?v=5"));
-assert.match(html, /vsh-chatbot\.css\?v=7/);
+assert.match(html, /vsh-chatbot\.css\?v=8/);
 assert.match(html, /vsh-knowledge\.js\?v=3/);
-assert.match(html, /vsh-chatbot\.js\?v=5/);
-assert.match(html, /vsh-chatbot\.css\?v=7/);
+assert.match(html, /vsh-chatbot\.js\?v=6/);
+assert.match(html, /vsh-chatbot\.css\?v=8/);
 assert.match(html, /vsh-knowledge\.js\?v=3/);
 assert.match(html, /vsh-pyq-config\.js\?v=2/);
 assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*vsh-pyq-bank\.js/);
@@ -175,5 +175,5 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   offlineNetworkCalls: 0,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v20"
+  serviceWorkerCache: "vsh-pyq-core-v21"
 }, null, 2));
