@@ -23,7 +23,7 @@ assert.match(js,/Count unavailable/);
 assert.match(js,/rowsLength !== PAGE_SIZE/);
 assert.match(js,/clear-all-filters/);
 assert.match(js,/chapterNode\.value = ""/);
-assert.match(serviceWorker,/vsh-pyq-core-v9/);
+assert.match(serviceWorker,/CACHE_NAME\s*=\s*"vsh-pyq-core-v14"/);
 assert.match(serviceWorker,/NETWORK_FIRST_ASSETS/);
 assert.doesNotMatch(serviceWorker,/ignoreSearch\s*:\s*true/);
 assert.match(js,/rpc\/check_pyq_answer/);
