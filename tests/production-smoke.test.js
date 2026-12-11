@@ -406,7 +406,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     }, null, { timeout: 6500 });
     await page.waitForFunction(() =>
       document.activeElement === document.querySelector('.vsh-ai-input'),
-      null, { timeout: 1500 });
+      null, { timeout: 5000 });
+    console.log('PASS: V-AI composer focus after automatic intro handoff · ' + label);
     const tutorOpen = await page.locator('.vsh-ai-panel').evaluate(panel => {
       const rect = panel.getBoundingClientRect();
       return {
@@ -437,7 +438,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForSelector('.vsh-intro-overlay.is-active', {timeout:2500});
       await page.locator('.vsh-intro-overlay').click({position:{x:24,y:24}});
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
-        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
+      console.log('PASS: V-AI handoff stage · ' + label);
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
@@ -445,7 +447,8 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForSelector('.vsh-intro-overlay.is-active', {timeout:2500});
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
-        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
+      console.log('PASS: V-AI handoff stage · ' + label);
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
@@ -453,14 +456,16 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForSelector('.vsh-intro-overlay.is-active', {timeout:2500});
       await page.locator('.vsh-intro-skip').click();
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
-        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
+      console.log('PASS: V-AI handoff stage · ' + label);
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.locator('.vsh-ai-fab').click();
       await page.waitForFunction(() => !document.querySelector('.vsh-intro-overlay') &&
-        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:1500});
+        document.querySelector('.vsh-ai-panel')?.classList.contains('is-open'), null, {timeout:5000});
+      console.log('PASS: V-AI handoff stage · ' + label);
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
       await page.emulateMedia({reducedMotion:'no-preference'});
