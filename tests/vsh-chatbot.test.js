@@ -89,7 +89,7 @@ assert.match(tutor, /Quick Next Step/);
 assert.match(tutor, /vsh-ai-offline-note/);
 assert.match(tutor, /function runVshCalligraphyIntro/);
 assert.match(tutor, /function openVshChatWithIntro/);
-assert.match(tutor, /global\\.openVshChatWithIntro=openVshChatWithIntro/);
+assert.match(tutor, /global\.openVshChatWithIntro=openVshChatWithIntro/);
 assert.match(tutor, /vsh-intro-overlay/);
 assert.match(tutor, /createElementNS/);
 assert.match(tutor, /Hey your Studybudy is here <3/);
