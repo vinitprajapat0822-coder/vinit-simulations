@@ -147,9 +147,15 @@
         (entry.chapter && slugWords(guide.chapter) === slugWords(entry.chapter) || details && slugWords(guide.chapter) === slugWords(details.chapter));
     });
     if (!entry.subject && details) entry.subject = details.subject;
+    if (!entry.subject && catalogItem) entry.subject = /chem/i.test(catalogItem.category) ? "Chemistry" : /math/i.test(catalogItem.category) ? "Mathematics" : "Physics";
+
     if (!entry.chapter && details) entry.chapter = details.chapter;
     if (!entry.topic && (entry.kind === "topic" || entry.kind === "subtopic")) entry.topic = entry.title;
     if (!entry.topic && related.length && related[0].relatedTopics && related[0].relatedTopics.length) entry.topic = related[0].relatedTopics[0];
+    entry.subject = clean(entry.subject) || null;
+    entry.chapter = clean(entry.chapter) || null;
+    entry.topic = clean(entry.topic) || null;
+
     var aliases = uniqueList(listOf(entry.aliases).concat(catalogItem ? [catalogItem.title, catalogItem.category] : []), 18);
     var tags = uniqueList(listOf(entry.tags).concat(catalogItem ? catalogItem.tags : [], [entry.subject, entry.chapter, entry.topic, entry.kind]), 28);
     var formulas = uniqueList(listOf(entry.formulas).concat(entry.formula ? [entry.formula] : [], related.map(function (guide) { return guide.formula; })), 8);
@@ -190,8 +196,8 @@
     return entry;
   }
   catalog.forEach(enrichMetadata);
-  SEED.concepts.forEach(enrichMetadata);
-  SEED.uiGuides.forEach(enrichMetadata);
+  SEED.concepts.forEach(function (guide) { guide.kind = guide.kind || "concept"; enrichMetadata(guide); });
+  SEED.uiGuides.forEach(function (guide) { guide.kind = guide.kind || "feature"; enrichMetadata(guide); });
   syllabusEntries.forEach(enrichMetadata);
   allEntries.forEach(enrichMetadata);
   var featurePyqMeta = {
