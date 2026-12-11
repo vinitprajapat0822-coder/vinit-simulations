@@ -322,7 +322,7 @@ function runVshCalligraphyIntro(onComplete){
     if(event.key!=="Escape")return;
     event.preventDefault();event.stopPropagation();finish(true);
   }
-  overlay.addEventListener("click",function(){finish(true);});
+  overlay.addEventListener("click",function(event){event.stopPropagation();finish(true);});
   skipBtn.addEventListener("click",function(event){event.stopPropagation();finish(true);});
   overlay.appendChild(svg);overlay.appendChild(greeting);overlay.appendChild(skipBtn);
   (document.documentElement||document.body).appendChild(overlay);

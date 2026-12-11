@@ -96,6 +96,7 @@ assert.match(tutor, /createElementNS/);
 assert.match(tutor, /Hey your Studybudy is here <3/);
 assert.match(tutor, /aria-modal/);
 assert.match(tutor, /stopPropagation/);
+assert.match(tutor, /overlay.addEventListener\("click",function\(event\)\{event\.stopPropagation\(\);finish\(true\);\}\)/);
 assert.match(tutor, /document\.createElementNS/);
 assert.match(tutor, /stroke-dasharray/);
 assert.match(tutor, /stroke-dashoffset/);
@@ -138,7 +139,7 @@ assert.match(css, /vsh-ai-intro-greeting/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v25/);
+assert.match(sw, /vsh-pyq-core-v26/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
@@ -147,10 +148,10 @@ assert.match(sw, /NETWORK_FIRST_ASSETS/);
 const html = read("index.html");
 assert.ok(sw.includes("./vsh-knowledge.js?v=3"));
 assert.ok(sw.includes("./vsh-chatbot.css?v=9"));
-assert.ok(sw.includes("./vsh-chatbot.js?v=10"));
+assert.ok(sw.includes("./vsh-chatbot.js?v=11"));
 assert.match(html, /vsh-chatbot\.css\?v=9/);
 assert.match(html, /vsh-knowledge\.js\?v=3/);
-assert.match(html, /vsh-chatbot\.js\?v=10/);
+assert.match(html, /vsh-chatbot\.js\?v=11/);
 assert.match(html, /vsh-chatbot\.css\?v=9/);
 assert.match(html, /vsh-knowledge\.js\?v=3/);
 assert.match(html, /vsh-pyq-config\.js\?v=2/);
@@ -176,5 +177,5 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   offlineNetworkCalls: 0,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v25"
+  serviceWorkerCache: "vsh-pyq-core-v26"
 }, null, 2));
