@@ -89,6 +89,9 @@ jobs:
       - name: Run next 20 lab intelligence model tests
         run: node tests/lab-intelligence.test.js
 
+      - name: Run Moment of Inertia model tests
+        run: node tests/moment-of-inertia.test.js
+
       - name: Run dedicated next-20 Physics enhancement tests
         run: node tests/next20-physics-enhancements.test.js
 

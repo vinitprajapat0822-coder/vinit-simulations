@@ -732,6 +732,28 @@ check('2D Vector Lab uses its own component engine, shared rendering engines and
   assert.ok(unit.includes('perpendicular vectors'));
 });
 
+check('Moment of Inertia Lab uses an isolated axis-aware model and responsive runtime',()=>{
+  const page=fs.readFileSync(path.join(ROOT,'projects/moment-of-inertia.html'),'utf8');
+  const model=fs.readFileSync(path.join(ROOT,'projects/moment-of-inertia-model.js'),'utf8');
+  const app=fs.readFileSync(path.join(ROOT,'projects/moment-of-inertia-lab.js'),'utf8');
+  const css=fs.readFileSync(path.join(ROOT,'projects/moment-of-inertia-lab.css'),'utf8');
+  const unit=fs.readFileSync(path.join(ROOT,'tests/moment-of-inertia.test.js'),'utf8');
+  assert.ok(page.includes('/vsh-responsive-system.css?v=3'));
+  assert.ok(page.includes('moment-of-inertia-model.js?v=1'));
+  assert.ok(page.includes('moment-of-inertia-lab.js?v=1'));
+  assert.ok(page.indexOf('moment-of-inertia-model.js?v=1')<page.indexOf('moment-of-inertia-lab.js?v=1'));
+  assert.ok(page.includes('moment-of-inertia-lab.css?v=1'));
+  for(const id of ['mi-shape','mi-mass','mi-dimension','mi-axis-mode','mi-offset','mi-torque','mi-omega','mi-canvas','mi-results']){
+    assert.ok(page.includes('id="'+id+'"'),'missing Moment of Inertia control/output: '+id);
+  }
+  for(const relationship of ['mass*dimension*dimension','iCM+shiftAddition','torque/inertia','.5*inertia*omega*omega']){
+    assert.ok(model.replace(/\\s/g,'').includes(relationship),'missing analytical relationship: '+relationship);
+  }
+  assert.ok(app.includes('new CanvasManager'));assert.ok(app.includes('new SimulationEngine'));
+  assert.ok(app.includes('prefers-reduced-motion'));assert.ok(app.includes('engine.destroy()'));
+  assert.ok(css.includes('@media(max-width:620px)'));assert.ok(css.includes('prefers-reduced-motion'));
+  assert.ok(unit.includes('parallel-axis theorem'));
+});
 check('VSH frontend architect skill is discoverable and respects repository constraints', () => {
   const instructionsPath = path.join(ROOT, 'AGENTS.md');
   const skillDir = path.join(ROOT, '.agents/skills/vsh-frontend-architect');

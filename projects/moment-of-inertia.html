@@ -2,103 +2,109 @@
 <html lang="en">
 <head>
 <!-- STATIC_LAB_SEO_START -->
-<title>Moment of Inertia | Vinit Simulation Hub</title>
-<meta name="description" content="MI of common shapes and parallel axis theorem.">
-<meta property="og:title" content="Moment of Inertia | Vinit Simulation Hub">
-<meta property="og:description" content="MI of common shapes and parallel axis theorem.">
+<title>Moment of Inertia Lab | Vinit Simulation Hub</title>
+<meta name="description" content="Explore moment of inertia for point masses, rings, discs, spheres and rods. Compare rotation axes, the parallel-axis theorem, torque, angular acceleration and rotational kinetic energy.">
+<meta property="og:title" content="Moment of Inertia Lab | Vinit Simulation Hub">
+<meta property="og:description" content="Interactive moment of inertia laboratory with body selection, axis shift and rotational dynamics.">
 <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
-<meta property="og:image:alt" content="⚙️ Moment of Inertia | Vinit Simulation Hub">
+<meta property="og:image:alt" content="Moment of Inertia Laboratory | Vinit Simulation Hub">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/vsh-responsive-system.css?v=2">
+<link rel="stylesheet" href="/vsh-responsive-system.css?v=3">
 <script defer src="/vsh-desktop-guide.js?v=4"></script>
 <!-- STATIC_LAB_SEO_END -->
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
 <link rel="stylesheet" href="../lab-polish.css?v=2">
-<style>
-:root{color-scheme:dark;--bg:#080b16;--panel:rgba(16,24,48,.62);--text:#f2f6ff;--muted:#9cabc8;--cyan:#63e6ff;--violet:#a78bfa;--green:#7cf0bd;--amber:#fbbf24;--red:#ff8e9c;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1200px,calc(100% - 24px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(8,11,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{min-height:56px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:8px;align-items:center;font-weight:800}
-.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#67e8f9,#a78bfa);font-weight:900}
-.hero{padding:18px 0 8px}.eyebrow{display:inline-block;border:1px solid rgba(99,230,255,.35);color:var(--cyan);border-radius:99px;padding:4px 12px;font-size:11px;font-weight:700}
-h1{font-size:clamp(22px,4vw,30px);margin:10px 0 6px}.lead{color:var(--muted);max-width:72ch;margin:0}
-.layout{display:grid;grid-template-columns:minmax(270px,320px) 1fr;gap:14px;padding-bottom:28px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px);margin-bottom:12px;overflow:hidden}
-.ph{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:750;font-size:13px}.pb{padding:14px}
-label.row{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 4px;color:var(--muted)}
-label.row b{color:var(--text)}input[type=range]{width:100%;accent-color:var(--cyan)}
-.actions{display:flex;gap:8px;margin-top:12px}
-.btn{border:1px solid #34425e;border-radius:12px;background:#141e33;color:var(--text);padding:11px;font-weight:750;cursor:pointer;flex:1}
-.btn.primary{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#07111b;border:0}
-canvas{display:block;width:100%;height:min(400px,52vh);background:#0a1220;border-radius:14px;border:1px solid #24314b}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.result{background:rgba(8,14,28,.85);border:1px solid #2a3a58;border-radius:12px;padding:10px}
-.result span{display:block;font-size:10px;color:var(--muted)}.result strong{font-size:14px}
-.explain{font-size:13.5px;color:var(--muted);line-height:1.7}.explain h3{color:var(--text);margin:12px 0 6px;font-size:14px}
-.explain code{color:var(--cyan)}.tip{border-left:3px solid var(--cyan);padding:8px 12px;background:rgba(99,230,255,.06);border-radius:0 10px 10px 0;margin:10px 0}
-.explain ul{padding-left:18px}
-</style>
-<style id="core-engine-layout">.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 14px}.batch5-canvas-stage{position:relative;isolation:isolate}.batch5-start-screen{position:absolute;z-index:4;inset:0;display:grid;place-items:center;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:linear-gradient(145deg,rgba(5,10,22,.72),rgba(5,10,22,.52));backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);transition:opacity .4s ease,visibility .4s ease}.batch5-start-screen.is-dismissed{opacity:0;visibility:hidden;pointer-events:none}.batch5-start-card{width:min(420px,100%);padding:clamp(20px,4vw,32px);border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(145deg,rgba(16,25,45,.97),rgba(8,14,28,.97));box-shadow:0 22px 55px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}.batch5-start-kicker{color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.14em}.batch5-start-card h2{margin:10px 0;color:var(--text)}.batch5-start-card p{color:var(--muted);font-size:13px;line-height:1.6}.batch5-start-btn{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111b;font:inherit;font-weight:900;cursor:pointer}.batch5-start-card small{display:block;margin-top:12px;color:var(--muted);font-size:10px}@media(prefers-reduced-motion:reduce){.batch5-start-screen,.batch5-start-btn{transition:none!important}}</style>
+<link rel="stylesheet" href="../projects/moment-of-inertia-lab.css?v=1">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>ROTATION</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">MOMENT OF INERTIA</div><h1>Moment of Inertia Laboratory</h1><p class="lead">For a point mass, I = mr² about the axis. Mass farther from the axis is harder to angularly accelerate.</p></section>
-<div class="layout">
-<aside>
-<div class="panel"><div class="ph">Controls</div><div class="pb"><label class="row">Mass m <b id="mV">2 kg</b></label><input type="range" id="m" min="0.5" max="5" step="0.5" value="2">
-<label class="row">Distance r <b id="rV">0.80 m</b></label><input type="range" id="r" min="0.2" max="2" step="0.1" value="0.8"><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div></div></div>
-<div class="panel"><div class="ph">What to notice</div><div class="pb explain"><div class="tip">I plays the role of mass in τ = Iα. Same mass closer to the axis → smaller I → larger α for same torque.</div>
-<ul><li>Double r → 4× I.</li>
-<li>Extended bodies: integrate r² dm (standard results for rod, disc, sphere).</li></ul></div></div>
-</aside>
-<div>
-<div class="panel"><div class="pb batch5-canvas-stage"><canvas id="c" width="900" height="400"></canvas><div class="batch5-start-screen" id="batch5StartScreen" role="region" aria-labelledby="batch5StartTitle"><div class="batch5-start-card"><span class="batch5-start-kicker">VINIT SIMULATION HUB · CORE ENGINE</span><h2 id="batch5StartTitle">Moment of Inertia Laboratory</h2><p>Explore I = mr² by changing the point mass and its distance from the axis.</p><button class="batch5-start-btn" id="batch5StartButton" type="button">Start Simulation →</button><small>Adjust the controls after entering the lab.</small></div></div></div></div>
-<div class="panel"><div class="ph">Live results</div><div class="pb"><div class="results" id="res"></div></div></div>
-<div class="panel"><div class="ph">Theory & formulas</div><div class="pb explain"><h3>Point mass</h3>
-<code>I = m r²</code>
-<h3>Dynamics</h3>
-<code>τ = I α</code>
-<h3>Problem tip</h3>
-Use parallel-axis theorem when the axis is not through the CM: I = I_cm + Md².</div></div>
-</div></div>
+<header class="moi-header"><div class="moi-wrap moi-nav">
+  <a class="moi-brand" href="../index.html" aria-label="Vinit Simulation Hub home"><span class="moi-logo" aria-hidden="true">I</span><span>VINIT SIMULATION HUB<small>ROTATIONAL MOTION · MOMENT OF INERTIA</small></span></a>
+  <a class="moi-back" href="../index.html">← Back to Hub</a>
+</div></header>
+<main class="moi-wrap">
+  <section class="moi-hero"><span class="moi-eyebrow">ROTATIONAL DYNAMICS · JEE MAIN</span><h1>Moment of <span>Inertia</span> Laboratory</h1><p>Change the body's mass distribution and rotation axis. See how the same torque produces different angular accelerations.</p></section>
+  <div class="moi-layout">
+    <aside class="moi-panel moi-controls" aria-label="Moment of inertia experiment controls">
+      <div class="moi-panel-head"><div><span class="moi-kicker">EXPERIMENT SETUP</span><h2>Body & axis</h2></div><span class="moi-live-tag">LIVE MODEL</span></div>
+      <div class="moi-panel-body">
+        <div class="moi-field"><label for="mi-shape">Mass distribution</label><select id="mi-shape">
+          <option value="point">Point mass</option><option value="ring">Thin ring / hoop</option><option value="disk" selected>Solid disc / cylinder</option><option value="solidSphere">Solid sphere</option><option value="hollowSphere">Thin spherical shell</option><option value="rod">Uniform thin rod</option>
+        </select></div>
+        <div class="moi-field"><label for="mi-mass">Total mass <output id="mi-mass-value">2.0 kg</output></label><input id="mi-mass" type="range" min="0.5" max="10" step="0.1" value="2"></div>
+        <div class="moi-field" id="mi-dimension-field"><label for="mi-dimension"><span id="mi-dimension-label">Radius R</span><output id="mi-dimension-value">0.80 m</output></label><input id="mi-dimension" type="range" min="0.2" max="2" step="0.05" value="0.8"><p class="moi-help" id="mi-dimension-help">Outer radius of the body, in metres.</p></div>
+        <div class="moi-field"><label for="mi-axis-mode">Rotation axis</label><select id="mi-axis-mode"><option value="cm" selected>Through centre of mass</option><option value="parallel">Parallel axis (offset d)</option><option value="end" disabled>Rod about one end</option></select></div>
+        <div class="moi-field" id="mi-offset-field" hidden><label for="mi-offset"><span id="mi-offset-label">Axis offset d</span><output id="mi-offset-value">0.60 m</output></label><input id="mi-offset" type="range" min="0" max="2" step="0.05" value="0.6"><p class="moi-help">Perpendicular distance between the centre-of-mass axis and the selected parallel axis.</p></div>
+        <div class="moi-divider"></div><span class="moi-section-label">ROTATIONAL DYNAMICS</span>
+        <div class="moi-field"><label for="mi-torque">Applied net torque τ <output id="mi-torque-value">4.0 N·m</output></label><input id="mi-torque" type="range" min="-10" max="10" step="0.25" value="4"><p class="moi-help">Positive and negative values represent opposite torque directions.</p></div>
+        <div class="moi-field"><label for="mi-omega">Angular velocity ω <output id="mi-omega-value">6.0 rad/s</output></label><input id="mi-omega" type="range" min="-20" max="20" step="0.5" value="6"></div>
+        <div class="moi-actions"><button class="moi-button moi-button-primary" id="mi-play" type="button" aria-pressed="false">Play preview</button><button class="moi-button" id="mi-reset" type="button">Reset</button></div>
+        <p class="moi-control-note" id="mi-preview-status" role="status" aria-live="polite">Adjust the inputs, then start the rotation preview.</p>
+      </div>
+    </aside>
+
+    <section class="moi-workspace" aria-label="Moment of inertia visualization and results">
+      <section class="moi-panel moi-stage-panel">
+        <div class="moi-panel-head"><div><span class="moi-kicker">MASS DISTRIBUTION VIEW</span><h2>Body & selected axis</h2></div><span class="moi-axis-tag" id="mi-axis-tag">CM AXIS</span></div>
+        <div class="moi-stage">
+          <canvas id="mi-canvas" width="900" height="440" role="img" aria-label="Schematic view of the selected rigid body, its centre of mass and the rotation axis."></canvas>
+          <div class="moi-start-overlay" id="mi-start-overlay"><div class="moi-start-card">
+            <span class="moi-kicker">ROTATIONAL INERTIA · INTERACTIVE MODEL</span><h3>Explore the rotation axis</h3><p>Start the preview to rotate the selected body. Numerical results update directly from your controls.</p>
+            <button class="moi-start-button" id="mi-start" type="button">Start rotation preview →</button><small>All calculations remain available before starting.</small>
+          </div></div>
+        </div>
+        <div class="moi-legend"><span><i class="moi-dot moi-dot-cyan"></i>Body / centre of mass</span><span><i class="moi-dot moi-dot-violet"></i>Selected rotation axis</span><span><i class="moi-dot moi-dot-amber"></i>Axis offset d</span></div>
+      </section>
+
+      <section class="moi-panel moi-results-panel">
+        <div class="moi-panel-head"><div><span class="moi-kicker">LIVE CALCULATION</span><h2>Rotational quantities</h2></div><span class="moi-result-status" id="mi-model-status">MODEL READY</span></div>
+        <div class="moi-results-grid" id="mi-results" aria-live="polite">
+          <div class="moi-metric"><span>Moment about selected axis</span><strong id="mi-value-inertia">0.6400 kg·m²</strong></div>
+          <div class="moi-metric"><span>Moment about CM</span><strong id="mi-value-icm">0.6400 kg·m²</strong></div>
+          <div class="moi-metric"><span>Parallel-axis addition Md²</span><strong id="mi-value-shift">0.0000 kg·m²</strong></div>
+          <div class="moi-metric"><span>Angular acceleration α</span><strong id="mi-value-alpha">6.250 rad/s²</strong></div>
+          <div class="moi-metric"><span>Rotational kinetic energy</span><strong id="mi-value-ke">11.520 J</strong></div>
+          <div class="moi-metric"><span>Angular momentum L</span><strong id="mi-value-momentum">3.840 kg·m²/s</strong></div>
+          <div class="moi-metric"><span>Time period</span><strong id="mi-value-period">1.047 s</strong></div>
+          <div class="moi-metric"><span>Rotation rate</span><strong id="mi-value-rpm">57.30 rpm</strong></div>
+        </div>
+        <div class="moi-interpretation"><strong id="mi-summary">A solid disc rotating about its centre-of-mass axis.</strong><p id="mi-formula">I = ½MR²</p></div>
+      </section>
+
+      <section class="moi-panel moi-reference-panel">
+        <div class="moi-panel-head"><div><span class="moi-kicker">JEE FORMULA REFERENCE</span><h2>Standard bodies · CM axes</h2></div></div>
+        <div class="moi-table-wrap"><table class="moi-reference-table">
+          <thead><tr><th>Body</th><th>Axis through CM</th><th>Useful axis result</th></tr></thead>
+          <tbody>
+            <tr><td>Point mass</td><td><code>I = 0</code></td><td><code>I = md²</code></td></tr>
+            <tr><td>Thin ring / hoop</td><td><code>MR²</code></td><td><code>I = MR² + Md²</code></td></tr>
+            <tr><td>Solid disc / cylinder</td><td><code>½MR²</code></td><td><code>I = ½MR² + Md²</code></td></tr>
+            <tr><td>Solid sphere</td><td><code>⅖MR²</code></td><td><code>I = ⅖MR² + Md²</code></td></tr>
+            <tr><td>Thin spherical shell</td><td><code>⅔MR²</code></td><td><code>I = ⅔MR² + Md²</code></td></tr>
+            <tr><td>Uniform thin rod</td><td><code>ML²/12</code></td><td><code>I<sub>end</sub> = ML²/3</code></td></tr>
+          </tbody>
+        </table></div>
+        <p class="moi-reference-note">Ring, disc and sphere entries use their symmetry axes through the centre. The rod entry uses an axis perpendicular to the rod through its centre. For a parallel axis, use I = I<sub>CM</sub> + Md².</p>
+      </section>
+
+      <section class="moi-panel moi-learning-panel">
+        <div class="moi-panel-head"><div><span class="moi-kicker">CONCEPT CHECK</span><h2>How to approach a JEE question</h2></div></div>
+        <div class="moi-learning-grid">
+          <article><b>1 · Identify the body</b><p>Choose the correct mass-distribution model before substituting values.</p></article>
+          <article><b>2 · Locate the axis</b><p>Check whether the given axis passes through the centre of mass. If not, apply the parallel-axis theorem.</p></article>
+          <article><b>3 · Apply dynamics</b><p>Use net torque τ = Iα. A larger I gives a smaller angular acceleration for the same net torque.</p></article>
+          <article><b>4 · Calculate energy</b><p>For rotation about a fixed axis, K<sub>rot</sub> = ½Iω². Keep angular speed in rad/s.</p></article>
+        </div>
+        <p class="moi-warning" id="mi-caution">JEE caution: Moment of inertia depends on the chosen axis, not only on the object's mass and shape.</p>
+      </section>
+    </section>
+  </div>
 </main>
-<script src="../lab-theme.js?v=3"></script>
 <script src="../core/CanvasManager.js"></script>
 <script src="../core/SimulationEngine.js"></script>
-<script>
-(function(){
-"use strict";
-const canvas=document.getElementById('c'),m=document.getElementById('m'),r=document.getElementById('r');
-const mV=document.getElementById('mV'),rV=document.getElementById('rV');
-const playBtn=document.getElementById('playBtn'),resetBtn=document.getElementById('resetBtn'),res=document.getElementById('res');
-let started=false,engine=null;
-function sync(){mV.textContent=m.value+' kg';rV.textContent=r.value+' m';if(started)engine.renderNow();}
-function draw(){
-  const W=canvasManager.width,H=canvasManager.height,ctx=canvasManager.context;
-  const mm=+m.value,rr=+r.value,I=mm*rr*rr;
-  ctx.fillStyle='#0a1220';ctx.fillRect(0,0,W,H);
-  const cx=W/2,cy=H/2;
-  ctx.strokeStyle='#334155';ctx.beginPath();ctx.arc(cx,cy,rr*70,0,6.28);ctx.stroke();
-  ctx.fillStyle='#64748b';ctx.beginPath();ctx.arc(cx,cy,6,0,6.28);ctx.fill();
-  ctx.fillStyle='#63e6ff';ctx.beginPath();ctx.arc(cx+rr*70,cy,12,0,6.28);ctx.fill();
-  ctx.fillStyle='#94a3b8';ctx.font='12px system-ui';ctx.fillText('point mass m at r',cx+rr*70-30,cy-20);
-  res.innerHTML='<div class="result"><span>I = mr²</span><strong>'+I.toFixed(3)+' kg·m²</strong></div>'+
-    '<div class="result"><span>m</span><strong>'+mm+' kg</strong></div>'+
-    '<div class="result"><span>r</span><strong>'+rr.toFixed(2)+' m</strong></div>';
-}
-const canvasManager=new CanvasManager(canvas,{onResize:function(){if(started&&engine)engine.renderNow();}});
-engine=new SimulationEngine({update:function(){return false;},render:draw,onReset:function(){m.value=2;r.value=0.8;sync();}});
-m.oninput=r.oninput=sync;playBtn.style.display='none';playBtn.onclick=function(){if(started)engine.resume();};
-resetBtn.onclick=function(){if(started)engine.reset();else{m.value=2;r.value=0.8;sync();}};
-const overlay=document.getElementById('batch5StartScreen'),startButton=document.getElementById('batch5StartButton');
-startButton.addEventListener('click',function(){if(started)return;started=true;overlay.classList.add('is-dismissed');overlay.setAttribute('aria-hidden','true');startButton.setAttribute('tabindex','-1');engine.start();});
-window.addEventListener('pagehide',function(){engine.destroy();canvasManager.destroy();},{once:true});sync();
-})();
-</script>
+<script src="../projects/moment-of-inertia-model.js?v=1"></script>
+<script src="../projects/moment-of-inertia-lab.js?v=1"></script>
+<script src="../lab-theme.js?v=3"></script>
 </body>
 </html>
