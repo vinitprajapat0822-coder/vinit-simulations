@@ -312,6 +312,7 @@
   <link rel="stylesheet" href="components/premium-ui/home-components.css?v=2">
   <link rel="stylesheet" href="vsh-icon-system.css?v=1">
   <link rel="stylesheet" href="vsh-ambient-engine.css?v=2">
+  <link rel="stylesheet" href="vsh-cinematic-home.css?v=1">
 
 <style id="cat-section-styles">
 .cat-section{margin-bottom:22px;width:100%;grid-column:1/-1}
@@ -1611,16 +1612,59 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
 
 
   <main>
-    <section class="hero container" id="home">
+    <section class="hero container vsh-cinematic-hero" id="home">
       <div class="eyebrow">Interactive Physics · Chemistry · JEE</div>
-      <h1 class="hero-title" data-lens="Learn science by experimenting">Learn science by <span class="gradient-text">experimenting</span></h1>
-      <p>Visual simulations, accurate calculations and concept-focused activities. Built for students who want to understand, not just memorize.</p>
-      <a class="vsh-hero-catalog-action" href="#simulations">Explore Simulations <span aria-hidden="true">→</span></a>
+      <h1 class="hero-title" data-lens="Physics is easier to see">Physics is easier to <span class="gradient-text">see.</span></h1>
+      <p>Turn equations into experiments. Explore motion, forces and energy through visual models built for concept clarity and JEE-level learning.</p>
+      <div class="vsh-hero-actions">
+        <a class="vsh-hero-catalog-action" href="#simulations">Explore live labs <span aria-hidden="true">→</span></a>
+        <a class="vsh-hero-story-link" href="#vsh-cinematic-story">See the physics journey <span aria-hidden="true">↓</span></a>
+      </div>
       <div class="stats">
         <div class="stat"><strong id="stat-total">139</strong><span>Planned activities</span></div>
         <div class="stat"><strong id="stat-live">100+</strong><span>Live now</span></div>
         <div class="stat"><strong id="stat-progress">0 / 0</strong><span>Completed</span></div>
         <div class="stat"><strong>JEE</strong><span>Focused depth</span></div>
+      </div>
+    </section>
+
+    <section class="vsh-cinematic-story" id="vsh-cinematic-story" aria-label="A visual journey through physics" data-phase="0">
+      <div class="vsh-cinematic-stage" aria-hidden="true">
+        <canvas id="vsh-cinematic-canvas"></canvas>
+        <div class="vsh-stage-readout">
+          <span>LIVE MODEL / CHAPTER 01—03</span>
+          <strong id="vsh-stage-caption">PROJECTILE MOTION</strong>
+        </div>
+        <div class="vsh-stage-progress"><span id="vsh-stage-progress-fill"></span></div>
+      </div>
+      <div class="vsh-cinematic-chapters">
+        <article class="vsh-story-chapter" data-vsh-chapter="0" data-active="true" aria-labelledby="vsh-story-motion-title">
+          <div class="vsh-story-copy">
+            <span class="vsh-story-index">01 / KINEMATICS</span>
+            <h2 id="vsh-story-motion-title">Motion has a <span>shape.</span></h2>
+            <p>Follow a trajectory as position, velocity and gravity work together. See the equation become a path you can inspect.</p>
+            <a class="vsh-story-action" href="/projects/3d-projectile.html">Explore projectile motion <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="vsh-story-side-note">MODEL 01<strong>Trajectory · velocity · gravity</strong></p>
+        </article>
+        <article class="vsh-story-chapter" data-vsh-chapter="1" data-active="false" aria-labelledby="vsh-story-forces-title">
+          <div class="vsh-story-copy">
+            <span class="vsh-story-index">02 / FORCES &amp; FIELDS</span>
+            <h2 id="vsh-story-forces-title">Change the force.<br><span>Change the motion.</span></h2>
+            <p>Adjust an incline, compare constraints and watch the system respond. Build intuition before you calculate.</p>
+            <a class="vsh-story-action" href="/projects/3d-incline.html">Explore the inclined plane <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="vsh-story-side-note">MODEL 02<strong>Forces · constraints · acceleration</strong></p>
+        </article>
+        <article class="vsh-story-chapter" data-vsh-chapter="2" data-active="false" aria-labelledby="vsh-story-labs-title">
+          <div class="vsh-story-copy">
+            <span class="vsh-story-index">03 / EXPERIMENT</span>
+            <h2 id="vsh-story-labs-title">From intuition<br>to <span>evidence.</span></h2>
+            <p>Move from a visual model into a working lab. Change parameters, test predictions and connect every result to JEE-level concepts.</p>
+            <a class="vsh-story-action" href="#simulations">Enter the simulation catalog <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="vsh-story-side-note">MODEL 03<strong>Experiment · measure · understand</strong></p>
+        </article>
       </div>
     </section>
 
@@ -2677,6 +2721,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false };
       var frameId = 0;
       var hidden = document.hidden;
+      var cinematicActive = false;
       var ambientEnabled = document.body.getAttribute("data-ambient") !== "off";
       var performanceMode = "full";
       var mobile = window.matchMedia ? window.matchMedia("(max-width: 700px)") : { matches: false };
@@ -2719,7 +2764,7 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
       }
 
       function draw(time) {
-        if (!context || hidden || !ambientEnabled) return;
+        if (!context || hidden || !ambientEnabled || cinematicActive) return;
         context.clearRect(0, 0, width, height);
         pointer.x += (pointer.targetX - pointer.x) * .035;
         pointer.y += (pointer.targetY - pointer.y) * .035;
@@ -2769,6 +2814,20 @@ body[data-theme="constellation"] .cat-grid{display:flex;flex-wrap:wrap;gap:18px;
           frameId = window.requestAnimationFrame(draw);
         } else {
           draw(performance.now());
+        }
+      });
+
+      document.addEventListener("vsh-cinematic-visibility", function (event) {
+        cinematicActive = !!(event.detail && event.detail.active);
+        if (cinematicActive) {
+          if (frameId) window.cancelAnimationFrame(frameId);
+          frameId = 0;
+          canvas.style.opacity = "0";
+          context.clearRect(0, 0, width, height);
+        } else {
+          canvas.style.opacity = ambientEnabled ? ".82" : "0";
+          if (!hidden && ambientEnabled && !reduceMotion && !frameId) frameId = window.requestAnimationFrame(draw);
+          else if (!hidden && ambientEnabled && reduceMotion) draw(performance.now());
         }
       });
 
@@ -3404,6 +3463,7 @@ window.addEventListener("pagehide",function(){window.clearInterval(timer)},{once
     })();
   </script>
 
+  <script src="vsh-cinematic-home.js?v=1"></script>
   <script src="vsh-boot-experience.js?v=5"></script>
   <script src="vsh-navigation-controller.js?v=1"></script>
   <script src="vsh-icon-system.js?v=1"></script>
