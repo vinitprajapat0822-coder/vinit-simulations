@@ -676,6 +676,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
     await assertBodyMainRestored('return from Learning Dashboard');
     await page.waitForSelector('main .hero.container', { state: 'visible', timeout: 10000 });
+    await openNavigation();
 
     await page.locator('#vsh-sidebar [data-vsh-theme-choice="terminal"]').click();
     await page.waitForFunction(() => document.body.dataset.theme === 'terminal');
