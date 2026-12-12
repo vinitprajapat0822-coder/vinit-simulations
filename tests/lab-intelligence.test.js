@@ -126,6 +126,7 @@ test("Uniform Circular Motion page wires mass, radius and speed to the live JEE 
   assert.ok(page.includes('../core/LabIntelligence.js?v=1'));
   assert.ok(page.includes('aria-label="Particle on a circular path.'));
   assert.ok(page.includes("Centripetal force is the inward resultant of real forces"));
+  assert.ok(page.includes("refreshAnalysis();"), "reset must notify the independent live JEE panel");
 });
 
 test("position-time analysis reads end position and local slope", () => {

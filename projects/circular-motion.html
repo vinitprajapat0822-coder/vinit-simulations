@@ -147,6 +147,9 @@ function sync(){
   results();
   if(started&&engine&&!engine.isRunning)engine.renderNow();
 }
+function refreshAnalysis(){
+  [r,v,m].forEach(node=>node.dispatchEvent(new Event("input",{bubbles:true})));
+}
 
 function drawArrow(ctx,x1,y1,x2,y2,color,label){
   const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy);
@@ -196,7 +199,7 @@ engine=new SimulationEngine({
   maxDelta:.032,
   update:function(dt){ang+=(Number(v.value)/Number(r.value))*dt;},
   render:draw,
-  onReset:function(){r.value=2;v.value=4;m.value=2;ang=0;sync();},
+  onReset:function(){r.value=2;v.value=4;m.value=2;ang=0;sync();refreshAnalysis();},
   onStateChange:function(state){
     playBtn.textContent=state.running?"Pause":"Play";
     playBtn.setAttribute("aria-pressed",state.running?"true":"false");
@@ -210,7 +213,7 @@ playBtn.addEventListener("click",function(){
 });
 resetBtn.addEventListener("click",function(){
   if(started)engine.reset();
-  else{r.value=2;v.value=4;m.value=2;ang=0;sync();}
+  else{r.value=2;v.value=4;m.value=2;ang=0;sync();refreshAnalysis();}
 });
 
 const overlay=document.getElementById("liquidStartScreen");
