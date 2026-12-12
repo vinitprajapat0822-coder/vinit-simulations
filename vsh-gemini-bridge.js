@@ -89,7 +89,7 @@ function sanitizeHistory(arr){return (Array.isArray(arr)?arr:[]).filter(function
 function sanitizeNotes(arr){return (Array.isArray(arr)?arr:[]).filter(function(x){return x&&typeof x.title==="string"&&typeof x.text==="string";}).slice(0,50).map(function(x){return {title:x.title.slice(0,180),text:x.text.slice(0,2400),savedAt:Number(x.savedAt)||Date.now()};});}
 function sanitizeProgress(arr){return (Array.isArray(arr)?arr:[]).filter(function(x){return x&&typeof x.question==="string";}).slice(-40).map(function(x){return {labId:String(x.labId||"").slice(0,120),labTitle:String(x.labTitle||"VSH Lab").slice(0,180),subject:String(x.subject||"").slice(0,40),question:x.question.slice(0,500),summary:String(x.summary||"").slice(0,900),formula:String(x.formula||"").slice(0,500),updatedAt:Number(x.updatedAt)||Date.now()};});}
 function sanitizeState(raw){
- raw=raw&&typeof raw==="object"?raw:{},prefs=raw.preferences&&typeof raw.preferences==="object"?raw.preferences:{};
+ raw=raw&&typeof raw==="object"?raw:{};var prefs=raw.preferences&&typeof raw.preferences==="object"?raw.preferences:{};
  return {schemaVersion:STATE_VERSION,chatHistory:sanitizeHistory(raw.chatHistory),savedNotes:sanitizeNotes(raw.savedNotes),targetExamDate:cleanDate(raw.targetExamDate),labProgressNotes:sanitizeProgress(raw.labProgressNotes),preferences:{responseMode:["Brief","Hint","Solution","Formula"].indexOf(prefs.responseMode)>=0?prefs.responseMode:"Brief",hintOnly:!!prefs.hintOnly,language:["auto","hindi","hinglish","english"].indexOf(prefs.language)>=0?prefs.language:"auto"}};
 }
 function migrateState(){
