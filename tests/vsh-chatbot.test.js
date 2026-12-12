@@ -294,7 +294,8 @@ console.log(JSON.stringify({
  migrationStorage.setItem("vsh-ai-chat-session-v1",JSON.stringify([{role:"user",text:"Old session chat"}]));
  migrationStorage.setItem("vsh-ai-saved-notes-v1",JSON.stringify([{title:"Old note",text:"Migrated",savedAt:fixedNow}]));
  migrationStorage.setItem("vsh-ai-response-mode-v1","Hint");
- const migrationWin={localStorage:migrationStorage,navigator:{onLine:true}};
+ const migrationSession=makeStorage();migrationSession.setItem("vsh-ai-chat-session-v1",JSON.stringify([{role:"user",text:"Old session chat"}]));migrationSession.setItem("vsh-ai-saved-notes-v1",JSON.stringify([{title:"Old note",text:"Migrated",savedAt:fixedNow}]));migrationSession.setItem("vsh-ai-response-mode-v1","Hint");
+ const migrationWin={localStorage:migrationStorage,sessionStorage:migrationSession,navigator:{onLine:true}};
  vm.runInNewContext(bridge,{window:migrationWin},{filename:"vsh-state-migration.test.js",timeout:5000});
  const migrated=migrationWin.VSH_GEMINI_BRIDGE.loadPersistentState();
  assert.equal(migrated.chatHistory[0].text,"Old session chat");
