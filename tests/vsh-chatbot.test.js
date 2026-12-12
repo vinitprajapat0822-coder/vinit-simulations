@@ -249,7 +249,7 @@ console.log(JSON.stringify({
   officialCalls++;officialRequest={url,options};
   return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:"Pre-Solve Thinking & Smart Substitution:\\nCheck the latest notice.\\nStep-by-Step Solution:\\n1. Open the official notice.\\n2. Read the confirmed exam date.\\nExam Shortcut Trick / Trap Alert:\\nDo not confuse notice publication date with exam date."}]},groundingMetadata:{groundingChunks:[{web:{uri:"https://jeemain.nta.nic.in/notice/example",title:"Official JEE Main notice"}}],webSearchQueries:["JEE Main official exam date notification"]}}]})};
  }};
- vm.runInNewContext(bridge,{window:officialWin},{filename:"vsh-nta-grounding.test.js",timeout:5000});
+ vm.runInNewContext(bridge,{window:officialWin,URL},{filename:"vsh-nta-grounding.test.js",timeout:5000});
  const official=officialWin.VSH_GEMINI_BRIDGE;official.saveKey("unit-test-official-nta-key-1234");
  const nta=await official.ask("Latest JEE Main official notification date",{},mentorLocal,{now:400000});
  assert.equal(nta.source,"grounded");assert.equal(nta.grounded,true);assert.equal(officialCalls,1);
@@ -264,7 +264,7 @@ console.log(JSON.stringify({
 
  const noSourceStore=makeStorage();let noSourceCalls=0;
  const noSourceWin={localStorage:noSourceStore,navigator:{onLine:true},fetch:async()=>{noSourceCalls++;return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:"The date may be sometime soon."}]},groundingMetadata:{groundingChunks:[{web:{uri:"https://example.com/unofficial",title:"Unofficial"}}]}}]})};}};
- vm.runInNewContext(bridge,{window:noSourceWin},{filename:"vsh-nta-no-source.test.js",timeout:5000});
+ vm.runInNewContext(bridge,{window:noSourceWin,URL},{filename:"vsh-nta-no-source.test.js",timeout:5000});
  const noSource=noSourceWin.VSH_GEMINI_BRIDGE;noSource.saveKey("unit-test-nta-fallback-key-1234");
  const ungrounded=await noSource.ask("Current JEE Main official exam date",{},mentorLocal,{now:500000});
  assert.equal(ungrounded.source,"offline");assert.equal(ungrounded.reason,"ungrounded-official-info");
@@ -317,7 +317,7 @@ console.log(JSON.stringify({
  assert.equal(planner.classifyAction("set_theme control room").theme,"control room");
 
  const customStore=makeStorage(),customWin={localStorage:customStore,navigator:{onLine:true},fetch:async(url)=>({ok:true,json:async()=>({choices:[{message:{content:"Pre-Solve Thinking & Smart Substitution:\\nInspect symmetry.\\nStep-by-Step Solution:\\n1. Substitute.\\nExam Shortcut Trick / Trap Alert:\\nCheck endpoint behaviour."}}]})})};
- vm.runInNewContext(bridge,{window:customWin},{filename:"vsh-custom-endpoint.test.js",timeout:5000});
+ vm.runInNewContext(bridge,{window:customWin,URL},{filename:"vsh-custom-endpoint.test.js",timeout:5000});
  const custom=customWin.VSH_GEMINI_BRIDGE;
  assert.equal(custom.saveCustomEndpoint("https://gpu.example/v1/chat/completions"),true);
  custom.saveSettings({provider:"custom"});
