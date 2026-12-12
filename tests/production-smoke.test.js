@@ -287,7 +287,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
           !!document.querySelector('script[src*="vsh-chatbot.js?v=12"]') &&
           !!window.VSH_KNOWLEDGE &&
           !!window.VSH_CHATBOT_ENGINE &&
-          !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]') &&
+          !!document.querySelector('link[href*="vsh-responsive-system.css?v=3"]') &&
           !!document.querySelector('script[src*="vsh-desktop-guide.js?v=4"]') &&
           !!document.querySelector('script[src*="vsh-boot-experience.js?v=5"]'),
           null,
@@ -310,7 +310,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
     assert.ok(await page.locator('script[src*="vsh-desktop-guide.js?v=4"]').count(),
       'desktop keyboard guide script is missing');
-    assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=2"]').count(),
+    assert.ok(await page.locator('link[href*="vsh-responsive-system.css?v=3"]').count(),
       'shared responsive system stylesheet is missing');
 
     // Verify the offline V-AI launcher remains visible and interactive at each viewport.
@@ -525,7 +525,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
         const y = rect.top + rect.height / 2;
         const hit = document.elementFromPoint(x, y);
         const view = document.querySelector('#vsh-view-root');
-        const link = document.querySelector('link[href*="vsh-responsive-system.css?v=2"]');
+        const link = document.querySelector('link[href*="vsh-responsive-system.css?v=3"]');
         const style = node => node ? {
           position: getComputedStyle(node).position,
           zIndex: getComputedStyle(node).zIndex,
@@ -1225,7 +1225,7 @@ async function checkMinimumSpeedTarget(browser, label, viewport, mobile) {
       viewport: window.innerWidth,
       canvasWidth: document.getElementById("target-canvas").clientWidth,
       canvasHeight: document.getElementById("target-canvas").clientHeight,
-      responsive: !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]'),
+      responsive: !!document.querySelector('link[href*="vsh-responsive-system.css?v=3"]'),
       localCss: !!document.querySelector('link[href*="min-speed-target.css?v=1"]')
     }));
     assert.equal(initial.responsive, true, label + " is missing the shared responsive stylesheet");
@@ -1362,7 +1362,7 @@ async function checkKinematics1D(browser, label, viewport, mobile) {
         const node = document.getElementById(id);
         return node ? { id, width: node.clientWidth, height: node.clientHeight } : null;
       }),
-      sharedResponsiveCss: !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]')
+      sharedResponsiveCss: !!document.querySelector('link[href*="vsh-responsive-system.css?v=3"]')
     }));
     assert.ok(initial.sharedResponsiveCss, label + " is missing the shared responsive stylesheet");
     assert.equal(initial.canvases.length, 4);
@@ -1439,6 +1439,124 @@ async function checkKinematics1D(browser, label, viewport, mobile) {
     });
     console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
   });
+}
+
+async function checkAdaptiveHubViewportProfiles(browser) {
+  const profiles = [
+    {
+      label: "homepage-desktop-site-on-phone",
+      viewport: { width: 980, height: 720 },
+      mode: "desktop-site"
+    },
+    {
+      label: "homepage-classroom-tv-1080p",
+      viewport: { width: 1920, height: 1080 },
+      mode: "classroom-tv"
+    }
+  ];
+
+  for (const profile of profiles) {
+    await withPage(browser, profile.label, {
+      viewport: profile.viewport,
+      deviceScaleFactor: 1
+    }, async (page, assertRuntimeClean) => {
+      const response = await page.goto(BASE_URL + "/", {
+        waitUntil: "domcontentloaded",
+        timeout: 45000
+      });
+      assert.ok(response && response.status() >= 200 && response.status() < 400,
+        profile.label + " homepage returned an unsuccessful HTTP response");
+
+      await page.waitForSelector("#vsh-splash", { state: "detached", timeout: 20000 });
+      await page.waitForSelector("#vsh-view-root.is-open [data-vsh-view-back]", {
+        state: "visible",
+        timeout: 15000
+      });
+      await page.locator("#vsh-view-root [data-vsh-view-back]").click();
+      await page.waitForFunction(() =>
+        !document.body.classList.contains("vsh-view-open") &&
+        !!document.querySelector("main .hero.container"),
+        null,
+        { timeout: 10000 }
+      );
+      await page.evaluate(() => document.fonts && document.fonts.ready);
+
+      const metrics = await page.evaluate(() => {
+        const rect = selector => {
+          const node = document.querySelector(selector);
+          if (!node) return null;
+          const box = node.getBoundingClientRect();
+          return {
+            left: box.left,
+            right: box.right,
+            width: box.width,
+            height: box.height
+          };
+        };
+        const menu = document.querySelector(".vsh-nav-leading .nav-toggle");
+        const menuRect = menu ? menu.getBoundingClientRect() : null;
+        const brandRect = document.querySelector(".vsh-nav-leading .brand")?.getBoundingClientRect();
+        return {
+          viewport: { width: innerWidth, height: innerHeight },
+          documentWidth: document.documentElement.scrollWidth,
+          bodyWidth: document.body.scrollWidth,
+          nav: rect("body > .nav-wrap"),
+          hero: rect("body > main .hero.container"),
+          menu: menu ? {
+            display: getComputedStyle(menu).display,
+            left: menuRect.left,
+            right: menuRect.right,
+            brandLeft: brandRect ? brandRect.left : null
+          } : null,
+          search: rect(".vsh-header-search-slot"),
+          desktopSiteViewport: matchMedia("(min-width: 761px) and (max-width: 1100px)").matches,
+          classroomDisplayViewport: matchMedia("(min-width: 1440px)").matches,
+          responsiveCssLoaded: !!document.querySelector('link[href*="vsh-responsive-system.css?v=3"]')?.sheet
+        };
+      });
+
+      assert.ok(metrics.documentWidth <= metrics.viewport.width + 1,
+        profile.label + " has horizontal overflow: " + JSON.stringify(metrics));
+      assert.ok(metrics.bodyWidth <= metrics.viewport.width + 1,
+        profile.label + " body exceeds the viewport: " + JSON.stringify(metrics));
+      assert.ok(metrics.nav && metrics.hero && metrics.nav.width > 0 && metrics.hero.width > 0,
+        profile.label + " header or hero has no visible layout box: " + JSON.stringify(metrics));
+      assert.equal(metrics.responsiveCssLoaded, true,
+        profile.label + " did not load the current shared responsive stylesheet");
+
+      if (profile.mode === "desktop-site") {
+        assert.equal(metrics.desktopSiteViewport, true,
+          "980px Desktop-site viewport did not enter the tablet-width responsive profile");
+        assert.ok(metrics.hero.width >= metrics.viewport.width * 0.90,
+          "Desktop-site hero is not using the available viewport width: " + JSON.stringify(metrics));
+        assert.ok(metrics.nav.width >= metrics.viewport.width * 0.94,
+          "Desktop-site header is not using the available viewport width: " + JSON.stringify(metrics));
+        assert.ok(metrics.menu && metrics.menu.display !== "none" &&
+          metrics.menu.left < metrics.menu.brandLeft,
+          "Desktop-site navigation toggle is not placed before the brand: " + JSON.stringify(metrics));
+        assert.ok(metrics.search && metrics.search.width >= 180,
+          "Desktop-site search was squeezed below a usable width: " + JSON.stringify(metrics));
+      } else {
+        assert.equal(metrics.classroomDisplayViewport, true,
+          "1920px classroom display did not enter the wide-screen profile");
+        assert.ok(metrics.hero.width >= metrics.viewport.width * 0.90,
+          "Classroom-TV hero is not expanding with the screen: " + JSON.stringify(metrics));
+        assert.ok(metrics.nav.width >= metrics.viewport.width * 0.90,
+          "Classroom-TV navigation is not expanding with the screen: " + JSON.stringify(metrics));
+      }
+
+      await assertRuntimeClean();
+      summaries.push({
+        test: profile.label,
+        result: "PASS",
+        viewport: profile.viewport,
+        navWidth: Math.round(metrics.nav.width),
+        heroWidth: Math.round(metrics.hero.width),
+        documentWidth: metrics.documentWidth
+      });
+      console.log("PASS:", profile.label, JSON.stringify(summaries[summaries.length - 1]));
+    });
+  }
 }
 
 async function checkSidebarResponsiveDrawer(browser) {
@@ -1605,7 +1723,7 @@ async function checkFreeFall(browser, label, viewport, mobile) {
         const node = document.getElementById(id);
         return node ? { id, width: node.clientWidth, height: node.clientHeight } : null;
       }),
-      responsive: !!document.querySelector('link[href*="vsh-responsive-system.css?v=2"]'),
+      responsive: !!document.querySelector('link[href*="vsh-responsive-system.css?v=3"]'),
       labStyles: !!document.querySelector('link[href*="free-fall.css?v=1"]')
     }));
     assert.equal(initial.responsive, true, label + " is missing shared responsive styles");
@@ -2616,6 +2734,7 @@ async function checkVerifiedPyqFrontend(browser) {
     await checkVerifiedPyqFrontend(browser);
     await checkHomeViewport(browser, 'homepage-desktop', { width: 1365, height: 900 }, false);
     await checkHomeViewport(browser, 'homepage-mobile', { width: 390, height: 844 }, true);
+    await checkAdaptiveHubViewportProfiles(browser);
     await checkSidebarResponsiveDrawer(browser);
     await checkBootPersistence(browser);
     await auditAllProductionLinks(browser);
