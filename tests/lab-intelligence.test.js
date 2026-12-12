@@ -1,6 +1,8 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const Model = require("../core/LabIntelligenceModel.js");
 
 let passed = 0;
@@ -95,10 +97,35 @@ test("3D incline analytical reference uses its Rapier gravity constant", () => {
   assert.ok(r.concept.includes("Rapier"));
 });
 
-test("uniform circular motion calculates centripetal quantities", () => {
-  const r = run("circular", { v: 6, r: 2, m: 2 });
-  assert.equal(metric(r, "Centripetal acceleration"), "18.00 m/s²");
-  assert.equal(metric(r, "Centripetal force"), "36.00 N");
+test("uniform circular motion calculates centripetal quantities and scaling", () => {
+  const base = run("circular", { v: 6, r: 2, m: 2 });
+  assert.equal(metric(base, "Centripetal acceleration"), "18.00 m/s²");
+  assert.equal(metric(base, "Centripetal force"), "36.00 N");
+
+  const doubledSpeed = run("circular", { v: 12, r: 2, m: 2 });
+  assert.equal(metric(doubledSpeed, "Centripetal acceleration"), "72.00 m/s²");
+  assert.equal(metric(doubledSpeed, "Centripetal force"), "144.00 N");
+
+  const doubledRadius = run("circular", { v: 6, r: 4, m: 2 });
+  assert.equal(metric(doubledRadius, "Centripetal acceleration"), "9.00 m/s²");
+  assert.equal(metric(doubledRadius, "Centripetal force"), "18.00 N");
+
+  const doubledMass = run("circular", { v: 6, r: 2, m: 4 });
+  assert.equal(metric(doubledMass, "Centripetal acceleration"), "18.00 m/s²");
+  assert.equal(metric(doubledMass, "Centripetal force"), "72.00 N");
+});
+
+test("Uniform Circular Motion page wires mass, radius and speed to the live JEE panel", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../projects/circular-motion.html"), "utf8");
+  assert.match(page, /<body data-vsh-jee-lab="circular">/);
+  for (const id of ["r", "v", "m"]) {
+    assert.ok(page.includes('id="' + id + '"'), "missing circular-motion input " + id);
+  }
+  assert.ok(page.includes('../core/lab-intelligence.css?v=1'));
+  assert.ok(page.includes('../core/LabIntelligenceModel.js?v=1'));
+  assert.ok(page.includes('../core/LabIntelligence.js?v=1'));
+  assert.ok(page.includes('aria-label="Particle on a circular path.'));
+  assert.ok(page.includes("Centripetal force is the inward resultant of real forces"));
 });
 
 test("position-time analysis reads end position and local slope", () => {

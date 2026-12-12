@@ -823,7 +823,125 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       return !!status && /loaded from Supabase/.test(status.textContent) &&
         Number(String(count && count.textContent || '').replace(/,/g, '')) === 7989;
     }, null, { timeout: 30000 });
-    const embeddedPublishedPool = await page.evaluate(async () => {
+    const embeddedPublishedPool = await page.evaluate
+async function checkUniformCircularMotion(browser, label, viewport, mobile) {
+  await withPage(browser, label, {
+    viewport,
+    isMobile: mobile,
+    hasTouch: mobile,
+    deviceScaleFactor: mobile ? 2 : 1
+  }, async (page, assertRuntimeClean) => {
+    const response = await page.goto(BASE_URL + "/projects/circular-motion.html", {
+      waitUntil: "domcontentloaded", timeout: 45000
+    });
+    assert.ok(response && response.status() === 200,
+      label + " returned an unsuccessful HTTP response");
+
+    await page.waitForSelector(".vsh-jee-intelligence", { timeout: 12000 });
+    await page.waitForFunction(() => {
+      const panel = document.querySelector(".vsh-jee-intelligence");
+      return panel && panel.dataset.state === "ok" &&
+        panel.querySelectorAll(".vsh-jee-metric").length >= 4;
+    }, null, { timeout: 10000 });
+
+    const initial = await page.evaluate(() => {
+      const canvas = document.getElementById("canvas");
+      const rect = canvas.getBoundingClientRect();
+      const responsive = [...document.querySelectorAll('link[rel="stylesheet"]')].some(link => {
+        const url = new URL(link.href);
+        return url.pathname === "/vsh-responsive-system.css" && url.search === "?v=3";
+      });
+      return {
+        viewport: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        canvasWidth: rect.width,
+        canvasHeight: rect.height,
+        responsive,
+        profile: document.body.getAttribute("data-vsh-jee-lab"),
+        hasMassControl: !!document.getElementById("m"),
+        hasVectorLegend: !!document.querySelector(".vector-legend"),
+        canvasLabel: canvas.getAttribute("aria-label")
+      };
+    });
+    assert.equal(initial.responsive, true, label + " is missing responsive stylesheet v3");
+    assert.equal(initial.profile, "circular", label + " is missing circular JEE profile wiring");
+    assert.equal(initial.hasMassControl, true, label + " is missing the mass slider");
+    assert.equal(initial.hasVectorLegend, true, label + " is missing the vector legend");
+    assert.ok(initial.canvasWidth > 0 && initial.canvasHeight > 0,
+      label + " simulation canvas has no measurable size");
+    assert.ok(initial.documentWidth <= initial.viewport + 2,
+      label + " has horizontal overflow: " + JSON.stringify(initial));
+
+    const readMetrics = () => page.locator(".vsh-jee-metric").evaluateAll(cards =>
+      Object.fromEntries(cards.map(card => [
+        card.querySelector("span")?.textContent?.trim(),
+        card.querySelector("strong")?.textContent?.trim()
+      ]))
+    );
+    const setSlider = async (id, value) => page.locator("#" + id).evaluate((node, nextValue) => {
+      node.value = String(nextValue);
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+      node.dispatchEvent(new Event("change", { bubbles: true }));
+    }, value);
+
+    await setSlider("v", 6);
+    await setSlider("r", 2);
+    await setSlider("m", 2);
+    await page.waitForFunction(() => {
+      const text = document.querySelector(".vsh-jee-intelligence")?.innerText || "";
+      return text.includes("18.00 m/s²") && text.includes("36.00 N");
+    }, null, { timeout: 7000 });
+    const changed = await readMetrics();
+    assert.equal(changed["Centripetal acceleration"], "18.00 m/s²",
+      label + " did not update centripetal acceleration from the speed control");
+    assert.equal(changed["Centripetal force"], "36.00 N",
+      label + " did not use the adjustable mass for centripetal force");
+
+    await page.locator("#liquidStartButton").click();
+    await page.waitForFunction(() =>
+      document.getElementById("liquidStartScreen")?.classList.contains("is-dismissed"),
+      null, { timeout: 5000 });
+    await setSlider("v", 8);
+    await setSlider("r", 4);
+    await setSlider("m", 3);
+    await page.waitForFunction(() => {
+      const text = document.querySelector(".vsh-jee-intelligence")?.innerText || "";
+      return text.includes("16.00 m/s²") && text.includes("48.00 N");
+    }, null, { timeout: 7000 });
+    const finalMetrics = await readMetrics();
+    assert.equal(finalMetrics["Centripetal acceleration"], "16.00 m/s²",
+      label + " did not update radius/speed dependence");
+    assert.equal(finalMetrics["Centripetal force"], "48.00 N",
+      label + " did not update force after changing mass");
+
+    await page.locator("#resetBtn").click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector(".vsh-jee-intelligence")?.innerText || "";
+      return document.getElementById("r")?.value === "2" &&
+        document.getElementById("v")?.value === "4" &&
+        document.getElementById("m")?.value === "2" &&
+        text.includes("8.00 m/s²") && text.includes("16.00 N");
+    }, null, { timeout: 7000 });
+
+    const finalWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(finalWidth <= viewport.width + 2,
+      label + " gained horizontal overflow after interactions: " + finalWidth);
+    await assertRuntimeClean();
+
+    summaries.push({
+      test: label,
+      result: "PASS",
+      profile: "circular",
+      controls: "radius, speed, mass, start and reset",
+      liveAnalysis: "centripetal acceleration and force",
+      viewport: viewport.width,
+      documentWidth: finalWidth
+    });
+    console.log("PASS:", label, JSON.stringify(summaries[summaries.length - 1]));
+  });
+}
+
+(async () => {
       const rows = await window.VSHPYQSocial.loadPublishedQuestionPool();
       const bySubject = {Physics:0,Chemistry:0,Mathematics:0};
       rows.forEach(row => {
@@ -2743,6 +2861,8 @@ async function checkVerifiedPyqFrontend(browser) {
     await checkMinimumSpeedTarget(browser, "minimum-speed-target-mobile", { width: 390, height: 844 }, true);
     await checkKinematics1D(browser, "kinematics-1d-desktop", { width: 1365, height: 900 }, false);
     await checkKinematics1D(browser, "kinematics-1d-mobile", { width: 390, height: 844 }, true);
+    await checkUniformCircularMotion(browser, "circular-motion-desktop", { width: 1365, height: 900 }, false);
+    await checkUniformCircularMotion(browser, "circular-motion-mobile", { width: 390, height: 844 }, true);
     await checkLabIntelligenceMatrix(browser, "next-20-labs-desktop", { width: 1365, height: 900 }, false);
     await checkLabIntelligenceMatrix(browser, "next-20-labs-mobile", { width: 390, height: 844 }, true);
     await checkNext20PhysicsModules(browser, "next-20-physics-deep-desktop", { width: 1365, height: 900 }, false);
