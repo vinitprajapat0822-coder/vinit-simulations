@@ -166,8 +166,9 @@ body[data-theme] .vsh-cinematic-hero .hero-title {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 42% 48% at 72% 48%, color-mix(in srgb, var(--lg-accent, #62e7ff) 13%, transparent), transparent 74%),
-    radial-gradient(ellipse 28% 34% at 78% 48%, color-mix(in srgb, var(--lg-accent-2, #a78bfa) 8%, transparent), transparent 76%);
+    radial-gradient(ellipse 48% 54% at 74% 42%, color-mix(in srgb, var(--lg-accent, #62e7ff) 17%, transparent), transparent 73%),
+    radial-gradient(ellipse 30% 36% at 78% 48%, color-mix(in srgb, var(--lg-accent-2, #a78bfa) 12%, transparent), transparent 76%),
+    radial-gradient(ellipse 70% 44% at 50% 105%, rgba(25, 56, 79, .22), transparent 72%);
 }
 .vsh-cinematic-stage::before,
 .vsh-cinematic-stage::after {
@@ -178,10 +179,12 @@ body[data-theme] .vsh-cinematic-hero .hero-title {
 }
 .vsh-cinematic-stage::before {
   z-index: 1;
-  opacity: .42;
+  opacity: .58;
   background:
-    linear-gradient(90deg, var(--vsh-cine-ink) 0%, rgba(8,13,24,.88) 27%, rgba(8,13,24,.2) 60%, transparent 100%),
-    linear-gradient(180deg, rgba(8,13,24,.08), transparent 46%, rgba(8,13,24,.3));
+    radial-gradient(ellipse 38% 46% at 76% 44%, color-mix(in srgb, var(--lg-accent, #62e7ff) 12%, transparent), transparent 76%),
+    radial-gradient(ellipse 24% 30% at 77% 47%, color-mix(in srgb, var(--lg-accent-2, #a78bfa) 9%, transparent), transparent 78%),
+    linear-gradient(90deg, var(--vsh-cine-ink) 0%, rgba(8,13,24,.9) 27%, rgba(8,13,24,.26) 62%, rgba(8,13,24,.08) 100%),
+    linear-gradient(180deg, rgba(8,13,24,.02), transparent 42%, rgba(8,13,24,.36));
 }
 .vsh-cinematic-stage::after {
   z-index: 2;
@@ -434,4 +437,55 @@ body[data-theme] .quick-start-heading p {
   .vsh-story-action,
   .vsh-hero-actions a { transition: none !important; transform: none !important; }
   .vsh-cinematic-story { scroll-behavior: auto; }
+}
+
+
+/* Second-pass art direction: stronger depth, lens atmosphere and quieter energy. */
+.vsh-cinematic-stage {
+  background-color: #070c17;
+}
+.vsh-cinematic-stage::after {
+  opacity: .13;
+  background-image:
+    radial-gradient(rgba(208,230,255,.32) .55px, transparent .55px),
+    linear-gradient(180deg, transparent 0%, rgba(5,10,20,.12) 52%, rgba(5,10,20,.3) 100%);
+  background-size: 4px 4px, 100% 100%;
+}
+.vsh-stage-readout {
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--lg-border, rgba(255,255,255,.16)) 80%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--vsh-cine-ink) 52%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.vsh-stage-progress {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--lg-accent, #62e7ff) 24%, transparent);
+}
+.vsh-cinematic-story[data-phase="0"] .vsh-cinematic-stage {
+  --vsh-chapter-atmosphere: color-mix(in srgb, var(--lg-accent, #62e7ff) 11%, transparent);
+}
+.vsh-cinematic-story[data-phase="1"] .vsh-cinematic-stage {
+  --vsh-chapter-atmosphere: rgba(94, 207, 211, .12);
+}
+.vsh-cinematic-story[data-phase="2"] .vsh-cinematic-stage {
+  --vsh-chapter-atmosphere: rgba(223, 190, 121, .11);
+}
+.vsh-cinematic-stage::before {
+  background-color: var(--vsh-chapter-atmosphere, transparent);
+}
+@media (max-width: 760px) {
+  .vsh-cinematic-stage::after {
+    opacity: .09;
+  }
+  .vsh-stage-readout {
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsh-cinematic-stage::before,
+  .vsh-cinematic-stage::after {
+    transition: none !important;
+  }
 }
