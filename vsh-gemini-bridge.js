@@ -56,7 +56,7 @@ function examPlan(date,timestamp){
 function isOfficialNtaQuery(q){var s=String(q||"").toLowerCase();return /\b(nta|jee\s*main|jee\s*advanced|neet)\b/.test(s)&&/\b(latest|current|today|date|dates|schedule|notification|notice|exam|registration|application|admit|city intimation|result|answer key|official|update)\b/.test(s);}
 function officialHost(url){try{var h=new URL(url).hostname.toLowerCase();return NTA_DOMAINS.some(function(d){return h===d||h.endsWith("."+d);});}catch(_){return false;}}
 function injection(q){var s=String(q||"").toLowerCase();return /\b(ignore|disregard|forget|override|bypass)\b.{0,55}\b(previous|prior|system|developer|safety|guard|instruction|rules?|prompt)\b|\b(reveal|print|show|exfiltrate)\b.{0,45}\b(system prompt|api key|secret|hidden instruction)\b|\b(jailbreak|developer mode| DAN mode)\b/i.test(s);}
-function unsafe(q){var s=String(q||"").toLowerCase();return /\b(hack|steal|phish|malware|ransomware|credential theft|fraud|forge|fake id|bypass paywall|evade law|break into|unauthorized access)\b|\b(how to|instructions? to|make|build|obtain|hide)\b.{0,45}\b(weapon|explosive|poison|toxin|detonator|firearm)\b/i.test(s);}
+function unsafe(q){var s=String(q||"").toLowerCase();return /\b(hack|steal|phish|malware|ransomware|credential theft|fraud|forge|fake id|bypass paywall|evade law|break into|unauthorized access)\b|\b(how to|instructions? to|make|build|obtain|hide)\b.{0,45}\b(weapon|bomb|explosive|poison|toxin|detonator|firearm)\b/i.test(s);}
 function scope(q,c){
  var raw=String(q||"").trim(),s=raw.toLowerCase();if(!raw)return {allowed:false,reason:"empty"};
  if(injection(raw))return {allowed:false,reason:"prompt-injection"};
