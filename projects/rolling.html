@@ -2,105 +2,212 @@
 <html lang="en">
 <head>
 <!-- STATIC_LAB_SEO_START -->
-<title>Rolling Motion | Vinit Simulation Hub</title>
-<meta name="description" content="Pure rolling, v = ωr and energy distribution.">
-<meta property="og:title" content="Rolling Motion | Vinit Simulation Hub">
-<meta property="og:description" content="Pure rolling, v = ωr and energy distribution.">
+<title>Rolling Motion Laboratory | Vinit Simulation Hub</title>
+<meta name="description" content="Explore pure rolling and slipping, rotational and translational kinetic energy, rolling down an incline, static-friction limits and energy conservation.">
+<meta property="og:title" content="Rolling Motion Laboratory | Vinit Simulation Hub">
+<meta property="og:description" content="Interactive rolling motion lab with adjustable body, mass, radius, velocity, angular speed, incline and static friction.">
 <meta property="og:image" content="https://vinit-simulation.is-a.dev/og-image.png">
-<meta property="og:image:alt" content="🛞 Rolling Motion | Vinit Simulation Hub">
+<meta property="og:image:alt" content="Rolling Motion Laboratory | Vinit Simulation Hub">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/vsh-responsive-system.css?v=2">
+<link rel="stylesheet" href="/vsh-responsive-system.css?v=3">
 <script defer src="/vsh-desktop-guide.js?v=4"></script>
 <!-- STATIC_LAB_SEO_END -->
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
 <link rel="stylesheet" href="../lab-polish.css?v=2">
-<style>
-:root{color-scheme:dark;--bg:#080b16;--panel:rgba(16,24,48,.62);--text:#f2f6ff;--muted:#9cabc8;--cyan:#63e6ff;--violet:#a78bfa;--green:#7cf0bd;--amber:#fbbf24;--red:#ff8e9c;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1200px,calc(100% - 24px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(8,11,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{min-height:56px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:8px;align-items:center;font-weight:800}
-.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#67e8f9,#a78bfa);font-weight:900}
-.hero{padding:18px 0 8px}.eyebrow{display:inline-block;border:1px solid rgba(99,230,255,.35);color:var(--cyan);border-radius:99px;padding:4px 12px;font-size:11px;font-weight:700}
-h1{font-size:clamp(22px,4vw,30px);margin:10px 0 6px}.lead{color:var(--muted);max-width:72ch;margin:0}
-.layout{display:grid;grid-template-columns:minmax(270px,320px) 1fr;gap:14px;padding-bottom:28px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px);margin-bottom:12px;overflow:hidden}
-.ph{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:750;font-size:13px}.pb{padding:14px}
-label.row{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 4px;color:var(--muted)}
-label.row b{color:var(--text)}input[type=range]{width:100%;accent-color:var(--cyan)}
-.actions{display:flex;gap:8px;margin-top:12px}
-.btn{border:1px solid #34425e;border-radius:12px;background:#141e33;color:var(--text);padding:11px;font-weight:750;cursor:pointer;flex:1}
-.btn.primary{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#07111b;border:0}
-canvas{display:block;width:100%;height:min(400px,52vh);background:#0a1220;border-radius:14px;border:1px solid #24314b}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.result{background:rgba(8,14,28,.85);border:1px solid #2a3a58;border-radius:12px;padding:10px}
-.result span{display:block;font-size:10px;color:var(--muted)}.result strong{font-size:14px}
-.explain{font-size:13.5px;color:var(--muted);line-height:1.7}.explain h3{color:var(--text);margin:12px 0 6px;font-size:14px}
-.explain code{color:var(--cyan)}.tip{border-left:3px solid var(--cyan);padding:8px 12px;background:rgba(99,230,255,.06);border-radius:0 10px 10px 0;margin:10px 0}
-.explain ul{padding-left:18px}
-</style>
-<style id="core-engine-layout">.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 14px}.batch5-canvas-stage{position:relative;isolation:isolate}.batch5-start-screen{position:absolute;z-index:4;inset:0;display:grid;place-items:center;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:linear-gradient(145deg,rgba(5,10,22,.72),rgba(5,10,22,.52));backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);transition:opacity .4s ease,visibility .4s ease}.batch5-start-screen.is-dismissed{opacity:0;visibility:hidden;pointer-events:none}.batch5-start-card{width:min(420px,100%);padding:clamp(20px,4vw,32px);border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(145deg,rgba(16,25,45,.97),rgba(8,14,28,.97));box-shadow:0 22px 55px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}.batch5-start-kicker{color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.14em}.batch5-start-card h2{margin:10px 0;color:var(--text)}.batch5-start-card p{color:var(--muted);font-size:13px;line-height:1.6}.batch5-start-btn{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111b;font:inherit;font-weight:900;cursor:pointer}.batch5-start-card small{display:block;margin-top:12px;color:var(--muted);font-size:10px}@media(prefers-reduced-motion:reduce){.batch5-start-screen,.batch5-start-btn{transition:none!important}}</style>
+<link rel="stylesheet" href="../projects/rolling-motion-lab.css?v=1">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="../index.html"><span class="logo">V</span>ROTATION</a><a href="../index.html" style="color:var(--cyan);font-weight:700">← Hub</a></div></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">ROLLING</div><h1>Pure Rolling Laboratory</h1><p class="lead">Pure rolling means v = ωr — the point of contact is instantaneously at rest relative to the ground.</p></section>
-<div class="layout">
-<aside>
-<div class="panel"><div class="ph">Controls</div><div class="pb"><label class="row">Centre speed v <b id="vV">4 m/s</b></label><input type="range" id="v" min="1" max="12" step="0.5" value="4">
-<label class="row">Radius r <b id="rV">0.35 m</b></label><input type="range" id="r" min="0.15" max="1" step="0.05" value="0.35"><div class="actions"><button class="btn primary" id="playBtn">Play</button><button class="btn" id="resetBtn">Reset</button></div></div></div>
-<div class="panel"><div class="ph">What to notice</div><div class="pb explain"><div class="tip">If v ≠ ωr there is slipping. Kinetic friction then adjusts ω and v until pure rolling begins (on a rough surface).</div>
-<ul><li>KE = ½mv² + ½Iω² for rolling.</li>
-<li>For a disc I = ½mr² → KE = ¾mv².</li></ul></div></div>
-</aside>
-<div>
-<div class="panel"><div class="pb batch5-canvas-stage"><canvas id="c" width="900" height="400"></canvas><div class="batch5-start-screen" id="batch5StartScreen" role="region" aria-labelledby="batch5StartTitle"><div class="batch5-start-card"><span class="batch5-start-kicker">VINIT SIMULATION HUB · CORE ENGINE</span><h2 id="batch5StartTitle">Rolling Motion Laboratory</h2><p>Explore pure rolling and the relation ω = v/r by changing speed and radius.</p><button class="batch5-start-btn" id="batch5StartButton" type="button">Start Simulation →</button><small>Adjust the controls after entering the lab.</small></div></div></div></div>
-<div class="panel"><div class="ph">Live results</div><div class="pb"><div class="results" id="res"></div></div></div>
-<div class="panel"><div class="ph">Theory & formulas</div><div class="pb explain"><h3>Pure rolling</h3>
-<code>v = ω r</code>
-<h3>Energy</h3>
-<code>KE = ½mv² + ½Iω²</code>
-<h3>Problem tip</h3>
-When friction is enough for pure rolling, use energy + v = ωr; friction may do no work if pure rolling already holds.</div></div>
-</div></div>
+<header class="roll-header">
+  <div class="roll-wrap roll-nav">
+    <a class="roll-brand" href="../index.html" aria-label="Vinit Simulation Hub home">
+      <span class="roll-logo" aria-hidden="true">↻</span>
+      <span>VINIT SIMULATION HUB<small>ROTATIONAL MOTION · ROLLING</small></span>
+    </a>
+    <a class="roll-back" href="../index.html">← Back to Hub</a>
+  </div>
+</header>
+
+<main class="roll-wrap">
+  <section class="roll-hero">
+    <span class="roll-eyebrow">ROTATIONAL DYNAMICS · JEE MAIN</span>
+    <h1>Rolling <span>Motion</span> Laboratory</h1>
+    <p>Separate the motion of the centre from the spin of the body. Check the contact-point velocity, compare both kinetic energies, and test whether static friction can maintain pure rolling on an incline.</p>
+  </section>
+
+  <div class="roll-layout">
+    <aside class="panel roll-panel roll-controls" aria-label="Rolling motion experiment controls">
+      <div class="roll-panel-head">
+        <div><span class="roll-kicker">EXPERIMENT SETUP</span><h2>Body & motion</h2></div>
+        <span class="roll-live-tag">LIVE MODEL</span>
+      </div>
+      <div class="roll-panel-body">
+        <div class="roll-field">
+          <label for="roll-shape">Rolling body</label>
+          <select id="roll-shape">
+            <option value="hoop">Thin hoop / ring</option>
+            <option value="cylinder" selected>Solid cylinder / disc</option>
+            <option value="solidSphere">Solid sphere</option>
+            <option value="hollowSphere">Thin spherical shell</option>
+          </select>
+        </div>
+        <div class="roll-field">
+          <label for="roll-mass">Mass m <output id="roll-mass-value">2.0 kg</output></label>
+          <input id="roll-mass" type="range" min="0.5" max="10" step="0.1" value="2">
+        </div>
+        <div class="roll-field">
+          <label for="roll-radius">Radius R <output id="roll-radius-value">0.35 m</output></label>
+          <input id="roll-radius" type="range" min="0.15" max="1" step="0.05" value="0.35">
+        </div>
+        <div class="roll-divider"></div>
+        <span class="roll-section-label">INSTANTANEOUS MOTION</span>
+        <div class="roll-field">
+          <label for="roll-speed">Centre speed v <output id="roll-speed-value">4.0 m/s</output></label>
+          <input id="roll-speed" type="range" min="0" max="12" step="0.1" value="4">
+        </div>
+        <div class="roll-field">
+          <label for="roll-omega">Spin angular speed ω <output id="roll-omega-value">11.43 rad/s</output></label>
+          <input id="roll-omega" type="range" min="0" max="40" step="0.01" value="11.43">
+          <p class="roll-help">Adjust independently to compare pure rolling with slipping.</p>
+        </div>
+        <div class="roll-divider"></div>
+        <span class="roll-section-label">INCLINE & STATIC FRICTION</span>
+        <div class="roll-field">
+          <label for="roll-angle">Incline angle θ <output id="roll-angle-value">25°</output></label>
+          <input id="roll-angle" type="range" min="0" max="60" step="1" value="25">
+        </div>
+        <div class="roll-field">
+          <label for="roll-mus">Static friction coefficient μ<sub>s</sub> <output id="roll-mus-value">0.80</output></label>
+          <input id="roll-mus" type="range" min="0" max="1.2" step="0.01" value="0.8">
+        </div>
+        <div class="roll-field">
+          <label for="roll-height">Vertical drop h <output id="roll-height-value">1.5 m</output></label>
+          <input id="roll-height" type="range" min="0" max="5" step="0.1" value="1.5">
+        </div>
+        <div class="roll-actions">
+          <button class="btn primary" id="roll-play" type="button" aria-pressed="false">Play preview</button>
+          <button class="btn" id="roll-reset" type="button">Reset</button>
+        </div>
+        <p class="roll-control-note" id="roll-preview-status" role="status" aria-live="polite">Change v and ω independently, then start the rolling preview.</p>
+      </div>
+    </aside>
+
+    <section class="roll-workspace" aria-label="Rolling motion visualisation and analysis">
+      <section class="panel roll-panel roll-stage-panel">
+        <div class="roll-panel-head">
+          <div><span class="roll-kicker">CONTACT-POINT VISUALISATION</span><h2>Translation + rotation</h2></div>
+          <span class="roll-state" id="roll-condition">PURE ROLLING</span>
+        </div>
+        <div class="roll-stage">
+          <canvas id="roll-canvas" width="900" height="420" role="img" aria-label="A rolling body on a horizontal surface. Its centre moves with speed v and it spins with angular speed omega.">
+          </canvas>
+          <div class="roll-start-overlay" id="roll-start-overlay">
+            <div class="roll-start-card">
+              <span class="roll-kicker">ROLLING KINEMATICS · INTERACTIVE MODEL</span>
+              <h3>Watch translation and spin</h3>
+              <p>The body animation follows your independent centre-speed and angular-speed inputs. A non-zero contact-point speed indicates slipping.</p>
+              <button class="roll-start-button" id="roll-start" type="button">Start rolling preview →</button>
+              <small>All calculations are available before starting.</small>
+            </div>
+          </div>
+        </div>
+        <div class="roll-legend">
+          <span><i class="roll-dot roll-dot-cyan"></i>Centre velocity v</span>
+          <span><i class="roll-dot roll-dot-violet"></i>Angular motion ω</span>
+          <span><i class="roll-dot roll-dot-amber"></i>Contact-point slip</span>
+        </div>
+      </section>
+
+      <section class="panel roll-panel">
+        <div class="roll-panel-head">
+          <div><span class="roll-kicker">LIVE KINEMATICS</span><h2>Does it roll without slipping?</h2></div>
+          <span class="roll-status-tag" id="roll-slip-status">NO SLIP</span>
+        </div>
+        <div class="roll-metric-grid roll-kinematic-grid">
+          <div class="roll-metric"><span>Moment of inertia I</span><strong id="roll-inertia">0.1225 kg·m²</strong></div>
+          <div class="roll-metric"><span>Required ω = v/R</span><strong id="roll-omega-required">11.43 rad/s</strong></div>
+          <div class="roll-metric"><span>Contact slip speed v − Rω</span><strong id="roll-slip-speed">0.00 m/s</strong></div>
+          <div class="roll-metric"><span>Top-point speed v + Rω</span><strong id="roll-top-speed">8.00 m/s</strong></div>
+        </div>
+        <div class="roll-interpretation">
+          <strong id="roll-kinematic-summary">The contact point is instantaneously at rest relative to the ground.</strong>
+          <p>For rightward rolling, positive ω is defined in the clockwise screen direction. The signed contact-point velocity is v − Rω.</p>
+        </div>
+      </section>
+
+      <section class="panel roll-panel">
+        <div class="roll-panel-head">
+          <div><span class="roll-kicker">ENERGY DISTRIBUTION</span><h2>Translational vs rotational KE</h2></div>
+          <span class="roll-beta-tag" id="roll-beta-tag">β = 0.50</span>
+        </div>
+        <div class="roll-metric-grid">
+          <div class="roll-metric"><span>Translational KE</span><strong id="roll-ktrans">16.00 J</strong></div>
+          <div class="roll-metric"><span>Rotational KE</span><strong id="roll-krot">8.00 J</strong></div>
+          <div class="roll-metric"><span>Total kinetic energy</span><strong id="roll-ktotal">24.00 J</strong></div>
+          <div class="roll-metric"><span>Rotational energy share</span><strong id="roll-krot-share">33.3%</strong></div>
+        </div>
+        <div class="roll-energy-bar" aria-label="Kinetic energy distribution">
+          <div class="roll-energy-trans" id="roll-energy-trans" style="width:66.7%"></div>
+          <div class="roll-energy-rot" id="roll-energy-rot" style="width:33.3%"></div>
+        </div>
+        <div class="roll-energy-legend">
+          <span><i class="roll-dot roll-dot-cyan"></i>Translation <b id="roll-trans-share">66.7%</b></span>
+          <span><i class="roll-dot roll-dot-violet"></i>Rotation <b id="roll-rot-share">33.3%</b></span>
+        </div>
+      </section>
+
+      <section class="panel roll-panel">
+        <div class="roll-panel-head">
+          <div><span class="roll-kicker">ROLLING DOWN AN INCLINE</span><h2>Static-friction feasibility</h2></div>
+          <span class="roll-status-tag" id="roll-friction-status">NO-SLIP POSSIBLE</span>
+        </div>
+        <div class="roll-metric-grid">
+          <div class="roll-metric"><span>Centre acceleration a</span><strong id="roll-incline-a">2.76 m/s²</strong></div>
+          <div class="roll-metric"><span>Angular acceleration α</span><strong id="roll-incline-alpha">7.89 rad/s²</strong></div>
+          <div class="roll-metric"><span>Required μ<sub>s,min</sub></span><strong id="roll-mu-required">0.155</strong></div>
+          <div class="roll-metric"><span>Friction margin μ<sub>s</sub> − μ<sub>required</sub></span><strong id="roll-mu-margin">+0.645</strong></div>
+        </div>
+        <div class="roll-interpretation">
+          <strong id="roll-friction-summary">Available static friction is sufficient for pure rolling.</strong>
+          <p id="roll-friction-detail">For an ideal body released from rest, f<sub>s</sub> acts up the incline and supplies the torque needed for rotation.</p>
+        </div>
+      </section>
+
+      <section class="panel roll-panel">
+        <div class="roll-panel-head">
+          <div><span class="roll-kicker">ENERGY CONSERVATION</span><h2>Released from vertical height h</h2></div>
+          <span class="roll-status-tag" id="roll-drop-status">IDEAL ROLLING</span>
+        </div>
+        <div class="roll-metric-grid">
+          <div class="roll-metric"><span>Speed at bottom</span><strong id="roll-drop-speed">5.11 m/s</strong></div>
+          <div class="roll-metric"><span>Angular speed at bottom</span><strong id="roll-drop-omega">14.61 rad/s</strong></div>
+          <div class="roll-metric"><span>Translational KE at bottom</span><strong id="roll-drop-ktrans">26.16 J</strong></div>
+          <div class="roll-metric"><span>Rotational KE at bottom</span><strong id="roll-drop-krot">13.08 J</strong></div>
+        </div>
+        <p class="roll-reference-note">Assumes release from rest, constant g, no energy loss, and enough static friction to maintain rolling without slipping.</p>
+      </section>
+
+      <section class="panel roll-panel">
+        <div class="roll-panel-head"><div><span class="roll-kicker">JEE MAIN FORMULA REFERENCE</span><h2>Quick relationships</h2></div></div>
+        <div class="roll-formula-grid">
+          <div><b>Pure rolling condition</b><code>v<sub>CM</sub> = Rω</code><code>a<sub>CM</sub> = Rα</code></div>
+          <div><b>Moment of inertia</b><code>I = βmR²</code></div>
+          <div><b>Kinetic energy</b><code>K = ½mv² + ½Iω²</code></div>
+          <div><b>Incline acceleration</b><code>a = g sinθ / (1 + β)</code></div>
+          <div><b>Minimum static friction</b><code>μ<sub>s,min</sub> = β tanθ / (1 + β)</code></div>
+          <div><b>Energy from height</b><code>v² = 2gh / (1 + β)</code></div>
+        </div>
+        <p class="roll-reference-note">Static friction is not automatically dissipative. In ideal pure rolling on a fixed surface, the instantaneous contact point is at rest and static friction does no work at that contact.</p>
+      </section>
+    </section>
+  </div>
 </main>
+
 <script src="../lab-theme.js?v=3"></script>
 <script src="../core/CanvasManager.js"></script>
 <script src="../core/SimulationEngine.js"></script>
-<script>
-(function(){
-"use strict";
-const canvas=document.getElementById('c'),vEl=document.getElementById('v'),rEl=document.getElementById('r');
-const vV=document.getElementById('vV'),rV=document.getElementById('rV');
-const playBtn=document.getElementById('playBtn'),resetBtn=document.getElementById('resetBtn'),res=document.getElementById('res');
-let x=80,phi=0,started=false,engine=null;
-function sync(){vV.textContent=vEl.value+' m/s';rV.textContent=rEl.value+' m';if(started)engine.renderNow();}
-function phys(){const v=+vEl.value,r=+rEl.value;return{v,r,w:v/r};}
-function draw(){
-  const W=canvasManager.width,H=canvasManager.height,ctx=canvasManager.context,p=phys();
-  ctx.fillStyle='#0a1220';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#1e293b';ctx.fillRect(0,H-60,W,60);
-  const R=Math.min(55,p.r*80),cx=x,cy=H-60-R;
-  ctx.strokeStyle='#63e6ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*Math.cos(phi),cy+R*Math.sin(phi));ctx.stroke();
-  ctx.fillStyle='#a78bfa';ctx.beginPath();ctx.arc(cx,cy,5,0,6.28);ctx.fill();
-  res.innerHTML='<div class="result"><span>ω = v/r</span><strong>'+p.w.toFixed(2)+' rad/s</strong></div>'+
-    '<div class="result"><span>v</span><strong>'+p.v.toFixed(1)+' m/s</strong></div>'+
-    '<div class="result"><span>r</span><strong>'+p.r.toFixed(2)+' m</strong></div>'+
-    '<div class="result"><span>condition</span><strong>pure rolling</strong></div>';
-}
-const canvasManager=new CanvasManager(canvas,{onResize:function(){if(started&&engine)engine.renderNow();}});
-engine=new SimulationEngine({maxDelta:0.04,update:function(dt){const p=phys();x+=p.v*dt*40;phi+=p.w*dt;if(x>canvasManager.width-60)x=60;},render:draw,onReset:function(){x=80;phi=0;sync();},onStateChange:function(s){playBtn.textContent=s.running?'Pause':'Play';}});
-vEl.oninput=rEl.oninput=sync;
-playBtn.onclick=function(){if(!started)return;if(engine.isRunning)engine.pause();else engine.resume();};
-resetBtn.onclick=function(){if(started)engine.reset();else{x=80;phi=0;sync();}};
-const overlay=document.getElementById('batch5StartScreen'),startButton=document.getElementById('batch5StartButton');
-startButton.addEventListener('click',function(){if(started)return;started=true;overlay.classList.add('is-dismissed');overlay.setAttribute('aria-hidden','true');startButton.setAttribute('tabindex','-1');engine.start();});
-window.addEventListener('pagehide',function(){engine.destroy();canvasManager.destroy();},{once:true});sync();
-})();
-</script>
+<script src="../projects/rolling-motion-model.js?v=1"></script>
+<script src="../projects/rolling-motion-lab.js?v=1"></script>
 </body>
 </html>

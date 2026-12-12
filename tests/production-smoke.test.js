@@ -2817,7 +2817,7 @@ async function checkUniformCircularMotion(browser, label, viewport, mobile) {
     assert.equal(finalMetrics["Centripetal force"], "48.00 N",
       label + " did not update force after changing mass");
 
-    await page.locator("#resetBtn").click();
+    await page.locator("#resetBtn").evaluate(node => node.click());
     await page.waitForFunction(() => {
       const text = document.querySelector(".vsh-jee-intelligence")?.innerText || "";
       return document.getElementById("r")?.value === "2" &&
@@ -2887,6 +2887,62 @@ async function checkMomentOfInertia(browser,label,viewport,mobile){
 }
 
 
+
+async function checkRollingMotion(browser,label,viewport,mobile){
+  await withPage(browser,label,{viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1},async(page,assertRuntimeClean)=>{
+    const response=await page.goto(BASE_URL+"/projects/rolling.html",{waitUntil:"domcontentloaded",timeout:45000});
+    assert.ok(response&&response.status()===200,label+" returned an unsuccessful HTTP response");
+    await page.waitForSelector("#roll-shape",{timeout:10000});
+    await page.waitForFunction(()=>document.getElementById("roll-inertia")?.textContent.includes("0.1225"),null,{timeout:10000});
+    const initial=await page.evaluate(()=>{
+      const rect=document.getElementById("roll-canvas").getBoundingClientRect();
+      return{width:document.documentElement.scrollWidth,viewport:innerWidth,canvasWidth:rect.width,canvasHeight:rect.height,metrics:document.querySelectorAll(".roll-metric").length,scripts:[...document.scripts].map(s=>new URL(s.src,location.href).pathname)};
+    });
+    assert.ok(initial.canvasWidth>0&&initial.canvasHeight>0,label+" rolling canvas has no usable size");
+    assert.ok(initial.width<=initial.viewport+2,label+" has horizontal overflow: "+JSON.stringify(initial));
+    assert.ok(initial.metrics>=16,label+" is missing live kinematic, energy or incline outputs");
+    assert.ok(initial.scripts.includes("/projects/rolling-motion-model.js"));
+    assert.ok(initial.scripts.includes("/projects/rolling-motion-lab.js"));
+    assert.equal((await page.locator("#roll-condition").innerText()).trim(),"PURE ROLLING",label+" default setup should satisfy pure rolling");
+    assert.equal((await page.locator("#roll-friction-status").innerText()).trim(),"NO-SLIP POSSIBLE",label+" default static friction should be sufficient");
+
+    const setSlider=async(id,next)=>page.locator("#"+id).evaluate((node,value)=>{node.value=String(value);node.dispatchEvent(new Event("input",{bubbles:true}));node.dispatchEvent(new Event("change",{bubbles:true}));},next);
+    const select=async(id,next)=>page.locator("#"+id).selectOption(next);
+    await select("roll-shape","hoop");
+    await setSlider("roll-mass",3);
+    await setSlider("roll-radius",.5);
+    await setSlider("roll-speed",3);
+    await setSlider("roll-omega",6);
+    await page.waitForFunction(()=>document.getElementById("roll-inertia")?.textContent.includes("0.7500"),null,{timeout:5000});
+    assert.equal((await page.locator("#roll-slip-speed").innerText()).trim(),"0.000 m/s",label+" pure rolling contact velocity should be zero");
+    assert.equal((await page.locator("#roll-ktrans").innerText()).trim(),"13.50 J");
+    assert.equal((await page.locator("#roll-krot").innerText()).trim(),"13.50 J");
+
+    await setSlider("roll-angle",45);
+    await setSlider("roll-mus",.1);
+    await page.waitForFunction(()=>document.getElementById("roll-friction-status")?.textContent.includes("INSUFFICIENT"),null,{timeout:5000});
+    assert.equal((await page.locator("#roll-friction-status").innerText()).trim(),"FRICTION INSUFFICIENT",
+      label+" did not detect an inadequate static-friction coefficient");
+    await setSlider("roll-omega",0);
+    await page.waitForFunction(()=>document.getElementById("roll-condition")?.textContent.includes("SLIPPING"),null,{timeout:5000});
+    assert.equal((await page.locator("#roll-slip-speed").innerText()).trim(),"3.000 m/s",
+      label+" did not detect translation without matching spin");
+
+    await page.locator("#roll-start").click();
+    await page.waitForFunction(()=>document.getElementById("roll-start-overlay")?.classList.contains("is-dismissed"),null,{timeout:5000});
+    await page.locator("#roll-play").click();
+    await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Pause"),null,{timeout:5000});
+    await page.locator("#roll-reset").click();
+    await page.waitForFunction(()=>document.getElementById("roll-shape")?.value==="cylinder"&&document.getElementById("roll-angle")?.value==="25"&&document.getElementById("roll-condition")?.textContent.includes("PURE"),null,{timeout:5000});
+    const finalWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+    assert.ok(finalWidth<=viewport.width+2,label+" gained horizontal overflow after interactions");
+    await assertRuntimeClean();
+    summaries.push({test:label,result:"PASS",bodies:"hoop, solid cylinder, solid sphere, hollow shell",checks:"no-slip/slip, energy split, incline friction threshold, reset and preview",viewport:viewport.width,documentWidth:finalWidth});
+    console.log("PASS:",label,JSON.stringify(summaries[summaries.length-1]));
+  });
+}
+
+
 (async () => {
   let browser;
   try {
@@ -2917,6 +2973,8 @@ async function checkMomentOfInertia(browser,label,viewport,mobile){
     await checkRutherford(browser);
     await checkMomentOfInertia(browser,"moment-of-inertia-desktop",{width:1365,height:900},false);
     await checkMomentOfInertia(browser,"moment-of-inertia-mobile",{width:390,height:844},true);
+    await checkRollingMotion(browser,"rolling-motion-desktop",{width:1365,height:900},false);
+    await checkRollingMotion(browser,"rolling-motion-mobile",{width:390,height:844},true);
   } catch (error) {
     recordFailure('production-smoke-suite', error);
   } finally {

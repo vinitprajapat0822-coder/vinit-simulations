@@ -754,6 +754,30 @@ check('Moment of Inertia Lab uses an isolated axis-aware model and responsive ru
   assert.ok(css.includes('@media(max-width:620px)'));assert.ok(css.includes('prefers-reduced-motion'));
   assert.ok(unit.includes('parallel-axis theorem'));
 });
+check('Rolling Motion lab uses an isolated rolling model, energy analysis and static-friction threshold',()=>{
+  const page=fs.readFileSync(path.join(ROOT,'projects/rolling.html'),'utf8');
+  const model=fs.readFileSync(path.join(ROOT,'projects/rolling-motion-model.js'),'utf8');
+  const app=fs.readFileSync(path.join(ROOT,'projects/rolling-motion-lab.js'),'utf8');
+  const css=fs.readFileSync(path.join(ROOT,'projects/rolling-motion-lab.css'),'utf8');
+  const unit=fs.readFileSync(path.join(ROOT,'tests/rolling-motion.test.js'),'utf8');
+  assert.ok(page.includes('/vsh-responsive-system.css?v=3'));
+  assert.ok(page.includes('rolling-motion-model.js?v=1'));
+  assert.ok(page.includes('rolling-motion-lab.js?v=1'));
+  assert.ok(page.indexOf('rolling-motion-model.js?v=1')<page.indexOf('rolling-motion-lab.js?v=1'));
+  assert.ok(page.includes('rolling-motion-lab.css?v=1'));
+  for(const id of ['roll-shape','roll-mass','roll-radius','roll-speed','roll-omega','roll-angle','roll-mus','roll-height','roll-canvas','roll-results']){
+    if(id==='roll-results')assert.ok(page.includes('class="roll-metric-grid'));
+    else assert.ok(page.includes('id="'+id+'"'),'missing Rolling Motion control: '+id);
+  }
+  const compact=model.replace(/\\s/g,'');
+  for(const relationship of ['beta*mass*radius*radius','speed-radius*omega','.5*mass*speed*speed','.5*inertia*omega*omega','gravity*sin/(1+beta)','beta/(1+beta)*mass*gravity*sin','Math.sqrt(2*gravity*height/(1+beta))']){
+    assert.ok(compact.includes(relationship),'missing rolling relationship: '+relationship);
+  }
+  assert.ok(app.includes('new CanvasManager'));assert.ok(app.includes('new SimulationEngine'));
+  assert.ok(app.includes('prefers-reduced-motion'));assert.ok(app.includes('engine.destroy()'));
+  assert.ok(css.includes('@media(max-width:620px)'));assert.ok(css.includes('prefers-reduced-motion'));
+  assert.ok(unit.includes('minimum static friction threshold'));
+});
 check('VSH frontend architect skill is discoverable and respects repository constraints', () => {
   const instructionsPath = path.join(ROOT, 'AGENTS.md');
   const skillDir = path.join(ROOT, '.agents/skills/vsh-frontend-architect');
