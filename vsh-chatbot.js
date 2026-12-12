@@ -249,7 +249,7 @@ function saveSettingsPanel(){
  if(targetDate){if(!B.setExamDate(targetDate)){settingsNotice.textContent="Choose a valid exam date.";return;}}else B.clearExamDate();
  keyInput.value="";settingsNotice.textContent="Settings saved on this device. Exam countdown and student notes persist across reloads.";refreshSettings();store();
 }
-settingsBtn.addEventListener("click",openSettings);settingsClose.addEventListener("click",closeSettings);cancelSettings.addEventListener("click",closeSettings);
+settingsBtn.addEventListener("click",openSettings);plannerPill.addEventListener("click",showExamPlanner);settingsClose.addEventListener("click",closeSettings);cancelSettings.addEventListener("click",closeSettings);
 settingsOverlay.addEventListener("click",function(event){if(event.target===settingsOverlay)closeSettings();});
 saveSettings.addEventListener("click",saveSettingsPanel);
 clearKey.addEventListener("click",function(){B.clearKey();keyInput.value="";settingsNotice.textContent="Saved API key cleared from this browser.";refreshSettings();});
@@ -309,12 +309,16 @@ function renderAnswer(a){
   }
   if(responseMode==="Solution"&&!hintOnly){
     var detail=el("section","vsh-ai-detail-block");detail.appendChild(el("h4","","Detailed Explanation"));detail.appendChild(el("p","",a.explanation||a.summary||""));
+    if(a.preSolve||a.hint){detail.appendChild(el("h4","","Pre-Solve Thinking & Smart Substitution"));detail.appendChild(el("p","",a.preSolve||a.hint));}
     if(a.formulas&&a.formulas.length){var f=el("div","vsh-ai-formula");f.appendChild(el("span","","Governing relations"));a.formulas.slice(0,5).forEach(function(item){f.appendChild(el("p","",item));});detail.appendChild(f);}
-    if(a.steps&&a.steps.length){detail.appendChild(el("h4","","Step-by-step method"));var ol=el("ol","vsh-ai-steps");a.steps.slice(0,7).forEach(function(step){ol.appendChild(el("li","",step));});detail.appendChild(ol);}
+    if(a.steps&&a.steps.length){detail.appendChild(el("h4","","Step-by-Step Solution"));var ol=el("ol","vsh-ai-steps");a.steps.slice(0,10).forEach(function(step){ol.appendChild(el("li","",step));});detail.appendChild(ol);}
+    if(a.shortcut){var shortcut=el("section","vsh-ai-shortcut-block");shortcut.appendChild(el("h4","","Exam Shortcut Trick / Trap Alert"));shortcut.appendChild(el("p","",a.shortcut));detail.appendChild(shortcut);}
     if(a.example){var ex=el("div","vsh-ai-example");ex.appendChild(el("h4","","Worked example"));ex.appendChild(el("p","",a.example));detail.appendChild(ex);}
     if(a.pitfalls&&a.pitfalls.length){var trap=el("div","vsh-ai-pitfall");trap.appendChild(el("strong","","Common trap / pitfalls"));var pitfallList=el("ul","vsh-ai-steps");a.pitfalls.slice(0,4).forEach(function(item){pitfallList.appendChild(el("li","",item));});trap.appendChild(pitfallList);detail.appendChild(trap);}card.appendChild(detail);
   }
   if(a.offlineNote)card.appendChild(el("div","vsh-ai-offline-note",a.offlineNote));
+  if(a.sourceCitations&&a.sourceCitations.length){var sources=el("section","vsh-ai-source-block");sources.appendChild(el("h4","","Grounded official sources"));a.sourceCitations.slice(0,8).forEach(function(source){try{var u=new URL(source.url);var domains=B.ntaDomains||[];if(u.protocol!=="https:"||!domains.some(function(d){return u.hostname===d||u.hostname.endsWith("."+d);}))return;var badge=btn(source.title||u.hostname,"vsh-ai-source-badge");badge.addEventListener("click",function(){global.open(u.href,"_blank","noopener,noreferrer");});sources.appendChild(badge);}catch(_){}});if(sources.children.length>1)card.appendChild(sources);}
+  if(a.searchQueries&&a.searchQueries.length){var queries=el("div","vsh-ai-search-queries");queries.appendChild(el("span","","Google Search queries"));a.searchQueries.slice(0,5).forEach(function(query){queries.appendChild(el("span","vsh-ai-search-query",query));});card.appendChild(queries);}
   if(a.action&&a.action.url){var safe=null;try{var u=new URL(a.action.url,global.location&&global.location.href||"https://vsh.invalid/"),origin=global.location&&global.location.origin||u.origin;if(u.origin===origin&&!/^javascript:/i.test(a.action.url))safe=u.href;}catch(_){}if(safe){var link=el("a","vsh-ai-action",a.action.label||"Open related lab");link.href=safe;card.appendChild(link);}}
   var controls=el("div","vsh-ai-followups"),hintIndex=0,moreHint=btn("Another Hint","vsh-ai-followup");
   moreHint.addEventListener("click",function(){var sequence=[a.hint].concat(a.steps||[]).filter(Boolean);if(sequence.length>1){hintIndex=Math.min(hintIndex+1,sequence.length-1);var old=card.querySelector(".vsh-ai-hint-block p");if(old)old.textContent=sequence[hintIndex];else{var h=el("section","vsh-ai-hint-block");h.appendChild(el("h4","","Try This First"));h.appendChild(el("p","",sequence[hintIndex]));card.insertBefore(h,controls);}}else{var nextHint=card.querySelector(".vsh-ai-hint-block p");if(nextHint)nextHint.textContent="Check assumptions and sign convention, then identify the equation connecting the knowns to the target.";else input.value="Give me a focused hint for "+a.title;}});
@@ -330,20 +334,75 @@ function renderAnswer(a){
 }
 
 function renderUser(text){var card=el("article","vsh-ai-message vsh-ai-user");card.appendChild(el("p","",text));messages.appendChild(card);messages.scrollTop=messages.scrollHeight;}
-function welcome(){var w=el("article","vsh-ai-message vsh-ai-welcome");w.appendChild(el("strong","","Ask V-AI about the active lab or a JEE concept."));w.appendChild(el("p","","Choose Hint, Solution or Formula for the response format. Answers stay local to this tab; saved notes are session-scoped."));messages.appendChild(w);}
+function welcome(){var w=el("article","vsh-ai-message vsh-ai-welcome");w.appendChild(el("strong","","Ask V-AI about the active lab or a JEE concept."));w.appendChild(el("p","","Choose Hint, Solution or Formula for the response format. Chat, pinned explanations, exam target and lab progress are saved on this device."));messages.appendChild(w);}
 function contextUpdate(){var ctx=contextNow();contextText.textContent=contextLabel(ctx);return ctx;}
 function suggest(ctx){chips.textContent="";var data=[];if(ctx.lab&&ctx.lab.title){data.push(["Explain lab controls","Explain how to use the "+ctx.lab.title+" controls"]);data.push(["What should I observe?","What should I observe in the "+ctx.lab.title+" lab?"]);}if(ctx.section&&ctx.section.title)data.push(["Explain active topic","Explain "+ctx.section.title]);data.push(["Formula + assumptions","Give me the formula and its conditions for this topic"],["Common JEE trap","What is the common JEE mistake in this concept?"],["Solve a worked example","Give me one worked example with steps"]);data.slice(0,5).forEach(function(pair){var b=btn(pair[0],"vsh-ai-chip");b.addEventListener("click",function(){submitQuestion(pair[1]);});chips.appendChild(b);});}
 function typingShow(){typing=el("div","vsh-ai-typing");typing.setAttribute("aria-label","V-AI is preparing an answer");for(var i=0;i<3;i++)typing.appendChild(el("span","",""));messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;}
+function makeExamPlannerAnswer(date){
+ var plan=B.examPlan(date);
+ if(!plan)return {title:"JEE Exam Planner",summary:"Set a valid target date in Settings.",keyPoints:[],steps:[],formulas:[],pitfalls:[]};
+ return {title:"JEE Exam Planner",summary:"Target exam: "+plan.date+". "+(plan.daysRemaining<0?"This target date has passed.":plan.daysRemaining===0?"Your target exam is today.":plan.daysRemaining+" days remaining.")+" "+plan.focus,keyPoints:["Revision allocation: "+plan.allocation,"Use the live JEE PYQ workspace to select exam, year, subject and chapter; use its server-provided exact count.","Use VSH labs to test predictions and record controls/observations for weak topics."],preSolve:"Start from your highest-impact weak chapters and the time remaining. Keep each study block measurable: one concept target, one timed PYQ set and one recorded correction.",steps:plan.weeklyLoop,shortcut:plan.daysRemaining<=7?"Final-week trap: do not replace revision with unfamiliar material. Review the error log and official exam instructions.":"Shortcut: choose a timed PYQ set for the same chapter immediately after revising the governing concept, then use a relevant lab to check intuition.",formulas:[],pitfalls:[],quickNextStep:plan.lastSevenDays?"Review the official admit-card instructions and your error log.":"Choose the weakest chapter and start one focused concept + PYQ + lab cycle.",context:"Persistent local exam planner",offlineNote:"Planner generated locally · 0 Gemini API calls."};
+}
+function renderLocalTurn(q,answer){
+ if(notesView||progressView)renderConversation();
+ renderUser(q);history.push({role:"user",text:q});renderAnswer(answer);history.push({role:"assistant",answer:answer});store();refreshHybridStatus("Offline Mode");
+}
+function safeLabHref(item){
+ if(!item||!item.url||item.url==="#")return "";
+ try{var u=new URL(item.url,global.location&&global.location.href||"https://vsh.invalid/");var origin=global.location&&global.location.origin||u.origin;return u.origin===origin&&/^https?:$/.test(u.protocol)?u.href:"";}catch(_){return "";}
+}
+function executeLocalAction(action,ctx){
+ var themes=["holographic","control-room","constellation","terminal"],answer={title:"VSH local action",summary:"",keyPoints:[],steps:[],formulas:[],pitfalls:[],offlineNote:"Allow-listed action · 0 Gemini API calls."};
+ if(!action)return null;
+ if(action.type==="set_theme"||action.type==="toggle_theme"){
+  var select=document.getElementById("theme-select"),body=document.body,current=select&&select.value||body&&body.getAttribute("data-theme")||"holographic",theme=action.theme;
+  if(action.type==="toggle_theme"){var at=themes.indexOf(current);theme=themes[(at+1+themes.length)%themes.length];}
+  theme=String(theme||"").toLowerCase().replace(/\s+/g,"-");
+  if(themes.indexOf(theme)<0){answer.summary="Theme not changed. Allowed themes: Holographic, Control Room, Constellation and Terminal.";answer.quickNextStep="Use set_theme followed by one of the four allowed theme names.";return answer;}
+  if(select){select.value=theme;select.dispatchEvent(new Event("change",{bubbles:true}));}
+  else if(body)body.setAttribute("data-theme",theme);
+  answer.title="Theme updated";answer.summary="VSH theme set to "+theme+". The current page structure and simulation state were preserved.";answer.quickNextStep="Continue the current topic in the selected theme.";return answer;
+ }
+ var labs=(K.catalog||[]).filter(function(item){return item&&item.status==="live"&&safeLabHref(item);});
+ if(!labs.length){answer.summary="No live lab destination is available in the local VSH catalogue.";return answer;}
+ if(action.type==="switch_lab"){
+  var term=String(action.lab||"").toLowerCase(),matches=labs.filter(function(item){return item.id.toLowerCase()===term||item.title.toLowerCase()===term;});
+  if(!matches.length)matches=labs.filter(function(item){return item.title.toLowerCase().indexOf(term)!==-1;});
+  if(matches.length!==1){answer.summary=matches.length?"More than one lab matches that name. Use the exact lab title.":"No live lab matched that exact name.";return answer;}
+  var target=safeLabHref(matches[0]);if(!target){answer.summary="The requested lab URL was not a safe same-site destination.";return answer;}
+  answer.title="Switching lab";answer.summary="Opening "+matches[0].title+".";
+  global.location.href=target;return answer;
+ }
+ var path=global.location&&global.location.pathname||"/",currentIndex=labs.findIndex(function(item){try{return new URL(item.url,global.location.href).pathname===path;}catch(_){return false;}});
+ var delta=action.type==="prev_lab"?-1:1,nextIndex=currentIndex<0?(delta>0?0:labs.length-1):(currentIndex+delta+labs.length)%labs.length,item=labs[nextIndex],href=safeLabHref(item);
+ if(!item||!href){answer.summary="No next/previous live lab destination is available.";return answer;}
+ answer.title=action.type==="prev_lab"?"Opening previous lab":"Opening next lab";answer.summary="Opening "+item.title+" from the live VSH lab catalogue.";global.location.href=href;return answer;
+}
+function recordLabProgress(ctx,q,answer){
+ if(!ctx||!(ctx.lab&&(ctx.pageType==="simulation"||ctx.pageType==="lab"||ctx.lab.id)))return;
+ B.addLabProgress({labId:ctx.lab.id||ctx.route,labTitle:ctx.lab.title||ctx.title||"VSH Lab",subject:ctx.subject||"",question:q,summary:answer&&answer.summary||"",formula:answer&&answer.formula||"",updatedAt:Date.now()});
+ labProgressNotes=B.loadPersistentState().labProgressNotes;store();
+}
+function showExamPlanner(){
+ var state=B.loadPersistentState();if(!state.targetExamDate){openSettings();try{examDateInput.focus({preventScroll:true});}catch(_){}return;}
+ var answer=makeExamPlannerAnswer(state.targetExamDate);renderAnswer(answer);history.push({role:"assistant",answer:answer});store();
+}
+
 var requestInFlight=false,requestId=0;
 function submitQuestion(raw){
- var q=String(raw||"").trim();if(!q||requestInFlight)return;if(notesView)setNotesView(false);
+ var q=String(raw||"").trim();if(!q||requestInFlight)return;
+ var targetDate=B.parseExamDateFromText(q);
+ if(targetDate&&B.setExamDate(targetDate)){input.value="";renderLocalTurn(q,makeExamPlannerAnswer(targetDate));return;}
+ var chatAction=B.classifyAction(q);
+ if(chatAction){input.value="";var actionAnswer=executeLocalAction(chatAction,contextUpdate());renderLocalTurn(q,actionAnswer||{title:"VSH action",summary:"Action was not available.",offlineNote:"Local handling · 0 API calls."});return;}
+ if(notesView||progressView)renderConversation();
  renderUser(q);history.push({role:"user",text:q});input.value="";var ctx=contextUpdate(),id=++requestId,local=makeAnswer(q,ctx);
  typingShow();requestInFlight=true;send.disabled=true;store();
  global.setTimeout(function(){
   B.ask(q,ctx,local).then(function(result){
    if(id!==requestId)return;if(typing){typing.remove();typing=null;}
-   var a=result&&result.answer?result.answer:local;renderAnswer(a);history.push({role:"assistant",answer:a});store();suggest(ctx);
-   refreshHybridStatus(result&&result.source==="live"?"Live AI":"Offline Mode");
+   var a=result&&result.answer?result.answer:local;renderAnswer(a);history.push({role:"assistant",answer:a});recordLabProgress(ctx,q,a);store();suggest(ctx);
+   refreshHybridStatus(result&&result.source==="grounded"?"Grounded AI":result&&result.source==="custom"?"Custom AI":result&&result.source==="live"?"Live AI":"Offline Mode");
   }).then(function(){if(id===requestId){requestInFlight=false;send.disabled=false;refreshHybridStatus();}});
  },100);
 }
@@ -457,13 +516,14 @@ fab.addEventListener("click",function(){
   else openVshChatWithIntro();
 });
 close.addEventListener("click",closeVshChatPanel);
-clear.addEventListener("click",function(){history=[];renderConversation();store();contextUpdate();});
+clear.addEventListener("click",function(){history=[];B.clearHistory();renderConversation();store();contextUpdate();});
 savedBtn.addEventListener("click",function(){setNotesView(!notesView);});
-mode.addEventListener("click",function(){hintOnly=!hintOnly;mode.textContent=hintOnly?"Hint-only: on":"Hint-only: off";mode.setAttribute("aria-pressed",String(hintOnly));if(!notesView)renderConversation();});
+progressBtn.addEventListener("click",function(){setProgressView(!progressView);});
+mode.addEventListener("click",function(){hintOnly=!hintOnly;mode.textContent=hintOnly?"Hint-only: on":"Hint-only: off";mode.setAttribute("aria-pressed",String(hintOnly));store();if(!notesView&&!progressView)renderConversation();});
 form.addEventListener("submit",function(e){e.preventDefault();submitQuestion(input.value);});input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitQuestion(input.value);}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!settingsOverlay.hidden){e.preventDefault();e.stopImmediatePropagation();closeSettings();return;}if(e.key==="Escape"&&!panel.hidden&&panel.getAttribute("aria-hidden")!=="true")closeVshChatPanel();});
 ["change","input","click","scroll"].forEach(function(type){document.addEventListener(type,function(){if(!panel.hidden&&panel.getAttribute("aria-hidden")!=="true")contextUpdate();},{passive:type==="scroll"});});
 ["hashchange","popstate","vsh-pyq-rendered","vsh-experience-render-end","vsh-view-change"].forEach(function(type){global.addEventListener(type,contextUpdate);});
-restore();restoreNotes();renderConversation();updateResponseModeButtons();var initial=contextUpdate();suggest(initial);refreshHybridStatus();
-global.VSH_CHATBOT_ENGINE={normalize:norm,classifyIntent:classifyIntent,rank:function(q){return rank(q,contextNow()).map(function(x){return {kind:x.entry.kind,id:x.entry.id,title:x.entry.title,score:x.score};});},answer:function(q){return makeAnswer(q,contextNow());},setResponseMode:setResponseMode,openVshChatWithIntro:openVshChatWithIntro,saveNote:function(q){var answer=makeAnswer(q,contextNow());saveNote(answer,null);return savedNotes.length;},savedNotes:function(){return savedNotes.slice();},clear:function(){history=[];renderConversation();store();},hybrid:B,ask:function(q){var c=contextNow();return B.ask(q,c,makeAnswer(q,c));}};
+restore();renderConversation();updateResponseModeButtons();mode.textContent=hintOnly?"Hint-only: on":"Hint-only: off";mode.setAttribute("aria-pressed",String(hintOnly));var initial=contextUpdate();suggest(initial);refreshHybridStatus();
+global.VSH_CHATBOT_ENGINE={normalize:norm,classifyIntent:classifyIntent,rank:function(q){return rank(q,contextNow()).map(function(x){return {kind:x.entry.kind,id:x.entry.id,title:x.entry.title,score:x.score};});},answer:function(q){return makeAnswer(q,contextNow());},setResponseMode:setResponseMode,openVshChatWithIntro:openVshChatWithIntro,saveNote:function(q){var answer=makeAnswer(q,contextNow());saveNote(answer,null);return savedNotes.length;},savedNotes:function(){return savedNotes.slice();},labProgress:function(){return labProgressNotes.slice();},examPlan:function(){var date=B.loadPersistentState().targetExamDate;return date?B.examPlan(date):null;},clear:function(){history=[];B.clearHistory();renderConversation();store();},actions:{classify:B.classifyAction,execute:executeLocalAction},hybrid:B,ask:function(q){var c=contextNow();return B.ask(q,c,makeAnswer(q,c));}};
 })(window, document);
