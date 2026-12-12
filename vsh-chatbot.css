@@ -314,3 +314,63 @@
 @media(max-width:520px){.vsh-ai-header-actions{gap:4px}.vsh-ai-header-button{padding-inline:7px;font-size:10px}.vsh-ai-toolbar{gap:6px}.vsh-ai-mode-pill,.vsh-ai-quota-pill{font-size:9px;min-height:25px}.vsh-ai-settings{padding:10px}.vsh-ai-settings-card{padding:14px}}
 @media(max-width:390px){.vsh-ai-header-actions .vsh-ai-header-button{padding-inline:6px}.vsh-ai-settings-actions{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.vsh-ai-settings,.vsh-ai-settings-card,.vsh-ai-mode-pill,.vsh-ai-settings-button{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Persistent JEE planner, study history and grounded NTA source surfaces. */
+.vsh-ai-planner-pill,
+.vsh-ai-history-pill{
+  display:inline-flex;align-items:center;justify-content:center;min-height:27px;
+  padding:4px 9px;border:1px solid rgba(103,232,249,.25);border-radius:999px;
+  background:rgba(34,211,238,.075);color:#c5faff;font-size:10px;font-weight:850;
+  white-space:nowrap;
+}
+.vsh-ai-planner-pill{cursor:pointer}
+.vsh-ai-planner-pill[data-active="true"]{
+  border-color:rgba(52,211,153,.34);
+  background:linear-gradient(110deg,rgba(16,185,129,.13),rgba(34,211,238,.09));
+  color:#a7f3d0;
+}
+.vsh-ai-history-pill{border-color:rgba(167,139,250,.22);background:rgba(139,92,246,.075);color:#d9d0ff}
+.vsh-ai-presolve-block,.vsh-ai-shortcut-block,.vsh-ai-source-block{
+  margin-top:9px;padding:10px 11px;border:1px solid rgba(103,232,249,.17);
+  border-radius:11px;background:rgba(34,211,238,.045);
+}
+.vsh-ai-presolve-block h4{color:#a5f3fc}
+.vsh-ai-shortcut-block{
+  border-color:rgba(251,191,36,.22);
+  background:linear-gradient(120deg,rgba(251,191,36,.065),rgba(139,92,246,.045));
+}
+.vsh-ai-shortcut-block h4{color:#fcd34d}
+.vsh-ai-source-block{border-color:rgba(52,211,153,.22);background:rgba(16,185,129,.05)}
+.vsh-ai-source-block h4{color:#a7f3d0}
+.vsh-ai-source-badge{
+  display:inline-flex;align-items:center;max-width:100%;min-height:32px;margin:5px 5px 0 0;
+  padding:6px 10px;border:1px solid rgba(52,211,153,.3);border-radius:9px;
+  background:rgba(16,185,129,.09);color:#b9f6da;font-size:10px;font-weight:800;
+  line-height:1.35;text-decoration:none;overflow-wrap:anywhere;
+}
+.vsh-ai-source-badge:hover{border-color:rgba(52,211,153,.6);background:rgba(16,185,129,.15)}
+.vsh-ai-search-queries{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
+.vsh-ai-search-queries>span:first-child{flex:0 0 100%;color:#91a2bd;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.vsh-ai-search-query{
+  display:inline-flex;max-width:100%;padding:4px 7px;border:1px solid rgba(148,163,184,.16);
+  border-radius:7px;background:rgba(255,255,255,.035);color:#9fb0ca;font-size:9px;overflow-wrap:anywhere;
+}
+@media(max-width:520px){
+  .vsh-ai-header{align-items:flex-start;flex-wrap:wrap}
+  .vsh-ai-header-actions{flex:1 1 100%;justify-content:flex-end;flex-wrap:wrap}
+  .vsh-ai-toolbar{justify-content:flex-start;flex-wrap:wrap}
+  .vsh-ai-planner-pill,.vsh-ai-history-pill,.vsh-ai-mode-pill,.vsh-ai-quota-pill{font-size:9px;min-height:26px;padding-inline:7px}
+  .vsh-ai-source-badge{min-height:36px}
+}
+@media(max-width:390px){
+  .vsh-ai-header-actions .vsh-ai-header-button{min-height:32px;padding:4px 6px;font-size:9px}
+  .vsh-ai-planner-pill,.vsh-ai-history-pill{font-size:8.5px}
+  .vsh-ai-source-block,.vsh-ai-presolve-block,.vsh-ai-shortcut-block{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vsh-ai-planner-pill,.vsh-ai-source-badge,.vsh-ai-history-pill,
+  .vsh-ai-presolve-block,.vsh-ai-shortcut-block,.vsh-ai-source-block{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  }
+}
