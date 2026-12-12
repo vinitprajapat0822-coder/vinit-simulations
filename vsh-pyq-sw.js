@@ -21,7 +21,7 @@ var CORE_ASSETS = [
   "./vsh-pyq-offline.js",
   "./hub-home-themes.css",
   "./components/premium-ui/vsh-app-shell.js",
-  "./components/premium-ui/vsh-app-shell.js?v=18",
+  "./components/premium-ui/vsh-app-shell.js?v=19",
   "./components/premium-ui/vsh-app-shell.css",
   "./vsh-learn.js",
   "./vsh-learn.css",

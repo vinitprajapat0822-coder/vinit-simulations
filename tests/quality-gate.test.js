@@ -299,7 +299,7 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=19'));
   assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
   assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
-  assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=18"'), 'Learn runtime must load before the app shell');
+  assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=19"'), 'Learn runtime must load before the app shell');
   assert.equal((indexHtml.match(/id="search"/g) || []).length, 1, 'global catalog search must remain a single input');
   assert.ok(indexHtml.includes('aria-controls="vsh-sidebar"'));
   assert.ok(!indexHtml.includes('vsh-mobile-menu-v2'), 'legacy mobile menu controller must not remain active');
@@ -309,7 +309,7 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/vsh-liquid-physics.js')));
 });
 
-check('VSH V2.1 default UI exposes only the six requested workspace destinations', () => {
+check('VSH V2.1 default UI exposes the Learning Dashboard and six workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
   assert.doesNotMatch(indexHtml, /data-vsh-default-view=/,
@@ -354,7 +354,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
 
 check('VSH V2.1 navigation exposes full-screen workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
-  for (const destination of ['physics', 'chemistry', 'math', 'settings', 'practice', 'profile']) {
+  for (const destination of ['dashboard', 'physics', 'chemistry', 'math', 'settings', 'practice', 'profile']) {
     assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing sidebar destination: ' + destination);
   }
   assert.ok(shell.includes('aria-modal'));
@@ -486,7 +486,7 @@ check('PYQ bank and mobile-first practice module retain per-question subjects', 
   assert.match(module, /checkPublishedAnswer/);
   assert.match(module, /reportPublishedIssue/);
   assert.match(serviceWorker, /vsh-pyq-core-v32/);
-  assert.ok(serviceWorker.includes('"./components/premium-ui/vsh-app-shell.js?v=18"'));
+  assert.ok(serviceWorker.includes('"./components/premium-ui/vsh-app-shell.js?v=19"'));
   assert.ok(serviceWorker.includes('"/components/premium-ui/vsh-app-shell.js"'));
   assert.match(serviceWorker, /NETWORK_FIRST_ASSETS/);
   assert.match(serviceWorker, /cache: "no-store"/);
