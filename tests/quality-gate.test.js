@@ -150,6 +150,27 @@ check('all eight Premium UI components are integrated into the intended VSH surf
   assert.ok(fs.existsSync(path.join(ROOT, 'components/premium-ui/home-integration.js')));
 });
 
+check('Saved Labs removal uses split confirmation and existing magnetic feedback', () => {
+  const scriptPath = path.join(ROOT, 'components/premium-ui/vsh-microinteractions.js');
+  const stylePath = path.join(ROOT, 'components/premium-ui/vsh-microinteractions.css');
+  const script = fs.readFileSync(scriptPath, 'utf8');
+  const styles = fs.readFileSync(stylePath, 'utf8');
+
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-microinteractions.css?v=1'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-microinteractions.js?v=1'));
+  assert.ok(indexHtml.indexOf('vsh-app-shell.js') < indexHtml.indexOf('vsh-microinteractions.js'),
+    'microinteractions must initialize after the VSH app shell');
+  assert.ok(script.includes('new UI.MagneticGlowButton'));
+  assert.ok(script.includes('data-vsh-remove-saved'));
+  assert.ok(script.includes('data-vsh-split-cancel'));
+  assert.ok(script.includes('__vshSplitApproved'));
+  assert.ok(script.includes('stopImmediatePropagation'));
+  assert.ok(styles.includes('.vsh-split-confirm'));
+  assert.ok(styles.includes('prefers-reduced-motion'));
+  assert.ok(fs.existsSync(scriptPath));
+  assert.ok(fs.existsSync(stylePath));
+});
+
 check('Projectile Motion uses the Premium UI slider and startup thinking integrations', () => {
   const projectile = fs.readFileSync(path.join(ROOT, 'projects/projectile.html'), 'utf8');
   assert.match(projectile, /lab-components\.css\?v=1/);

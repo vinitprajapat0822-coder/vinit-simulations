@@ -10,16 +10,18 @@ Framework-free UI controllers for Vinit Simulation Hub. This folder intentionall
 | FocusGlowInput | Activity Catalog search | Theme-aware focus ring and input feedback |
 | GlassSimulationCard | Learning Dashboard cards | Subtle glass surface and hover treatment |
 | AdvancedParameterSlider | Projectile Motion Lab | Numeric tooltip, filled track and synced value label |
-| MagneticGlowButton | Dynamic catalog category and View More buttons | Desktop hover magnetism and pointer ripple; disabled on touch/reduced-motion |
+| MagneticGlowButton | Dynamic catalog category, View More, lab-save and Saved Labs removal controls | Subtle desktop pointer magnetism and ripple; disabled on touch/reduced-motion |
 | ThinkingState | Experience theme switching and Projectile Motion startup | Accessible loading state with reduced-motion support |
 | SuccessStateButton | Daily Quiz correct answer | Temporary success feedback while preserving original child nodes |
 | HoldToConfirmButton | Ambient settings reset | Requires a 1.1-second pointer or keyboard hold; ordinary click is not a confirmation path |
+| Saved Labs Split Confirm | Saved Labs removal | First action opens explicit Remove / Keep choices; removal only occurs after the second confirmation |
 
 ## Files
 
 - Each controller is a standalone browser script under `components/premium-ui/`.
 - `home-components.css` and `lab-components.css` contain scoped styles. They do not import the generic `premium-ui.css`.
 - `home-integration.js` initializes homepage elements, including dynamically-created filter controls.
+- `vsh-microinteractions.js` attaches the existing magnetic controller to save controls and adds the delegated Saved Labs split-confirm flow; `vsh-microinteractions.css` keeps the confirmation controls theme-aware and touch-sized.
 - `lab-integration.js` initializes explicitly marked Projectile Motion sliders and the startup thinking indicator.
 - `README.md` documents the integration contract.
 
@@ -37,6 +39,7 @@ Framework-free UI controllers for Vinit Simulation Hub. This folder intentionall
 
 - `vsh-app-shell.js` owns the single sidebar, full-screen workspace views, header search placement, Saved Labs and device-local display profile.
 - `vsh-app-shell.css` owns the shared shell, responsive layout, liquid-glass search pill, safe-area spacing and subject-aware visual tokens.
+- `vsh-liquid-physics.js` already drives the Physics/Chemistry subject selector with a bounded mass-spring-damper active pill; the new microinteraction layer reuses rather than duplicates that motion system.
 - The original `#search` input is moved into the header. Its existing catalog search listener remains the single source of truth.
 - The mobile header reserves the left half for the menu/logo and uses the right half for the search pill; safe-area insets protect edge cutouts.
 - Settings, Learning Dashboard, Featured Labs, Quick Start, About, Help, Recent Activity, Saved Labs and Local Profile open as dedicated full-screen workspace views.
