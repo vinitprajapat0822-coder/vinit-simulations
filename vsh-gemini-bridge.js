@@ -127,7 +127,8 @@ function addLabProgress(entry){
 function detectLanguage(q,preference){
  var p=["auto","hindi","hinglish","english"].indexOf(preference)>=0?preference:"auto";if(p!=="auto")return p;
  var s=String(q||"");if(/[\u0900-\u097F]/.test(s))return "hindi";
- if(/\b(hindi|hinglish|samjhao|samjha|batao|batana|kaise|kyu|kyon|hai|hain|mera|mere|paper|isko|mujhe|achhe se)\b/i.test(s))return "hinglish";
+ if(/\b(hindi|in hindi|hindi mein|hindi me)\b/i.test(s))return "hindi";
+ if(/\b(hinglish|samjhao|samjha|batao|batana|kaise|kyu|kyon|hai|hain|mera|mere|paper|isko|mujhe|achhe se)\b/i.test(s))return "hinglish";
  return "english";
 }
 function classifyAction(q){
