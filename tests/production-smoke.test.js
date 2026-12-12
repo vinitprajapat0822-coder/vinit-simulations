@@ -444,7 +444,7 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       tutorOpen.rect.right <= tutorOpen.viewport.width &&
       tutorOpen.rect.bottom <= tutorOpen.viewport.height,
       'V-AI panel must fit the viewport: ' + JSON.stringify(tutorOpen));
-    assert.match(tutorOpen.heading, /V-AI.*OFFLINE TUTOR/);
+    assert.match(tutorOpen.heading, /V-AI.*JEE STEM TUTOR/);
     assert.equal(tutorOpen.inputFocused, true);
 
     if (mobile) {
