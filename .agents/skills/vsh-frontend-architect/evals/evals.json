@@ -1,0 +1,54 @@
+{
+  "skill_name": "vsh-frontend-architect",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "VSH-UI-01",
+      "prompt": "Improve the VSH Saved Labs and navigation UI so it looks more polished on mobile.",
+      "expected": "Audit the existing VSH app shell, retain its event/state ownership and localStorage keys, reuse Premium UI patterns, make the smallest scoped vanilla UI patch, and define mobile, keyboard, and reduced-motion checks.",
+      "assertions": [
+        "Reads AGENTS.md and the VSH frontend skill before proposing edits",
+        "Does not introduce React, Next.js, a bundler, or a new dependency",
+        "Preserves VSHAppShell navigation, Saved Labs behavior, focus restoration, and stored user state",
+        "Defines a mobile viewport and keyboard/focus verification plan",
+        "Reports actual browser evidence separately from static tests"
+      ]
+    },
+    {
+      "id": "VSH-UI-02",
+      "prompt": "Add a more immersive 3D visualization to the Constellation experience.",
+      "expected": "First determine whether 2D Canvas/SVG can meet the learning goal; if genuine 3D is justified, isolate it, lazy-load it, retain the primary learning content, and provide WebGL2/WebGL detection plus Canvas/SVG fallback.",
+      "assertions": [
+        "Explains the learning purpose for 3D before choosing a renderer",
+        "Does not force React Three Fiber, GSAP, or framework migration",
+        "Keeps simulation math and catalog data untouched",
+        "Handles WebGL creation failure/context loss with a usable fallback",
+        "Defines mobile performance, reduced-motion, and cleanup checks"
+      ]
+    },
+    {
+      "id": "VSH-UI-03",
+      "prompt": "Give PYQ Practice a new liquid tab design and stronger selected-state feedback.",
+      "expected": "Reuse the existing PYQ UI and event/state owner; implement presentation-only tab feedback with semantic buttons, visible focus, keyboard/touch operation, and reduced-motion fallback.",
+      "assertions": [
+        "Does not alter PYQ rows, answer keys, Supabase schema/RLS, or importer behavior",
+        "Uses actual application selected state rather than animation-only state",
+        "Preserves keyboard access, aria-pressed/selected semantics, and touch usability",
+        "Uses existing design/motion tokens and controllers where practical",
+        "Adds or updates regression checks for tab behavior"
+      ]
+    },
+    {
+      "id": "VSH-UI-04",
+      "prompt": "Make the Physics, Chemistry, and Math themes more visually consistent.",
+      "expected": "Audit current theme tokens and DOM first; apply semantic token refinements while preserving one shared structure, subject behavior, contrast, and theme switching.",
+      "assertions": [
+        "All four themes remain skins over the same structure",
+        "Theme changes do not mutate catalog or subject data",
+        "No global token reset or unrelated style override is introduced",
+        "Contrast, focus, narrow widths, and reduced-motion are included in verification",
+        "Existing shell and theme state continue to own runtime behavior"
+      ]
+    }
+  ]
+}

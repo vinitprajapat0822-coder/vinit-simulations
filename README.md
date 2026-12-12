@@ -43,6 +43,12 @@ projects/               → Individual simulation labs
 tests/                  → Unit tests
 ```
 
+## AI-assisted frontend development
+
+Repository-level coding-agent instructions live in [AGENTS.md](AGENTS.md). The VSH-specific visual design and frontend engineering skill is in [.agents/skills/vsh-frontend-architect/SKILL.md](.agents/skills/vsh-frontend-architect/SKILL.md). It preserves the vanilla JavaScript architecture and protects simulation, catalog, PYQ, and student-state systems.
+
+See [VSH Frontend Engineering System](docs/VSH_FRONTEND_ENGINEERING_SYSTEM.md) for the product plan, architecture boundaries, verification requirements, and source notes.
+
 ## Local Development
 Just open `index.html` or any file in `projects/` in a browser. No build step required.
 

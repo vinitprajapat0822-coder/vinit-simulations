@@ -732,5 +732,62 @@ check('2D Vector Lab uses its own component engine, shared rendering engines and
   assert.ok(unit.includes('perpendicular vectors'));
 });
 
+check('VSH frontend architect skill is discoverable and respects repository constraints', () => {
+  const instructionsPath = path.join(ROOT, 'AGENTS.md');
+  const skillDir = path.join(ROOT, '.agents/skills/vsh-frontend-architect');
+  const skillPath = path.join(skillDir, 'SKILL.md');
+  const referenceNames = [
+    'vsh-architecture-contract.md',
+    'design-research-and-tokens.md',
+    'motion-3d-and-performance.md',
+    'visual-qa-and-accessibility.md'
+  ];
+
+  assert.ok(fs.existsSync(instructionsPath), 'root AGENTS.md is required');
+  assert.ok(fs.existsSync(skillPath), 'VSH frontend skill entry point is required');
+  const instructions = fs.readFileSync(instructionsPath, 'utf8');
+  const skill = fs.readFileSync(skillPath, 'utf8');
+  assert.match(skill, /^---\r?\n/);
+  assert.match(skill, /^name:\s*vsh-frontend-architect\s*$/m);
+  assert.match(skill, /^description:\s*>/m);
+  assert.match(skill, /vanilla HTML\/CSS\/JavaScript architecture/i);
+  assert.match(skill, /prefers-reduced-motion/);
+  assert.match(skill, /WebGL/i);
+  assert.match(skill, /Canvas2D|Canvas\/SVG/i);
+  assert.match(skill, /evals\/evals\.json/);
+  assert.match(instructions, /\.agents\/skills\/vsh-frontend-architect\/SKILL\.md/);
+  assert.match(instructions, /catalog\.js/);
+  assert.match(instructions, /Supabase/);
+  assert.match(instructions, /localStorage/i);
+
+  for (const name of referenceNames) {
+    const pathName = path.join(skillDir, 'references', name);
+    assert.ok(fs.existsSync(pathName), 'missing skill reference: ' + name);
+    assert.ok(skill.includes(name), 'SKILL.md must link ' + name);
+  }
+
+  const evalsPath = path.join(skillDir, 'evals/evals.json');
+  assert.ok(fs.existsSync(evalsPath), 'skill evals are required');
+  const evals = JSON.parse(fs.readFileSync(evalsPath, 'utf8'));
+  assert.equal(evals.skill_name, 'vsh-frontend-architect');
+  assert.ok(Array.isArray(evals.cases) && evals.cases.length >= 4);
+  const ids = evals.cases.map(item => item.id);
+  assert.equal(new Set(ids).size, ids.length, 'skill eval IDs must be unique');
+  for (const item of evals.cases) {
+    assert.ok(item.prompt && item.expected && item.assertions.length >= 4,
+      'each eval requires a prompt, expected result, and assertions');
+  }
+
+  const systemDoc = fs.readFileSync(path.join(ROOT, 'docs/VSH_FRONTEND_ENGINEERING_SYSTEM.md'), 'utf8');
+  const sourceDoc = fs.readFileSync(path.join(ROOT, 'docs/AI_FRONTEND_SKILL_SOURCES.md'), 'utf8');
+  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  assert.match(systemDoc, /P-01/);
+  assert.match(systemDoc, /T-01/);
+  assert.match(systemDoc, /No independent agent/i);
+  assert.match(sourceDoc, /3d-website-skill/);
+  assert.match(sourceDoc, /all rights reserved/i);
+  assert.match(readme, /AI-assisted frontend development/);
+});
+
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
