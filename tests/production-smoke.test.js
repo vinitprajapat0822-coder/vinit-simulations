@@ -2849,7 +2849,7 @@ async function checkMomentOfInertia(browser,label,viewport,mobile){
   await withPage(browser,label,{viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1},async(page,assertRuntimeClean)=>{
     const response=await page.goto(BASE_URL+"/projects/moment-of-inertia.html",{waitUntil:"domcontentloaded",timeout:45000});
     assert.ok(response&&response.status()===200,label+" returned an unsuccessful HTTP response");
-    await page.waitForSelector("#mi-shape",{timeout:10000});
+    await page.waitForSelector("#mi-shape",{state:"attached",timeout:10000});
     await page.waitForFunction(()=>document.getElementById("mi-value-inertia")?.textContent.includes("0.6400 kg"),null,{timeout:10000});
     const initial=await page.evaluate(()=>{
       const rect=document.getElementById("mi-canvas").getBoundingClientRect();
