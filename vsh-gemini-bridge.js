@@ -61,7 +61,7 @@ function scope(q,c){
  if(injection(raw))return {allowed:false,reason:"prompt-injection"};
  if(unsafe(raw))return {allowed:false,reason:"unsafe-request"};
  if(/^(hi+|hello+|hey+|yo+|namaste|good morning|good evening)[\s.!?,]*$/i.test(raw))return {allowed:false,reason:"greeting"};
- if(/\b(jokes?|stories|movies?|films?|songs?|lyrics|music|gossip|politics|elections?|dating|memes?|gaming|celebrity news)\b/i.test(s))return {allowed:false,reason:"off-topic"};
+ if(/\b(jokes?|stories|movies?|films?|songs?|lyrics|music|gossip|politics|elections?|dating|memes?|gaming|celebrity news|timepass|time pass|chit chat|small talk|casual filler)\b/i.test(s))return {allowed:false,reason:"off-topic"};
  if(isOfficialNtaQuery(raw))return {allowed:true,reason:"nta-official-update"};
  var stem=/\b(jee|pyq|previous year|past paper|vsh|simulation|physics|mechanics|kinematics|newton|force|friction|momentum|collision|energy|power|rotation|gravitation|waves?|shm|optics|electrostatics|electric|magnetism|emf|induction|thermodynamics|chemistry|organic|inorganic|mole concept|stoichiometry|equilibrium|goc|mathematics|maths?|algebra|trigonometry|calculus|derivative|integration|integral|limits?|continuity|matrices|determinants?|vectors?|probability|permutation|combination|equation|formula|numerical|dimensional analysis|lab controls?)\b/i.test(s);
  var math=/[=<>≤≥∫∑√πθΔ±^_]/.test(raw)||/\d\s*[+\-*/=^]\s*\d/.test(raw)||/\b(sin|cos|tan|log|ln|lim|dy\/dx)\s*\(?/i.test(s);
@@ -71,10 +71,10 @@ function scope(q,c){
 function inspect(q,c,t){
  var g=scope(q,c);if(!g.allowed)return {allowed:false,reason:g.reason};
  if(!online())return {allowed:false,reason:"offline"};
- var cfg=settings(),custom=cfg.provider==="custom"&&!!customEndpoint();
- if(custom&&isOfficialNtaQuery(q))return {allowed:false,reason:"custom-provider-no-grounding"};
- if(custom&&!customEndpoint())return {allowed:false,reason:"custom-endpoint-missing"};
- if(!custom&&!key())return {allowed:false,reason:"no-key"};
+ var cfg=settings(),wantsCustom=cfg.provider==="custom";
+ if(wantsCustom&&!customEndpoint())return {allowed:false,reason:"custom-endpoint-missing"};
+ if(wantsCustom&&isOfficialNtaQuery(q))return {allowed:false,reason:"custom-provider-no-grounding"};
+ if(!wantsCustom&&!key())return {allowed:false,reason:"no-key"};
  var n=t==null?Date.now():Number(t),v=quota(n);
  if(v.count>=cfg.dailyLimit)return {allowed:false,reason:"daily-cap"};
  if(v.lastAt&&n-v.lastAt<C)return {allowed:false,reason:"cooldown"};
@@ -180,7 +180,7 @@ function ask(q,c,a,o){
  var t=o&&o.now!=null?Number(o.now):Date.now(),g=scope(q,c);
  if(!g.allowed)return Promise.resolve({answer:{title:"V-AI · JEE Study Guard",summary:g.reason==="greeting"?"Hello! Ask about JEE Main/Advanced Physics, Chemistry, Mathematics, PYQs, an NTA exam notice or a VSH simulation.":"V-AI focuses on JEE STEM, verified PYQs, official NTA exam updates and VSH labs. No API request was sent.",keyPoints:["JEE Physics, Chemistry and Mathematics","JEE Main / Advanced PYQs","Official NTA exam notices","VSH simulation labs"],quickNextStep:"Ask a subject, chapter, equation, NTA notice or active-lab question.",hint:"Choose a JEE STEM topic.",steps:[],formulas:[],pitfalls:[],related:[],offlineNote:"Local handling · 0 API calls."},source:"local",reason:g.reason,dispatched:false});
  var gate=inspect(q,c,t);if(!gate.allowed)return Promise.resolve({answer:fallback(a,gate.reason),source:"offline",reason:gate.reason,dispatched:false});
- var cfg=settings(),official=isOfficialNtaQuery(q),custom=cfg.provider==="custom"&&!!customEndpoint();
+ var cfg=settings(),official=isOfficialNtaQuery(q),custom=cfg.provider==="custom";
  reserve(t);
  var p=c||{},state=loadPersistentState(),ctx={pageType:p.pageType||"unknown",route:p.route||"",title:p.title||"",subject:p.subject||"",theme:p.theme||"",lab:p.lab||null,section:p.section||null,filters:(p.filters||[]).slice(0,12),controls:(p.controls||[]).slice(0,10),pyqWorkspace:p.pyqWorkspace||{liveInventoryTotal:7989,liveFromYear:2006,liveToYear:2025,archiveFromYear:2006,archiveToYear:2026,bySubject:{Physics:2461,Chemistry:2109,Mathematics:3419},aggregateOnly:true,questionRowsIncluded:false},studentPlanner:state.targetExamDate?examPlan(state.targetExamDate):null,labProgressNotes:state.labProgressNotes.slice(-5)};
  var prompt=buildUserPrompt(q,ctx,a,official),language=detectLanguage(q,cfg.language);
