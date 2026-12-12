@@ -223,7 +223,7 @@ function refreshPlannerPill(){
 }
 function refreshHybridStatus(forceMode){
  var status=B.status(),quota=B.quota(),settings=B.settings(),selected=forceMode||status.mode;
- statusPill.textContent=selected;statusPill.setAttribute("data-mode",selected==="Live AI"||selected==="Grounded AI"?"live":"offline");
+ statusPill.textContent=selected;statusPill.setAttribute("data-mode",selected==="Live AI"||selected==="Grounded AI"||selected==="Custom AI"?"live":"offline");
  quotaPill.textContent="Today "+quota.count+" / "+settings.dailyLimit;
  historyPill.textContent="History "+B.loadPersistentState().chatHistory.length+" · Saved";
  foot.textContent=(status.provider==="custom"?"Custom endpoint configured locally. ":status.hasKey?"Gemini key saved locally. ":"No Gemini key saved. ")+(status.online?"Guarded AI available for JEE/STEM. ":"Offline · local knowledge fallback active. ")+"Chat, pinned notes, exam target and lab progress persist on this device.";
@@ -254,10 +254,10 @@ settingsOverlay.addEventListener("click",function(event){if(event.target===setti
 saveSettings.addEventListener("click",saveSettingsPanel);
 clearKey.addEventListener("click",function(){B.clearKey();keyInput.value="";settingsNotice.textContent="Saved API key cleared from this browser.";refreshSettings();});
 testKey.addEventListener("click",function(){
- if(!B.hasKey()){settingsNotice.textContent="Save an API key before testing it.";return;}
- testKey.disabled=true;settingsNotice.textContent="Testing Gemini with a short STEM prompt. This uses one daily request.";
+ if(!B.status().hasKey){settingsNotice.textContent="Save a Gemini key or configure a custom endpoint before testing.";return;}
+ testKey.disabled=true;settingsNotice.textContent="Testing the configured provider with a short STEM prompt. This uses one daily request.";
  B.ask("Evaluate 2 + 2. Reply with the result only.",contextNow(),makeAnswer("Evaluate 2 + 2.",contextNow())).then(function(result){
-  settingsNotice.textContent=result.source==="live"?"Gemini connection successful. One daily request was used.":"Test was not live ("+result.reason+"). Local fallback remains available.";refreshSettings();
+  settingsNotice.textContent=(result.source==="live"||result.source==="custom")?"Provider connection successful. One daily request was used.":"Test was not live ("+result.reason+"). Local fallback remains available.";refreshSettings();
  }).then(function(){testKey.disabled=false;});
 });
 
@@ -292,7 +292,10 @@ function renderAnswer(a){
   var topCopy=btn("Copy","vsh-ai-copy");topCopy.addEventListener("click",function(){copyText(toText(a),topCopy);});heading.appendChild(topCopy);card.appendChild(heading);
   if(responseMode==="Brief"){
     var brief=el("section","vsh-ai-brief-block");brief.appendChild(el("h4","","Brief Summary"));brief.appendChild(el("p","",a.summary||a.explanation||"No concise local summary is available for this match."));card.appendChild(brief);
+    if(a.preSolve||a.hint){var preBrief=el("section","vsh-ai-presolve-block");preBrief.appendChild(el("h4","","Pre-Solve Thinking & Smart Substitution"));preBrief.appendChild(el("p","",a.preSolve||a.hint));card.appendChild(preBrief);}
     if(a.keyPoints&&a.keyPoints.length){var points=el("section","vsh-ai-key-points");points.appendChild(el("h4","","Key Points"));var list=el("ul","vsh-ai-steps");a.keyPoints.slice(0,5).forEach(function(point){list.appendChild(el("li","",point));});points.appendChild(list);card.appendChild(points);}
+    if(a.steps&&a.steps.length){var briefSteps=el("section","vsh-ai-brief-block");briefSteps.appendChild(el("h4","","Step-by-Step Solution"));var briefList=el("ol","vsh-ai-steps");a.steps.slice(0,4).forEach(function(step){briefList.appendChild(el("li","",step));});briefSteps.appendChild(briefList);card.appendChild(briefSteps);}
+    if(a.shortcut){var briefShortcut=el("section","vsh-ai-shortcut-block");briefShortcut.appendChild(el("h4","","Exam Shortcut Trick / Trap Alert"));briefShortcut.appendChild(el("p","",a.shortcut));card.appendChild(briefShortcut);}
     if(a.intent==="formula"&&a.formula){var formulaBrief=el("div","vsh-ai-formula");formulaBrief.appendChild(el("span","","Relevant formula"));formulaBrief.appendChild(el("p","",a.formula));card.appendChild(formulaBrief);}
     if(a.intent==="comparison"&&a.pitfalls&&a.pitfalls.length){var comparison=el("section","vsh-ai-pitfall");comparison.appendChild(el("strong","","Pitfall to check"));comparison.appendChild(el("p","",a.pitfalls[0]));card.appendChild(comparison);}
     if(a.quickNextStep){var next=el("section","vsh-ai-quick-next");next.appendChild(el("h4","","Quick Next Step"));next.appendChild(el("p","",a.quickNextStep));card.appendChild(next);}
@@ -317,7 +320,7 @@ function renderAnswer(a){
     if(a.pitfalls&&a.pitfalls.length){var trap=el("div","vsh-ai-pitfall");trap.appendChild(el("strong","","Common trap / pitfalls"));var pitfallList=el("ul","vsh-ai-steps");a.pitfalls.slice(0,4).forEach(function(item){pitfallList.appendChild(el("li","",item));});trap.appendChild(pitfallList);detail.appendChild(trap);}card.appendChild(detail);
   }
   if(a.offlineNote)card.appendChild(el("div","vsh-ai-offline-note",a.offlineNote));
-  if(a.sourceCitations&&a.sourceCitations.length){var sources=el("section","vsh-ai-source-block");sources.appendChild(el("h4","","Grounded official sources"));a.sourceCitations.slice(0,8).forEach(function(source){try{var u=new URL(source.url);var domains=B.ntaDomains||[];if(u.protocol!=="https:"||!domains.some(function(d){return u.hostname===d||u.hostname.endsWith("."+d);}))return;var badge=btn(source.title||u.hostname,"vsh-ai-source-badge");badge.addEventListener("click",function(){global.open(u.href,"_blank","noopener,noreferrer");});sources.appendChild(badge);}catch(_){}});if(sources.children.length>1)card.appendChild(sources);}
+  if(a.sourceCitations&&a.sourceCitations.length){var sources=el("section","vsh-ai-source-block");sources.appendChild(el("h4","","Grounded official sources"));a.sourceCitations.slice(0,8).forEach(function(source){try{var u=new URL(source.url);var domains=B.ntaDomains||[];if(u.protocol!=="https:"||!domains.some(function(d){return u.hostname===d||u.hostname.endsWith("."+d);}))return;var badge=el("a","vsh-ai-source-badge",source.title||u.hostname);badge.href=u.href;badge.target="_blank";badge.rel="noopener noreferrer";sources.appendChild(badge);}catch(_){}});if(sources.children.length>1)card.appendChild(sources);}
   if(a.searchQueries&&a.searchQueries.length){var queries=el("div","vsh-ai-search-queries");queries.appendChild(el("span","","Google Search queries"));a.searchQueries.slice(0,5).forEach(function(query){queries.appendChild(el("span","vsh-ai-search-query",query));});card.appendChild(queries);}
   if(a.action&&a.action.url){var safe=null;try{var u=new URL(a.action.url,global.location&&global.location.href||"https://vsh.invalid/"),origin=global.location&&global.location.origin||u.origin;if(u.origin===origin&&!/^javascript:/i.test(a.action.url))safe=u.href;}catch(_){}if(safe){var link=el("a","vsh-ai-action",a.action.label||"Open related lab");link.href=safe;card.appendChild(link);}}
   var controls=el("div","vsh-ai-followups"),hintIndex=0,moreHint=btn("Another Hint","vsh-ai-followup");
@@ -338,10 +341,22 @@ function welcome(){var w=el("article","vsh-ai-message vsh-ai-welcome");w.appendC
 function contextUpdate(){var ctx=contextNow();contextText.textContent=contextLabel(ctx);return ctx;}
 function suggest(ctx){chips.textContent="";var data=[];if(ctx.lab&&ctx.lab.title){data.push(["Explain lab controls","Explain how to use the "+ctx.lab.title+" controls"]);data.push(["What should I observe?","What should I observe in the "+ctx.lab.title+" lab?"]);}if(ctx.section&&ctx.section.title)data.push(["Explain active topic","Explain "+ctx.section.title]);data.push(["Formula + assumptions","Give me the formula and its conditions for this topic"],["Common JEE trap","What is the common JEE mistake in this concept?"],["Solve a worked example","Give me one worked example with steps"]);data.slice(0,5).forEach(function(pair){var b=btn(pair[0],"vsh-ai-chip");b.addEventListener("click",function(){submitQuestion(pair[1]);});chips.appendChild(b);});}
 function typingShow(){typing=el("div","vsh-ai-typing");typing.setAttribute("aria-label","V-AI is preparing an answer");for(var i=0;i<3;i++)typing.appendChild(el("span","",""));messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;}
-function makeExamPlannerAnswer(date){
- var plan=B.examPlan(date);
+function makeExamPlannerAnswer(date,question){
+ var plan=B.examPlan(date),language=B.detectLanguage(question||"",B.settings().language);
  if(!plan)return {title:"JEE Exam Planner",summary:"Set a valid target date in Settings.",keyPoints:[],steps:[],formulas:[],pitfalls:[]};
- return {title:"JEE Exam Planner",summary:"Target exam: "+plan.date+". "+(plan.daysRemaining<0?"This target date has passed.":plan.daysRemaining===0?"Your target exam is today.":plan.daysRemaining+" days remaining.")+" "+plan.focus,keyPoints:["Revision allocation: "+plan.allocation,"Use the live JEE PYQ workspace to select exam, year, subject and chapter; use its server-provided exact count.","Use VSH labs to test predictions and record controls/observations for weak topics."],preSolve:"Start from your highest-impact weak chapters and the time remaining. Keep each study block measurable: one concept target, one timed PYQ set and one recorded correction.",steps:plan.weeklyLoop,shortcut:plan.daysRemaining<=7?"Final-week trap: do not replace revision with unfamiliar material. Review the error log and official exam instructions.":"Shortcut: choose a timed PYQ set for the same chapter immediately after revising the governing concept, then use a relevant lab to check intuition.",formulas:[],pitfalls:[],quickNextStep:plan.lastSevenDays?"Review the official admit-card instructions and your error log.":"Choose the weakest chapter and start one focused concept + PYQ + lab cycle.",context:"Persistent local exam planner",offlineNote:"Planner generated locally · 0 Gemini API calls."};
+ var remaining=plan.daysRemaining<0?"This target date has passed.":plan.daysRemaining===0?"Your target exam is today.":plan.daysRemaining+" days remaining.";
+ var focus=plan.focus,next=plan.lastSevenDays?"Review official exam instructions and your error log.":"Choose your weakest chapter and start one focused concept + PYQ + lab cycle.";
+ var allocation=plan.allocation;
+ if(language==="hindi"){
+  remaining=plan.daysRemaining<0?"यह target date बीत चुकी है।":plan.daysRemaining===0?"आज आपका target exam है।":plan.daysRemaining+" दिन बाकी हैं।";
+  focus=plan.daysRemaining<=7?"Timed PYQ revision, formula recall, error-log correction aur short lab revision par focus karein.":"Physics, Chemistry aur Mathematics ko rotate karke weak concepts, timed PYQs aur simulation labs revise karein.";
+  next="Apna weakest chapter choose karke concept + PYQ + lab ka ek focused cycle complete karein.";
+ }else if(language==="hinglish"){
+  remaining=plan.daysRemaining<0?"Target date pass ho chuki hai.":plan.daysRemaining===0?"Aaj target exam hai.":plan.daysRemaining+" days bache hain.";
+  focus=plan.daysRemaining<=7?"Timed PYQ review, formula recall, error-log correction aur short lab revision par focus rakho.":"Physics, Chemistry aur Mathematics rotate karke weak concepts, timed PYQs aur simulation labs revise karo.";
+  next="Weakest chapter choose karo aur ek concept + PYQ + lab cycle complete karo.";
+ }
+ return {title:"JEE Exam Planner",summary:"Target exam: "+plan.date+". "+remaining+" "+focus,keyPoints:["Revision allocation: "+allocation,"Use the live JEE PYQ workspace to select exam, year, subject and chapter; use its server-provided exact count.","Use VSH labs to test predictions and record controls/observations for weak topics."],preSolve:"Start from your highest-impact weak chapters and the time remaining. Keep each study block measurable: one concept target, one timed PYQ set and one recorded correction.",steps:plan.weeklyLoop,shortcut:plan.daysRemaining<=7?"Final-week trap: do not replace revision with unfamiliar material. Review the error log and official exam instructions.":"After revising a concept, solve a timed PYQ set from the same chapter, then use a relevant lab to check intuition.",formulas:[],pitfalls:[],quickNextStep:next,context:"Persistent local exam planner",offlineNote:"Planner generated locally · 0 Gemini API calls."};
 }
 function renderLocalTurn(q,answer){
  if(notesView||progressView)renderConversation();
@@ -385,14 +400,14 @@ function recordLabProgress(ctx,q,answer){
 }
 function showExamPlanner(){
  var state=B.loadPersistentState();if(!state.targetExamDate){openSettings();try{examDateInput.focus({preventScroll:true});}catch(_){}return;}
- var answer=makeExamPlannerAnswer(state.targetExamDate);renderAnswer(answer);history.push({role:"assistant",answer:answer});store();
+ var answer=makeExamPlannerAnswer(state.targetExamDate,"");renderAnswer(answer);history.push({role:"assistant",answer:answer});store();
 }
 
 var requestInFlight=false,requestId=0;
 function submitQuestion(raw){
  var q=String(raw||"").trim();if(!q||requestInFlight)return;
  var targetDate=B.parseExamDateFromText(q);
- if(targetDate&&B.setExamDate(targetDate)){input.value="";renderLocalTurn(q,makeExamPlannerAnswer(targetDate));return;}
+ if(targetDate&&B.setExamDate(targetDate)){input.value="";renderLocalTurn(q,makeExamPlannerAnswer(targetDate,q));return;}
  var chatAction=B.classifyAction(q);
  if(chatAction){input.value="";var actionAnswer=executeLocalAction(chatAction,contextUpdate());renderLocalTurn(q,actionAnswer||{title:"VSH action",summary:"Action was not available.",offlineNote:"Local handling · 0 API calls."});return;}
  if(notesView||progressView)renderConversation();
