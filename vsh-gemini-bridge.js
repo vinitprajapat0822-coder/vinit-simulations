@@ -26,7 +26,7 @@ function reserve(t){var x=quota(t);x.count++;x.lastAt=t==null?Date.now():Number(
 function normDateDay(timestamp){var d=new Date(timestamp==null?Date.now():timestamp);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();}
 function daysRemaining(date,timestamp){var clean=cleanDate(date);if(!clean)return null;var p=clean.split("-").map(Number),target=new Date(p[0],p[1]-1,p[2]).getTime();return Math.round((target-normDateDay(timestamp))/86400000);}
 function parseExamDateFromText(text,timestamp){
- var raw=String(text||""),hasIntent=/\b(exam|paper|jee|nta|target date|exam date|my test)\b/i.test(raw)||/(mera|mere|apna).{0,18}(paper|exam)/i.test(raw);
+ var raw=String(text||""),hasIntent=/\b(exam|paper|jee|nta|target date|exam date|my test)\b/i.test(raw)||/(mera|mere|apna).{0,18}(paper|exam)/i.test(raw)||/(मेरा|मेरी|मेरे).{0,18}(पेपर|परीक्षा|एग्जाम)/i.test(raw);
  if(!hasIntent)return "";
  var m=raw.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/),year,month,dayNum;
  if(m){year=Number(m[1]);month=Number(m[2]);dayNum=Number(m[3]);}
@@ -34,6 +34,7 @@ function parseExamDateFromText(text,timestamp){
   var months={jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12};
   m=raw.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s*,?\s*(20\d{2}))?\b/i);
   if(m){dayNum=Number(m[1]);month=months[m[2].toLowerCase().slice(0,3)];year=m[3]?Number(m[3]):new Date(timestamp==null?Date.now():timestamp).getFullYear();}
+  if(!m){var hindiMonths={"जनवरी":1,"फरवरी":2,"मार्च":3,"अप्रैल":4,"मई":5,"जून":6,"जुलाई":7,"अगस्त":8,"सितंबर":9,"सितम्बर":9,"अक्टूबर":10,"नवंबर":11,"नवम्बर":11,"दिसंबर":12,"दिसम्बर":12};m=raw.match(/(?:^|\s)(\d{1,2})\s+(जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर)(?:\s+(20\d{2}))?(?=\s|$)/);if(m){dayNum=Number(m[1]);month=hindiMonths[m[2]];year=m[3]?Number(m[3]):new Date(timestamp==null?Date.now():timestamp).getFullYear();}}
  }
  if(!m){
   m=raw.match(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](20\d{2}))?\b/);
