@@ -130,6 +130,8 @@ assert.match(tutor, /B\.settings\(\)/);
 assert.match(tutor, /Test Key/);
 assert.match(tutor, /Clear Key/);
 assert.match(tutor, /B.ask\(q,ctx,local\)/);
+assert.match(tutor, /function executeLocalAction/);
+assert.ok(tutor.indexOf("var chatAction=B.classifyAction(q)") < tutor.indexOf("B.ask(q,ctx,local)"), "allow-listed lab/theme actions must run locally before the Gemini transport");
 const bridge = read("vsh-gemini-bridge.js");
 new vm.Script(bridge, { filename: "vsh-gemini-bridge.js" });
 assert.match(bridge, /vsh_gemini_api_key/);
@@ -275,6 +277,7 @@ console.log(JSON.stringify({
  const planner=plannerWin.VSH_GEMINI_BRIDGE;
  assert.equal(planner.parseExamDateFromText("mera paper 22 January ko hai",fixedNow),"2027-01-22");
  assert.equal(planner.parseExamDateFromText("My JEE exam is 22 January",fixedNow),"2027-01-22");
+ assert.equal(planner.parseExamDateFromText("मेरा पेपर 22 जनवरी को है",fixedNow),"2027-01-22");
  assert.equal(planner.daysRemaining("2027-01-22",fixedNow),41);
  assert.equal(planner.setExamDate("2027-01-22"),true);
  planner.savePersistentState({
@@ -290,11 +293,10 @@ console.log(JSON.stringify({
  assert.equal(restored.chatHistory.length,2);assert.equal(restored.savedNotes.length,1);assert.equal(restored.labProgressNotes.length,1);
  assert.equal(restored.preferences.responseMode,"Solution");assert.equal(restored.preferences.language,"hinglish");
  assert.equal(reloadWin.VSH_GEMINI_BRIDGE.examPlan(restored.targetExamDate,fixedNow).daysRemaining,41);
+ assert.equal(reloadWin.VSH_GEMINI_BRIDGE.clearHistory(),true);
+ const afterClear=reloadWin.VSH_GEMINI_BRIDGE.loadPersistentState();assert.equal(afterClear.chatHistory.length,0);assert.equal(afterClear.savedNotes.length,1);assert.equal(afterClear.targetExamDate,"2027-01-22");
 
  const migrationStorage=makeStorage();
- migrationStorage.setItem("vsh-ai-chat-session-v1",JSON.stringify([{role:"user",text:"Old session chat"}]));
- migrationStorage.setItem("vsh-ai-saved-notes-v1",JSON.stringify([{title:"Old note",text:"Migrated",savedAt:fixedNow}]));
- migrationStorage.setItem("vsh-ai-response-mode-v1","Hint");
  const migrationSession=makeStorage();migrationSession.setItem("vsh-ai-chat-session-v1",JSON.stringify([{role:"user",text:"Old session chat"}]));migrationSession.setItem("vsh-ai-saved-notes-v1",JSON.stringify([{title:"Old note",text:"Migrated",savedAt:fixedNow}]));migrationSession.setItem("vsh-ai-response-mode-v1","Hint");
  const migrationWin={localStorage:migrationStorage,sessionStorage:migrationSession,navigator:{onLine:true}};
  vm.runInNewContext(bridge,{window:migrationWin},{filename:"vsh-state-migration.test.js",timeout:5000});
@@ -305,7 +307,8 @@ console.log(JSON.stringify({
 
  // Local language selection and allow-listed chat actions.
  assert.equal(planner.detectLanguage("हिंदी में समझाओ","auto"),"hindi");
- assert.equal(planner.detectLanguage("Hindi mein achhe se samjhao","auto"),"hinglish");
+ assert.equal(planner.detectLanguage("Hindi mein achhe se samjhao","auto"),"hindi");
+ assert.equal(planner.detectLanguage("Mera answer samjhao, kaise solve karu?","auto"),"hinglish");
  assert.equal(planner.detectLanguage("Explain Newton's second law","auto"),"english");
  assert.equal(planner.classifyAction("next_lab").type,"next_lab");
  assert.equal(planner.classifyAction("prev_lab").type,"prev_lab");
