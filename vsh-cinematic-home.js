@@ -415,8 +415,8 @@
       "  p = mix(p, conserved, conserveMix);",
       "  float longitude = atan(n.z, n.x);",
       "  float latitude = asin(clamp(n.y, -1.0, 1.0));",
-      "  float waveA = sin(longitude * 10.0 + latitude * 4.0 - time * 0.19 + chapter * 2.2);",
-      "  float waveB = sin(latitude * 18.0 - longitude * 3.0 + time * 0.13);",
+      "  float waveA = sin(n.x * 8.0 + n.y * 4.0 - time * 0.19 + chapter * 2.2);",
+      "  float waveB = sin(n.z * 12.0 + n.y * 6.0 + time * 0.13);",
       "  float ripple = (waveA * 0.55 + waveB * 0.45) * (0.009 + 0.009 * sin(chapter * 1.57));",
       "  p += n * ripple;",
       "  return p;",
@@ -433,7 +433,7 @@
       "  if (dot(surfaceNormal, n) < 0.0) surfaceNormal = -surfaceNormal;",
       "  vec4 worldPosition = modelMatrix * vec4(p * 1.02, 1.0);",
       "  vWorldPosition = worldPosition.xyz;",
-      "  vNormal = normalize(normalMatrix * surfaceNormal);",
+      "  vNormal = normalize(mat3(modelMatrix) * surfaceNormal);",
       "  vLocal = n;",
       "  vEnergy = 0.42 + 0.58 * (0.5 + 0.5 * sin(uTime * 0.42 + chapter * 1.7));",
       "  gl_Position = projectionMatrix * viewMatrix * worldPosition;",
@@ -459,11 +459,11 @@
       "  float fresnel = pow(1.0 - facing, 3.0);",
       "  float diffuse = 0.22 + 0.68 * max(dot(N, keyLight), 0.0) + 0.16 * max(dot(N, fillLight), 0.0);",
       "  float specular = pow(max(dot(reflect(-V, N), keyLight), 0.0), 34.0);",
-      "  float longitude = atan(vLocal.z, vLocal.x);",
-      "  float latitude = asin(clamp(vLocal.y, -1.0, 1.0));",
-      "  float flow = 0.5 + 0.5 * sin(longitude * 8.0 - latitude * 5.0 - uTime * 0.27 + uChapter * 2.4);",
+
+
+      "  float flow = 0.5 + 0.5 * sin(vLocal.x * 7.0 + vLocal.y * 4.0 - vLocal.z * 3.8 - uTime * 0.27 + uChapter * 2.4);",
       "  float contour = smoothstep(0.78, 0.98, flow);",
-      "  float band = 0.5 + 0.5 * sin(latitude * 15.0 + longitude * 2.0 + uTime * 0.12);",
+      "  float band = 0.5 + 0.5 * sin(vLocal.y * 15.0 + vLocal.x * 2.0 - vLocal.z * 1.4 + uTime * 0.12);",
       "  vec3 base = mix(uColorA, uColorB, smoothstep(0.12, 0.88, band));",
       "  vec3 thinFilm = 0.5 + 0.5 * cos((1.0 - facing) * 5.1 + flow * 2.0 + vec3(0.0, 2.05, 4.1));",
       "  float iridescence = 0.12 + 0.055 * uChapter;",
@@ -506,6 +506,7 @@
       color: 0xc0e9f7,
       transparent: true,
       opacity: .085,
+      depthTest: false,
       depthWrite: false
     });
     var wire = new THREERef.LineSegments(wireGeometry, wireMaterial);
