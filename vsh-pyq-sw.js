@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v30";
+var CACHE_NAME = "vsh-pyq-core-v31";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -50,7 +50,28 @@ var NETWORK_FIRST_ASSETS = [
   "/vsh-chatbot.css",
   "/vsh-chatbot.js",
   "/vsh-gemini-bridge.js",
-  "/components/premium-ui/vsh-app-shell.js"
+  "/components/premium-ui/vsh-app-shell.js",
+  "/hub-home-themes.css",
+  "/hub-features.css",
+  "/hub-features.js",
+  "/hub-experiences.css",
+  "/hub-experiences.js",
+  "/components/premium-ui/home-components.css",
+  "/components/premium-ui/home-integration.js",
+  "/components/premium-ui/status-badge.css",
+  "/components/premium-ui/status-badge.js",
+  "/components/premium-ui/vsh-app-shell.css",
+  "/vsh-responsive-system.css",
+  "/vsh-boot-experience.css",
+  "/vsh-boot-experience.js",
+  "/vsh-navigation-controller.js",
+  "/vsh-icon-system.css",
+  "/vsh-icon-system.js",
+  "/vsh-ambient-engine.css",
+  "/vsh-ambient-engine.js",
+  "/vsh-liquid-physics.js",
+  "/vsh-progress.js",
+  "/vsh-desktop-guide.js"
 ];
 
 function isNetworkFirstAsset(url) {
@@ -69,7 +90,7 @@ self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.all(CORE_ASSETS.map(function (asset) {
-        return cache.add(asset).catch(function () { return null; });
+        return cache.add(new Request(asset, { cache: "reload" })).catch(function () { return null; });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -116,7 +137,7 @@ self.addEventListener("fetch", function (event) {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).then(function (response) {
+      fetch(request, { cache: "no-store" }).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) {
