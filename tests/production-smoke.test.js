@@ -2931,6 +2931,12 @@ async function checkRollingMotion(browser,label,viewport,mobile){
     await page.locator("#roll-start").click();
     await page.waitForFunction(()=>document.getElementById("roll-start-overlay")?.classList.contains("is-dismissed"),null,{timeout:5000});
     await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Pause"),null,{timeout:5000});
+    if(mobile){
+      await page.locator("#vsh-control-dock-toggle").waitFor({state:"visible",timeout:5000});
+      await page.locator("#vsh-control-dock-toggle").click();
+      await page.waitForFunction(()=>document.getElementById("vsh-control-dock")?.classList.contains("is-open"),null,{timeout:5000});
+      assert.ok(await page.locator("#roll-play").isVisible(),label+" mobile control dock did not expose the play/pause button");
+    }
     await page.locator("#roll-play").click();
     await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Play"),null,{timeout:5000});
     await page.locator("#roll-play").click();
