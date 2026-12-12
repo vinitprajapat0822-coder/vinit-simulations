@@ -372,3 +372,75 @@ body:not([data-theme]) :where(button, input, select, textarea) {
 @media (prefers-reduced-motion: reduce) {
   .vsh-desktop-hints, .vsh-shortcuts-dialog { scroll-behavior: auto; }
 }
+
+
+/* Adaptive screen profiles: phone, browser Desktop-site viewport, and classroom displays. */
+@media (min-width: 1440px) {
+  :root {
+    --vsh-responsive-content: 3200px;
+    --vsh-responsive-gutter: clamp(28px, 3.3vw, 96px);
+  }
+
+  body[data-theme] {
+    font-size: clamp(16px, .86vw, 20px);
+  }
+
+  body[data-theme] > .nav-wrap {
+    width: min(3200px, calc(100% - clamp(40px, 4vw, 120px))) !important;
+    max-width: 3200px;
+  }
+
+  body[data-theme] .container {
+    width: min(var(--vsh-responsive-content), calc(100% - (2 * var(--vsh-responsive-gutter)))) !important;
+    max-width: 3200px;
+  }
+
+  body[data-theme] .hero.container {
+    width: min(3000px, calc(100% - (2 * var(--vsh-responsive-gutter)))) !important;
+    max-width: 3000px;
+    padding: clamp(38px, 3.2vw, 84px) clamp(28px, 4vw, 96px) !important;
+  }
+
+  body[data-theme] .hero-title {
+    max-width: 1500px;
+    font-size: clamp(50px, 3.9vw, 88px) !important;
+  }
+
+  body[data-theme] .hero > p {
+    max-width: 860px;
+    font-size: clamp(16px, .96vw, 20px);
+  }
+
+  body[data-theme] .stats { gap: clamp(12px, 1vw, 22px); }
+  body[data-theme] .stat {
+    min-width: clamp(150px, 9.5vw, 220px);
+    padding: clamp(14px, 1.1vw, 24px) clamp(17px, 1.35vw, 30px);
+  }
+  body[data-theme] .stat strong { font-size: clamp(24px, 1.7vw, 36px); }
+  body[data-theme] .stat span { font-size: clamp(11px, .72vw, 15px); }
+
+  body[data-theme] .section {
+    padding-block: clamp(40px, 3vw, 76px);
+  }
+  body[data-theme] .section h2 {
+    font-size: clamp(28px, 1.9vw, 42px);
+  }
+  body[data-theme] .grid,
+  body[data-theme] .cat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: clamp(14px, 1vw, 22px);
+  }
+}
+
+/* A phone browser's Desktop-site mode commonly exposes a tablet-width layout viewport.
+   Keep that intermediate width fluid instead of forcing the narrow-phone rules. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  body[data-theme] > .nav-wrap {
+    width: calc(100% - 24px) !important;
+    max-width: none;
+  }
+  body[data-theme] .hero.container {
+    width: min(1000px, calc(100% - 40px)) !important;
+    max-width: 1000px;
+  }
+}
