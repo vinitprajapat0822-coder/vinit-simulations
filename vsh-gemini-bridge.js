@@ -173,7 +173,7 @@ function normalizeGeminiAnswer(text,local,meta){
  return {title:"Gemini · "+String(local&&local.title||"JEE STEM solution"),summary:parsed.summary,explanation:parsed.explanation,preSolve:parsed.preSolve,steps:parsed.steps,shortcut:parsed.shortcut,formula:parsed.formula,formulas:parsed.formulas,hint:parsed.hint,example:parsed.example,pitfall:parsed.pitfall,pitfalls:parsed.pitfall?[parsed.pitfall]:[],quickNextStep:parsed.quickNextStep,keyPoints:[],related:[],context:"Gemini grounded response",provider:"gemini",sourceCitations:citations,searchQueries:queries,grounded:!!(meta&&meta.groundingChunks&&meta.groundingChunks.length)};
 }
 function customRequest(q,c,a,endpoint,language){
- var payload={model:"",messages:[{role:"system",content:SYS+"\nResponse language: "+language+"."},{role:"user",content:buildUserPrompt(q,c,a,false)}],temperature:0.2,stream:false};
+ var payload={model:settings().model,messages:[{role:"system",content:SYS+"\nResponse language: "+language+"."},{role:"user",content:buildUserPrompt(q,c,a,false)}],temperature:0.2,stream:false};
  return w.fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){if(!r||!r.ok)throw new Error("Custom endpoint request failed");return r.json();}).then(function(d){var value=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;if(Array.isArray(value))value=value.map(function(x){return x&&x.text||"";}).join("\n");if(typeof value!=="string"||!value.trim())throw new Error("Custom endpoint returned no text");return {answer:normalizeGeminiAnswer(value,a,null),source:"custom",dispatched:true};});
 }
 function ask(q,c,a,o){
