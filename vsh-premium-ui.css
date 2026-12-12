@@ -213,7 +213,6 @@ body[data-theme] > #vsh-scroll-progress {
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-left: auto;
     font-size: 20px;
   }
   body[data-theme] .nav-tools {
