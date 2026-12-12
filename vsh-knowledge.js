@@ -47,7 +47,7 @@
   var offlineGuide=SEED.uiGuides.find(function(guide){return guide.id==="offline-learning";});
   if(offlineGuide){
     offlineGuide.hint="The knowledge base and retrieval solver run locally. Check service-worker freshness separately from internet availability.";
-    offlineGuide.steps=["Load the hub online at least once so the service worker can install and cache core assets.","Static tutor assets may load from cache while designated PYQ and tutor assets try the network first.","If a network-first request fails, the service worker may return the last cached response as an offline fallback.","A cached shell does not prove the live verified question feed is reachable.","The chatbot stores chat and saved notes in sessionStorage for this tab session only."];
+    offlineGuide.steps=["Load the hub online at least once so the service worker can install and cache core assets.","Static tutor assets may load from cache while designated PYQ and tutor assets try the network first.","If a network-first request fails, the service worker may return the last cached response as an offline fallback.","A cached shell does not prove the live verified question feed is reachable.","The V-AI tutor stores chat history, pinned explanations, target exam date, lab progress notes and preferences in versioned localStorage. The BYOK Gemini key remains a separate localStorage value and is never stored in the repository."];
     offlineGuide.pitfall="Offline shell availability does not imply that server-side answer checking or issue reporting can run without a connection.";
   }
 
