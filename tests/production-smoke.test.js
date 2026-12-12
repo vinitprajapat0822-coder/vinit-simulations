@@ -2930,6 +2930,9 @@ async function checkRollingMotion(browser,label,viewport,mobile){
 
     await page.locator("#roll-start").click();
     await page.waitForFunction(()=>document.getElementById("roll-start-overlay")?.classList.contains("is-dismissed"),null,{timeout:5000});
+    await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Pause"),null,{timeout:5000});
+    await page.locator("#roll-play").click();
+    await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Play"),null,{timeout:5000});
     await page.locator("#roll-play").click();
     await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Pause"),null,{timeout:5000});
     await page.locator("#roll-reset").click();

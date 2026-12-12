@@ -24,9 +24,9 @@ test("independent translation and spin correctly detect forward and backward sli
 });
 test("translational and rotational kinetic energy sum to total kinetic energy",()=>{
   const r=values({shape:"cylinder",mass:2,radius:.5,speed:3,omega:6});
-  near(r.translationalKE,9);near(r.rotationalKE,9);near(r.totalKE,18);
+  near(r.translationalKE,9);near(r.rotationalKE,4.5);near(r.totalKE,13.5);
   near(r.translationalShare+r.rotationalShare,1);
-  near(r.rotationalShare,.5);
+  near(r.rotationalShare,1/3);
 });
 test("rolling down incline derives acceleration and angular acceleration",()=>{
   const r=values({shape:"cylinder",mass:2,radius:.5,theta:30,muStatic:1});
