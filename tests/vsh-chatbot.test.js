@@ -321,7 +321,7 @@ console.log(JSON.stringify({
  const custom=customWin.VSH_GEMINI_BRIDGE;
  assert.equal(custom.saveCustomEndpoint("https://gpu.example/v1/chat/completions"),true);
  custom.saveSettings({provider:"custom"});
- const customAnswer=await custom.ask("Explain kinematics",{},local,{now:600000});
+ const customAnswer=await custom.ask("Explain kinematics",{},mentorLocal,{now:600000});
  assert.equal(customAnswer.source,"custom");
  assert.equal(customWin.localStorage.getItem("vsh_ai_custom_endpoint_url_v1"),"https://gpu.example/v1/chat/completions");
  assert.equal(custom.inspect("Latest JEE Main official notification",{},700000).reason,"custom-provider-no-grounding");
