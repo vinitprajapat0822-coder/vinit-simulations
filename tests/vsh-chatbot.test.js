@@ -247,7 +247,7 @@ console.log(JSON.stringify({
  const officialStore=makeStorage();let officialCalls=0,officialRequest=null;
  const officialWin={localStorage:officialStore,navigator:{onLine:true},fetch:async(url,options)=>{
   officialCalls++;officialRequest={url,options};
-  return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:"Pre-Solve Thinking & Smart Substitution:\\nCheck the latest notice.\\nStep-by-Step Solution:\\n1. Open the official notice.\\n2. Read the confirmed exam date.\\nExam Shortcut Trick / Trap Alert:\\nDo not confuse notice publication date with exam date."}]},groundingMetadata:{groundingChunks:[{web:{uri:"https://jeemain.nta.nic.in/notice/example",title:"Official JEE Main notice"}}],webSearchQueries:["JEE Main official exam date notification"]}}]})};
+  return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:"Pre-Solve Thinking & Smart Substitution:\nCheck the latest notice.\nStep-by-Step Solution:\n1. Open the official notice.\n2. Read the confirmed exam date.\nExam Shortcut Trick / Trap Alert:\nDo not confuse notice publication date with exam date."}]},groundingMetadata:{groundingChunks:[{web:{uri:"https://jeemain.nta.nic.in/notice/example",title:"Official JEE Main notice"}}],webSearchQueries:["JEE Main official exam date notification"]}}]})};
  }};
  vm.runInNewContext(bridge,{window:officialWin,URL},{filename:"vsh-nta-grounding.test.js",timeout:5000});
  const official=officialWin.VSH_GEMINI_BRIDGE;official.saveKey("unit-test-official-nta-key-1234");
@@ -316,7 +316,7 @@ console.log(JSON.stringify({
  assert.equal(planner.classifyAction("toggle_theme").type,"toggle_theme");
  assert.equal(planner.classifyAction("set_theme control room").theme,"control room");
 
- const customStore=makeStorage(),customWin={localStorage:customStore,navigator:{onLine:true},fetch:async(url)=>({ok:true,json:async()=>({choices:[{message:{content:"Pre-Solve Thinking & Smart Substitution:\\nInspect symmetry.\\nStep-by-Step Solution:\\n1. Substitute.\\nExam Shortcut Trick / Trap Alert:\\nCheck endpoint behaviour."}}]})})};
+ const customStore=makeStorage(),customWin={localStorage:customStore,navigator:{onLine:true},fetch:async(url)=>({ok:true,json:async()=>({choices:[{message:{content:"Pre-Solve Thinking & Smart Substitution:\nInspect symmetry.\nStep-by-Step Solution:\n1. Substitute.\nExam Shortcut Trick / Trap Alert:\nCheck endpoint behaviour."}}]})})};
  vm.runInNewContext(bridge,{window:customWin,URL},{filename:"vsh-custom-endpoint.test.js",timeout:5000});
  const custom=customWin.VSH_GEMINI_BRIDGE;
  assert.equal(custom.saveCustomEndpoint("https://gpu.example/v1/chat/completions"),true);
