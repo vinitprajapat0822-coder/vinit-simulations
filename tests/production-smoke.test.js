@@ -668,7 +668,6 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => !document.getElementById('vsh-sidebar').classList.contains('is-expanded'));
     }
 
-    await openNavigation();
     await page.locator('#vsh-sidebar [data-vsh-view="dashboard"]').click();
     await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 10000 });
     await assertBodyMainInert('Learning Dashboard opened from the three-dot navigation');
