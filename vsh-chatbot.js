@@ -346,17 +346,28 @@ function makeExamPlannerAnswer(date,question){
  if(!plan)return {title:"JEE Exam Planner",summary:"Set a valid target date in Settings.",keyPoints:[],steps:[],formulas:[],pitfalls:[]};
  var remaining=plan.daysRemaining<0?"This target date has passed.":plan.daysRemaining===0?"Your target exam is today.":plan.daysRemaining+" days remaining.";
  var focus=plan.focus,next=plan.lastSevenDays?"Review official exam instructions and your error log.":"Choose your weakest chapter and start one focused concept + PYQ + lab cycle.";
- var allocation=plan.allocation;
+ var allocation=plan.allocation,preSolve="Start from your highest-impact weak chapters and the time remaining. Keep each study block measurable: one concept target, one timed PYQ set and one recorded correction.";
+ var steps=plan.weeklyLoop.slice(),shortcut=plan.daysRemaining<=7?"Final-week trap: do not replace revision with unfamiliar material. Review the error log and official exam instructions.":"After revising a concept, solve a timed PYQ set from the same chapter, then use a relevant lab to check intuition.";
+ var keyPoints=["Revision allocation: "+allocation,"Use the live JEE PYQ workspace to select exam, year, subject and chapter; use its server-provided exact count.","Use VSH labs to test predictions and record controls/observations for weak topics."];
  if(language==="hindi"){
-  remaining=plan.daysRemaining<0?"यह target date बीत चुकी है।":plan.daysRemaining===0?"आज आपका target exam है।":plan.daysRemaining+" दिन बाकी हैं।";
-  focus=plan.daysRemaining<=7?"Timed PYQ revision, formula recall, error-log correction aur short lab revision par focus karein.":"Physics, Chemistry aur Mathematics ko rotate karke weak concepts, timed PYQs aur simulation labs revise karein.";
-  next="Apna weakest chapter choose karke concept + PYQ + lab ka ek focused cycle complete karein.";
+  remaining=plan.daysRemaining<0?"यह लक्ष्य परीक्षा की तारीख बीत चुकी है।":plan.daysRemaining===0?"आपकी लक्ष्य परीक्षा आज है।":plan.daysRemaining+" दिन बाकी हैं।";
+  focus=plan.daysRemaining<=7?"समयबद्ध PYQ अभ्यास, सूत्रों की दोहराई, गलतियों की सूची में सुधार और छोटे simulation lab revision पर ध्यान दें।":"Physics, Chemistry और Mathematics के कमजोर chapters को क्रम से revise करें। Timed PYQ sets लगाएँ और संबंधित simulation labs से concepts जाँचें।";
+  next="सबसे कमजोर chapter चुनें और concept revision + timed PYQ + lab का एक focused cycle पूरा करें।";
+  allocation="Timed PYQs: 40% · Concept revision: 30% · Simulation labs: 20% · Error log: 10%";
+  preSolve="पहले सबसे कमजोर chapters और बचे हुए दिनों को देखें। हर study block में एक स्पष्ट लक्ष्य रखें: एक concept, एक timed PYQ set और एक दर्ज की हुई गलती का सुधार।";
+  steps=["Physics: एक कमजोर topic revise करें, timed PYQ set हल करें और उपलब्ध lab से prediction जाँचें।","Chemistry: Physical, Organic और Inorganic revision को rotate करें; हर गलती का concept tag करें।","Mathematics: mixed PYQs हल करें, सबसे तेज valid method लिखें और boundary conditions जाँचें।","हर study block के अंत में गलतियाँ और अगला सुधार लिखें।"];
+  shortcut=plan.daysRemaining<=7?"अंतिम सप्ताह की गलती: नया बड़ा chapter शुरू करके revision न छोड़ें। Error log और official exam instructions दोहराएँ।":"Shortcut: concept revise करने के तुरंत बाद उसी chapter का timed PYQ set लगाएँ, फिर relevant lab से अपनी intuition जाँचें।";
+  keyPoints=["Revision allocation: "+allocation,"JEE PYQ Practice में exam, year, subject और chapter चुनें; exact count के लिए live server count देखें।","VSH labs में prediction और observation दर्ज करके कमजोर concepts revise करें।"];
  }else if(language==="hinglish"){
   remaining=plan.daysRemaining<0?"Target date pass ho chuki hai.":plan.daysRemaining===0?"Aaj target exam hai.":plan.daysRemaining+" days bache hain.";
   focus=plan.daysRemaining<=7?"Timed PYQ review, formula recall, error-log correction aur short lab revision par focus rakho.":"Physics, Chemistry aur Mathematics rotate karke weak concepts, timed PYQs aur simulation labs revise karo.";
   next="Weakest chapter choose karo aur ek concept + PYQ + lab cycle complete karo.";
+  preSolve="Pehle weakest chapters aur remaining days dekho. Har study block ka measurable target rakho: ek concept, ek timed PYQ set aur ek mistake correction.";
+  steps=["Physics: ek weak topic revise karo, timed PYQ set solve karo aur relevant lab se prediction check karo.","Chemistry: Physical, Organic aur Inorganic revision rotate karo; har mistake ko concept tag do.","Mathematics: mixed PYQs solve karo, fastest valid method note karo aur boundary conditions check karo.","Har study block ke end par mistakes aur next correction note karo."];
+  shortcut=plan.daysRemaining<=7?"Final-week trap: unfamiliar large chapter start karke revision mat chhodo. Error log aur official instructions revise karo.":"Shortcut: concept revise karte hi same chapter ka timed PYQ set lagao, phir relevant lab se intuition verify karo.";
+  keyPoints=["Revision allocation: "+allocation,"Live JEE PYQ workspace mein exam, year, subject aur chapter select karo; exact count server se verify karo.","VSH labs mein prediction aur observation record karke weak concepts revise karo."];
  }
- return {title:"JEE Exam Planner",summary:"Target exam: "+plan.date+". "+remaining+" "+focus,keyPoints:["Revision allocation: "+allocation,"Use the live JEE PYQ workspace to select exam, year, subject and chapter; use its server-provided exact count.","Use VSH labs to test predictions and record controls/observations for weak topics."],preSolve:"Start from your highest-impact weak chapters and the time remaining. Keep each study block measurable: one concept target, one timed PYQ set and one recorded correction.",steps:plan.weeklyLoop,shortcut:plan.daysRemaining<=7?"Final-week trap: do not replace revision with unfamiliar material. Review the error log and official exam instructions.":"After revising a concept, solve a timed PYQ set from the same chapter, then use a relevant lab to check intuition.",formulas:[],pitfalls:[],quickNextStep:next,context:"Persistent local exam planner",offlineNote:"Planner generated locally · 0 Gemini API calls."};
+ return {title:"JEE Exam Planner",summary:"Target exam: "+plan.date+". "+remaining+" "+focus,keyPoints:keyPoints,preSolve:preSolve,steps:steps,shortcut:shortcut,formulas:[],pitfalls:[],quickNextStep:next,context:"Persistent local exam planner",offlineNote:"Planner generated locally · 0 Gemini API calls."};
 }
 function renderLocalTurn(q,answer){
  if(notesView||progressView)renderConversation();
