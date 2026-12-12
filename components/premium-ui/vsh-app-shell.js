@@ -349,6 +349,7 @@
       '<label class="vsh-side-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a workspace…" aria-label="Find a workspace"></label>' +
       '<div class="vsh-side-scroll">' +
         '<section class="vsh-side-group"><h2>WORKSPACES</h2>' +
+          '<button class="vsh-side-link" type="button" data-vsh-view="dashboard"><span>▦</span>Learning Dashboard</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="physics"><span>◉</span>Physics</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="chemistry"><span>⚗</span>Chemistry</button>' +
           '<button class="vsh-side-link" type="button" data-vsh-view="math"><span>∑</span>Math</button>' +
@@ -1403,7 +1404,7 @@
 
     var requestedView = (window.location.hash.match(/^#vsh-(dashboard|settings|practice|profile|physics|chemistry|math)$/i) || [])[1];
     window.setTimeout(function () {
-      openView(requestedView || body.getAttribute("data-vsh-default-view") || "dashboard");
+      if (requestedView) openView(requestedView);
     }, 0);
   }
 

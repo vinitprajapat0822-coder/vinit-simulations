@@ -296,7 +296,7 @@ check('all HTML inline JavaScript passes syntax parsing', () => {
 check('VSH V2.1 app shell assets and safe-area viewport are integrated once', () => {
   assert.ok(indexHtml.includes('viewport-fit=cover'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=18'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=19'));
   assert.ok(indexHtml.includes('vsh-learn.css?v=1'));
   assert.ok(indexHtml.includes('vsh-learn.js?v=1'));
   assert.ok(indexHtml.indexOf('src="vsh-learn.js?v=1"') < indexHtml.indexOf('src="components/premium-ui/vsh-app-shell.js?v=18"'), 'Learn runtime must load before the app shell');
@@ -312,9 +312,14 @@ check('VSH V2.1 app shell assets and safe-area viewport are integrated once', ()
 check('VSH V2.1 default UI exposes only the six requested workspace destinations', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.js'), 'utf8');
   const shellCss = fs.readFileSync(path.join(ROOT, 'components/premium-ui/vsh-app-shell.css'), 'utf8');
-  assert.match(indexHtml, /data-vsh-default-view="dashboard"/);
+  assert.doesNotMatch(indexHtml, /data-vsh-default-view=/,
+    'homepage must not configure an automatically opened workspace');
+  assert.ok(shell.includes('if (requestedView) openView(requestedView);'),
+    'only an explicit workspace hash may auto-open a route');
+  assert.doesNotMatch(shell, /requestedView\s*\|\|\s*body\.getAttribute\("data-vsh-default-view"\)/,
+    'app shell must not fall back to the Learning Dashboard on initial homepage entry');
   assert.match(indexHtml, /data-vsh-workspace="physics"/);
-  for (const destination of ['physics', 'chemistry', 'math', 'practice', 'profile', 'settings']) {
+  for (const destination of ['dashboard', 'physics', 'chemistry', 'math', 'practice', 'profile', 'settings']) {
     assert.ok(shell.includes('data-vsh-view="' + destination + '"'), 'missing workspace route: ' + destination);
   }
   assert.ok(!shell.includes('data-vsh-classic-view'));
@@ -340,7 +345,7 @@ check('VSH V2.1 default UI exposes only the six requested workspace destinations
   assert.ok(shellCss.includes('Cormorant Garamond'));
   assert.ok(shellCss.includes('Playfair Display'));
   assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.css?v=12'));
-  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=18'));
+  assert.ok(indexHtml.includes('components/premium-ui/vsh-app-shell.js?v=19'));
   assert.ok(indexHtml.includes('Cormorant+Garamond'));
   assert.ok(indexHtml.includes('Playfair+Display'));
 });

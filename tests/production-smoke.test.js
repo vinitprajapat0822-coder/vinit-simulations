@@ -307,7 +307,15 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
 
     assert.ok(unlocked, 'fresh production homepage still has the Activity Catalog locked');
     await page.waitForSelector('#vsh-splash', { state: 'detached', timeout: 15000 });
-    await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('main .hero.container', { state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => {
+      const main = document.querySelector('body > main');
+      const view = document.querySelector('#vsh-view-root');
+      return !!main && !main.inert && !main.hasAttribute('inert') &&
+        main.getAttribute('aria-hidden') === null && !!main.querySelector('.hero.container') &&
+        !!view && view.hidden && !view.classList.contains('is-open') &&
+        !document.body.classList.contains('vsh-view-open');
+    }, null, { timeout: 10000 });
     await page.waitForSelector('#vsh-sidebar', { state: 'attached', timeout: 10000 });
     assert.ok(await page.locator('script[src*="vsh-desktop-guide.js?v=4"]').count(),
       'desktop keyboard guide script is missing');
@@ -470,9 +478,11 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.waitForFunction(() => {
         const main = document.querySelector('body > main');
         const view = document.querySelector('#vsh-view-root');
-        return !!main && main.inert && !!view && view.classList.contains('is-open');
+        return !!main && !main.inert && !!main.querySelector('.hero.container') &&
+          !!view && view.hidden && !view.classList.contains('is-open') &&
+          !document.body.classList.contains('vsh-view-open');
       }, null, {timeout:5000});
-      console.log('PASS: V-AI Escape skip preserves the active workspace · ' + label);
+      console.log('PASS: V-AI Escape skip leaves the homepage active · ' + label);
 
       await page.locator('.vsh-ai-close').click();
       await page.waitForFunction(() => document.querySelector('.vsh-ai-panel')?.hidden === true);
@@ -583,17 +593,18 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await assertBodyMainInert('open sidebar');
     };
 
+    assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="dashboard"]').count(), 'Learning Dashboard route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="physics"]').count(), 'Physics route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="chemistry"]').count(), 'Chemistry route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="math"]').count(), 'Math route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="practice"]').count(), 'PYQ Practice route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="profile"]').count(), 'Profile route is missing');
     assert.ok(await page.locator('#vsh-sidebar [data-vsh-view="settings"]').count(), 'Settings route is missing');
-    assert.equal(await page.locator('#vsh-sidebar [data-vsh-view]').count(), 6,
-      'sidebar must contain exactly six workspace links');
+    assert.equal(await page.locator('#vsh-sidebar [data-vsh-view]').count(), 7,
+      'sidebar must contain the Learning Dashboard and six workspace links');
     assert.equal(await page.locator('#vsh-sidebar [data-vsh-classic-view]').count(), 0,
       'Classic View must not exist');
-    await assertBodyMainInert('initial workspace overlay');
+    await assertBodyMainRestored('initial homepage');
     assert.equal(await page.locator('#vsh-sidebar').isVisible(), false,
       'sidebar must start closed on desktop and mobile');
     if (mobile) {
@@ -656,6 +667,16 @@ async function checkHomeViewport(browser, label, viewport, mobile) {
       await page.locator('#vsh-sidebar .vsh-sidebar-grip').click();
       await page.waitForFunction(() => !document.getElementById('vsh-sidebar').classList.contains('is-expanded'));
     }
+
+    await openNavigation();
+    await page.locator('#vsh-sidebar [data-vsh-view="dashboard"]').click();
+    await page.waitForSelector('#vsh-view-root.is-open #learning-dashboard', { state: 'visible', timeout: 10000 });
+    await assertBodyMainInert('Learning Dashboard opened from the three-dot navigation');
+    await page.locator('#vsh-view-root [data-vsh-view-back]').click();
+    await page.waitForFunction(() => !document.body.classList.contains('vsh-view-open'));
+    await page.locator('#vsh-view-root').waitFor({ state: 'hidden', timeout: 10000 });
+    await assertBodyMainRestored('return from Learning Dashboard');
+    await page.waitForSelector('main .hero.container', { state: 'visible', timeout: 10000 });
 
     await page.locator('#vsh-sidebar [data-vsh-theme-choice="terminal"]').click();
     await page.waitForFunction(() => document.body.dataset.theme === 'terminal');
@@ -1469,17 +1490,14 @@ async function checkAdaptiveHubViewportProfiles(browser) {
         profile.label + " homepage returned an unsuccessful HTTP response");
 
       await page.waitForSelector("#vsh-splash", { state: "detached", timeout: 20000 });
-      await page.waitForSelector("#vsh-view-root.is-open [data-vsh-view-back]", {
-        state: "visible",
-        timeout: 15000
-      });
-      await page.locator("#vsh-view-root [data-vsh-view-back]").click();
-      await page.waitForFunction(() =>
-        !document.body.classList.contains("vsh-view-open") &&
-        !!document.querySelector("main .hero.container"),
-        null,
-        { timeout: 10000 }
-      );
+      await page.waitForSelector("main .hero.container", { state: "visible", timeout: 15000 });
+      await page.waitForFunction(() => {
+        const main = document.querySelector("body > main");
+        const view = document.querySelector("#vsh-view-root");
+        return !!main && !main.inert && !main.hasAttribute("inert") &&
+          !!main.querySelector(".hero.container") && !!view && view.hidden &&
+          !view.classList.contains("is-open") && !document.body.classList.contains("vsh-view-open");
+      }, null, { timeout: 10000 });
       await page.evaluate(() => document.fonts && document.fonts.ready);
 
       const metrics = await page.evaluate(() => {
