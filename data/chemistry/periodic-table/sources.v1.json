@@ -129,6 +129,124 @@
       "versionOrDate": "Snapshot 2026-09-04; accessed 2026-12-13",
       "use": "Secondary 118-element snapshot with Pauling electronegativity, PubChem atomic-radius field, ionisation energy, electron affinity, oxidation states, physical state, melting/boiling points and density.",
       "limitations": "Folio labels this an adapted PubChem dataset. Coverage: 23 EN, 19 radius, 16 ionisation, 61 affinity, 22 density, 15 melting and 25 boiling values missing. Atomic-radius definition and some experimental conditions are unspecified. Not a primary NIST/CIAAW measurement compilation."
+    },
+    {
+      "id": "ciet-ncert-group15-module",
+      "name": "CIET–NCERT Chemistry 03: p-block Elements (Group 15), Part 1",
+      "url": "https://ciet.nic.in/moocspdf/Chemistry03/lech_10701_e-Content.pdf",
+      "publisher": "Central Institute of Educational Technology, NCERT",
+      "versionOrDate": "Class XII Chemistry 03, module lech_10701; online PDF accessed 2026-12-13",
+      "use": "Group 15 hydride thermal stability, reducing power, Lewis basicity; Group 15 oxide acidity and halide context.",
+      "limitations": "Teaching module qualitative trends. Does not supply condition-specific equilibrium or full compound thermochemistry. PDF page extraction supported relevant sections around the hydride/oxide/halide discussion; screenshot preview was unavailable in the reader."
+    },
+    {
+      "id": "cbse-chemistry-2026-27-group16-hydrides",
+      "name": "CBSE Chemistry Supplementary Part II 2026–27: Group 16 Hydrides",
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27_RM.pdf",
+      "publisher": "Central Board of Secondary Education",
+      "versionOrDate": "CBSE Academic 2026–27 curriculum supporting material; accessed 2026-12-13",
+      "use": "H2O/H2S/H2Se/H2Te melting/boiling points, H–E distances, bond dissociation enthalpies, formation enthalpies and aqueous first dissociation constants.",
+      "limitations": "Table values and aqueous dissociation constants at 298 K are retained as the educational source reports them; they are not universal gas-phase acidities."
+    },
+    {
+      "id": "libretexts-period3-oxide-acidbase",
+      "name": "Chemistry LibreTexts: Acid-base Behaviour of Period 3 Oxides",
+      "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Period/Period_3_Elements/Acid-base_Behavior_of_the_Oxides",
+      "publisher": "Chemistry LibreTexts",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Period 3 oxide acidic/basic/amphoteric behaviour and restriction that the simple trend is clearest for the highest oxides/highest oxidation states.",
+      "limitations": "Acid-base labels depend on oxide formula and reaction conditions; silica does not simply behave like a soluble aqueous acidic oxide."
+    },
+    {
+      "id": "libretexts-group2-thermal-salts",
+      "name": "Chemistry LibreTexts: Thermal Stability of Group 2 Nitrates and Carbonates",
+      "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/1_s-Block_Elements/Group__2_Elements:_The_Alkaline_Earth_Metals/1Group_2:_Chemical_Reactions_of_Alkali_Earth_Metals/The_Thermal_Stability_of_the_Nitrates_and_Carbonates",
+      "publisher": "Chemistry LibreTexts",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Group 2 carbonate and nitrate decomposition reactions; thermal stability increases down the group.",
+      "limitations": "Qualitative series; decomposition temperatures depend on atmosphere, pressure, heating rate, sample form and criteria."
+    },
+    {
+      "id": "egyankosh-periodicity-unit10",
+      "name": "eGyanKosh Unit 10: Periodicity and Representative Elements",
+      "url": "https://www.egyankosh.ac.in/bitstream/123456789/7576/1/Unit-10.pdf",
+      "publisher": "Indira Gandhi National Open University (IGNOU), eGyanKosh",
+      "versionOrDate": "Unit 10 accessed 2026-12-13",
+      "use": "Slater's rules; group 2 carbonate and sulfate thermal stability; hydration/lattice energy context; salt stability dependence on anion size.",
+      "limitations": "Teaching-source summary. It states the large-anion/small-anion rules as broad trends; the Observatory keeps compound-family-specific rules separate rather than treating them as universal."
+    },
+    {
+      "id": "kahe-group2-hydroxide-stability",
+      "name": "Karpagam Academy of Higher Education: Group 2 Compound Trends",
+      "url": "https://kahedu.edu.in/naac/C-3/Additional%20documents/E-content/535.pdf",
+      "publisher": "Karpagam Academy of Higher Education",
+      "versionOrDate": "Teaching material accessed 2026-12-13",
+      "use": "Group 2 hydroxide thermal decomposition enthalpies and trend increasing down the group.",
+      "limitations": "Teaching dataset; values are source-reported illustrative decomposition enthalpies. Experimental decomposition depends on phase and method."
+    },
+    {
+      "id": "openstax-standard-reduction-potentials",
+      "name": "OpenStax Chemistry: Electrode and Cell Potentials",
+      "url": "https://openstax.org/books/chemistry-atoms-first-2e/pages/16-3-electrode-and-cell-potentials",
+      "publisher": "OpenStax",
+      "versionOrDate": "Chemistry: Atoms First 2e; accessed 2026-12-13",
+      "use": "Standard reduction potential definition and representative halogen half-cell E° values at 25 °C.",
+      "limitations": "Potentials apply to the stated half-reaction and standard-state conventions; redox power depends on solvent, activity, pH and species."
+    },
+    {
+      "id": "york-chemistry-databook-hydration",
+      "name": "University of York Chemistry Data Book: Standard Ion Hydration Enthalpies",
+      "url": "https://www.york.ac.uk/media/chemistry/informationforundergraduates/Former%20Databook%20%28before%202023-24%29.pdf",
+      "publisher": "University of York, Department of Chemistry",
+      "versionOrDate": "Revised October 2009; reprinted September 2021",
+      "use": "Standard ion hydration enthalpies at 298 K for selected alkali and alkaline-earth cations and halide anions.",
+      "limitations": "Compilation cites its underlying thermochemical literature; convention, reference state and tabulation differences matter. Values are not called measured single-ion absolutes independent of convention."
+    },
+    {
+      "id": "libretexts-slater-rules",
+      "name": "Chemistry LibreTexts: Slater's Rules for Shielding",
+      "url": "https://chem.libretexts.org/Courses/University_of_California_Davis/UCD_Chem_110A%3A_Physical_Chemistry__I/UCD_Chem_110A%3A_Physical_Chemistry_I_%28Larsen%29/Text/07%3A_Approximation_Methods/7.01%3A_Slater%27s_Rules_for_Shielding",
+      "publisher": "Chemistry LibreTexts; UC Davis Physical Chemistry course material",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Slater coefficients, grouping, example calculations and Zeff = Z − S.",
+      "limitations": "Semi-empirical approximation; other methods such as Hartree–Fock give better optimized effective charges. A Slater estimate is not a measured orbital-specific charge."
+    },
+    {
+      "id": "libretexts-fajans-rules",
+      "name": "Chemistry LibreTexts: Fajans' Rules and Polarisation",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemical_Principles_%28Dickerson%29/07%3A_The_Periodic_Table/5.01%3A_Hydrogen_Oxygen_and_Water",
+      "publisher": "Chemistry LibreTexts",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Cation polarising power, anion polarizability and qualitative covalent character framework; used together with eGyanKosh/IGNOU teaching material.",
+      "limitations": "Qualitative model. Covalent character depends on crystal structure, electronic configuration and bond environment; no universal numeric 'covalent character score' is inferred."
+    },
+    {
+      "id": "libretexts-oxoacid-trends",
+      "name": "Chemistry LibreTexts: Trends of Oxyacids",
+      "url": "https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/04%3A_Inorganic_Acids_and_Bases/4.02%3A_Arrhenius_Bronsted_and_Lowry/4.2.02%3A_Trends_of_Oxyacids",
+      "publisher": "Chemistry LibreTexts; Calvin University course material",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Oxoacid acidity trends with central-atom oxidation state/number of attached oxygens.",
+      "limitations": "Trends apply to specified related acid families and solvent. pKa values must be tied to protonation step, medium and temperature."
+    },
+    {
+      "id": "openstax-carbocation-stability",
+      "name": "OpenStax Organic Chemistry: Characteristics of the SN1 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-5-characteristics-of-the-sn1-reaction",
+      "publisher": "OpenStax",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Alkyl carbocation stability and resonance stabilisation of allylic/benzylic cations.",
+      "limitations": "Carbocation stability is species- and solvent-dependent; do not rank unlike resonance and substitution patterns without a defined structure."
+    },
+    {
+      "id": "pubchem-electron-configuration-secondary",
+      "name": "PubChem periodic-table export — Folio adapted snapshot",
+      "url": "https://assets.evanzhou.org/tessera/csv/periodic_table.csv",
+      "referencePage": "https://folio.evanzhou.org/tessera/data/periodic_table",
+      "publisher": "NCBI PubChem underlying data; Evan Zhou / Folio adapted CSV",
+      "versionOrDate": "Snapshot 2026-09-04; accessed 2026-12-13",
+      "use": "Source-listed configurations for 118 elements used as calculator input, with noble-gas shorthand expanded for count validation.",
+      "limitations": "Some superheavy configurations are explicitly marked calculated or predicted. The calculator labels these and treats all Slater outputs as approximate model results."
     }
   ]
 }
