@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-periodic-table-source-registry",
+  "accessedDate": "2026-12-13",
+  "sources": [
+    {
+      "id": "iupac-periodic-table-2022",
+      "name": "IUPAC Periodic Table of the Elements",
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "publisher": "IUPAC",
+      "versionOrDate": "Release dated 2022-05-04",
+      "use": "Element names, symbols, conventional long-form layout, group numbering 1-18, lanthanoid/actinoid collective names.",
+      "limitations": "This release is not the latest atomic-weight table. Prefer current CIAAW values for atomic weights."
+    },
+    {
+      "id": "ciaaw-atomic-weights-2024",
+      "name": "Standard Atomic Weights",
+      "url": "https://www.ciaaw.org/atomic-weights.htm",
+      "publisher": "CIAAW",
+      "versionOrDate": "2024 table; current table based on Atomic Weights 2021 with 2024 revisions",
+      "use": "Standard atomic weights for normal materials; preserve interval values, uncertainty notation and footnotes.",
+      "limitations": "No standard atomic weight is assigned to many radioactive elements; ranges are not to be collapsed to a single number."
+    },
+    {
+      "id": "ciaaw-radioactive-nubase-2026",
+      "name": "Radioactive Elements / NUBASE 2026",
+      "url": "https://www.ciaaw.org/radioactive-elements.htm",
+      "publisher": "CIAAW; NUBASE2026 cited evaluation",
+      "versionOrDate": "NUBASE 2026",
+      "use": "Most-stable known isotope mass numbers and half-lives for radioactive elements.",
+      "limitations": "Some elements have more than one isotope with indistinguishable longest lifetime; do not force a single representative mass number."
+    },
+    {
+      "id": "nist-webbook-srd69",
+      "name": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/chemistry/",
+      "publisher": "NIST",
+      "versionOrDate": "Data update shown as 2025",
+      "use": "Ionization energetics, electron affinity, proton affinity, acidity, thermochemistry, phase-change data, vibrational/electronic spectra where available.",
+      "limitations": "Coverage is species-dependent and incomplete; always retain phase, pressure, temperature and exact source reference."
+    },
+    {
+      "id": "nist-asd-srd78-v5-12",
+      "name": "NIST Atomic Spectra Database, SRD 78",
+      "url": "https://www.nist.gov/pml/atomic-spectra-database",
+      "publisher": "NIST",
+      "versionOrDate": "Version 5.12; data content last updated November 2024",
+      "use": "Observed atomic/ionic spectral lines, wavelengths, energy levels, transition probabilities where available, ground states and ionization energies.",
+      "limitations": "Coverage differs by element, ion, wavelength range and transition; do not synthesize missing lines as measurements."
+    },
+    {
+      "id": "pubchem-periodic-table-secondary",
+      "name": "PubChem Periodic Table PUG REST JSON",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+      "publisher": "NCBI PubChem",
+      "versionOrDate": "Live endpoint; snapshot accessed 2026-12-13",
+      "use": "Secondary cross-check for 118 element identities and common fields including configuration, electronegativity, atomic radius, ionization energy, electron affinity, oxidation states, state, melting/boiling points, density, group-block label and discovery year.",
+      "limitations": "Use as a cross-check, not sole primary authority. Definitions, rounding, provenance and measurement conditions are not consistently sufficient for VSH's scientific-value contract."
+    },
+    {
+      "id": "cod-cc0",
+      "name": "Crystallography Open Database",
+      "url": "https://www.crystallography.net/cod/",
+      "publisher": "COD contributors",
+      "versionOrDate": "Live database; page reported 535109 entries and latest deposit dated 2026-12-11 at access time",
+      "use": "Experimental crystal-structure records and CIF data for documented structures.",
+      "limitations": "Open data is CC0; acknowledge original structure contributors. Coverage is not guaranteed for every pure element, allotrope, phase or condition."
+    },
+    {
+      "id": "iupac-gold-book-2025",
+      "name": "IUPAC Compendium of Chemical Terminology (Gold Book)",
+      "url": "https://goldbook.iupac.org/",
+      "publisher": "IUPAC",
+      "versionOrDate": "5th edition, online version 5.0.0 (2025)",
+      "use": "Definitions and terminology for ionization energy, electron affinity, electronegativity, oxidation state, bond enthalpy and Jahn-Teller effect.",
+      "limitations": "Definitions are not a universal numeric property dataset. Term-specific licensing is CC BY-SA 4.0; preserve attribution and licence notices if reproducing definitions."
+    },
+    {
+      "id": "mdn-web-audio",
+      "name": "MDN Web Audio API Best Practices",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+      "publisher": "MDN",
+      "versionOrDate": "Live web documentation accessed 2026-12-13",
+      "use": "User-gesture audio activation, suspend/resume state and explicit playback controls.",
+      "limitations": "Browser autoplay policies vary; audio must have visible user controls and no surprise autoplay."
+    },
+    {
+      "id": "threejs-webglrenderer",
+      "name": "Three.js WebGLRenderer Documentation",
+      "url": "https://threejs.org/docs/pages/WebGLRenderer",
+      "publisher": "Three.js",
+      "versionOrDate": "Current docs accessed 2026-12-13; VSH solar-system lab currently imports three@0.187.0",
+      "use": "WebGL2 renderer requirements, drawing buffer and GPU resource lifecycle.",
+      "limitations": "WebGL1 is not supported by Three.js since r163; fallback must be a separate 2D renderer rather than WebGL1."
+    },
+    {
+      "id": "threejs-instancedmesh",
+      "name": "Three.js InstancedMesh Documentation",
+      "url": "https://threejs.org/docs/pages/InstancedMesh.html",
+      "publisher": "Three.js",
+      "versionOrDate": "Current docs accessed 2026-12-13",
+      "use": "Efficient rendering of many periodic-table tiles sharing geometry/material while reducing draw calls.",
+      "limitations": "Different visual classes may require a small number of instance batches/material groups."
+    },
+    {
+      "id": "react-three-fiber-v9",
+      "name": "React Three Fiber v9 Migration Guide",
+      "url": "https://r3f.docs.pmnd.rs/tutorials/v9-migration-guide",
+      "publisher": "Poimandres",
+      "versionOrDate": "v9 compatibility guidance for React 19",
+      "use": "Optional React component integration for an isolated periodic-table route.",
+      "limitations": "VSH currently has no root package.json/build manifest and is static/vanilla. Do not convert the entire site; first prove a route-isolated build and pinned dependency strategy."
+    }
+  ]
+}
