@@ -105,7 +105,7 @@ assert.match(js, /textContent/);
 assert.doesNotMatch(js, /\.innerHTML\s*=/);
 assert.doesNotMatch(js, /\.innerHTML\s*\+=/);
 
-assert.match(sw, /vsh-pyq-core-v35/);
+assert.match(sw, /vsh-pyq-core-v36/);
 assert.ok(sw.includes('./simulations/chemistry/periodic-table/periodic-table.js?v=3'));
 assert.ok(sw.includes('./simulations/chemistry/periodic-table/periodic-table.css?v=3'));
 assert.ok(sw.includes('./data/chemistry/periodic-table/trend-values.v1.json'));
@@ -118,5 +118,5 @@ console.log(JSON.stringify({
   trendMetrics: Object.keys(expectedCoverage).length,
   coverage: expectedCoverage,
   sonification: 'user-activated and labelled as generated, not a recording',
-  cache: 'vsh-pyq-core-v35'
+  cache: 'vsh-pyq-core-v36'
 }, null, 2));
