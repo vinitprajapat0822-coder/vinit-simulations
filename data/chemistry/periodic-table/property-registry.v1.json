@@ -472,7 +472,7 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -493,7 +493,7 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -514,7 +514,7 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -535,7 +535,7 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -555,7 +555,7 @@
         "allotrope"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -574,7 +574,7 @@
         "measurementBasis"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -594,7 +594,7 @@
         "convention"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -614,7 +614,7 @@
         "coordination"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -634,7 +634,7 @@
         "limitingOrFinite"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -654,7 +654,7 @@
         "method"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -673,7 +673,7 @@
         "meanOrSpecific"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -690,7 +690,7 @@
         "bondOrderModel"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -708,7 +708,7 @@
         "temperature"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -728,7 +728,7 @@
         "environment"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
@@ -746,7 +746,7 @@
         "polymorph"
       ],
       "primarySourceIds": [],
-      "status": "source-mapped-not-ingested",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false
     },
     {
