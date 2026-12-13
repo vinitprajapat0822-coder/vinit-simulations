@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Explore all 118 chemical elements in VSH's interactive long-form periodic table with verified identity and CIAAW atomic-weight references.">
+  <title>Elemental Observatory · Vinit Simulation Hub</title>
+  <link rel="icon" href="/assets/vsh-glass-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./periodic-table.css?v=1">
+  <script defer src="./periodic-table.js?v=1"></script>
+</head>
+<body>
+  <div class="observatory-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Return to Vinit Simulation Hub">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-copy"><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · ELEMENTAL OBSERVATORY</small></span>
+      </a>
+      <a class="back-link" href="/#simulations">← Back to Chemistry Labs</a>
+    </header>
+
+    <main class="page-content">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SCIENTIFIC DATA · INTERACTIVE EXPLORER</p>
+          <h1>Periodic <span>Table</span></h1>
+          <p class="hero-description">118 elements. One long-form map. Select an element to inspect its identity, position, classification and atomic-mass reference.</p>
+          <div class="hero-meta">
+            <span><strong id="element-count">118</strong> ELEMENTS</span>
+            <span><strong>18</strong> GROUPS</span>
+            <span><strong>7</strong> PERIODS</span>
+            <span class="source-status"><i aria-hidden="true"></i> SOURCE-ATTRIBUTED DATA</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit-core"><span>118</span><small>ELEMENTS</small></div>
+          <span class="orbit-particle particle-one"></span>
+          <span class="orbit-particle particle-two"></span>
+          <span class="orbit-particle particle-three"></span>
+        </div>
+      </section>
+
+      <section class="toolbar panel" aria-label="Periodic table controls">
+        <label class="search-wrap">
+          <span class="control-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search elements</span>
+          <input id="element-search" type="search" placeholder="Search name, symbol or atomic number…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="visually-hidden">Filter by family</span>
+          <select id="family-filter">
+            <option value="all">All families</option>
+            <option value="alkali-metal">Alkali metals</option>
+            <option value="alkaline-earth-metal">Alkaline earth metals</option>
+            <option value="transition-metal">Transition metals</option>
+            <option value="group-12-metal">Group 12 metals</option>
+            <option value="post-transition-metal">Post-transition metals</option>
+            <option value="metalloid">Metalloids</option>
+            <option value="other-nonmetal">Other nonmetals</option>
+            <option value="halogen">Halogens</option>
+            <option value="noble-gas">Noble gases</option>
+            <option value="lanthanoid">Lanthanoids</option>
+            <option value="actinoid">Actinoids</option>
+            <option value="classification-varies">Classification varies</option>
+            <option value="predicted">Predicted / uncertain</option>
+          </select>
+        </label>
+        <label class="select-wrap block-select">
+          <span class="visually-hidden">Filter by block</span>
+          <select id="block-filter">
+            <option value="all">All blocks</option>
+            <option value="s">s-block</option>
+            <option value="p">p-block</option>
+            <option value="d">d-block</option>
+            <option value="f">f-block</option>
+          </select>
+        </label>
+        <button id="clear-filters" class="clear-button" type="button">Reset</button>
+      </section>
+
+      <section class="legend panel" aria-label="Element family legend">
+        <div class="legend-heading"><span>ELEMENT FAMILIES</span><span class="legend-hint">Select a tile to inspect</span></div>
+        <div class="legend-items">
+          <span class="legend-item"><i class="swatch alkali"></i>Alkali metal</span>
+          <span class="legend-item"><i class="swatch alkaline"></i>Alkaline earth</span>
+          <span class="legend-item"><i class="swatch transition"></i>Transition metal</span>
+          <span class="legend-item"><i class="swatch post"></i>Post-transition</span>
+          <span class="legend-item"><i class="swatch metalloid"></i>Metalloid</span>
+          <span class="legend-item"><i class="swatch nonmetal"></i>Other nonmetal</span>
+          <span class="legend-item"><i class="swatch halogen"></i>Halogen</span>
+          <span class="legend-item"><i class="swatch noble"></i>Noble gas</span>
+          <span class="legend-item"><i class="swatch lanthanoid"></i>Lanthanoid</span>
+          <span class="legend-item"><i class="swatch actinoid"></i>Actinoid</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="table-column" aria-label="Long-form periodic table">
+          <div class="table-heading">
+            <div>
+              <span class="section-kicker">LONG-FORM LAYOUT</span>
+              <h2>Explore the elements</h2>
+            </div>
+            <p id="result-count" role="status" aria-live="polite">Loading 118 elements…</p>
+          </div>
+
+          <div class="table-scroll panel" tabindex="0" aria-label="Scrollable periodic table. Use the element buttons to inspect details.">
+            <div class="table-inner">
+              <div class="periodic-grid" id="main-periodic-grid">
+                <div class="grid-corner" aria-hidden="true">PERIOD</div>
+              </div>
+              <div class="f-block-group">
+                <div class="f-block-title"><span>f-BLOCK</span><small>LANTHANOID SERIES · Ce–Lu</small></div>
+                <div class="f-block-grid" id="lanthanoid-grid"></div>
+              </div>
+              <div class="f-block-group">
+                <div class="f-block-title"><span>f-BLOCK</span><small>ACTINOID SERIES · Th–Lr</small></div>
+                <div class="f-block-grid" id="actinoid-grid"></div>
+              </div>
+            </div>
+          </div>
+          <p class="table-footnote">The detached f-block rows are visually expanded below the main grid. La and Ac remain in the Group 3 positions, as in the chosen long-form layout.</p>
+        </section>
+
+        <aside class="inspector panel" aria-labelledby="inspector-title">
+          <div class="inspector-topline">
+            <span class="section-kicker">ELEMENT INSPECTOR</span>
+            <span class="inspector-live"><i></i> LIVE SELECTION</span>
+          </div>
+          <div id="element-detail" class="element-detail" aria-live="polite">
+            <div class="empty-inspector">
+              <div class="empty-symbol" aria-hidden="true">✳</div>
+              <h2 id="inspector-title">Select an element</h2>
+              <p>Choose any tile on the periodic table to inspect its scientific identity and source-attributed data.</p>
+            </div>
+          </div>
+          <div class="inspector-divider"></div>
+          <div class="inspector-note">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <p>Measured trends, spectra, crystal structures and 3D material scenes are being added in later Observatory phases. Unavailable values are not estimated or fabricated.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="data-footer panel">
+        <div>
+          <span class="section-kicker">DATA PROVENANCE</span>
+          <h2>Reference-first chemistry</h2>
+          <p>Element identity and group numbering follow the IUPAC long-form convention. Abridged atomic weights use CIAAW 2024; radioactive mass-number labels use the CIAAW page's NUBASE 2026 compilation.</p>
+        </div>
+        <div class="source-links">
+          <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC table ↗</a>
+          <a href="https://www.ciaaw.org/abridged-atomic-weights.htm" target="_blank" rel="noopener noreferrer">CIAAW weights ↗</a>
+          <a href="https://www.ciaaw.org/radioactive-elements.htm" target="_blank" rel="noopener noreferrer">NUBASE 2026 ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>VSH ELEMENTAL OBSERVATORY</span>
+      <span>Phase 1 · 2D scientific explorer</span>
+    </footer>
+  </div>
+</body>
+</html>
