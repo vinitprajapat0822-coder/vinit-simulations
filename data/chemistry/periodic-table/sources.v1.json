@@ -110,6 +110,15 @@
       "versionOrDate": "v9 compatibility guidance for React 19",
       "use": "Optional React component integration for an isolated periodic-table route.",
       "limitations": "VSH currently has no root package.json/build manifest and is static/vanilla. Do not convert the entire site; first prove a route-isolated build and pinned dependency strategy."
+    },
+    {
+      "id": "ciaaw-abridged-atomic-weights-2024",
+      "name": "CIAAW Abridged Standard Atomic Weights 2024",
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+      "publisher": "Commission on Isotopic Abundances and Atomic Weights",
+      "versionOrDate": "Abridged Standard Atomic Weights 2024; table accessed 2026-12-13",
+      "use": "The 2024 abridged recommended atomic weights and stated uncertainties for element tiles and overview inspector.",
+      "limitations": "Abridged table uses uncertainties/abridged precision. Radioactive elements marked with em dash have no standard atomic weight; use the separate NUBASE 2026 mass-number compilation where available."
     }
   ]
 }
