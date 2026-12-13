@@ -539,7 +539,7 @@
       drawTrendChart();
       if (slaterElementSelect) {
         slaterElementSelect.value = String(element.atomicNumber);
-        updateSlaterOrbitalOptions();
+        renderSlaterOrbitalOptions();
       }
     }
 
@@ -925,6 +925,18 @@
       compoundPanel.appendChild(createNode("p", "compound-conditions", module.conditions || ""));
       appendSourceLinks(compoundPanel, module.sourceIds);
       drawCompoundChart(module);
+    }
+
+    function renderSlaterElementOptions() {
+      if (!slaterElementSelect) return;
+      slaterElementSelect.replaceChildren();
+      elements.forEach(function (element) {
+        var option = createNode("option", "", element.atomicNumber + " · " + element.symbol + " · " + element.name);
+        option.value = String(element.atomicNumber);
+        slaterElementSelect.appendChild(option);
+      });
+      slaterElementSelect.value = "1";
+      renderSlaterOrbitalOptions();
     }
 
     function renderSlaterOrbitalOptions() {
