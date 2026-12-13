@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "datasetId": "vsh-periodic-table-property-registry",
-  "recordCount": 42,
+  "recordCount": 45,
   "valuePolicy": "Registry only. No measured or calculated values are included. Each imported value must carry its own source, citation locator, uncertainty, conditions, method, and validation status.",
   "comparisonPolicy": "Never compare records unless their definitions, units, reference conditions, chemical species, and measurement conventions are compatible.",
   "properties": [
@@ -22,8 +22,13 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "definition-specific-values-required",
-      "valuesInPhase0": false
+      "status": "secondary-value-imported-radius-definition-unspecified",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "PubChem AtomicRadius field; radius type is not specified in the adapted export."
     },
     {
       "id": "ionic_radius",
@@ -63,8 +68,13 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "source-mapped-not-ingested",
-      "valuesInPhase0": false
+      "status": "secondary-snapshot-imported-primary-validation-pending",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Single PubChem IonizationEnergy field; successive stages are not provided."
     },
     {
       "id": "successive_ionization_energies",
@@ -103,8 +113,13 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "sign-convention-audit-required",
-      "valuesInPhase0": false
+      "status": "secondary-snapshot-imported-source-sign-preserved",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Source sign and eV values are preserved without conversion."
     },
     {
       "id": "electronegativity",
@@ -120,8 +135,13 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "scale-specific-values-required",
-      "valuesInPhase0": false
+      "status": "pauling-scale-secondary-snapshot-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Pauling scale only; missing values remain unavailable."
     },
     {
       "id": "electropositivity",
@@ -555,8 +575,13 @@
         "allotrope"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "secondary-snapshot-imported-conditions-limited",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Phase and reference conditions are not fully normalised."
     },
     {
       "id": "elemental_abundance",
@@ -838,6 +863,79 @@
       "primarySourceIds": [],
       "status": "awaiting-term-confirmation",
       "valuesInPhase0": false
+    },
+    {
+      "id": "melting_point",
+      "label": "Melting point",
+      "scope": "element_or_material",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "K"
+      ],
+      "requiredContextFields": [
+        "phase",
+        "allotrope",
+        "pressure",
+        "purity",
+        "measurementMethod"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "status": "secondary-snapshot-imported-conditions-limited",
+      "valuesInPhase0": false,
+      "valuesInPhase2": true
+    },
+    {
+      "id": "boiling_point",
+      "label": "Boiling point",
+      "scope": "element_or_material",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "K"
+      ],
+      "requiredContextFields": [
+        "phase",
+        "pressure",
+        "purity",
+        "measurementMethod"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "status": "secondary-snapshot-imported-pressure-context-limited",
+      "valuesInPhase0": false,
+      "valuesInPhase2": true
+    },
+    {
+      "id": "oxidation_states",
+      "label": "Reported oxidation states",
+      "scope": "element_in_compound",
+      "valueType": "categorical-series",
+      "acceptedUnits": [
+        "oxidation-state"
+      ],
+      "requiredContextFields": [
+        "compoundFormula",
+        "species",
+        "phase",
+        "chemicalEnvironment"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "status": "reported-categorical-list-imported",
+      "valuesInPhase0": false,
+      "valuesInPhase2": true
     }
   ]
 }
