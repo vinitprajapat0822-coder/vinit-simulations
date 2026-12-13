@@ -30,10 +30,18 @@ for (const row of elements.records) {
   assert.ok(row.family && row.familyClassificationStatus);
   assert.ok(row.sourceIds.includes('iupac-periodic-table-2022'));
   assert.deepEqual(row.propertyValues, {}, 'Phase 0 must not invent scientific values');
-  assert.equal(row.atomicWeight.value, null, 'atomic weight must remain pending until CIAAW import');
-  assert.equal(row.atomicWeight.status, 'pending-ciaaw-import');
-  assert.equal(row.radioactiveReferenceMassNumber.value, null);
-  assert.equal(row.radioactiveReferenceMassNumber.status, 'pending-nubase-import');
+  assert.equal(row.atomicWeight.value, null, 'Phase 1 keeps abridged weights as source-preserving display strings');
+  assert.ok(typeof row.atomicWeight.displayValue === 'string' && row.atomicWeight.displayValue,
+    'missing source-preserving atomic mass display for Z=' + row.atomicNumber);
+  assert.ok(['verified-abridged-standard-weight','radioactive-isotope-reference'].includes(row.atomicWeight.status),
+    'atomic mass must use CIAAW/NUBASE source status for Z=' + row.atomicNumber);
+  if (row.atomicWeight.status === 'radioactive-isotope-reference') {
+    assert.ok(Array.isArray(row.radioactiveReferenceMassNumber.candidates));
+    assert.ok(row.radioactiveReferenceMassNumber.candidates.length > 0);
+    assert.equal(row.radioactiveReferenceMassNumber.status, 'verified-nubase-2026');
+  } else {
+    assert.equal(row.atomicWeight.sourceId, 'ciaaw-abridged-atomic-weights-2024');
+  }
   if (row.tableRegion === 'main-table') assert.ok(row.group >= 1 && row.group <= 18);
   else assert.ok(row.group === null && row.block === 'f');
 }
