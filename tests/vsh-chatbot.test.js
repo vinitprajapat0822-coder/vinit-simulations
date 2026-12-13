@@ -36,7 +36,7 @@ vm.runInNewContext(read("vsh-knowledge.js"), { window: sandboxWindow, document: 
 const k = sandboxWindow.VSH_KNOWLEDGE;
 assert.ok(k, "knowledge base must export window.VSH_KNOWLEDGE");
 assert.equal(k.inventory.catalogEntries, 150);
-assert.equal(k.inventory.liveLabs, 131);
+assert.equal(k.inventory.liveLabs, 132);
 assert.equal(k.inventory.categories, 18);
 assert.equal(k.inventory.syllabusChapters, 54);
 assert.equal(k.inventory.syllabusTopics, 169);
