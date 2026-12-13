@@ -122,3 +122,13 @@ The existing VSH is a static vanilla-JS application and currently has no root `p
 - [ ] All crystal/spectral assets individually sourced and license/citation checked.
 
 **Phase 0 status:** the source/schema audit and 118 identity baseline are prepared; measured-property ingestion remains explicitly open and belongs in the next data-import work package.
+
+
+## Phase 1 data addition — CIAAW atomic-weight display
+
+Phase 1 imports CIAAW's **Abridged Standard Atomic Weights 2024** for elements with a recommended standard value. The exact displayed abridged uncertainty is retained as a string rather than parsed into a false exact scalar. Where CIAAW marks the abridged value unavailable, the tile uses square-bracket mass-number candidates from its NUBASE 2026 radioactive-elements table, including multiple candidates where CIAAW lists them. All 118 records retain explicit source IDs and no guessed fallback is used.
+
+Source records:
+- CIAAW abridged standard weights 2024: https://www.ciaaw.org/abridged-atomic-weights.htm
+- CIAAW radioactive elements / NUBASE 2026: https://www.ciaaw.org/radioactive-elements.htm
+
