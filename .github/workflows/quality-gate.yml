@@ -113,6 +113,9 @@ jobs:
 
       - name: Validate Periodic Table Phase 4 molecular studio, spectral data and audio safeguards
         run: node tests/periodic-table-phase4-molecular-studio.test.js
+
+      - name: Validate Periodic Table Phase 4 solid-state crystallography and atomic spectral lab
+        run: node tests/periodic-table-phase4-solid-state.test.js
       # Re-run complete Phase 3 compound, Slater and Fajans suite after UI surface-disclaimer assertion alignment.
 
       - name: Run hub regression and catalog integrity checks
