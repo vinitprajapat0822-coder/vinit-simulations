@@ -98,6 +98,9 @@ jobs:
       - name: Run dedicated next-20 Physics enhancement tests
         run: node tests/next20-physics-enhancements.test.js
 
+      - name: Validate periodic-table Phase 0 scientific data registry
+        run: node tests/periodic-table-phase0-audit.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
