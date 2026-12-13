@@ -1,5 +1,5 @@
 /* Vinit Simulation Hub — Activity Catalog */
-/* cache-bust v19 - 100+ live labs + 3D companion labs */
+/* cache-bust v20 - periodic table observatory route added */
 const CATALOG = [
   // KINEMATICS (14)
   { id: "projectile", title: "Projectile Motion Lab", desc: "Trajectories, range, max height, flight time, target angles & minimum launch speed.", category: "kinematics", tags: "projectile trajectory launch angle gravity range", status: "live", url: "projects/projectile.html", icon: "🚀" },
@@ -167,7 +167,7 @@ const CATALOG = [
 
   // INORGANIC CHEMISTRY
   { id: "chem-inorganic-rutherford-gold-foil", title: "Rutherford Gold Foil Experiment", desc: "Explore Rutherford alpha-particle scattering in an interactive 3D experiment. Adjust gold foil thickness, count scattering events and compare observations with theory.", category: "chem-inorganic", tags: "rutherford gold foil alpha particle scattering nuclear atom geiger marsden modern physics chemistry", status: "live", url: "projects/rutherford-gold-foil.html", icon: "⚛️" },
-  { id: "chem-inorganic-periodic", title: "Periodic Properties", desc: "Compare atomic and ionic radii, ionization enthalpy, electron gain enthalpy and electronegativity trends.", category: "chem-inorganic", tags: "periodic properties periodic table atomic radius ionization enthalpy electronegativity", status: "coming-soon", url: "#", icon: "🧩" },
+  { id: "chem-inorganic-periodic", title: "VSH Elemental Observatory", desc: "Explore the 118-element long-form periodic table with family and block filters, element inspector, CIAAW 2024 abridged atomic weights and NUBASE 2026 isotope mass references. More scientific trend and 3D modules are released in phases.", category: "chem-inorganic", tags: "periodic table elements 118 atomic number group period s block p block d block f block lanthanoids actinoids element inspector CIAAW atomic weight NUBASE chemistry periodic properties", status: "live", url: "simulations/chemistry/periodic-table/index.html", icon: "🧩" },
   { id: "chem-inorganic-bonding", title: "Chemical Bonding", desc: "Explore ionic and covalent bonding, VSEPR shapes, hybridisation and molecular orbital theory.", category: "chem-inorganic", tags: "chemical bonding ionic covalent vsepr hybridisation molecular orbital theory", status: "coming-soon", url: "#", icon: "🔗" },
   { id: "chem-inorganic-hydrogen", title: "Hydrogen", desc: "Study hydrogen isotopes, hydrides, water and hydrogen peroxide.", category: "chem-inorganic", tags: "hydrogen isotopes hydrides water hydrogen peroxide", status: "coming-soon", url: "#", icon: "💧" },
   { id: "chem-inorganic-s-block", title: "s-Block Elements", desc: "Review alkali and alkaline earth metals, their properties and important compounds.", category: "chem-inorganic", tags: "s block alkali metals alkaline earth metals compounds", status: "coming-soon", url: "#", icon: "🧱" },
