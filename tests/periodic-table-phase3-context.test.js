@@ -57,7 +57,7 @@ assertSlater('B', '2p', 2.40, 2.60);
 assertSlater('N', '2p', 3.10, 3.90);
 assertSlater('Cu', '3d', 21.15, 7.85);
 assertSlater('Br', '4p', 28.90, 6.10);
-assert.equal(core.calculateSlater(configs.records.find(row => row.symbol === 'B'), '1s').valid, false);
+assert.equal(core.calculateSlater(configs.records.find(row => row.symbol === 'B'), '3s').valid, false);
 assert.equal(core.getOccupiedSubshells(configs.records.find(row => row.symbol === 'Cu')).some(row => row.value === '3d'), true);
 
 assert.equal(compounds.moduleCount, 12);
