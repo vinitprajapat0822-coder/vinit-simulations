@@ -132,3 +132,27 @@ Source records:
 - CIAAW abridged standard weights 2024: https://www.ciaaw.org/abridged-atomic-weights.htm
 - CIAAW radioactive elements / NUBASE 2026: https://www.ciaaw.org/radioactive-elements.htm
 
+
+
+## Phase 2 trend-engine data snapshot
+
+A source-attributed 118-row adapted CSV snapshot was imported from the Folio dataset page. Folio identifies PubChem as the underlying data source and labels the table as adapted. Snapshot date: **2026-09-04**. The source page documents that long-form period/group/layout coordinates are derived display fields, not original PubChem fields.
+
+| Field | Available | Missing |
+|---|---:|---:|
+| Pauling electronegativity | 95 | 23 |
+| PubChem atomic radius | 99 | 19 |
+| Ionisation energy | 102 | 16 |
+| Electron affinity | 57 | 61 |
+| Density | 96 | 22 |
+| Melting point | 103 | 15 |
+| Boiling point | 93 | 25 |
+
+The trend-values file excludes the adapted CSV atomic-mass and position columns. Atomic weights remain separately sourced from CIAAW abridged 2024/NUBASE 2026.
+
+**Scientific limitations:** the atomic-radius field has no explicit radius-type definition; EN is Pauling scale; electron-affinity signs are preserved without conversion; density and phase-transition conditions are incompletely normalised. The imported values are secondary snapshot data, not primary CIAAW/NIST evaluations. Missing values remain null. The UI labels these limitations and renders gaps rather than fabricating data.
+
+Source page: https://folio.evanzhou.org/tessera/data/periodic_table
+CSV snapshot: https://assets.evanzhou.org/tessera/csv/periodic_table.csv
+Underlying source interface: https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON
+PUG REST documentation: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
