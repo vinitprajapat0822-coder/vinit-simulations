@@ -37,6 +37,8 @@ A small harmonic stack is added for timbre. This is **generated scientific sonif
 
 ## Acceptance checks
 
+The shared Observatory regression fixtures are aligned with the Phase 4 service-worker cache namespace v36.
+
 - \`node tests/periodic-table-phase4-molecular-studio.test.js\`
 - Existing full Quality Gate (including Phase 0–3 and VSH/PYQ/V-AI regression checks).
 - Browser visual QA still required at narrow phone, common phone, tablet and desktop sizes; inspect WebGL and fallback paths, touch rotation, zoom, audio start/stop, console, and pagehide cleanup.
