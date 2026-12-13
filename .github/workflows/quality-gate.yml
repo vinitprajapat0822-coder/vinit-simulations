@@ -107,6 +107,7 @@ jobs:
 
       - name: Validate Periodic Table Phase 2 trend engine and data coverage
         run: node tests/periodic-table-phase2-trends.test.js
+      # Phase 2 source snapshot, UI, sonification and cache v34 validation.
 
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
