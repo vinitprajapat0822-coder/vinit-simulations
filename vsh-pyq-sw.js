@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v36";
+var CACHE_NAME = "vsh-pyq-core-v37";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -43,7 +43,11 @@ var CORE_ASSETS = [
   "./data/chemistry/periodic-table/electron-configurations.v1.json",
   "./simulations/chemistry/periodic-table/molecular-studio.html",
   "./simulations/chemistry/periodic-table/molecular-studio.js?v=1",
-  "./data/chemistry/periodic-table/molecular-models.v1.json"
+  "./data/chemistry/periodic-table/molecular-models.v1.json",
+  "./simulations/chemistry/periodic-table/solid-state-studio.html",
+  "./simulations/chemistry/periodic-table/solid-state-studio.js?v=1",
+  "./data/chemistry/periodic-table/crystal-structures.v1.json",
+  "./data/chemistry/periodic-table/atomic-spectral-lines.v1.json"
 ];
 
 var NETWORK_FIRST_ASSETS = [
@@ -95,7 +99,11 @@ var NETWORK_FIRST_ASSETS = [
   "/data/chemistry/periodic-table/electron-configurations.v1.json",
   "/simulations/chemistry/periodic-table/molecular-studio.html",
   "/simulations/chemistry/periodic-table/molecular-studio.js",
-  "/data/chemistry/periodic-table/molecular-models.v1.json"
+  "/data/chemistry/periodic-table/molecular-models.v1.json",
+  "/simulations/chemistry/periodic-table/solid-state-studio.html",
+  "/simulations/chemistry/periodic-table/solid-state-studio.js",
+  "/data/chemistry/periodic-table/crystal-structures.v1.json",
+  "/data/chemistry/periodic-table/atomic-spectral-lines.v1.json"
 ];
 
 function isNetworkFirstAsset(url) {
