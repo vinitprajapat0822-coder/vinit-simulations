@@ -120,7 +120,7 @@ for (const id of [
 
 assert.match(html, /periodic-table\.css\?v=3/);
 assert.match(html, /periodic-table\.js\?v=3/);
-assert.match(html, /not a measured electron-density image/i);
+assert.match(html, /not a measured electron-density surface/i);
 assert.match(css, /\.compound-observatory/);
 assert.match(css, /\.compound-ranking-card/);
 assert.match(css, /\.phase3-tools-grid/);
