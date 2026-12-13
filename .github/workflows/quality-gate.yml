@@ -101,7 +101,7 @@ jobs:
       - name: Validate periodic-table Phase 0 scientific data registry
         run: node tests/periodic-table-phase0-audit.test.js
 
-      # Phase 1: periodic-table UI/data audit plus synchronized service-worker cache assertions across legacy regression suites.
+      # Phase 1: periodic-table route, verified mass references, live-lab inventory and v33 cache regression checks.
       - name: Validate Periodic Table Phase 1 UI, CIAAW data and filters
         run: node tests/periodic-table-phase1-ui.test.js
 
