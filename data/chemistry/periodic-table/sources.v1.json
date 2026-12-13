@@ -247,6 +247,79 @@
       "versionOrDate": "Snapshot 2026-09-04; accessed 2026-12-13",
       "use": "Source-listed configurations for 118 elements used as calculator input, with noble-gas shorthand expanded for count validation.",
       "limitations": "Some superheavy configurations are explicitly marked calculated or predicted. The calculator labels these and treats all Slater outputs as approximate model results."
+    },
+    {
+      "id": "cod-1000041-nacl",
+      "name": "COD 1000041 — sodium chloride (halite), Fm-3m",
+      "url": "https://www.crystallography.net/cod/1000041.cif",
+      "publisher": "Crystallography Open Database; Abrahams & Bernstein (1965)",
+      "versionOrDate": "COD entry 1000041; accessed 2026-12-13",
+      "use": "Rock-salt cell metrics, space group and conventional-cell Na/Cl positions.",
+      "limitations": "Temperature is not supplied in the displayed record; atom radii and connectors are display encodings."
+    },
+    {
+      "id": "cod-9008564-diamond",
+      "name": "COD 9008564 — diamond cubic carbon, Fd-3m",
+      "url": "https://www.crystallography.net/cod/9008564.cif",
+      "publisher": "Crystallography Open Database; Wyckoff, Crystal Structures (1963)",
+      "versionOrDate": "COD entry 9008564; CIF revision 2010-06-10; accessed 2026-12-13",
+      "use": "Diamond cell metrics, space group and conventional-cell carbon positions.",
+      "limitations": "Measurement temperature is not supplied in the cited CIF."
+    },
+    {
+      "id": "cod-9008569-graphite",
+      "name": "COD 9008569 — hexagonal graphite, P63mc",
+      "url": "https://www.crystallography.net/cod/9008569.cif",
+      "publisher": "Crystallography Open Database; Wyckoff, Crystal Structures (1963)",
+      "versionOrDate": "COD entry 9008569; CIF revision 2010-06-10; accessed 2026-12-13",
+      "use": "Hexagonal graphite metrics and conventional-cell sites expanded from two asymmetric carbon positions.",
+      "limitations": "Viewer presents a symmetry-expanded teaching cell; measurement temperature is not supplied."
+    },
+    {
+      "id": "cod-9000107-zns",
+      "name": "COD 9000107 — sphalerite (zinc blende), F-43m",
+      "url": "https://www.crystallography.net/cod/9000107.cif",
+      "publisher": "Crystallography Open Database; Skinner (1961) structure record",
+      "versionOrDate": "COD entry 9000107; accessed 2026-12-13",
+      "use": "Zinc-blende cell metric, space group and two conventional-cell sublattices.",
+      "limitations": "Temperature and pressure are not inferred when absent from the record."
+    },
+    {
+      "id": "nist-hydrogen-strong-lines",
+      "name": "NIST Handbook — strong spectral lines of hydrogen (H I)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Selected H I Balmer component wavelengths in air and source-table relative intensities.",
+      "limitations": "Selected components and intensities are compilation-specific, not universal emission probabilities."
+    },
+    {
+      "id": "nist-sodium-strong-lines",
+      "name": "NIST Handbook — strong spectral lines of sodium (Na I)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm",
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Na I D2 and D1 wavelengths and table-relative intensities.",
+      "limitations": "Relative intensities are not absolute transition probabilities."
+    },
+    {
+      "id": "threejs-0-187-solid-state",
+      "name": "Three.js 0.187.0 — WebGLRenderer, InstancedMesh and OrbitControls",
+      "url": "https://threejs.org/docs/",
+      "publisher": "Three.js project",
+      "versionOrDate": "VSH pinned version 0.187.0; accessed 2026-12-13",
+      "use": "Route-isolated 3D rendering, instanced crystal models, PBR materials and touch controls.",
+      "limitations": "WebGL2 is required; this route implements a Canvas 2D fallback."
+    },
+    {
+      "id": "mdn-web-audio-phase4",
+      "name": "MDN Web Audio API best practices",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+      "publisher": "MDN Web Docs",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "AudioContext user-gesture start/resume and explicit playback controls.",
+      "limitations": "Output is synthetic sonification, not a recording; playback depends on browser/device support."
     }
-  ]
+  ],
+  "recordCount": 35
 }
