@@ -110,7 +110,7 @@ jobs:
 
       - name: Validate Periodic Table Phase 3 compound atlas and Slater calculations
         run: node tests/periodic-table-phase3-context.test.js
-      # Re-run Phase 3 compound atlas and Slater regression after correcting unoccupied-subshell assertion.
+      # Re-run all Phase 3 compound, Slater and Fajans regression checks after disclaimer assertion alignment.
 
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
