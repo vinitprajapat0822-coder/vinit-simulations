@@ -55,7 +55,6 @@ assert.equal(sourceIds.size, sources.sources.length);
 for (const property of properties.properties) {
   assert.ok(property.id && property.label);
   assert.ok(typeof property.scope === 'string' && property.scope.trim(), 'missing scope for ' + property.id);
-    'unrecognised scope for ' + property.id);
   assert.ok(Array.isArray(property.acceptedUnits));
   assert.ok(Array.isArray(property.requiredContextFields));
   assert.equal(property.valuesInPhase0, false);
