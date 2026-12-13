@@ -243,6 +243,7 @@
     tile.appendChild(createNode("span", "tile-symbol", element.symbol));
     tile.appendChild(createNode("span", "tile-name", element.name));
     tile.title = element.name + " · " + element.symbol + " · Z=" + element.atomicNumber;
+    tile.dataset.baseTitle = tile.title;
     tile.addEventListener("click", function () { onSelect(element); });
     return tile;
   }
