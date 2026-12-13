@@ -110,7 +110,7 @@ jobs:
 
       - name: Validate Periodic Table Phase 3 compound atlas and Slater calculations
         run: node tests/periodic-table-phase3-context.test.js
-      # Phase 2 source snapshot, UI, sonification, v2 asset checks and cache v34 validation.
+      # Phase 3 compound atlas, Slater configuration checks, v3 assets and v35 cache validation.
 
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
