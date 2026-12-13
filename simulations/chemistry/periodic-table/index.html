@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./periodic-table.css?v=1">
-  <script defer src="./periodic-table.js?v=1"></script>
+  <link rel="stylesheet" href="./periodic-table.css?v=2">
+  <script defer src="./periodic-table.js?v=2"></script>
 </head>
 <body>
   <div class="observatory-shell">
@@ -28,7 +28,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> SCIENTIFIC DATA · INTERACTIVE EXPLORER</p>
           <h1>Periodic <span>Table</span></h1>
-          <p class="hero-description">118 elements. One long-form map. Select an element to inspect its identity, position, classification and atomic-mass reference.</p>
+          <p class="hero-description">118 elements. One long-form map. Explore source-attributed periodic trends, compare element properties and inspect scientific data gaps.</p>
           <div class="hero-meta">
             <span><strong id="element-count">118</strong> ELEMENTS</span>
             <span><strong>18</strong> GROUPS</span>
@@ -144,16 +144,100 @@
           <div class="inspector-divider"></div>
           <div class="inspector-note">
             <span class="note-icon" aria-hidden="true">i</span>
-            <p>Measured trends, spectra, crystal structures and 3D material scenes are being added in later Observatory phases. Unavailable values are not estimated or fabricated.</p>
+            <p>The Trend Engine now maps available source-reported values. Spectra, documented crystal structures and detailed 3D material scenes are planned for later Observatory phases.</p>
           </div>
         </aside>
       </div>
+
+      <section class="trend-explorer panel" aria-labelledby="trend-heading">
+        <div class="trend-topline">
+          <div>
+            <span class="section-kicker">PERIODIC TREND ENGINE · PHASE 2</span>
+            <h2 id="trend-heading">Explore property trends</h2>
+            <p class="trend-intro">Choose a property to recolour the 118-element table and inspect its values across atomic number.</p>
+          </div>
+          <span class="trend-source-badge"><i></i> 2026-09-04 SOURCE SNAPSHOT</span>
+        </div>
+
+        <div class="trend-controls">
+          <label class="trend-select-wrap">
+            <span class="visually-hidden">Select a periodic trend</span>
+            <select id="trend-property">
+              <option value="electronegativityPauling">Electronegativity · Pauling</option>
+              <option value="pubchemAtomicRadiusPm">Atomic radius · PubChem reported</option>
+              <option value="ionizationEnergyEv">Ionization energy · eV</option>
+              <option value="electronAffinityEv">Electron affinity · eV</option>
+              <option value="densityGPerCm3">Density · g cm⁻³</option>
+              <option value="meltingPointK">Melting point · K</option>
+              <option value="boilingPointK">Boiling point · K</option>
+            </select>
+          </label>
+          <button id="trend-family-colors" class="trend-reset-button" type="button">Show family colours</button>
+        </div>
+
+        <div class="trend-summary">
+          <div>
+            <span class="section-kicker">SELECTED PROPERTY</span>
+            <h3 id="trend-title">Electronegativity (Pauling)</h3>
+            <p id="trend-note">Pauling-scale values only. Missing values remain blank.</p>
+          </div>
+          <div class="trend-coverage" id="trend-coverage" role="status" aria-live="polite">Loading trend values…</div>
+        </div>
+
+        <div class="trend-dashboard">
+          <div class="trend-stats-column">
+            <div class="trend-stat-grid" id="trend-stats">
+              <div class="stat-card"><span>Available</span><strong>—</strong></div>
+              <div class="stat-card"><span>Minimum</span><strong>—</strong></div>
+              <div class="stat-card"><span>Maximum</span><strong>—</strong></div>
+            </div>
+            <div class="trend-heatmap-key">
+              <span class="section-kicker">TABLE COLOUR SCALE</span>
+              <div class="trend-legend" id="trend-legend">
+                <span class="legend-low">Low</span>
+                <span class="trend-legend-gradient"></span>
+                <span class="legend-high">High</span>
+              </div>
+              <p>Neutral tiles mean that this source snapshot has no value for the selected property.</p>
+            </div>
+            <div class="trend-audio-card">
+              <div>
+                <strong>Trend sonification</strong>
+                <p id="trend-audio-status">Generated trend sonification · not a recording</p>
+              </div>
+              <button id="trend-audio-button" class="trend-audio-button" type="button" aria-pressed="false">Sonify selected trend</button>
+            </div>
+          </div>
+
+          <div class="trend-chart-card">
+            <div class="trend-chart-heading">
+              <div><span class="section-kicker">118 ELEMENTS · SOURCE VALUES</span><strong>Property vs atomic number</strong></div>
+              <span class="chart-live-dot">LIVE MAP</span>
+            </div>
+            <div class="trend-chart-wrap">
+              <canvas id="trend-chart" role="img" aria-label="Line chart of the selected periodic property plotted against atomic number"></canvas>
+            </div>
+            <p id="trend-chart-caption" class="trend-chart-caption">Missing observations create visible gaps. Values are not interpolated.</p>
+          </div>
+        </div>
+
+        <div class="trend-provenance">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p>Values are from an adapted PubChem periodic-table snapshot dated 4 September 2026. Coverage is incomplete and some conditions or definitions are unspecified. Atomic-radius values are shown as reported, without assigning a radius type. Electron-affinity signs are preserved as supplied. Do not treat this snapshot as a primary NIST or CIAAW measurement table.</p>
+          <a href="https://folio.evanzhou.org/tessera/data/periodic_table" target="_blank" rel="noopener noreferrer">Dataset notes ↗</a>
+        </div>
+
+        <div class="oxidation-reference">
+          <span class="section-kicker">CHEMICAL CONTEXT</span>
+          <p>Reported oxidation states are included in the element inspector. They describe possible states across compounds, not one fixed valency or a universal stability order.</p>
+        </div>
+      </section>
 
       <section class="data-footer panel">
         <div>
           <span class="section-kicker">DATA PROVENANCE</span>
           <h2>Reference-first chemistry</h2>
-          <p>Element identity and group numbering follow the IUPAC long-form convention. Abridged atomic weights use CIAAW 2024; radioactive mass-number labels use the CIAAW page's NUBASE 2026 compilation.</p>
+          <p>Element identity and group numbering follow the IUPAC long-form convention. Abridged atomic weights use CIAAW 2024; radioactive mass-number labels use CIAAW/NUBASE 2026. Trend maps use a separately identified PubChem-adapted 2026-09-04 snapshot with explicit missing-value gaps.</p>
         </div>
         <div class="source-links">
           <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC table ↗</a>
@@ -165,7 +249,7 @@
 
     <footer class="footer">
       <span>VSH ELEMENTAL OBSERVATORY</span>
-      <span>Phase 1 · 2D scientific explorer</span>
+      <span>Phase 2 · source-attributed trend engine</span>
     </footer>
   </div>
 </body>
