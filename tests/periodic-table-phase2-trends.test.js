@@ -89,8 +89,8 @@ for (const id of [
   'trend-audio-status', 'trend-family-colors'
 ]) assert.ok(html.includes('id="' + id + '"'), 'missing Phase 2 UI node: ' + id);
 
-assert.match(html, /periodic-table\.css\?v=2/);
-assert.match(html, /periodic-table\.js\?v=2/);
+assert.match(html, /periodic-table\.css\?v=3/);
+assert.match(html, /periodic-table\.js\?v=3/);
 assert.match(html, /generated trend sonification/i);
 assert.match(html, /not a recording/i);
 assert.match(css, /body\.trend-mode \.element-tile/);
