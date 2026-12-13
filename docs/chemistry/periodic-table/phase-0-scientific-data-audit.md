@@ -156,3 +156,25 @@ Source page: https://folio.evanzhou.org/tessera/data/periodic_table
 CSV snapshot: https://assets.evanzhou.org/tessera/csv/periodic_table.csv
 Underlying source interface: https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON
 PUG REST documentation: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
+
+
+## Phase 3 — compound and species trend atlas
+
+Phase 3 introduces a separate **compound/species trend dataset** rather than writing contextual properties into `elements.v1.json`. The modules distinguish Group 15 and Group 16 hydrides, Period 3 and Group 15 oxides, Fajans-rule halide comparisons, Group 2 oxysalt thermal stability, halogen standard redox couples, oxoacid acidity rules, selected-ion hydration enthalpies, Group 15 metallic-character progression, and carbocation structure effects.
+
+### Source-derived conditions and limitations
+
+- Group 15 hydride orders, oxide character and halide context: CIET–NCERT Class XII module.
+- Group 16 hydride numerical table: CBSE 2026–27 support material. Its first dissociation constants are aqueous at 298 K.
+- Period 3 oxide acid-base trend: the simplest order is for highest oxides/highest oxidation states; SiO2 is labelled as a network acidic oxide, not an ordinary soluble acid.
+- Group 2 carbonate/nitrate/sulfate/hydroxide thermal trends: qualitative series only; decomposition temperatures vary with experimental conditions. Hydroxide enthalpy examples are source-marked teaching values.
+- Halogen E° data: half-reaction-specific standard reduction potentials at 25 °C; not a generic elemental 'oxidising number'.
+- Hydration enthalpies: selected-ion values from the University of York Chemistry Data Book at 298 K; single-ion conventions matter.
+- Slater calculator: semi-empirical estimate using source-listed electron configurations; predicted/calculated superheavy configurations retain explicit labels.
+- Carbocation ordering: structure-dependent organic intermediate stability. It is shown as a separate organic-chemistry module, not a periodic-table scalar.
+
+### Important chemistry guard
+
+Thermal stability, solubility, hydration enthalpy, lattice enthalpy and polarising power are related but not interchangeable. For example, the broad eGyanKosh salt-stability chapter distinguishes small and large anions; the Observatory therefore binds each displayed order to an explicit family (carbonate, nitrate, sulfate or hydroxide), cation group and decomposition context. The same rule is never applied indiscriminately across all salts.
+
+### Phase 3 data source snapshot
