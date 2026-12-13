@@ -1,0 +1,843 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-periodic-table-property-registry",
+  "recordCount": 42,
+  "valuePolicy": "Registry only. No measured or calculated values are included. Each imported value must carry its own source, citation locator, uncertainty, conditions, method, and validation status.",
+  "comparisonPolicy": "Never compare records unless their definitions, units, reference conditions, chemical species, and measurement conventions are compatible.",
+  "properties": [
+    {
+      "id": "atomic_radius",
+      "label": "Atomic radius",
+      "scope": "element",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "pm"
+      ],
+      "requiredContextFields": [
+        "radiusDefinition",
+        "phase",
+        "coordination",
+        "bondingModel"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "definition-specific-values-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "ionic_radius",
+      "label": "Ionic radius",
+      "scope": "ion",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "pm"
+      ],
+      "requiredContextFields": [
+        "ionCharge",
+        "coordinationNumber",
+        "spinState",
+        "coordinationGeometry",
+        "crystalOrSolutionConvention"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "species-specific-values-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "first_ionization_energy",
+      "label": "First ionization energy",
+      "scope": "atom",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "gasPhase",
+        "groundState",
+        "referenceTemperature"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "successive_ionization_energies",
+      "label": "Successive ionization energies",
+      "scope": "atom_or_ion",
+      "valueType": "series",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "chargeState",
+        "electronRemoved",
+        "gasPhase"
+      ],
+      "primarySourceIds": [
+        "nist-asd-srd78-v5-12"
+      ],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "electron_affinity",
+      "label": "Electron affinity",
+      "scope": "atom_or_molecule",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "neutralSpecies",
+        "gasPhase",
+        "signConvention"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "sign-convention-audit-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "electronegativity",
+      "label": "Electronegativity",
+      "scope": "element_in_bonding_context",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "dimensionless"
+      ],
+      "requiredContextFields": [
+        "scale:Pauling|Mulliken|Allen|other"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "scale-specific-values-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "electropositivity",
+      "label": "Electropositivity",
+      "scope": "element_or_bonding_context",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative"
+      ],
+      "requiredContextFields": [
+        "definitionAndDerivation"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "definition-policy-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "metallic_character",
+      "label": "Metallic character",
+      "scope": "element",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative"
+      ],
+      "requiredContextFields": [
+        "propertyDefinition",
+        "physicalOrChemicalCriterion"
+      ],
+      "primarySourceIds": [
+        "iupac-periodic-table-2022"
+      ],
+      "status": "qualitative-model-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "oxidizing_nature",
+      "label": "Oxidizing nature / oxidizing power",
+      "scope": "species_or_redox_couple",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "V",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "redoxCouple",
+        "oxidationState",
+        "solvent",
+        "pH",
+        "temperature",
+        "standardState"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "species-and-condition-specific",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "reducing_nature",
+      "label": "Reducing nature / reducing power",
+      "scope": "species_or_redox_couple",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "V",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "redoxCouple",
+        "oxidationState",
+        "solvent",
+        "pH",
+        "temperature",
+        "standardState"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "species-and-condition-specific",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "screening_effect",
+      "label": "Screening / shielding effect",
+      "scope": "atom_or_ion_model",
+      "valueType": "model",
+      "acceptedUnits": [
+        "dimensionless"
+      ],
+      "requiredContextFields": [
+        "orbital",
+        "chargeState",
+        "model",
+        "method"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "model-dependent",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "effective_nuclear_charge",
+      "label": "Effective nuclear charge (Zeff)",
+      "scope": "electron_in_atom_or_ion",
+      "valueType": "model",
+      "acceptedUnits": [
+        "effective_charge_units"
+      ],
+      "requiredContextFields": [
+        "orbital",
+        "chargeState",
+        "method",
+        "configuration"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "model-dependent",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "valency_with_respect_to_oxygen",
+      "label": "Valency / oxidation-state pattern with respect to oxygen",
+      "scope": "element_in_compound",
+      "valueType": "multi",
+      "acceptedUnits": [
+        "oxidation-state",
+        "stoichiometric-ratio"
+      ],
+      "requiredContextFields": [
+        "compoundFormula",
+        "oxidationState",
+        "chargeBalance"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "multiple-values-not-single-trend",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "valency_with_respect_to_hydrogen",
+      "label": "Valency / stoichiometric pattern with respect to hydrogen",
+      "scope": "element_in_compound",
+      "valueType": "multi",
+      "acceptedUnits": [
+        "oxidation-state",
+        "stoichiometric-ratio"
+      ],
+      "requiredContextFields": [
+        "compoundFormula",
+        "oxidationState",
+        "chargeBalance"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "multiple-values-not-single-trend",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "hydride_stability",
+      "label": "Hydride stability",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "kJ mol-1",
+        "°C"
+      ],
+      "requiredContextFields": [
+        "hydrideFormula",
+        "phase",
+        "decompositionReaction",
+        "pressure",
+        "temperature"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "compound-specific-data-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "hydride_acidic_character",
+      "label": "Acidic character of hydrides",
+      "scope": "compound_or_species",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "pKa",
+        "equilibrium-constant"
+      ],
+      "requiredContextFields": [
+        "solvent",
+        "temperature",
+        "hydrideFormula",
+        "conjugateBase"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "solvent-and-species-specific",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "hydride_basic_character",
+      "label": "Basic character of hydrides",
+      "scope": "compound_or_species",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "pKa",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "solvent",
+        "temperature",
+        "protonAffinity",
+        "gasBasicity"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "solvent-and-species-specific",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "oxide_basic_character",
+      "label": "Basic character of oxides",
+      "scope": "compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "pKa"
+      ],
+      "requiredContextFields": [
+        "oxideFormula",
+        "oxidationState",
+        "solvent",
+        "reaction"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "compound-specific-data-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "oxide_acidic_character",
+      "label": "Acidic character of oxides",
+      "scope": "compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "pKa"
+      ],
+      "requiredContextFields": [
+        "oxideFormula",
+        "oxidationState",
+        "solvent",
+        "reaction"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "compound-specific-data-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "oxide_amphoteric_character",
+      "label": "Amphoteric character of oxides",
+      "scope": "compound",
+      "valueType": "categorical",
+      "acceptedUnits": [
+        "categorical"
+      ],
+      "requiredContextFields": [
+        "oxideFormula",
+        "acidReaction",
+        "baseReaction",
+        "conditions"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "reaction-evidence-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "oxoacid_strength",
+      "label": "Strength of oxoacids",
+      "scope": "compound_or_acid_species",
+      "valueType": "scalar_or_series",
+      "acceptedUnits": [
+        "pKa",
+        "Ka"
+      ],
+      "requiredContextFields": [
+        "oxoacidFormula",
+        "solvent",
+        "temperature",
+        "ionicStrength",
+        "protonationStep"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "species-specific-values-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "halide_covalent_character",
+      "label": "Covalent character of halides",
+      "scope": "compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "model-output"
+      ],
+      "requiredContextFields": [
+        "halideFormula",
+        "cationCharge",
+        "cationSize",
+        "anionPolarizability",
+        "structure"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "fajans-rule-explanatory-model",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "carbonate_thermal_stability",
+      "label": "Thermal stability of carbonates",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "carbonateFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "nitrate_thermal_stability",
+      "label": "Thermal stability of nitrates",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "nitrateFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "sulfate_thermal_stability",
+      "label": "Thermal stability of sulfates",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "sulfateFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "hydroxide_thermal_stability",
+      "label": "Thermal stability of hydroxides",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "hydroxideFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "density",
+      "label": "Density",
+      "scope": "element_or_material",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "kg m-3",
+        "g cm-3"
+      ],
+      "requiredContextFields": [
+        "phase",
+        "temperature",
+        "pressure",
+        "purity",
+        "allotrope"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "elemental_abundance",
+      "label": "Elemental abundance",
+      "scope": "element_in_reservoir",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "mass-fraction",
+        "mole-fraction",
+        "ppm",
+        "ppb"
+      ],
+      "requiredContextFields": [
+        "reservoir:Earth-crust|ocean|atmosphere|solar|universe",
+        "measurementBasis"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "hydration_enthalpy",
+      "label": "Hydration enthalpy / hydration energy",
+      "scope": "ion",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "ionCharge",
+        "solvent",
+        "temperature",
+        "standardState",
+        "signConvention",
+        "convention"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "hydrated_ionic_radius",
+      "label": "Hydrated ionic radius",
+      "scope": "ion_in_solution",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "pm"
+      ],
+      "requiredContextFields": [
+        "ionCharge",
+        "solvent",
+        "temperature",
+        "concentration",
+        "measurementModel",
+        "coordination"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "molar_conductivity",
+      "label": "Molar conductivity",
+      "scope": "electrolyte_or_ion_in_solution",
+      "valueType": "scalar_or_curve",
+      "acceptedUnits": [
+        "S m2 mol-1",
+        "S cm2 mol-1"
+      ],
+      "requiredContextFields": [
+        "electrolyteOrIon",
+        "solvent",
+        "temperature",
+        "concentration",
+        "limitingOrFinite"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "bond_length",
+      "label": "Bond length",
+      "scope": "bond_in_molecule_or_solid",
+      "valueType": "scalar_or_distribution",
+      "acceptedUnits": [
+        "pm",
+        "angstrom"
+      ],
+      "requiredContextFields": [
+        "bondIdentity",
+        "molecularGeometry",
+        "phase",
+        "temperature",
+        "method"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "bond_enthalpy",
+      "label": "Bond enthalpy / bond strength",
+      "scope": "bond_type_in_species",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "species",
+        "bondType",
+        "gasPhase",
+        "temperature",
+        "meanOrSpecific"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "bond_order",
+      "label": "Bond order",
+      "scope": "bond_in_species",
+      "valueType": "model",
+      "acceptedUnits": [
+        "dimensionless"
+      ],
+      "requiredContextFields": [
+        "species",
+        "electronicState",
+        "bondOrderModel"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "bond_angle",
+      "label": "Bond angle",
+      "scope": "molecule_or_complex",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "degree"
+      ],
+      "requiredContextFields": [
+        "molecule",
+        "conformation",
+        "phase",
+        "temperature"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "potential_energy_surface",
+      "label": "Potential-energy curve / surface",
+      "scope": "molecule_or_interaction",
+      "valueType": "curve",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "coordinates",
+        "electronicState",
+        "method",
+        "basisSet",
+        "environment"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "lattice_energy",
+      "label": "Lattice energy / lattice enthalpy",
+      "scope": "ionic_solid",
+      "valueType": "scalar_or_cycle",
+      "acceptedUnits": [
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "solidFormula",
+        "formationOrDissociationConvention",
+        "thermochemicalCycle",
+        "polymorph"
+      ],
+      "primarySourceIds": [],
+      "status": "source-mapped-not-ingested",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "jahnteller_effect",
+      "label": "Jahn-Teller effect (probable interpretation of voice-note 'Jet effect')",
+      "scope": "ion_or_complex_or_crystal",
+      "valueType": "structure_or_model",
+      "acceptedUnits": [
+        "bond-length-distortion",
+        "energy-splitting"
+      ],
+      "requiredContextFields": [
+        "oxidationState",
+        "electronConfiguration",
+        "coordinationGeometry",
+        "spinState",
+        "temperature"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "probable-term-needs-final-confirmation",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "inert_pair_effect",
+      "label": "Inert-pair effect",
+      "scope": "element_in_compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "energy-difference"
+      ],
+      "requiredContextFields": [
+        "group",
+        "oxidationState",
+        "compound",
+        "relativisticContext"
+      ],
+      "primarySourceIds": [
+        "iupac-periodic-table-2022"
+      ],
+      "status": "conceptual-model-and-evidence-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "fajans_rule_effect",
+      "label": "Fajans' rule / polarisation and covalent character",
+      "scope": "ionic_compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative"
+      ],
+      "requiredContextFields": [
+        "cationCharge",
+        "cationRadius",
+        "anionRadius",
+        "anionPolarizability",
+        "structure"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "probable-interpretation-of-voice-note-fcx-seed",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "dissociation_potential_unresolved",
+      "label": "Unresolved voice-note term: '5 digestion potential'",
+      "scope": "unresolved",
+      "valueType": "unresolved",
+      "acceptedUnits": [],
+      "requiredContextFields": [
+        "original-phrase-and-user-confirmation"
+      ],
+      "primarySourceIds": [],
+      "status": "awaiting-term-confirmation",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "strength_of_csc_unresolved",
+      "label": "Unresolved voice-note term: 'strength of CSC' (possible oxoacid-strength reference)",
+      "scope": "unresolved",
+      "valueType": "unresolved",
+      "acceptedUnits": [],
+      "requiredContextFields": [
+        "original-phrase-and-user-confirmation"
+      ],
+      "primarySourceIds": [],
+      "status": "awaiting-term-confirmation",
+      "valuesInPhase0": false
+    }
+  ]
+}
