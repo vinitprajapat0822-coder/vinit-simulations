@@ -59,7 +59,7 @@ assert.match(html, /three@0\.187\.0/);
 assert.match(html, /molecular-studio\.js\?v=1/);
 assert.match(html, /Canvas 2D fallback/i);
 assert.match(html, /not an actual acoustic recording/i);
-assert.match(js, /WebGL context lost/i);
+assert.match(js, /WebGL context was lost/i);
 assert.match(js, /startCanvasFallback/);
 assert.match(js, /audioFrequencyFromWavenumber/);
 assert.match(js, /AudioContext/);
