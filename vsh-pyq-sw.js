@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v34";
+var CACHE_NAME = "vsh-pyq-core-v35";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -33,12 +33,14 @@ var CORE_ASSETS = [
   "./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json",
   "./data/jee-main/analytics/syllabus-edition-2027.json",
   "./simulations/chemistry/periodic-table/index.html",
-  "./simulations/chemistry/periodic-table/periodic-table.css?v=2",
-  "./simulations/chemistry/periodic-table/periodic-table.js?v=2",
+  "./simulations/chemistry/periodic-table/periodic-table.css?v=3",
+  "./simulations/chemistry/periodic-table/periodic-table.js?v=3",
   "./data/chemistry/periodic-table/elements.v1.json",
   "./data/chemistry/periodic-table/property-registry.v1.json",
   "./data/chemistry/periodic-table/sources.v1.json",
-  "./data/chemistry/periodic-table/trend-values.v1.json"
+  "./data/chemistry/periodic-table/trend-values.v1.json",
+  "./data/chemistry/periodic-table/compound-trends.v1.json",
+  "./data/chemistry/periodic-table/electron-configurations.v1.json"
 ];
 
 var NETWORK_FIRST_ASSETS = [
@@ -85,7 +87,9 @@ var NETWORK_FIRST_ASSETS = [
   "/data/chemistry/periodic-table/elements.v1.json",
   "/data/chemistry/periodic-table/property-registry.v1.json",
   "/data/chemistry/periodic-table/sources.v1.json",
-  "/data/chemistry/periodic-table/trend-values.v1.json"
+  "/data/chemistry/periodic-table/trend-values.v1.json",
+  "/data/chemistry/periodic-table/compound-trends.v1.json",
+  "/data/chemistry/periodic-table/electron-configurations.v1.json"
 ];
 
 function isNetworkFirstAsset(url) {
