@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "datasetId": "vsh-periodic-table-elements",
-  "datasetStatus": "phase-0-identity-baseline-only",
+  "datasetStatus": "phase-1-periodic-table-data",
   "recordCount": 118,
   "positionConvention": {
     "groupNumbering": "IUPAC groups 1-18",
@@ -24,9 +24,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "1.0080 ± 0.0002",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -36,7 +39,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -53,9 +57,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "4.0026 ± 0.0001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -65,7 +72,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -82,9 +90,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "6.94 ± 0.06",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -94,7 +105,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -111,9 +123,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "9.0122 ± 0.0001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -123,7 +138,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -140,9 +156,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "10.81 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -152,7 +171,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -169,9 +189,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "12.011 ± 0.002",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -181,7 +204,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -198,9 +222,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "14.007 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -210,7 +237,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -227,9 +255,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "15.999 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -239,7 +270,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -256,9 +288,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "18.998 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -268,7 +303,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -285,9 +321,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "20.180 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -297,7 +336,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -314,9 +354,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "22.990 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -326,7 +369,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -343,9 +387,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "24.305 ± 0.002",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -355,7 +402,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -372,9 +420,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "26.982 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -384,7 +435,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -401,9 +453,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "28.085 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -413,7 +468,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -430,9 +486,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "30.974 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -442,7 +501,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -459,9 +519,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "32.06 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -471,7 +534,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -488,9 +552,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "35.45 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -500,7 +567,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -517,9 +585,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "39.95 ± 0.16",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -529,7 +600,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -546,9 +618,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "39.098 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -558,7 +633,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -575,9 +651,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "40.078 ± 0.004",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -587,7 +666,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -604,9 +684,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "44.956 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -616,7 +699,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -633,9 +717,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "47.867 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -645,7 +732,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -662,9 +750,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "50.942 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -674,7 +765,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -691,9 +783,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "51.996 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -703,7 +798,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -720,9 +816,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "54.938 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -732,7 +831,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -749,9 +849,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "55.845 ± 0.002",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -761,7 +864,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -778,9 +882,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "58.933 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -790,7 +897,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -807,9 +915,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "58.693 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -819,7 +930,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -836,9 +948,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "63.546 ± 0.003",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -848,7 +963,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -865,9 +981,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "65.38 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -877,7 +996,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -894,9 +1014,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "69.723 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -906,7 +1029,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -923,9 +1047,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "72.630 ± 0.008",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -935,7 +1062,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -952,9 +1080,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "74.922 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -964,7 +1095,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -981,9 +1113,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "78.971 ± 0.008",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -993,7 +1128,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1010,9 +1146,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "79.904 ± 0.003",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1022,7 +1161,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1039,9 +1179,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "83.798 ± 0.002",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1051,7 +1194,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1068,9 +1212,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "85.468 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1080,7 +1227,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1097,9 +1245,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "87.62 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1109,7 +1260,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1126,9 +1278,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "88.906 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1138,7 +1293,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1155,9 +1311,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "91.222 ± 0.003",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1167,7 +1326,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1184,9 +1344,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "92.906 ± 0.001",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1196,7 +1359,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1213,9 +1377,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "95.95 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1225,7 +1392,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1242,19 +1410,32 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[97, 98]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 97,
+            "halfLife": "4.21(16) Ma"
+          },
+          {
+            "massNumber": 98,
+            "halfLife": "4.2(3) Ma"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -1271,9 +1452,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "101.07 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1283,7 +1467,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1300,9 +1485,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "102.91 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1312,7 +1500,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1329,9 +1518,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "106.42 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1341,7 +1533,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1358,9 +1551,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "107.87 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1370,7 +1566,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1387,9 +1584,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "112.41 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1399,7 +1599,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1416,9 +1617,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "114.82 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1428,7 +1632,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1445,9 +1650,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "118.71 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1457,7 +1665,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1474,9 +1683,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "121.76 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1486,7 +1698,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1503,9 +1716,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "127.60 ± 0.03",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1515,7 +1731,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1532,9 +1749,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "126.90 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1544,7 +1764,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1561,9 +1782,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "131.29 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1573,7 +1797,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1590,9 +1815,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "132.91 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1602,7 +1830,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1619,9 +1848,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "137.33 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1631,7 +1863,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1648,9 +1881,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "138.91 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1660,7 +1896,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1677,9 +1914,12 @@
       "fBlockSeriesIndex": 1,
       "atomicWeight": {
         "value": null,
+        "displayValue": "140.12 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1689,7 +1929,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1706,9 +1947,12 @@
       "fBlockSeriesIndex": 2,
       "atomicWeight": {
         "value": null,
+        "displayValue": "140.91 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1718,7 +1962,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1735,9 +1980,12 @@
       "fBlockSeriesIndex": 3,
       "atomicWeight": {
         "value": null,
+        "displayValue": "144.24 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1747,7 +1995,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1764,19 +2013,28 @@
       "fBlockSeriesIndex": 4,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[145]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 145,
+            "halfLife": "17.7(4) a"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -1793,9 +2051,12 @@
       "fBlockSeriesIndex": 5,
       "atomicWeight": {
         "value": null,
+        "displayValue": "150.36 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1805,7 +2066,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1822,9 +2084,12 @@
       "fBlockSeriesIndex": 6,
       "atomicWeight": {
         "value": null,
+        "displayValue": "151.96 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1834,7 +2099,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1851,9 +2117,12 @@
       "fBlockSeriesIndex": 7,
       "atomicWeight": {
         "value": null,
+        "displayValue": "157.25 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1863,7 +2132,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1880,9 +2150,12 @@
       "fBlockSeriesIndex": 8,
       "atomicWeight": {
         "value": null,
+        "displayValue": "158.93 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1892,7 +2165,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1909,9 +2183,12 @@
       "fBlockSeriesIndex": 9,
       "atomicWeight": {
         "value": null,
+        "displayValue": "162.50 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1921,7 +2198,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1938,9 +2216,12 @@
       "fBlockSeriesIndex": 10,
       "atomicWeight": {
         "value": null,
+        "displayValue": "164.93 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1950,7 +2231,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1967,9 +2249,12 @@
       "fBlockSeriesIndex": 11,
       "atomicWeight": {
         "value": null,
+        "displayValue": "167.26 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -1979,7 +2264,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -1996,9 +2282,12 @@
       "fBlockSeriesIndex": 12,
       "atomicWeight": {
         "value": null,
+        "displayValue": "168.93 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2008,7 +2297,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2025,9 +2315,12 @@
       "fBlockSeriesIndex": 13,
       "atomicWeight": {
         "value": null,
+        "displayValue": "173.05 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2037,7 +2330,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2054,9 +2348,12 @@
       "fBlockSeriesIndex": 14,
       "atomicWeight": {
         "value": null,
+        "displayValue": "174.97 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2066,7 +2363,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2083,9 +2381,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "178.49 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2095,7 +2396,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2112,9 +2414,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "180.95 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2124,7 +2429,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2141,9 +2447,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "183.84 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2153,7 +2462,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2170,9 +2480,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "186.21 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2182,7 +2495,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2199,9 +2513,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "190.23 ± 0.03",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2211,7 +2528,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2228,9 +2546,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "192.22 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2240,7 +2561,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2257,9 +2579,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "195.08 ± 0.02",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2269,7 +2594,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2286,9 +2612,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "196.97 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2298,7 +2627,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2315,9 +2645,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "200.59 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2327,7 +2660,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2344,9 +2678,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "204.38 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2356,7 +2693,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2373,9 +2711,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "207.2 ± 1.1",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2385,7 +2726,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2402,9 +2744,12 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
+        "displayValue": "208.98 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2414,7 +2759,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2431,19 +2777,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[209]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 209,
+            "halfLife": "124(3) a"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2460,19 +2815,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[210]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 210,
+            "halfLife": "8.1(4) h"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2489,19 +2853,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[222]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 222,
+            "halfLife": "3.8215(2) d"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2518,19 +2891,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[223]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 223,
+            "halfLife": "22.00(7) min"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2547,19 +2929,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[226]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 226,
+            "halfLife": "1600(7) a"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2576,19 +2967,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[227]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 227,
+            "halfLife": "21.772(3) a"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2605,9 +3005,12 @@
       "fBlockSeriesIndex": 1,
       "atomicWeight": {
         "value": null,
+        "displayValue": "232.04 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2617,7 +3020,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2634,9 +3038,12 @@
       "fBlockSeriesIndex": 2,
       "atomicWeight": {
         "value": null,
+        "displayValue": "231.04 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2646,7 +3053,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2663,9 +3071,12 @@
       "fBlockSeriesIndex": 3,
       "atomicWeight": {
         "value": null,
+        "displayValue": "238.03 ± 0.01",
         "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "status": "verified-abridged-standard-weight",
+        "sourceId": "ciaaw-abridged-atomic-weights-2024",
+        "sourceTable": "Abridged Standard Atomic Weights 2024",
+        "note": "CIAAW abridged value; uncertainty retained in display. Not parsed as a single exact value."
       },
       "radioactiveReferenceMassNumber": {
         "value": null,
@@ -2675,7 +3086,8 @@
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-abridged-atomic-weights-2024"
       ]
     },
     {
@@ -2692,19 +3104,28 @@
       "fBlockSeriesIndex": 4,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[237]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 237,
+            "halfLife": "2144(7) ka"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2721,19 +3142,28 @@
       "fBlockSeriesIndex": 5,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[244]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 244,
+            "halfLife": "81.3(3) Ma"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2750,19 +3180,28 @@
       "fBlockSeriesIndex": 6,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[243]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 243,
+            "halfLife": "7.352(9) ka"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2779,19 +3218,28 @@
       "fBlockSeriesIndex": 7,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[247]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 247,
+            "halfLife": "15.6(5) Ma"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2808,19 +3256,28 @@
       "fBlockSeriesIndex": 8,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[247]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 247,
+            "halfLife": "1.38(25) ka"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2837,19 +3294,28 @@
       "fBlockSeriesIndex": 9,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[251]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 251,
+            "halfLife": "898(44) a"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2866,19 +3332,28 @@
       "fBlockSeriesIndex": 10,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[252]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 252,
+            "halfLife": "471.7(1.9) d"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2895,19 +3370,28 @@
       "fBlockSeriesIndex": 11,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[257]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 257,
+            "halfLife": "100.5(2) d"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2924,19 +3408,28 @@
       "fBlockSeriesIndex": 12,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[258]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 258,
+            "halfLife": "51.50(29) d"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2953,19 +3446,28 @@
       "fBlockSeriesIndex": 13,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[259]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 259,
+            "halfLife": "58(5) min"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -2982,19 +3484,36 @@
       "fBlockSeriesIndex": 14,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[262, 264, 266]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 262,
+            "halfLife": "212(18) min"
+          },
+          {
+            "massNumber": 264,
+            "halfLife": "5.4(1.8) h"
+          },
+          {
+            "massNumber": 266,
+            "halfLife": "22(14) h"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3011,19 +3530,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[267]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 267,
+            "halfLife": "55(18) min"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3040,19 +3568,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[268]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 268,
+            "halfLife": "17(5) h"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3069,19 +3606,32 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[267, 269]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 267,
+            "halfLife": "14(8) min"
+          },
+          {
+            "massNumber": 269,
+            "halfLife": "16(4) min"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3098,19 +3648,32 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[270, 274]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 270,
+            "halfLife": "5(3) min"
+          },
+          {
+            "massNumber": 274,
+            "halfLife": "57(27) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3127,19 +3690,36 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[269, 270, 271]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 269,
+            "halfLife": "16(5) s"
+          },
+          {
+            "massNumber": 270,
+            "halfLife": "9(4) s"
+          },
+          {
+            "massNumber": 271,
+            "halfLife": "70(40) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3156,19 +3736,32 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[276, 278]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 276,
+            "halfLife": "7(3) s"
+          },
+          {
+            "massNumber": 278,
+            "halfLife": "6(3) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3185,19 +3778,32 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[281, 282]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 281,
+            "halfLife": "26.6(4.5) s"
+          },
+          {
+            "massNumber": 282,
+            "halfLife": "2.2(1.7) min"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3214,19 +3820,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[282]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 282,
+            "halfLife": "130(50) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3243,19 +3858,36 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[285, 286, 287]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 285,
+            "halfLife": "43(7) s"
+          },
+          {
+            "massNumber": 286,
+            "halfLife": "72(57) s"
+          },
+          {
+            "massNumber": 287,
+            "halfLife": "41(23) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3272,19 +3904,36 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[285, 286, 290]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 285,
+            "halfLife": "2.3(5) s"
+          },
+          {
+            "massNumber": 286,
+            "halfLife": "12(5) s"
+          },
+          {
+            "massNumber": 290,
+            "halfLife": "8(6) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3301,19 +3950,36 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[289, 290, 291]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 289,
+            "halfLife": "2.4(5) s"
+          },
+          {
+            "massNumber": 290,
+            "halfLife": "1.17(9) s"
+          },
+          {
+            "massNumber": 291,
+            "halfLife": "4.8(2.6) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3330,19 +3996,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[286]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 286,
+            "halfLife": "80(60) s"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3359,19 +4034,36 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[291, 292, 293]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 291,
+            "halfLife": "26(12) ms"
+          },
+          {
+            "massNumber": 292,
+            "halfLife": "15(5) ms"
+          },
+          {
+            "massNumber": 293,
+            "halfLife": "70(30) ms"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3388,19 +4080,28 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[294]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 294,
+            "halfLife": "70(30) ms"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     },
     {
@@ -3417,20 +4118,30 @@
       "fBlockSeriesIndex": null,
       "atomicWeight": {
         "value": null,
-        "unit": "u",
-        "status": "pending-ciaaw-import",
-        "sourceId": "ciaaw-atomic-weights-2024"
+        "displayValue": "[295]",
+        "unit": "mass-number",
+        "status": "radioactive-isotope-reference",
+        "sourceId": "ciaaw-radioactive-nubase-2026",
+        "sourceTable": "NUBASE 2026 radioactive isotope compilation",
+        "note": "Square-bracket values are mass numbers of the most stable known isotopes; multiple candidates retained when the CIAAW table lists them."
       },
       "radioactiveReferenceMassNumber": {
-        "value": null,
-        "status": "pending-nubase-import",
+        "candidates": [
+          {
+            "massNumber": 295,
+            "halfLife": "680(540) ms"
+          }
+        ],
+        "status": "verified-nubase-2026",
         "sourceId": "ciaaw-radioactive-nubase-2026"
       },
       "propertyValues": {},
       "sourceIds": [
         "iupac-periodic-table-2022",
-        "pubchem-periodic-table-secondary"
+        "pubchem-periodic-table-secondary",
+        "ciaaw-radioactive-nubase-2026"
       ]
     }
-  ]
+  ],
+  "atomicWeightPolicy": "CIAAW abridged standard atomic weights 2024 are displayed for elements with standard values. Radioactive elements without standard atomic weights use CIAAW's NUBASE 2026 most-stable-isotope mass-number list where available. Multiple candidates are preserved; no value is inferred."
 }
