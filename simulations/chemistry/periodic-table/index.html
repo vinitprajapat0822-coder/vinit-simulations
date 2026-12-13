@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./periodic-table.css?v=2">
-  <script defer src="./periodic-table.js?v=2"></script>
+  <link rel="stylesheet" href="./periodic-table.css?v=3">
+  <script defer src="./periodic-table.js?v=3"></script>
 </head>
 <body>
   <div class="observatory-shell">
@@ -233,11 +233,100 @@
         </div>
       </section>
 
+      <section class="compound-observatory panel" aria-labelledby="compound-heading">
+        <div class="compound-topline">
+          <div>
+            <span class="section-kicker">COMPOUND & SPECIES ATLAS · PHASE 3</span>
+            <h2 id="compound-heading">Explore chemistry beyond the element</h2>
+            <p class="compound-intro">Hydrides, oxides, halides, oxy-salts, redox couples, hydrated ions and organic intermediates. Each comparison is tied to its compound family and stated conditions.</p>
+          </div>
+          <span class="compound-source-badge"><i></i> CONTEXT-AWARE SCIENCE</span>
+        </div>
+
+        <div class="compound-controls">
+          <label class="compound-select-wrap">
+            <span class="visually-hidden">Choose a compound trend module</span>
+            <select id="compound-module">
+              <option value="group15-hydrides">Group 15 hydrides · EH₃</option>
+              <option value="group16-hydrides">Group 16 hydrides · H₂E</option>
+              <option value="period3-oxides">Period 3 oxides</option>
+              <option value="group15-oxides">Group 15 oxides</option>
+              <option value="fajans-halides">Fajans’ rule · covalent character</option>
+              <option value="group2-carbonates-nitrates">Group 2 carbonates and nitrates</option>
+              <option value="group2-sulfates-hydroxides">Group 2 sulfates and hydroxides</option>
+              <option value="halogen-redox">Halogen oxidising power</option>
+              <option value="oxoacid-strength">Oxoacid strength</option>
+              <option value="hydration-enthalpy">Ion hydration enthalpy</option>
+              <option value="carbocation-stability">Carbocation stability</option>
+              <option value="metallic-character-group15">Metallic character · Group 15</option>
+            </select>
+          </label>
+          <span class="compound-context-chip">SELECT A FAMILY · VIEW ORDER · CHECK EXCEPTIONS</span>
+        </div>
+
+        <div id="compound-panel" class="compound-module-panel" aria-live="polite">
+          <p class="compound-loading">Loading compound and species reference modules…</p>
+        </div>
+
+        <div id="compound-chart-card" class="compound-chart-card is-hidden">
+          <div class="compound-chart-heading">
+            <div><span class="section-kicker">SOURCE-REPORTED NUMERIC VALUES</span><strong>Contextual comparison</strong></div>
+            <span class="chart-live-dot">MODULE DATA</span>
+          </div>
+          <div class="compound-chart-wrap">
+            <canvas id="compound-chart" role="img" aria-label="Chart for the selected compound comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="phase3-tools-grid">
+          <section class="phase3-tool-card fajans-tool" aria-labelledby="fajans-heading">
+            <div class="phase3-tool-heading">
+              <span class="section-kicker">INTERACTIVE POLARISATION MODEL</span>
+              <h3 id="fajans-heading">Fajans’ rule visualiser</h3>
+              <p>Adjust cation charge, cation size and anion size. The deformation shown is illustrative—not a measured electron-density surface.</p>
+            </div>
+            <div class="fajans-controls">
+              <label><span>Cation charge</span><select id="fajans-charge"><option value="1">+1</option><option value="2" selected>+2</option><option value="3">+3</option></select></label>
+              <label><span>Cation size</span><select id="fajans-cation-size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label>
+              <label><span>Anion size</span><select id="fajans-anion-size"><option value="small">Small</option><option value="medium">Medium</option><option value="large" selected>Large</option></select></label>
+            </div>
+            <div class="fajans-scene">
+              <svg id="fajans-svg" viewBox="0 0 360 160" role="img" aria-label="Illustrative cation polarising an anion electron cloud"></svg>
+            </div>
+            <strong id="fajans-level" class="fajans-level">Qualitative polarisation tendency</strong>
+            <p id="fajans-caption" class="fajans-caption">Adjust the three controls to compare a qualitative Fajans-rule case.</p>
+          </section>
+
+          <section class="phase3-tool-card slater-tool" aria-labelledby="slater-heading">
+            <div class="phase3-tool-heading">
+              <span class="section-kicker">QUANTUM-CHEMISTRY APPROXIMATION</span>
+              <h3 id="slater-heading">Shielding & effective nuclear charge</h3>
+              <p>Choose an element and occupied subshell. Inspect each contribution to Slater’s shielding constant before calculating Z<sub>eff</sub>.</p>
+            </div>
+            <div class="slater-controls">
+              <label><span>Element</span><select id="slater-element" aria-label="Select element for Slater calculation"></select></label>
+              <label><span>Target subshell</span><select id="slater-orbital" aria-label="Select target electron subshell"></select></label>
+            </div>
+            <p id="slater-status" class="slater-status" role="status" aria-live="polite">Validating source-listed configurations…</p>
+            <div id="slater-summary" class="slater-summary">
+              <p class="compound-loading">Choose an element to calculate shielding and effective nuclear charge.</p>
+            </div>
+            <div id="slater-breakdown" class="slater-breakdown"></div>
+            <p class="slater-method-note">Slater’s rules are a semi-empirical model. Calculated and predicted superheavy configurations are visibly flagged. Z<sub>eff</sub> here is not a directly measured charge.</p>
+          </section>
+        </div>
+
+        <div class="compound-safety-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>Scientific scope:</strong> thermal stability, solubility, hydration enthalpy, lattice enthalpy, reducing power and oxidising power are different quantities. Compound trends are displayed only within their stated families and conditions. The sonification and visual models are generated representations, not real laboratory recordings or measured electron-density images.</p>
+        </div>
+      </section>
+
       <section class="data-footer panel">
         <div>
           <span class="section-kicker">DATA PROVENANCE</span>
           <h2>Reference-first chemistry</h2>
-          <p>Element identity and group numbering follow the IUPAC long-form convention. Abridged atomic weights use CIAAW 2024; radioactive mass-number labels use CIAAW/NUBASE 2026. Trend maps use a separately identified PubChem-adapted 2026-09-04 snapshot with explicit missing-value gaps.</p>
+          <p>Element identity and group numbering follow the IUPAC long-form convention. Abridged atomic weights use CIAAW 2024; radioactive mass-number labels use CIAAW/NUBASE 2026. Trend maps use a separately identified PubChem-adapted 2026-09-04 snapshot. Compound modules retain source-specific species, solvent, temperature and reaction-context limitations.</p>
         </div>
         <div class="source-links">
           <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC table ↗</a>
@@ -249,7 +338,7 @@
 
     <footer class="footer">
       <span>VSH ELEMENTAL OBSERVATORY</span>
-      <span>Phase 2 · source-attributed trend engine</span>
+      <span>Phase 3 · compound & species trend atlas</span>
     </footer>
   </div>
 </body>
