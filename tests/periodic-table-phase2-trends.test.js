@@ -101,7 +101,7 @@ assert.match(js, /new ResizeObserver|window\.ResizeObserver/);
 assert.match(js, /AudioContext/);
 assert.match(js, /Generated trend sonification · not a recording/);
 assert.match(js, /No source values available/);
-assert.match(js, /\.innerHTML\s*=/);
+assert.match(js, /textContent/);
 assert.doesNotMatch(js, /\.innerHTML\s*=/);
 assert.doesNotMatch(js, /\.innerHTML\s*\+=/);
 
