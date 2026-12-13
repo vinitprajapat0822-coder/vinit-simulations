@@ -175,8 +175,13 @@
       "primarySourceIds": [
         "iupac-periodic-table-2022"
       ],
-      "status": "qualitative-model-required",
-      "valuesInPhase0": false
+      "status": "Group15-qualitative-example-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "oxidizing_nature",
@@ -198,8 +203,13 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "species-and-condition-specific",
-      "valuesInPhase0": false
+      "status": "halogen-standard-redox-couples-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "openstax-standard-reduction-potentials"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "reducing_nature",
@@ -221,8 +231,14 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "species-and-condition-specific",
-      "valuesInPhase0": false
+      "status": "Group15-and-Group16-hydride-trends-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module",
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "screening_effect",
@@ -241,8 +257,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "model-dependent",
-      "valuesInPhase0": false
+      "status": "Slater-calculator-config-input-added-model-estimate",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-slater-rules",
+        "pubchem-electron-configuration-secondary"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "effective_nuclear_charge",
@@ -261,8 +283,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "model-dependent",
-      "valuesInPhase0": false
+      "status": "Slater-calculator-config-input-added-model-estimate",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-slater-rules",
+        "pubchem-electron-configuration-secondary"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "valency_with_respect_to_oxygen",
@@ -323,8 +351,14 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "compound-specific-data-required",
-      "valuesInPhase0": false
+      "status": "qualitative-Group15-and-Group16-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module",
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "hydride_acidic_character",
@@ -344,8 +378,13 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "solvent-and-species-specific",
-      "valuesInPhase0": false
+      "status": "aqueous-Group16-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "hydride_basic_character",
@@ -365,8 +404,13 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "solvent-and-species-specific",
-      "valuesInPhase0": false
+      "status": "qualitative-Group15-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "oxide_basic_character",
@@ -386,8 +430,14 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "compound-specific-data-required",
-      "valuesInPhase0": false
+      "status": "qualitative-Period3-and-Group15-context-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-period3-oxide-acidbase",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "oxide_acidic_character",
@@ -407,8 +457,14 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "compound-specific-data-required",
-      "valuesInPhase0": false
+      "status": "qualitative-Period3-and-Group15-context-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-period3-oxide-acidbase",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "oxide_amphoteric_character",
@@ -427,8 +483,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "reaction-evidence-required",
-      "valuesInPhase0": false
+      "status": "qualitative-reaction-context-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-period3-oxide-acidbase",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "oxoacid_strength",
@@ -449,8 +511,13 @@
       "primarySourceIds": [
         "nist-webbook-srd69"
       ],
-      "status": "species-specific-values-required",
-      "valuesInPhase0": false
+      "status": "qualitative-family-rules-imported-no-unscoped-pKa",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-oxoacid-trends"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "halide_covalent_character",
@@ -471,8 +538,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "fajans-rule-explanatory-model",
-      "valuesInPhase0": false
+      "status": "fajans-qualitative-comparisons-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-fajans-rules",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "carbonate_thermal_stability",
@@ -492,8 +565,14 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-group2-thermal-salts",
+        "egyankosh-periodicity-unit10"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "nitrate_thermal_stability",
@@ -513,8 +592,13 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-group2-thermal-salts"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "sulfate_thermal_stability",
@@ -534,8 +618,13 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "egyankosh-periodicity-unit10"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "hydroxide_thermal_stability",
@@ -555,8 +644,13 @@
         "phase"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "kahe-group2-hydroxide-stability"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "density",
@@ -619,8 +713,14 @@
         "convention"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "selected-ion-298K-values-imported-convention-noted",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "york-chemistry-databook-hydration",
+        "egyankosh-periodicity-unit10"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
     },
     {
       "id": "hydrated_ionic_radius",
