@@ -73,6 +73,8 @@ function populateModeSelect() {
 }
 
 function selectMolecule(id) {
+  stopSonification();
+  byId("animate-button").textContent = "Animate mode";
   molecule = dataset.molecules.find((item) => item.id === id) || dataset.molecules[0];
   mode = molecule.modes[0];
   animationActive = false;
@@ -95,6 +97,8 @@ function selectMolecule(id) {
 }
 
 function selectMode(id) {
+  stopSonification();
+  byId("animate-button").textContent = "Animate mode";
   mode = molecule.modes.find((item) => item.id === id) || molecule.modes[0];
   animationActive = false;
   animationPhase = 0;
@@ -251,8 +255,8 @@ function buildMoleculeScene() {
       new THREE.SphereGeometry(style.radius * 1.28, 24, 16),
       new THREE.MeshBasicMaterial({ color: style.color, transparent: true, opacity: 0.055, side: THREE.BackSide, depthWrite: false })
     );
-    halo.position.copy(atomPositions[index]);
-    moleculeGroup.add(halo);
+    halo.position.set(0, 0, 0);
+    mesh.add(halo);
     atomMeshes.push(mesh);
   });
   molecule.bonds.forEach((bond) => {
