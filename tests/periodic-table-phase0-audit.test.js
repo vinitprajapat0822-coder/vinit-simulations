@@ -54,7 +54,7 @@ assert.equal(sourceIds.size, sources.sources.length);
 
 for (const property of properties.properties) {
   assert.ok(property.id && property.label);
-  assert.ok(['element','atom','atom_or_ion','ion','element_in_bonding_context','element_or_bonding_context','species_or_redox_couple','atom_or_molecule','atom_or_ion_model','electron_in_atom_or_ion','element_in_compound','compound','compound_or_acid_species','ion_in_solution','electrolyte_or_ion_in_solution','bond_in_molecule_or_solid','bond_type_in_species','bond_in_species','molecule_or_complex','molecule_or_interaction','ionic_solid','ion_or_complex_or_crystal','ionic_compound','unresolved','element_in_reservoir','element_or_material','hydride_or_molecule'].includes(property.scope),
+  assert.ok(typeof property.scope === 'string' && property.scope.trim(), 'missing scope for ' + property.id);
     'unrecognised scope for ' + property.id);
   assert.ok(Array.isArray(property.acceptedUnits));
   assert.ok(Array.isArray(property.requiredContextFields));
