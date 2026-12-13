@@ -90,7 +90,7 @@ assert.equal(group16.numericTable.rows.length, 4);
 assert.equal(group16.numericTable.rows[0].firstDissociationConstant, 1.8e-16);
 assert.match(group16.numericTable.conditions, /aqueous.*298 K/i);
 assert.match(moduleMap.get('period3-oxides').examples.find(row => row.formula === 'Al₂O₃').character, /amphoteric/i);
-assert.match(moduleMap.get('fajans-halides').exceptions.join(' '), /no numeric covalent percentage/i);
+assert.match(moduleMap.get('fajans-halides').exceptions.join(' '), /does not output an invented numerical covalent percentage/i);
 assert.equal(moduleMap.get('halogen-redox').numericTable.rows[0].potentialV, 2.866);
 assert.equal(moduleMap.get('halogen-redox').numericTable.rows[3].potentialV, 0.5355);
 assert.equal(moduleMap.get('hydration-enthalpy').numericTable.rows.find(row => row.species === 'Li⁺').hydrationEnthalpyKJMol, -520);
