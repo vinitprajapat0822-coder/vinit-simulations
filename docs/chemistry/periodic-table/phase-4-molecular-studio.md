@@ -28,8 +28,8 @@ A small harmonic stack is added for timbre. This is **generated scientific sonif
 ## Rendering and resilience
 
 - Isolated vanilla JavaScript route; no framework migration.
-- Three.js 0.187.0 reused from the repository's existing pinned solar-system import-map baseline.
-- Progressive enhancement: WebGL2/WebGL scene when available; Canvas 2D fallback when the CDN, renderer, or WebGL context is unavailable.
+- Three.js 0.187.0 reused from the repository's existing pinned solar-system import-map baseline (WebGL2 renderer).
+- Progressive enhancement: WebGL2 scene when available; Canvas 2D fallback when the CDN, renderer, or WebGL context is unavailable.
 - WebGL context loss switches to the fallback renderer.
 - DPR is capped; the scene is small and lazy-loaded only when the route is opened.
 - Reduced-motion preference reduces animation speed; all key actions remain button/select controls.
