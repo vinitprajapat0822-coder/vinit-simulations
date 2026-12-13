@@ -110,6 +110,9 @@ jobs:
 
       - name: Validate Periodic Table Phase 3 compound atlas and Slater calculations
         run: node tests/periodic-table-phase3-context.test.js
+
+      - name: Validate Periodic Table Phase 4 molecular studio, spectral data and audio safeguards
+        run: node tests/periodic-table-phase4-molecular-studio.test.js
       # Re-run complete Phase 3 compound, Slater and Fajans suite after UI surface-disclaimer assertion alignment.
 
       - name: Run hub regression and catalog integrity checks
