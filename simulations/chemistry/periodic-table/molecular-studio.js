@@ -1,4 +1,4 @@
-const DATA_URL = "../../data/chemistry/periodic-table/molecular-models.v1.json";
+const DATA_URL = "../../../data/chemistry/periodic-table/molecular-models.v1.json";
 const THREE_URL = "three";
 const ORBIT_URL = "three/addons/controls/OrbitControls.js";
 const root = document.getElementById("scene-root");
@@ -199,7 +199,7 @@ function createStarField() {
 function clearMoleculeGroup() {
   if (!moleculeGroup) return;
   while (moleculeGroup.children.length) {
-    const child = moleculeGroup.children.pop();
+    const child = moleculeGroup.children[moleculeGroup.children.length - 1];
     moleculeGroup.remove(child);
     child.traverse((object) => {
       if (object.geometry) object.geometry.dispose();
@@ -230,6 +230,23 @@ function buildMoleculeScene() {
     mesh.userData.label = atom.label;
     mesh.castShadow = true;
     moleculeGroup.add(mesh);
+    const labelCanvas = document.createElement("canvas");
+    labelCanvas.width = 192;
+    labelCanvas.height = 96;
+    const labelContext = labelCanvas.getContext("2d");
+    labelContext.clearRect(0, 0, labelCanvas.width, labelCanvas.height);
+    labelContext.font = "700 34px Inter, sans-serif";
+    labelContext.textAlign = "center";
+    labelContext.textBaseline = "middle";
+    labelContext.shadowColor = "#07101e";
+    labelContext.shadowBlur = 12;
+    labelContext.fillStyle = "#f2f8ff";
+    labelContext.fillText(atom.label, 96, 48);
+    const labelTexture = new THREE.CanvasTexture(labelCanvas);
+    const labelSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture, transparent: true, depthWrite: false }));
+    labelSprite.scale.set(0.54, 0.27, 1);
+    labelSprite.position.set(0, style.radius + 0.23, 0);
+    mesh.add(labelSprite);
     const halo = new THREE.Mesh(
       new THREE.SphereGeometry(style.radius * 1.28, 24, 16),
       new THREE.MeshBasicMaterial({ color: style.color, transparent: true, opacity: 0.055, side: THREE.BackSide, depthWrite: false })
