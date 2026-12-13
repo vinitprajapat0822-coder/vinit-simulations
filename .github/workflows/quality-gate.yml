@@ -101,6 +101,9 @@ jobs:
       - name: Validate periodic-table Phase 0 scientific data registry
         run: node tests/periodic-table-phase0-audit.test.js
 
+      - name: Validate Periodic Table Phase 1 UI, CIAAW data and filters
+        run: node tests/periodic-table-phase1-ui.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
