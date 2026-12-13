@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v32";
+var CACHE_NAME = "vsh-pyq-core-v33";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -31,7 +31,13 @@ var CORE_ASSETS = [
   "./data/jee-main/pyq/archive-manifest-2006-2026.json",
   "./data/jee-main/pyq/paper-source-index-2006-2026.json",
   "./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json",
-  "./data/jee-main/analytics/syllabus-edition-2027.json"
+  "./data/jee-main/analytics/syllabus-edition-2027.json",
+  "./simulations/chemistry/periodic-table/index.html",
+  "./simulations/chemistry/periodic-table/periodic-table.css?v=1",
+  "./simulations/chemistry/periodic-table/periodic-table.js?v=1",
+  "./data/chemistry/periodic-table/elements.v1.json",
+  "./data/chemistry/periodic-table/property-registry.v1.json",
+  "./data/chemistry/periodic-table/sources.v1.json"
 ];
 
 var NETWORK_FIRST_ASSETS = [
@@ -71,7 +77,13 @@ var NETWORK_FIRST_ASSETS = [
   "/vsh-ambient-engine.js",
   "/vsh-liquid-physics.js",
   "/vsh-progress.js",
-  "/vsh-desktop-guide.js"
+  "/vsh-desktop-guide.js",
+  "/simulations/chemistry/periodic-table/index.html",
+  "/simulations/chemistry/periodic-table/periodic-table.css",
+  "/simulations/chemistry/periodic-table/periodic-table.js",
+  "/data/chemistry/periodic-table/elements.v1.json",
+  "/data/chemistry/periodic-table/property-registry.v1.json",
+  "/data/chemistry/periodic-table/sources.v1.json"
 ];
 
 function isNetworkFirstAsset(url) {
