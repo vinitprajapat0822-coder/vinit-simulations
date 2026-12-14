@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),base=path.join(root,'simulations/chemistry/periodic-table');
+const html=fs.readFileSync(path.join(base,'xrd-studio.html'),'utf8');
+const data=JSON.parse(fs.readFileSync(path.join(root,'data/chemistry/periodic-table/crystal-structures.v1.json'),'utf8'));
+const workflow=fs.readFileSync(path.join(root,'.github/workflows/quality-gate.yml'),'utf8');
+const sw=fs.readFileSync(path.join(root,'vsh-pyq-sw.js'),'utf8');
+assert.equal(data.schemaVersion,'1.0.0');assert.equal(data.structures.length,4);
+assert.match(html,/PHASE 5/);assert.match(html,/X-Ray Diffraction Lab/);assert.match(html,/reciprocal metric tensor/);
+assert.match(html,/nλ = 2d sinθ/);assert.match(html,/atomic-number-weighted structure-factor/);
+assert.match(html,/not measured or publication-grade intensities/);assert.match(html,/prefers-reduced-motion/);
+for(const id of ['material','wavelength','max-angle','plot','rows','peak-count','system','cell-a','space-group','selected-title','theta','spacing','cod-link'])assert.ok(html.includes('id="'+id+'"'),'missing UI control '+id);
+const match=html.match(/<script>\s*([\s\S]*?)\s*<\/script>/);assert.ok(match,'inline app script missing');new vm.Script(match[1]);
+assert.doesNotMatch(match[1],/\.innerHTML\s*(?:\+?=)/);
+const a=data.structures.find(s=>s.id==='nacl-rock-salt').unitCell;
+function d(h,k,l,c){const r=Math.PI/180,al=c.alpha*r,be=c.beta*r,ga=c.gamma*r,A=c.a,B=c.b,C=c.c;const G=[[A*A,A*B*Math.cos(ga),A*C*Math.cos(be)],[A*B*Math.cos(ga),B*B,B*C*Math.cos(al)],[A*C*Math.cos(be),B*C*Math.cos(al),C*C]];const det=G[0][0]*(G[1][1]*G[2][2]-G[1][2]*G[2][1])-G[0][1]*(G[1][0]*G[2][2]-G[1][2]*G[2][0])+G[0][2]*(G[1][0]*G[2][1]-G[1][1]*G[2][0]);const gi=[[(G[1][1]*G[2][2]-G[1][2]*G[2][1])/det,(G[0][2]*G[2][1]-G[0][1]*G[2][2])/det,(G[0][1]*G[1][2]-G[0][2]*G[1][1])/det],[(G[1][2]*G[2][0]-G[1][0]*G[2][2])/det,(G[0][0]*G[2][2]-G[0][2]*G[2][0])/det,(G[0][2]*G[1][0]-G[0][0]*G[1][2])/det],[(G[1][0]*G[2][1]-G[1][1]*G[2][0])/det,(G[0][1]*G[2][0]-G[0][0]*G[2][1])/det,(G[0][0]*G[1][1]-G[0][1]*G[1][0])/det]];const v=[h,k,l],q=v.reduce((s,x,i)=>s+x*v.reduce((t,y,j)=>t+y*gi[i][j],0),0);return 1/Math.sqrt(q);}
+assert.ok(Math.abs(d(1,0,0,a)-5.62)<1e-9);assert.ok(Math.abs(d(1,1,0,a)-5.62/Math.sqrt(2))<1e-9);assert.ok(Math.abs(d(1,1,1,a)-5.62/Math.sqrt(3))<1e-9);
+const theta=2*Math.asin(1.5406/(2*d(1,1,1,a)))*180/Math.PI;assert.ok(theta>27&&theta<28);
+assert.match(sw,/vsh-pyq-core-v38/);assert.ok(sw.includes('./simulations/chemistry/periodic-table/xrd-studio.html'));assert.ok(sw.includes('/simulations/chemistry/periodic-table/xrd-studio.html'));
+assert.match(workflow,/node tests\/periodic-table-phase5-xrd\.test\.js/);
+console.log(JSON.stringify({result:'PASS',crystalStructures:4,checks:['HTML and JS syntax','COD dataset contract','cubic d-spacing','Bragg angle','scientific disclaimer','offline cache wiring']},null,2));
