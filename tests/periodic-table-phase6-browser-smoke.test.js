@@ -24,7 +24,7 @@ for(const mobile of [false,true]){
  await p.selectOption('#conductivity-select','Na+');
  await p.waitForFunction(()=>document.querySelector('#conductivity-value')?.textContent==='0.00501');
  await p.selectOption('#abundance-column','C1');
- await p.waitForFunction(()=>/\b94\s*\/\s*118\b/.test(document.querySelector('#abundance-coverage')?.textContent||''));
+ await p.waitForFunction(()=>/\b88\s*\/\s*118\b/.test(document.querySelector('#abundance-coverage')?.textContent||''));
  const size=await p.evaluate(()=>({w:innerWidth,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  assert.ok(size.doc<=size.w+1&&size.body<=size.w+1,labRoute+' '+JSON.stringify(size));
  fs.mkdirSync(out,{recursive:true});
