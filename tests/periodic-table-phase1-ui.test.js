@@ -66,7 +66,7 @@ assert.match(js, /createElement/);
 assert.doesNotMatch(js, /\.innerHTML\s*=/);
 assert.doesNotMatch(js, /\.innerHTML\s*\+=/);
 assert.match(catalog, /id: "chem-inorganic-periodic"[\s\S]*?status: "live"[\s\S]*?simulations\/chemistry\/periodic-table\/index\.html/);
-assert.match(serviceWorker, /vsh-pyq-core-v39/);
+assert.match(serviceWorker, /vsh-pyq-core-v40/);
 assert.ok(serviceWorker.includes('./simulations/chemistry/periodic-table/periodic-table.js?v=3'));
 assert.ok(serviceWorker.includes('./data/chemistry/periodic-table/elements.v1.json'));
 assert.ok(serviceWorker.includes('/simulations/chemistry/periodic-table/periodic-table.js'));
