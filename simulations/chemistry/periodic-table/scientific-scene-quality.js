@@ -5,7 +5,7 @@ export function resolveVisualProfile(preset = "auto", viewport = window, device 
   const memory = Number(device.deviceMemory) || 4;
   const constrained = mobile || memory <= 4;
   const mode = ["auto", "high", "battery"].includes(preset) ? preset : "auto";
-  const high = mode === "high" && !mobile && memory >= 6;
+  const high = mode === "high" && !mobile;
   const battery = mode === "battery";
   const maxPixelRatio = battery ? 1 : constrained ? 1.2 : high ? 2 : 1.65;
   return {
