@@ -1,7 +1,7 @@
 "use strict";
 
-var CACHE_NAME = "vsh-pyq-core-v39";
-// Phase 6 scene refresh lifecycle assets remain cached; Phase 8 adds source-scoped data and Ion & Solution Lab assets.
+var CACHE_NAME = "vsh-pyq-core-v40";
+// Phase 9 refresh: adaptive PBR scene toolkit, shared spatial sonification engine and studio assets.
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -43,11 +43,13 @@ var CORE_ASSETS = [
   "./data/chemistry/periodic-table/compound-trends.v1.json",
   "./data/chemistry/periodic-table/electron-configurations.v1.json",
   "./simulations/chemistry/periodic-table/molecular-studio.html",
-  "./simulations/chemistry/periodic-table/molecular-studio.js?v=1",
+  "./simulations/chemistry/periodic-table/molecular-studio.js?v=2",
+  "./simulations/chemistry/periodic-table/scientific-scene-quality.js?v=1",
+  "./simulations/chemistry/periodic-table/scientific-audio-engine.js?v=1",
   "./data/chemistry/periodic-table/molecular-models.v1.json",
   "./simulations/chemistry/periodic-table/solid-state-studio.html",
   "./simulations/chemistry/periodic-table/xrd-studio.html",
-  "./simulations/chemistry/periodic-table/solid-state-studio.js?v=1",
+  "./simulations/chemistry/periodic-table/solid-state-studio.js?v=2",
   "./data/chemistry/periodic-table/crystal-structures.v1.json",
   "./data/chemistry/periodic-table/atomic-spectral-lines.v1.json",
   "./simulations/chemistry/periodic-table/ion-properties-lab.html",
@@ -113,6 +115,8 @@ var NETWORK_FIRST_ASSETS = [
   "/data/chemistry/periodic-table/electron-configurations.v1.json",
   "/simulations/chemistry/periodic-table/molecular-studio.html",
   "/simulations/chemistry/periodic-table/molecular-studio.js",
+  "/simulations/chemistry/periodic-table/scientific-scene-quality.js",
+  "/simulations/chemistry/periodic-table/scientific-audio-engine.js",
   "/data/chemistry/periodic-table/molecular-models.v1.json",
   "/simulations/chemistry/periodic-table/solid-state-studio.html",
   "/simulations/chemistry/periodic-table/xrd-studio.html",
