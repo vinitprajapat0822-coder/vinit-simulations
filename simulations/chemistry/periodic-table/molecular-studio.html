@@ -54,7 +54,7 @@
     <header class="topbar">
       <a class="brand" href="./index.html" aria-label="Return to Elemental Observatory">
         <span class="brand-mark" aria-hidden="true">V</span>
-        <span class="brand-copy"><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · MOLECULAR STUDIO · PHASE 4</small></span>
+        <span class="brand-copy"><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · MOLECULAR STUDIO · PHASE 9</small></span>
       </a>
       <nav class="top-actions" aria-label="Studio navigation">
         <a class="top-link" href="./index.html">← Observatory</a>
@@ -98,26 +98,40 @@
             <label class="control-label" for="mode-select" style="margin-top:13px">Vibrational mode</label>
             <select id="mode-select" class="select"></select>
             <div class="control-row"><button id="animate-button" class="button primary" type="button">Animate mode</button><button id="reset-button" class="button" type="button">Reset view</button></div>
+            <div class="quality-control">
+              <label class="control-label" for="visual-quality">Visual quality profile</label>
+              <select id="visual-quality" class="select">
+                <option value="auto" selected>Auto · device adaptive</option>
+                <option value="high">High fidelity · desktop preferred</option>
+                <option value="battery">Battery saver · reduced GPU load</option>
+              </select>
+              <small id="quality-status">Adaptive physically based rendering.</small>
+            </div>
             <div id="mode-info" class="mode-info" aria-live="polite"><strong>Mode information</strong><p>Select a mode to inspect its measured wavenumber and qualitative displacement pattern.</p></div>
           </section>
           <section class="panel">
-            <span class="section-kicker">VIBRATIONAL SPECTRUM</span>
+            <span class="section-kicker">VIBRATIONAL SPECTRUM · SOURCE MAPPED</span>
             <div id="spectrum-list" class="spectrum-list" aria-label="Available vibrational modes"></div>
             <div class="audio-box">
               <span class="section-kicker">SCIENTIFIC SONIFICATION</span>
-              <p id="audio-explanation">A measured wavenumber is mapped to an audible pitch. This is a generated representation, not a recording of molecular sound.</p>
+              <p id="audio-explanation">A measured gas-phase wavenumber is mapped to a synthetic audible pitch with harmonic timbre. It is not a microphone recording or a sound emitted by an isolated molecule.</p>
               <button id="audio-button" class="button primary" type="button">Hear selected mode</button>
               <button id="audio-stop" class="button" type="button" style="display:none;margin-top:7px">Stop audio</button>
-              <p id="audio-status" role="status" aria-live="polite">Audio is off until you press the play control.</p>
+              <label class="audio-control" for="audio-volume">Sonification level <input id="audio-volume" type="range" min="0" max="0.55" step="0.01" value="0.22"></label>
+              <label class="audio-control audio-check"><input id="audio-spatial" type="checkbox"> HRTF spatial audio · headphones recommended</label>
+              <p id="audio-status" role="status" aria-live="polite">Audio is off until the user starts the synthetic sonification.</p>
             </div>
           </section>
         </aside>
       </div>
       <section class="disclaimer">
-        <strong>Scientific fidelity note:</strong> the 3D atoms and bonds are a high-quality educational rendering, not literal electron-density surfaces. Geometry uses representative VSEPR/reference values; atom radii and bond thickness are visually enhanced and not to scale. Vibrational frequencies are source-attributed NIST gas-phase data. Mode vectors are explanatory illustrations, not a force-field or ab-initio normal-mode calculation. Audio is frequency-mapped sonification, not an actual acoustic recording.
+        <strong>Scientific fidelity note:</strong> the 3D atoms and bonds are a high-quality educational rendering, not literal electron-density surfaces. Geometry uses representative VSEPR/reference values; atom radii and bond thickness are visually enhanced and not to scale. Vibrational frequencies are source-attributed NIST gas-phase data. Mode vectors are explanatory illustrations, not a force-field or ab-initio normal-mode calculation. Audio is frequency-mapped multi-partial synthesis, not an actual acoustic recording.
       </section>
     </main>
   </div>
-  <script type="module" src="./molecular-studio.js?v=1"></script>
+  <script type="module" src="./molecular-studio.js?v=2"></script>
 </body>
 </html>
+<style>
+.quality-control{margin-top:12px;padding:11px;border:1px solid rgba(121,218,250,.16);border-radius:11px;background:rgba(6,18,34,.45)}.quality-control small{display:block;margin-top:6px;color:#8ea9c4;font:9px var(--mono)}.audio-control{display:flex;align-items:center;gap:9px;margin-top:10px;color:#98b1c9;font-size:9px}.audio-control input[type=range]{flex:1;min-width:0;accent-color:#7edcf3}.audio-check{justify-content:flex-start}.audio-check input{accent-color:#7de4c4}
+</style>
