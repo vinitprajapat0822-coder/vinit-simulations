@@ -70,7 +70,7 @@ assert.match(js, /setPixelRatio/);
 assert.match(js, /textContent/);
 assert.doesNotMatch(js, /\.innerHTML\s*=/);
 assert.match(index, /molecular-studio\.html/);
-assert.match(sw, /vsh-pyq-core-v39/);
+assert.match(sw, /vsh-pyq-core-v40/);
 for (const asset of [
   './simulations/chemistry/periodic-table/molecular-studio.html',
   './simulations/chemistry/periodic-table/molecular-studio.js?v=1',
