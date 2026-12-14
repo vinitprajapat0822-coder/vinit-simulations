@@ -65,6 +65,15 @@
       digits: 3,
       note: "One element-level value is supplied by the snapshot. Successive ionisation stages are not represented in this map."
     },
+    nistFirstIonizationEnergyEv: {
+      id: "nistFirstIonizationEnergyEv",
+      key: "nistFirstIonizationEnergyEv",
+      label: "First ionization energy (NIST ASD v5.12)",
+      shortLabel: "First ionisation energy · NIST",
+      unit: "eV",
+      digits: 4,
+      note: "NIST ASD ground-state neutral-atom values through Hs (Z=108). Raw brackets, parentheses, available uncertainty and bibliography are preserved. A bracket qualifier does not mean a directly measured value."
+    },
     electronAffinityEv: {
       id: "electronAffinityEv",
       key: "electronAffinityEv",
