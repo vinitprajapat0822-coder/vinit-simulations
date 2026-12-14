@@ -130,6 +130,9 @@ jobs:
       - name: Validate Periodic Table Phase 8 ion datasets and solution properties
         run: node tests/periodic-table-phase8-data-contracts.test.js
 
+      - name: Validate Periodic Table Phase 9 rendering and audio contracts
+        run: node tests/periodic-table-phase9-render-audio.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
