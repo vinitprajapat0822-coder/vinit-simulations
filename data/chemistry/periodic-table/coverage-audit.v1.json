@@ -146,7 +146,7 @@
         "crystalOrSolutionConvention"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -214,7 +214,7 @@
         "gasPhase"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -311,7 +311,7 @@
         "definitionAndDerivation"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [
         "metallic-character-group15"
       ],
@@ -535,7 +535,7 @@
         "chargeBalance"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -568,7 +568,7 @@
         "chargeBalance"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1115,7 +1115,7 @@
         "measurementBasis"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1190,7 +1190,7 @@
         "coordination"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1225,7 +1225,7 @@
         "limitingOrFinite"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1260,7 +1260,7 @@
         "method"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [
         "group16-hydrides"
       ],
@@ -1296,7 +1296,7 @@
         "meanOrSpecific"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [
         "group16-hydrides"
       ],
@@ -1330,7 +1330,7 @@
         "bondOrderModel"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1363,7 +1363,7 @@
         "temperature"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": "selected_molecular_geometry_examples",
       "coverageCounts": {
@@ -1398,7 +1398,7 @@
         "environment"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1431,7 +1431,7 @@
         "polymorph"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1466,7 +1466,7 @@
         "temperature"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1500,7 +1500,7 @@
         "relativisticContext"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1534,7 +1534,7 @@
         "structure"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [
         "fajans-halides"
       ],
@@ -1564,7 +1564,7 @@
         "original-phrase-and-user-confirmation"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
@@ -1592,7 +1592,7 @@
         "original-phrase-and-user-confirmation"
       ],
       "sourceIds": [],
-      "sourceReferencesResolved": true,
+      "sourceReferencesResolved": null,
       "selectedModuleIds": [],
       "selectedSeriesKind": null,
       "coverageCounts": {
