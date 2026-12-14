@@ -4,8 +4,8 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 const DATA = path.join(ROOT, 'data/chemistry/periodic-table');
 function loadBundle() {
-  const files = ['elements.v1.json','property-registry.v1.json','sources.v1.json','trend-values.v1.json','electron-configurations.v1.json','compound-trends.v1.json','molecular-models.v1.json','crystal-structures.v1.json','atomic-spectral-lines.v1.json'];
-  const keys = ['data/chemistry/periodic-table/elements.v1.json','data/chemistry/periodic-table/property-registry.v1.json','data/chemistry/periodic-table/sources.v1.json','data/chemistry/periodic-table/trend-values.v1.json','data/chemistry/periodic-table/electron-configurations.v1.json','data/chemistry/periodic-table/compound-trends.v1.json','data/chemistry/periodic-table/molecular-models.v1.json','data/chemistry/periodic-table/crystal-structures.v1.json','data/chemistry/periodic-table/atomic-spectral-lines.v1.json'];
+  const files = ['elements.v1.json','property-registry.v1.json','sources.v1.json','trend-values.v1.json','electron-configurations.v1.json','compound-trends.v1.json','molecular-models.v1.json','crystal-structures.v1.json','atomic-spectral-lines.v1.json','ionic-radii.v1.json','nist-ionization-energies.v1.json','elemental-abundance.v1.json','successive-ionization-energies.v1.json','limiting-ionic-conductivities.v1.json'];
+  const keys = ['data/chemistry/periodic-table/elements.v1.json','data/chemistry/periodic-table/property-registry.v1.json','data/chemistry/periodic-table/sources.v1.json','data/chemistry/periodic-table/trend-values.v1.json','data/chemistry/periodic-table/electron-configurations.v1.json','data/chemistry/periodic-table/compound-trends.v1.json','data/chemistry/periodic-table/molecular-models.v1.json','data/chemistry/periodic-table/crystal-structures.v1.json','data/chemistry/periodic-table/atomic-spectral-lines.v1.json','data/chemistry/periodic-table/ionic-radii.v1.json','data/chemistry/periodic-table/nist-ionization-energies.v1.json','data/chemistry/periodic-table/elemental-abundance.v1.json','data/chemistry/periodic-table/successive-ionization-energies.v1.json','data/chemistry/periodic-table/limiting-ionic-conductivities.v1.json'];
   return Object.fromEntries(files.map((file, i) => [keys[i], JSON.parse(fs.readFileSync(path.join(DATA, file), 'utf8'))]));
 }
 function buildCoverageAudit(data) {
@@ -19,11 +19,16 @@ function buildCoverageAudit(data) {
   const molecules = byPath("data/chemistry/periodic-table/molecular-models.v1.json").molecules;
   const crystals = byPath("data/chemistry/periodic-table/crystal-structures.v1.json").structures;
   const spectra = byPath("data/chemistry/periodic-table/atomic-spectral-lines.v1.json");
+  const ionicRadii = byPath("data/chemistry/periodic-table/ionic-radii.v1.json");
+  const nistIonization = byPath("data/chemistry/periodic-table/nist-ionization-energies.v1.json");
+  const abundance = byPath("data/chemistry/periodic-table/elemental-abundance.v1.json");
+  const selectedIonization = byPath("data/chemistry/periodic-table/successive-ionization-energies.v1.json");
+  const conductivity = byPath("data/chemistry/periodic-table/limiting-ionic-conductivities.v1.json");
   const sourceIds = new Set(sources.map(x => x.id));
   const moduleIds = new Set(compound.modules.map(x => x.id));
   const direct = {
     atomic_radius:["pubchemAtomicRadiusPm","number"],
-    first_ionization_energy:["ionizationEnergyEv","number"],
+    first_ionization_energy:["nistFirstIonizationEnergyEv","number","primary"],
     electron_affinity:["electronAffinityEv","number"],
     electronegativity:["electronegativityPauling","number"],
     density:["densityGPerCm3","number"],
@@ -62,14 +67,32 @@ function buildCoverageAudit(data) {
     "slater_input_source_listed","slater_input_calculated","slater_input_predicted",
     "selected_species_or_compound_context","not_in_imported_series",
     "term_requires_confirmation","not_a_periodic_element_property",
-    "compound_context_not_scalar","not_ingested"
+    "compound_context_not_scalar","not_ingested","primary_qualified_numeric_value",
+    "abundance_source_column_values"
   ];
   function statusFor(element, property) {
     if (direct[property.id]) {
       const [field, kind] = direct[property.id];
       const value = trendByNumber.get(element.atomicNumber)?.[field];
-      if (kind === "number") return typeof value === "number" && Number.isFinite(value) ? "secondary_numeric_value" : "missing_in_current_snapshot";
+      if (kind === "number") return typeof value === "number" && Number.isFinite(value) ? (arguments.length > 2 && arguments[2] === "primary" ? "primary_qualified_numeric_value" : (direct[property.id][2] === "primary" ? "primary_qualified_numeric_value" : "secondary_numeric_value")) : "missing_in_current_snapshot";
       return typeof value === "string" && value.trim() ? "secondary_categorical_value" : "missing_in_current_snapshot";
+    }
+    if (property.id === "ionic_radius") {
+      const hasRows = ionicRadii.records.some(row => row.elementSymbol === element.symbol);
+      return hasRows ? "selected_species_or_compound_context" : "not_in_imported_series";
+    }
+    if (property.id === "successive_ionization_energies") {
+      const hasRows = nistIonization.records.some(row => row.elementSymbol === element.symbol) || selectedIonization.records.some(row => row.elementSymbol === element.symbol);
+      return hasRows ? "selected_species_or_compound_context" : "not_in_imported_series";
+    }
+    if (property.id === "elemental_abundance") {
+      const row = abundance.records.find(record => record.symbol === element.symbol);
+      const groups = row ? [row.earthContinentalCrust,row.earthUpperCrust,row.seaWater,row.sunAndSolarSystem] : [];
+      const hasValue = groups.some(group => Object.values(group || {}).some(cell => typeof cell.numericValue === "number" && Number.isFinite(cell.numericValue)));
+      return hasValue ? "abundance_source_column_values" : "not_in_imported_series";
+    }
+    if (property.id === "molar_conductivity") {
+      return conductivity.records.some(row => row.representativeElementSymbol === element.symbol) ? "selected_species_or_compound_context" : "not_in_imported_series";
     }
     if (property.id === "effective_nuclear_charge" || property.id === "screening_effect") {
       const c = configBySymbol.get(element.symbol);
@@ -93,7 +116,7 @@ function buildCoverageAudit(data) {
     const counts = {};
     for (const code of propertyStatusCodes) counts[code] = 0;
     for (const row of matrix) counts[row.propertyStatus[p.id]]++;
-    const sourcesForProperty = [...new Set([...(p.sourceIds||[]),...(p.supplementalSourceIds||[])])];
+    const sourcesForProperty = [...new Set([...(p.sourceIds||[]),...(p.primarySourceIds||[]),...(p.supplementalSourceIds||[])])];
     return {
       id:p.id,label:p.label,scope:p.scope,registryStatus:p.status||"unspecified",
       acceptedUnits:p.acceptedUnits||[],requiredContextFields:p.requiredContextFields||[],
@@ -106,11 +129,16 @@ function buildCoverageAudit(data) {
   const trendMetrics = Object.entries(trends.coverage).map(([id,v])=>({id,available:v.available,missing:v.missing,total:v.available+v.missing,field:trends.propertyDefinitions[id]?.sourceField||null}));
   const sourceReferences = [];
   for (const e of elements) for (const id of (e.sourceIds||[])) sourceReferences.push({where:`element:${e.symbol}`,id});
-  for (const p of registry) for (const id of [...(p.sourceIds||[]),...(p.supplementalSourceIds||[])]) sourceReferences.push({where:`property:${p.id}`,id});
+  for (const p of registry) for (const id of [...(p.sourceIds||[]),...(p.primarySourceIds||[]),...(p.supplementalSourceIds||[])]) sourceReferences.push({where:`property:${p.id}`,id});
   for (const m of compound.modules) for (const id of (m.sourceIds||[])) sourceReferences.push({where:`module:${m.id}`,id});
   for (const c of crystals) sourceReferences.push({where:`crystal:${c.id}`,id:c.sourceId});
   for (const s of spectra.species) sourceReferences.push({where:`spectrum:${s.id}`,id:s.sourceId});
   sourceReferences.push({where:"trend-snapshot",id:trends.sourceId},{where:"electron-configurations",id:configs.sourceId});
+  for (const row of ionicRadii.records) sourceReferences.push({where:`ionic-radius:${row.id}`,id:row.sourceId});
+  for (const row of nistIonization.records) sourceReferences.push({where:`nist-ionization:${row.id}`,id:row.sourceId});
+  sourceReferences.push({where:"elemental-abundance",id:abundance.sourceId});
+  for (const row of selectedIonization.records) sourceReferences.push({where:`selected-ionization:${row.id}`,id:row.sourceId});
+  for (const row of conductivity.records) sourceReferences.push({where:`limiting-conductivity:${row.ion}`,id:row.sourceId});
   const unresolvedReferences = sourceReferences.filter(x=>!sourceIds.has(x.id));
   const matrixCount = matrix.length * registry.length;
   const directNumericValues = trendMetrics.filter(x=>x.id!=="oxidationStates").reduce((sum,x)=>sum+x.available,0);
@@ -137,7 +165,13 @@ function buildCoverageAudit(data) {
       spectrumSpecies:spectra.species.length,spectralLines:spectra.species.reduce((sum,x)=>sum+x.lines.length,0),
       sourceRegistryRecords:sources.length,unresolvedSourceReferences:unresolvedReferences.length,
       unresolvedPropertyTerms:unresolvedPropertyIds.length,
-      sevenMetricValueFillRatePercent:Number((directNumericValues/(trendMetrics.filter(x=>x.id!=="oxidationStates").reduce((sum,x)=>sum+x.total,0))*100).toFixed(1))
+      numericTrendMetricCount:trendMetrics.filter(x=>x.id!=="oxidationStates").length,
+      numericTrendValueFillRatePercent:Number((directNumericValues/(trendMetrics.filter(x=>x.id!=="oxidationStates").reduce((sum,x)=>sum+x.total,0))*100).toFixed(1)),
+      shannonIonicRadiusRecords:ionicRadii.records.length,shannonIonicRadiusElements:ionicRadii.elementCount,
+      nistIonizationRows:nistIonization.recordCount,nistStage1:nistIonization.stages.find(x=>x.stage===1).available,
+      nistStage2:nistIonization.stages.find(x=>x.stage===2).available,nistStage3:nistIonization.stages.find(x=>x.stage===3).available,
+      abundanceSourceElements:abundance.coverage.sourceElements,abundanceSourceColumns:Object.keys(abundance.coverage.sourceColumns).length,
+      abundanceNumericValues:abundance.coverage.availableSourceValues,limitingIonicConductivityRecords:conductivity.recordCount
     },
     statusCodeDefinitions:{
       secondary_numeric_value:"Numeric value present in the adapted secondary snapshot; primary-source cross-validation remains pending.",
@@ -163,7 +197,14 @@ function buildCoverageAudit(data) {
       compoundModules:compound.modules.map(m=>({id:m.id,title:m.title,rankings:m.rankings?.length||0,numericRows:m.numericTable?.rows?.length||0,sourceIds:m.sourceIds||[]})),
       crystalStructures:crystals.map(x=>({id:x.id,codId:x.codId,sourceId:x.sourceId,spaceGroup:x.spaceGroup?.symbol||null})),
       molecularModels:molecules.map(x=>({id:x.id,formula:x.formula,sourceUrl:x.source?.url||null})),
-      spectra:spectra.species.map(x=>({id:x.id,label:x.label,sourceId:x.sourceId,lineCount:x.lines.length}))
+      spectra:spectra.species.map(x=>({id:x.id,label:x.label,sourceId:x.sourceId,lineCount:x.lines.length})),
+      phase8:{
+        ionicRadii:{records:ionicRadii.records.length,elements:ionicRadii.elementCount,sourceIds:ionicRadii.sourceIds},
+        nistIonization:{records:nistIonization.recordCount,stages:nistIonization.stages,qualifierCounts:nistIonization.records.reduce((a,x)=>(a[x.sourceNotation]=(a[x.sourceNotation]||0)+1,a),{})},
+        elementalAbundance:{records:abundance.records.length,coverage:abundance.coverage,license:abundance.license,sourceId:abundance.sourceId},
+        selectedLongerIonization:{records:selectedIonization.recordCount,elements:selectedIonization.elements.length},
+        limitingIonicConductivity:{records:conductivity.recordCount,conditions:"water, 298.15 K, infinite dilution"}
+      }
     },
     sourceAudit:{sourceRegistryRecords:sources.length,checkedReferences:sourceReferences.length,unresolvedReferences},
     unresolvedPropertyIds,
@@ -171,7 +212,9 @@ function buildCoverageAudit(data) {
       "The adapted PubChem/Folio values are secondary snapshot values, not individually cross-validated primary measurements.",
       "Atomic-radius definition, density phase/conditions, melting-point allotrope/pressure and boiling-point pressure are not fully normalised.",
       "The 12 compound modules are selected family/species examples; they do not populate every compound for every element.",
-      "Hydration enthalpies are selected ion values at 298 K under a stated convention; hydrated ionic radii and molar conductivity remain un-ingested.",
+      "Shannon ionic radii are structural conventions indexed by charge, coordination and spin; they are not hydrated radii.",
+      "Elemental abundance values are source-separated reservoir estimates; column units differ and values are not averaged. Z=95–118 remain missing.",
+      "Thirteen limiting ionic conductivity values are selected aqueous ion values at infinite dilution and 298.15 K; they are not neutral-element properties.",
       "Molecular geometries and bond parameters are representative teaching examples, not a complete bond-property database.",
       "NIST spectral values cover only the species and lines listed; synthetic audio is sonification, not actual material sound.",
       "A coverage status is not an accuracy score. Accuracy requires source-by-source independent validation with conditions and uncertainty."
