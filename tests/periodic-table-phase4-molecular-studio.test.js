@@ -11,6 +11,8 @@ const route = path.join(root, 'simulations/chemistry/periodic-table');
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const html = fs.readFileSync(path.join(route, 'molecular-studio.html'), 'utf8');
 const js = fs.readFileSync(path.join(route, 'molecular-studio.js'), 'utf8');
+const audioEngine = fs.readFileSync(path.join(route, 'scientific-audio-engine.js'), 'utf8');
+const sceneQuality = fs.readFileSync(path.join(route, 'scientific-scene-quality.js'), 'utf8');
 const index = fs.readFileSync(path.join(route, 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(root, 'vsh-pyq-sw.js'), 'utf8');
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/quality-gate.yml'), 'utf8');
@@ -62,7 +64,15 @@ assert.match(html, /not an actual acoustic recording/i);
 assert.match(js, /WebGL context was lost/i);
 assert.match(js, /startCanvasFallback/);
 assert.match(js, /audioFrequencyFromWavenumber/);
-assert.match(js, /AudioContext/);
+assert.match(js, /ScientificSonifier/);
+assert.match(js, /scientific-audio-engine\\.js\\?v=1/);
+assert.match(audioEngine, /AudioContext/);
+assert.match(audioEngine, /createDynamicsCompressor/);
+assert.match(audioEngine, /createPanner/);
+assert.match(audioEngine, /HRTF/);
+assert.match(sceneQuality, /MeshPhysicalMaterial/);
+assert.match(sceneQuality, /RoomEnvironment/);
+assert.match(sceneQuality, /resolveVisualProfile/);
 assert.match(js, /prefers-reduced-motion/);
 assert.match(js, /renderer\.dispose/);
 assert.match(js, /controls\.dispose/);
@@ -75,9 +85,13 @@ for (const asset of [
   './simulations/chemistry/periodic-table/molecular-studio.html',
   './simulations/chemistry/periodic-table/molecular-studio.js?v=2',
   './data/chemistry/periodic-table/molecular-models.v1.json',
+  './simulations/chemistry/periodic-table/scientific-scene-quality.js?v=1',
+  './simulations/chemistry/periodic-table/scientific-audio-engine.js?v=1',
   '/simulations/chemistry/periodic-table/molecular-studio.html',
   '/simulations/chemistry/periodic-table/molecular-studio.js',
-  '/data/chemistry/periodic-table/molecular-models.v1.json'
+  '/data/chemistry/periodic-table/molecular-models.v1.json',
+  '/simulations/chemistry/periodic-table/scientific-scene-quality.js',
+  '/simulations/chemistry/periodic-table/scientific-audio-engine.js'
 ]) assert.ok(sw.includes(asset), 'missing service-worker asset: ' + asset);
 assert.match(workflow, /node tests\/periodic-table-phase4-molecular-studio\.test\.js/);
 
