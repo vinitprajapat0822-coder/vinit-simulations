@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-limiting-ionic-conductivities-298k",
+  "accessedDate": "2026-12-14",
+  "sourceIds": [
+    "atkins-limiting-ionic-conductivities-2023"
+  ],
+  "definition": "Limiting ionic molar conductivity λ°i at infinite dilution in water, per mole of the ion as written.",
+  "units": {
+    "SI": "S m² mol⁻¹",
+    "legacy": "S cm² mol⁻¹",
+    "conversion": "1 S cm² mol⁻¹ = 1e-4 S m² mol⁻¹"
+  },
+  "recordCount": 13,
+  "records": [
+    {
+      "ion": "H+",
+      "representativeElementSymbol": "H",
+      "charge": 1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.034960000000000005,
+      "limitingIonicMolarConductivitySCm2PerMol": 3496,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Li+",
+      "representativeElementSymbol": "Li",
+      "charge": 1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00387,
+      "limitingIonicMolarConductivitySCm2PerMol": 387,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Na+",
+      "representativeElementSymbol": "Na",
+      "charge": 1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00501,
+      "limitingIonicMolarConductivitySCm2PerMol": 501,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "K+",
+      "representativeElementSymbol": "K",
+      "charge": 1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00735,
+      "limitingIonicMolarConductivitySCm2PerMol": 735,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Ag+",
+      "representativeElementSymbol": "Ag",
+      "charge": 1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00619,
+      "limitingIonicMolarConductivitySCm2PerMol": 619,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Mg2+",
+      "representativeElementSymbol": "Mg",
+      "charge": 2,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.0106,
+      "limitingIonicMolarConductivitySCm2PerMol": 1060,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Ca2+",
+      "representativeElementSymbol": "Ca",
+      "charge": 2,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.0119,
+      "limitingIonicMolarConductivitySCm2PerMol": 1190,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "OH-",
+      "representativeElementSymbol": "O",
+      "charge": -1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.01991,
+      "limitingIonicMolarConductivitySCm2PerMol": 1991,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Cl-",
+      "representativeElementSymbol": "Cl",
+      "charge": -1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00763,
+      "limitingIonicMolarConductivitySCm2PerMol": 763,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "Br-",
+      "representativeElementSymbol": "Br",
+      "charge": -1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00781,
+      "limitingIonicMolarConductivitySCm2PerMol": 781,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "NO3-",
+      "representativeElementSymbol": "N",
+      "charge": -1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00714,
+      "limitingIonicMolarConductivitySCm2PerMol": 714,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "CH3COO-",
+      "representativeElementSymbol": "C",
+      "charge": -1,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.00409,
+      "limitingIonicMolarConductivitySCm2PerMol": 409,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    },
+    {
+      "ion": "SO4^2-",
+      "representativeElementSymbol": "S",
+      "charge": -2,
+      "limitingIonicMolarConductivitySPerM2Mol": 0.016,
+      "limitingIonicMolarConductivitySCm2PerMol": 1600,
+      "sourceId": "atkins-limiting-ionic-conductivities-2023",
+      "solvent": "water",
+      "temperatureK": 298.15,
+      "concentrationLimit": "infinite dilution",
+      "citation": "Atkins & de Paula, Physical Chemistry, 11th ed., Table 16C.2 (values as transcribed in the linked chemistrykit reference table).",
+      "validationStatus": "secondary-textbook-table-transcription"
+    }
+  ],
+  "limitations": [
+    "These are ionic limiting conductivities, not elemental properties.",
+    "Values apply to water at 298.15 K and infinite dilution; they must not be used as finite-concentration solution conductivity.",
+    "The source is a secondary transcription of a named textbook table; check the original book before high-stakes research use."
+  ]
+}
