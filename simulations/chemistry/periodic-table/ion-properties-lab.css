@@ -10,3 +10,17 @@
 @media(max-width:1050px){.data-grid{grid-template-columns:1fr 1fr}.conductivity-card{grid-column:1/-1}.scope-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.lab-shell{padding:0 12px 22px}.lab-topbar{height:64px}.brand b{font-size:8px}.brand small{font-size:7px}.back-link{font-size:10px}.hero{padding:37px 3px 25px}.hero h1{font-size:38px}.hero>p:not(.eyebrow){font-size:12px}.hero-meta{gap:6px}.hero-meta span{font-size:7px}.data-grid{grid-template-columns:1fr}.conductivity-card{grid-column:auto}.data-card,.scope-card,.integrity-note{padding:16px;border-radius:15px}.card-intro{min-height:0}.scope-grid{grid-template-columns:1fr}.radius-visual{gap:13px}.ie-chart{height:145px}.conductivity-visual{gap:8px}.conductivity-visual strong{font-size:24px}footer{font-size:7px;gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Phase 8 source-data controls and abundance explorer */
+input[type="search"]{width:100%;height:42px;padding:0 12px;border:1px solid rgba(128,180,220,.25);border-radius:10px;background:#0c1b30;color:#e8f5ff;font:11px Inter,system-ui,sans-serif;outline:none}
+input[type="search"]::placeholder{color:#6f879f}
+input[type="search"]:focus-visible{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(115,226,247,.13)}
+.abundance-card{grid-column:1/-1}
+.abundance-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 9px;padding:12px;border:1px solid rgba(115,226,247,.14);border-radius:12px;background:rgba(5,16,33,.38)}
+.abundance-summary strong{color:#d8f6ff;font:11px "DM Mono",monospace}
+.abundance-summary span{color:#91a8bc;font:9px "DM Mono",monospace;text-align:right}
+.abundance-scroll{max-height:390px}
+.abundance-scroll .data-table td:last-child{color:#9fb5c9;font-family:"DM Mono",monospace}
+.context-empty{margin:0;padding:12px;color:#93abc0;font-size:10px;line-height:1.6}
+@media(max-width:1050px){.abundance-card{grid-column:1/-1}}
+@media(max-width:680px){.abundance-card{grid-column:auto}.abundance-summary{align-items:flex-start;flex-direction:column}.abundance-summary span{text-align:left}}
