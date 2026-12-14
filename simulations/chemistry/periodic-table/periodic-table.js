@@ -435,7 +435,25 @@
     var trendCard = createNode("div", "element-trend-card");
     trendCard.appendChild(createNode("span", "", "CURRENT TREND · " + property.shortLabel.toUpperCase()));
     trendCard.appendChild(createNode("strong", "", formatTrendValue(numericValue(trendRecord, property.key), property)));
-    trendCard.appendChild(createNode("small", "", "Source: PubChem-adapted snapshot · 2026-09-04"));
+    if (property.id === "nistFirstIonizationEnergyEv") {
+      var notation = trendRecord && trendRecord.nistFirstIonizationNotation;
+      var notationLabel = notation === "square-bracket" ? "interpolated / extrapolated / semi-empirical" :
+        notation === "parentheses" ? "ab-initio / non-evaluated-experimental method" : "unbracketed in NIST output";
+      var rawValue = trendRecord && trendRecord.nistFirstIonizationRawValue || "not listed";
+      var uncertainty = trendRecord && Number.isFinite(trendRecord.nistFirstIonizationUncertaintyEv)
+        ? " · uncertainty ±" + trendRecord.nistFirstIonizationUncertaintyEv + " eV"
+        : " · uncertainty not listed";
+      var bibliography = trendRecord && trendRecord.nistFirstIonizationBibliographicCode
+        ? " · reference " + trendRecord.nistFirstIonizationBibliographicCode : "";
+      trendCard.appendChild(createNode("small", "", "NIST ASD v5.12 · " + notationLabel + " · raw " + rawValue + uncertainty + bibliography));
+      var nistLink = createNode("a", "source-link", "NIST Atomic Spectra Database ↗");
+      nistLink.href = "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html";
+      nistLink.target = "_blank";
+      nistLink.rel = "noopener noreferrer";
+      trendCard.appendChild(nistLink);
+    } else {
+      trendCard.appendChild(createNode("small", "", "Source: PubChem-adapted snapshot · 2026-09-04"));
+    }
     detailRoot.appendChild(trendCard);
 
     if (trendRecord && trendRecord.oxidationStates) {
@@ -465,7 +483,7 @@
     detailRoot.appendChild(sourceLine);
 
     var callout = createNode("div", "detail-callout",
-      "Trend values are source-reported secondary snapshot data. Missing or condition-dependent values are not estimated. Use the source and definition notes before comparing measurements.");
+      "Values retain their source, definition and qualifier. NIST bracketed/theoretical entries are not direct experimental measurements; condition-dependent values must only be compared under compatible conventions. Missing values are never estimated.");
     detailRoot.appendChild(callout);
   }
 
