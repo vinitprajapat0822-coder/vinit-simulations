@@ -32,6 +32,10 @@ let fallbackZoom = 1;
 let audioContext = null;
 let audioNodes = [];
 let audioStopTimer = 0;
+let qualityTools = null;
+let rendererProfile = null;
+let environmentHandle = null;
+let sonifier = null;
 
 const ELEMENT_STYLE = {
   H: { color: 0xf2f6ff, radius: 0.22, roughness: 0.22, metalness: 0.03 },
@@ -150,12 +154,8 @@ function initThree(THREEApi) {
   camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
   camera.position.set(0, 0.5, 7.5);
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  rendererPixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.65);
-  renderer.setPixelRatio(rendererPixelRatio);
-  renderer.setSize(width, height);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.22;
+  rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality")?.value || "auto");
+  rendererPixelRatio = qualityTools.configureStudioRenderer(THREE, renderer, root, rendererProfile);
   root.replaceChildren(renderer.domElement);
   controls = new (window.THREEOrbitControls || window.OrbitControls)(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -165,17 +165,10 @@ function initThree(THREEApi) {
   controls.maxDistance = 12;
   controls.target.set(0, 0, 0);
   controls.addEventListener("change", requestRender);
-  scene.add(new THREE.HemisphereLight(0xb9e3ff, 0x10172d, 1.45));
-  const key = new THREE.DirectionalLight(0xeaf6ff, 2.8);
-  key.position.set(4, 5, 7);
-  scene.add(key);
-  const rim = new THREE.PointLight(0x3abfff, 30, 18);
-  rim.position.set(-4, -1, -4);
-  scene.add(rim);
-  const warm = new THREE.PointLight(0x8d7bff, 18, 16);
-  warm.position.set(4, -3, 1);
-  scene.add(warm);
+  qualityTools.addStudioLighting(THREE, scene, rendererProfile);
+  environmentHandle = qualityTools.createStudioEnvironment(THREE, renderer, scene, rendererProfile);
   createStarField();
+  createStage();
   moleculeGroup = new THREE.Group();
   scene.add(moleculeGroup);
   renderer.domElement.addEventListener("webglcontextlost", handleContextLost, false);
@@ -185,8 +178,36 @@ function initThree(THREEApi) {
   setStatus("WEBGL 3D · ACTIVE", false);
 }
 
+function createStage() {
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(3.65, 112),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x10233a, metalness: 0.18, roughness: 0.58,
+      clearcoat: 0.35, clearcoatRoughness: 0.42,
+      transparent: true, opacity: 0.56, envMapIntensity: 0.8
+    })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -2.35;
+  floor.receiveShadow = Boolean(rendererProfile?.shadows);
+  scene.add(floor);
+  [2.2, 2.75, 3.28].forEach((radius, index) => {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(radius, 0.008, 7, 144),
+      new THREE.MeshBasicMaterial({
+        color: index === 1 ? 0x56cce8 : 0x6685b5,
+        transparent: true, opacity: index === 1 ? 0.22 : 0.11,
+        depthWrite: false
+      })
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = -2.32 + index * 0.001;
+    scene.add(ring);
+  });
+}
+
 function createStarField() {
-  const count = 480;
+  const count = rendererProfile?.highDetail ? 760 : 480;
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i += 1) {
     const radius = 8 + Math.random() * 16;
@@ -230,13 +251,16 @@ function buildMoleculeScene() {
   const atomPositions = molecule.atoms.map((atom) => new THREE.Vector3(atom.position[0] * 1.22, atom.position[1] * 1.22, atom.position[2] * 1.22));
   molecule.atoms.forEach((atom, index) => {
     const style = ELEMENT_STYLE[atom.element];
-    const material = new THREE.MeshPhysicalMaterial({ color: style.color, roughness: style.roughness, metalness: style.metalness, clearcoat: 0.88, clearcoatRoughness: 0.18 });
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(style.radius, 48, 32), material);
+    const material = qualityTools.makeAtomMaterial(THREE, style, rendererProfile);
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(style.radius, rendererProfile.highDetail ? 64 : 48, rendererProfile.highDetail ? 48 : 32),
+      material
+    );
     mesh.position.copy(atomPositions[index]);
     mesh.userData.base = atomPositions[index].clone();
     mesh.userData.index = index;
     mesh.userData.label = atom.label;
-    mesh.castShadow = true;
+    mesh.castShadow = Boolean(rendererProfile.shadows);\n    mesh.receiveShadow = Boolean(rendererProfile.shadows);
     moleculeGroup.add(mesh);
     const labelCanvas = document.createElement("canvas");
     labelCanvas.width = 192;
@@ -267,7 +291,7 @@ function buildMoleculeScene() {
     const start = atomPositions[bond[0]];
     const end = atomPositions[bond[1]];
     const geometry = new THREE.CylinderGeometry(0.065, 0.065, 1, 20, 1, false);
-    const material = new THREE.MeshStandardMaterial({ color: 0x9db7d1, roughness: 0.3, metalness: 0.38 });
+    const material = qualityTools.makeBondMaterial(THREE, rendererProfile);
     const mesh = new THREE.Mesh(geometry, material);
     mesh.userData.startIndex = bond[0];
     mesh.userData.endIndex = bond[1];
@@ -335,7 +359,8 @@ function resizeScene() {
   if (!renderer || !camera) return;
   const width = Math.max(1, root.clientWidth);
   const height = Math.max(1, root.clientHeight);
-  const nextPixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.65);
+  rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality")?.value || "auto");
+  const nextPixelRatio = Math.min(window.devicePixelRatio || 1, rendererProfile.maxPixelRatio);
   if (Math.abs(nextPixelRatio - rendererPixelRatio) > 0.03) { rendererPixelRatio = nextPixelRatio; renderer.setPixelRatio(rendererPixelRatio); }
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
@@ -468,47 +493,49 @@ function drawFallback() {
 }
 
 function audioFrequencyFromWavenumber(wavenumber) {
-  return Math.max(70, Math.min(760, 80 + (wavenumber - 900) * 0.18));
+  return qualityTools.mapWavenumberToAudiblePitch(wavenumber);
 }
 
 async function playSonification() {
   stopSonification();
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) {
-    byId("audio-status").textContent = "Web Audio is unavailable in this browser.";
+  if (!sonifier) {
+    byId("audio-status").textContent = "Scientific audio engine is unavailable in this browser.";
     return;
   }
   try {
-    audioContext = audioContext || new AudioContextClass();
-    if (audioContext.state === "suspended") await audioContext.resume();
-    const now = audioContext.currentTime;
+    sonifier.setVolume(Number(byId("audio-volume").value));
+    sonifier.setSpatial(byId("audio-spatial").checked);
     const frequency = audioFrequencyFromWavenumber(mode.wavenumberCm);
-    const master = audioContext.createGain(), filter = audioContext.createBiquadFilter(), compressor = audioContext.createDynamicsCompressor();
-    filter.type = "lowpass"; filter.frequency.setValueAtTime(Math.max(1800, Math.min(5200, frequency * 7)), now); filter.Q.setValueAtTime(0.72, now);
-    compressor.threshold.setValueAtTime(-24, now); compressor.knee.setValueAtTime(18, now); compressor.ratio.setValueAtTime(3.2, now); compressor.attack.setValueAtTime(0.004, now); compressor.release.setValueAtTime(0.22, now);
-    master.gain.setValueAtTime(0.0001, now); master.gain.exponentialRampToValueAtTime(0.085, now + 0.08); master.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-    filter.connect(compressor); compressor.connect(master); master.connect(audioContext.destination);
-    [{r:1,g:0.82,t:"sine"},{r:2,g:0.18,t:"sine"},{r:3,g:0.055,t:"triangle"},{r:4,g:0.018,t:"sine"}].forEach(partial => {
-      const oscillator=audioContext.createOscillator(), gain=audioContext.createGain(); oscillator.type=partial.t; oscillator.frequency.setValueAtTime(frequency*partial.r,now);
-      gain.gain.setValueAtTime(0.0001,now); gain.gain.exponentialRampToValueAtTime(partial.g,now+0.075); gain.gain.exponentialRampToValueAtTime(partial.g*0.62,now+0.34); gain.gain.exponentialRampToValueAtTime(0.0001,now+2.05);
-      oscillator.connect(gain); gain.connect(filter); oscillator.start(now); oscillator.stop(now+2.18); audioNodes.push(oscillator,gain);
-    });
-    audioNodes.push(master,filter,compressor);
+    await sonifier.playTone({ frequency, duration: 2.1, intensity: 0.72, pan: 0 });
     byId("audio-button").disabled = true;
     byId("audio-stop").style.display = "block";
-    byId("audio-status").textContent = "Sonifying " + mode.wavenumberCm + " cm⁻¹ → " + frequency.toFixed(0) + " Hz · layered harmonic synthesis, not a recording.";
-    audioStopTimer = window.setTimeout(stopSonification, 2200);
+    byId("audio-status").textContent =
+      "Sonifying " + mode.wavenumberCm + " cm⁻¹ → " + frequency.toFixed(0) +
+      " Hz · multi-partial synthetic tone" +
+      (sonifier.spatial ? " · HRTF spatialisation" : "") +
+      " · not an acoustic recording.";
+    audioStopTimer = window.setTimeout(() => stopSonification("Sonification complete · mapped from the source wavenumber, not a recording."), 2150);
   } catch (error) {
     byId("audio-status").textContent = "Audio could not start: " + error.message;
   }
 }
 
-function stopSonification(message, suspendContext) {
-  window.clearTimeout(audioStopTimer); audioStopTimer = 0;
-  audioNodes.forEach(node => { try { if (node.stop) node.stop(); } catch (error) {} try { if (node.disconnect) node.disconnect(); } catch (error) {} });
-  audioNodes = []; byId("audio-button").disabled = false; byId("audio-stop").style.display = "none";
+function stopSonification(message) {
+  window.clearTimeout(audioStopTimer);
+  audioStopTimer = 0;
+  if (sonifier) sonifier.stop();
+  audioNodes = [];
+  byId("audio-button").disabled = false;
+  byId("audio-stop").style.display = "none";
   if (message) byId("audio-status").textContent = message;
-  if (suspendContext && audioContext && audioContext.state === "running") audioContext.suspend().catch(() => {});
+}
+
+function applyVisualQuality() {
+  if (!renderer || !qualityTools) return;
+  rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality").value);
+  rendererPixelRatio = qualityTools.configureStudioRenderer(THREE, renderer, root, rendererProfile);
+  buildMoleculeScene();
+  setStatus("WEBGL2 · " + qualityTools.describeVisualProfile(rendererProfile), false);
 }
 
 function resetView() {
@@ -538,7 +565,14 @@ function bindControls() {
   });
   byId("reset-button").addEventListener("click", resetView);
   byId("audio-button").addEventListener("click", playSonification);
-  byId("audio-stop").addEventListener("click", stopSonification);
+  byId("audio-stop").addEventListener("click", () => stopSonification("Sonification stopped by the user."));
+  byId("audio-volume").addEventListener("input", (event) => {
+    if (sonifier) sonifier.setVolume(Number(event.target.value));
+  });
+  byId("audio-spatial").addEventListener("change", (event) => {
+    if (sonifier) sonifier.setSpatial(event.target.checked);
+  });
+  byId("visual-quality").addEventListener("change", applyVisualQuality);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { stopLoop(); stopSonification("Audio stopped because the page was hidden. Press play to start again.", true); }
     else if (!fallback) startLoop();
@@ -547,7 +581,7 @@ function bindControls() {
   if (typeof ResizeObserver === "function") { resizeObserver = new ResizeObserver(resizeHandler); resizeObserver.observe(root); }
   else window.addEventListener("resize", resizeHandler, { passive: true });
   window.addEventListener("pagehide", () => {
-    stopLoop(); stopSonification(); if (resizeObserver) resizeObserver.disconnect(); if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+    stopLoop(); stopSonification(); if (sonifier) sonifier.close(); if (environmentHandle) environmentHandle.dispose(); if (resizeObserver) resizeObserver.disconnect(); if (resizeHandler) window.removeEventListener("resize", resizeHandler);
     if (renderer) { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); }
     if (controls) controls.dispose(); if (audioContext && audioContext.state !== "closed") { audioContext.close().catch(() => {}); audioContext = null; }
   }, { once: true });
@@ -560,7 +594,13 @@ async function boot() {
     bindControls();
     selectMolecule(dataset.molecules[0].id);
     try {
-      const [THREEApi, controlsModule] = await Promise.all([import(THREE_URL), import(ORBIT_URL)]);
+      const [THREEApi, controlsModule, qualityModule, audioModule] = await Promise.all([
+        import(THREE_URL), import(ORBIT_URL),
+        import("./scientific-scene-quality.js?v=1"),
+        import("./scientific-audio-engine.js?v=1")
+      ]);
+      qualityTools = { ...qualityModule, mapWavenumberToAudiblePitch: audioModule.mapWavenumberToAudiblePitch };
+      sonifier = new audioModule.ScientificSonifier();
       window.THREEOrbitControls = controlsModule.OrbitControls;
       // The actual Three.js renderer creation is the WebGL capability check.
       // A failure is caught below and activates the Canvas 2D fallback.
