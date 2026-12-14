@@ -97,7 +97,7 @@ function createRenderer(){
  state.scene=new THREE.Scene();state.scene.background=new THREE.Color(0x030a17);state.scene.fog=new THREE.FogExp2(0x030a17,.012);state.camera=new THREE.PerspectiveCamera(40,1,.1,250);state.camera.position.set(13,10,15);
  state.controls=new OrbitControls(state.camera,state.renderer.domElement);state.controls.enableDamping=true;state.controls.dampingFactor=.055;state.controls.rotateSpeed=.58;state.controls.zoomSpeed=.78;state.controls.panSpeed=.55;state.controls.autoRotate=false;state.controls.addEventListener("change",renderOnce);
  addStudioLighting(THREE,state.scene,state.profile);
- state.environmentHandle=createStudioEnvironment(THREE,state.renderer,state.scene,state.profile);state.envTarget=state.environmentHandle.target;
+ state.environmentHandle=createStudioEnvironment(THREE,state.renderer,state.scene,state.profile);state.envTarget=state.environmentHandle.target;ui.qualityStatus.textContent=describeVisualProfile(state.profile);
  state.content=new THREE.Group();state.scene.add(state.content);const pts=randomStars(),geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));state.scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x9acaf2,size:.055,transparent:true,opacity:.48,depthWrite:false})));resize();status("WEBGL2 · "+describeVisualProfile(state.profile));return true;
  }catch(e){fallback(e&&e.message?e.message:"WebGL2 renderer could not be created.");return false;}
 }
