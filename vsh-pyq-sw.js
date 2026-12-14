@@ -1,7 +1,7 @@
 "use strict";
 
 var CACHE_NAME = "vsh-pyq-core-v39";
-// Phase 8 data and Ion & Solution Lab refresh: re-cache the source-scoped datasets and lab assets.
+// Phase 6 scene refresh lifecycle assets remain cached; Phase 8 adds source-scoped data and Ion & Solution Lab assets.
 var CORE_ASSETS = [
   "./",
   "./index.html",
