@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "datasetId": "vsh-periodic-table-source-registry",
-  "accessedDate": "2026-12-13",
+  "accessedDate": "2026-12-14",
   "sources": [
     {
       "id": "iupac-periodic-table-2022",
@@ -319,7 +319,42 @@
       "versionOrDate": "Accessed 2026-12-13",
       "use": "AudioContext user-gesture start/resume and explicit playback controls.",
       "limitations": "Output is synthetic sonification, not a recording; playback depends on browser/device support."
+    },
+    {
+      "id": "shannon-ionic-radii-1976",
+      "name": "Shannon revised effective ionic radii",
+      "url": "https://journals.iucr.org/paper?S0567739476001551=",
+      "mirrorUrl": "https://seshadri-resources.materials.ucsb.edu/shannon-radii.html",
+      "publisher": "R. D. Shannon; Acta Crystallographica A",
+      "versionOrDate": "Acta Cryst. (1976), A32, 751–767; DOI 10.1107/S0567739476001551",
+      "use": "Effective ionic radii indexed by ion charge, coordination number, geometry and spin state. Phase 8 imports selected six-coordinate ions only.",
+      "limitations": "Ionic radii are model/structure-dependent conventions, not isolated free-ion hard-sphere sizes. Values must not be compared across coordination/spin conventions without context. The UCSB page is a digitised mirror of Shannon Table 1."
+    },
+    {
+      "id": "nist-asd-successive-ionization-selected",
+      "name": "NIST Atomic Spectra Database — selected successive ionization energies",
+      "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+      "sampleQueryUrls": [
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Na&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Mg&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Al&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Ca&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Fe&unc_out=on&units=1"
+      ],
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "NIST ASD SRD 78, version 5.12; data content last updated November 2024; accessed 2026-12-14",
+      "use": "Critically evaluated ionization energies for atoms and ions. Selected Na, Mg, Al, Ca and Fe sequences imported with eV units and NIST display notation preserved.",
+      "limitations": "The dataset is a selected subset, not all 118 elements. Square brackets and parentheses in NIST outputs are preserved as reported; do not infer an uncertainty class from the punctuation without the NIST notation guide."
+    },
+    {
+      "id": "atkins-limiting-ionic-conductivities-2023",
+      "name": "Atkins & de Paula — limiting ionic molar conductivities (selected table)",
+      "url": "https://cpoli.github.io/chemistrykit/_modules/chemistrykit/electrochem/systems/conductivity.html",
+      "publisher": "Values attributed by the cited implementation to P. Atkins and J. de Paula, Physical Chemistry, 11th edition, Table 16C.2",
+      "versionOrDate": "11th edition reference table; values represented at 298.15 K (25 °C); accessed 2026-12-14",
+      "use": "Selected limiting ionic molar conductivities in water at infinite dilution, per mole of ion as written. Imported values are in S m² mol⁻¹.",
+      "limitations": "The linked page is a secondary transcription of a textbook table, not the original publisher table. It is not a conductivity value for a bare element or finite-concentration electrolyte; it is specific to aqueous ions at 298.15 K and infinite dilution."
     }
   ],
-  "recordCount": 35
+  "recordCount": 38
 }
