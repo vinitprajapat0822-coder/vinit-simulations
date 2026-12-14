@@ -1,3 +1,4 @@
+// This engine creates synthetic, source-mapped sonification. It does not play laboratory recordings, photon audio or literal molecular sound.
 export class ScientificSonifier {
   constructor() {
     this.context = null;
