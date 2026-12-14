@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "datasetId": "vsh-periodic-table-trend-snapshot",
   "snapshotDate": "2026-09-04",
-  "accessedDate": "2026-12-13",
+  "accessedDate": "2026-12-14",
   "recordCount": 118,
   "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04",
   "valuePolicy": "Secondary adapted snapshot of PubChem periodic-table PUG REST data. Missing values stay null; reported zeros stay zero. No missing value is estimated or interpolated.",
@@ -55,6 +55,16 @@
       "unit": "categorical list",
       "sourceField": "PubChem OxidationStates",
       "caveat": "Reported possibilities are not equally common or stable in every compound."
+    },
+    "nistFirstIonizationEnergyEv": {
+      "label": "First ionization energy (NIST ASD v5.12)",
+      "unit": "eV",
+      "sourceField": "NIST ASD ground-state neutral atom ionization energy",
+      "sourceId": "nist-asd-ionization-stages-h-ds",
+      "rawValueField": "nistFirstIonizationRawValue",
+      "notationField": "nistFirstIonizationNotation",
+      "uncertaintyField": "nistFirstIonizationUncertaintyEv",
+      "caveat": "NIST square brackets denote interpolated/extrapolated/semi-empirical values; parentheses denote ab-initio or other non-evaluated-experimental values. Raw notation, bibliography codes and available uncertainty are preserved."
     }
   },
   "coverage": {
@@ -85,6 +95,10 @@
     "boilingPointK": {
       "available": 93,
       "missing": 25
+    },
+    "nistFirstIonizationEnergyEv": {
+      "available": 108,
+      "missing": 10
     }
   },
   "records": [
@@ -101,7 +115,12 @@
       "boilingPointK": 20.28,
       "densityGPerCm3": 0.00008988,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": 1766
+      "yearDiscovered": 1766,
+      "nistFirstIonizationEnergyEv": 13.598434599702,
+      "nistFirstIonizationRawValue": "( 13.598434599702 )",
+      "nistFirstIonizationNotation": "parentheses",
+      "nistFirstIonizationUncertaintyEv": 1.2e-11,
+      "nistFirstIonizationBibliographicCode": "HDEL"
     },
     {
       "atomicNumber": 2,
@@ -116,7 +135,12 @@
       "boilingPointK": 4.22,
       "densityGPerCm3": 0.0001785,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 1868
+      "yearDiscovered": 1868,
+      "nistFirstIonizationEnergyEv": 24.587389011,
+      "nistFirstIonizationRawValue": "24.587389011",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 2.5e-8,
+      "nistFirstIonizationBibliographicCode": "L17714"
     },
     {
       "atomicNumber": 3,
@@ -131,7 +155,12 @@
       "boilingPointK": 1615,
       "densityGPerCm3": 0.534,
       "sourceCategory": "Alkali metal",
-      "yearDiscovered": 1817
+      "yearDiscovered": 1817,
+      "nistFirstIonizationEnergyEv": 5.391714996,
+      "nistFirstIonizationRawValue": "5.391714996",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 2.2e-8,
+      "nistFirstIonizationBibliographicCode": "L12261"
     },
     {
       "atomicNumber": 4,
@@ -146,7 +175,12 @@
       "boilingPointK": 2744,
       "densityGPerCm3": 1.85,
       "sourceCategory": "Alkaline earth metal",
-      "yearDiscovered": 1798
+      "yearDiscovered": 1798,
+      "nistFirstIonizationEnergyEv": 9.322699,
+      "nistFirstIonizationRawValue": "9.322699",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000007,
+      "nistFirstIonizationBibliographicCode": "L5964"
     },
     {
       "atomicNumber": 5,
@@ -161,7 +195,12 @@
       "boilingPointK": 4273,
       "densityGPerCm3": 2.37,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": 1808
+      "yearDiscovered": 1808,
+      "nistFirstIonizationEnergyEv": 8.298019,
+      "nistFirstIonizationRawValue": "8.298019",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000003,
+      "nistFirstIonizationBibliographicCode": "L12312"
     },
     {
       "atomicNumber": 6,
@@ -176,7 +215,12 @@
       "boilingPointK": 4098,
       "densityGPerCm3": 2.267,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 11.260288,
+      "nistFirstIonizationRawValue": "11.2602880",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000011,
+      "nistFirstIonizationBibliographicCode": "L20057"
     },
     {
       "atomicNumber": 7,
@@ -191,7 +235,12 @@
       "boilingPointK": 77.36,
       "densityGPerCm3": 0.0012506,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": 1772
+      "yearDiscovered": 1772,
+      "nistFirstIonizationEnergyEv": 14.53413,
+      "nistFirstIonizationRawValue": "14.53413",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00004,
+      "nistFirstIonizationBibliographicCode": "L1411"
     },
     {
       "atomicNumber": 8,
@@ -206,7 +255,12 @@
       "boilingPointK": 90.2,
       "densityGPerCm3": 0.001429,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": 1774
+      "yearDiscovered": 1774,
+      "nistFirstIonizationEnergyEv": 13.618055,
+      "nistFirstIonizationRawValue": "13.618055",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000007,
+      "nistFirstIonizationBibliographicCode": "L74 , L3760"
     },
     {
       "atomicNumber": 9,
@@ -221,7 +275,12 @@
       "boilingPointK": 85.03,
       "densityGPerCm3": 0.001696,
       "sourceCategory": "Halogen",
-      "yearDiscovered": 1670
+      "yearDiscovered": 1670,
+      "nistFirstIonizationEnergyEv": 17.42282,
+      "nistFirstIonizationRawValue": "17.42282",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00005,
+      "nistFirstIonizationBibliographicCode": "L7481 , L526"
     },
     {
       "atomicNumber": 10,
@@ -236,7 +295,12 @@
       "boilingPointK": 27.07,
       "densityGPerCm3": 0.0008999,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 1898
+      "yearDiscovered": 1898,
+      "nistFirstIonizationEnergyEv": 21.564541,
+      "nistFirstIonizationRawValue": "21.564541",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000007,
+      "nistFirstIonizationBibliographicCode": "L8826 , L1407"
     },
     {
       "atomicNumber": 11,
@@ -251,7 +315,12 @@
       "boilingPointK": 1156,
       "densityGPerCm3": 0.97,
       "sourceCategory": "Alkali metal",
-      "yearDiscovered": 1807
+      "yearDiscovered": 1807,
+      "nistFirstIonizationEnergyEv": 5.13907696,
+      "nistFirstIonizationRawValue": "5.13907696",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 2.5e-7,
+      "nistFirstIonizationBibliographicCode": "L10921 , L9648"
     },
     {
       "atomicNumber": 12,
@@ -266,7 +335,12 @@
       "boilingPointK": 1363,
       "densityGPerCm3": 1.74,
       "sourceCategory": "Alkaline earth metal",
-      "yearDiscovered": 1808
+      "yearDiscovered": 1808,
+      "nistFirstIonizationEnergyEv": 7.646236,
+      "nistFirstIonizationRawValue": "7.646236",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000004,
+      "nistFirstIonizationBibliographicCode": "L10635 , L6969"
     },
     {
       "atomicNumber": 13,
@@ -281,7 +355,12 @@
       "boilingPointK": 2792,
       "densityGPerCm3": 2.7,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 5.985769,
+      "nistFirstIonizationRawValue": "5.985769",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000003,
+      "nistFirstIonizationBibliographicCode": "L7215 , L10321"
     },
     {
       "atomicNumber": 14,
@@ -296,7 +375,12 @@
       "boilingPointK": 3538,
       "densityGPerCm3": 2.3296,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": 1854
+      "yearDiscovered": 1854,
+      "nistFirstIonizationEnergyEv": 8.15168,
+      "nistFirstIonizationRawValue": "8.15168",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00003,
+      "nistFirstIonizationBibliographicCode": "L5815"
     },
     {
       "atomicNumber": 15,
@@ -311,7 +395,12 @@
       "boilingPointK": 553.65,
       "densityGPerCm3": 1.82,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": 1669
+      "yearDiscovered": 1669,
+      "nistFirstIonizationEnergyEv": 10.486686,
+      "nistFirstIonizationRawValue": "10.486686",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000015,
+      "nistFirstIonizationBibliographicCode": "L5148"
     },
     {
       "atomicNumber": 16,
@@ -326,7 +415,12 @@
       "boilingPointK": 717.75,
       "densityGPerCm3": 2.067,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 10.3600167,
+      "nistFirstIonizationRawValue": "10.3600167",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000014,
+      "nistFirstIonizationBibliographicCode": "L23116"
     },
     {
       "atomicNumber": 17,
@@ -341,7 +435,12 @@
       "boilingPointK": 239.11,
       "densityGPerCm3": 0.003214,
       "sourceCategory": "Halogen",
-      "yearDiscovered": 1774
+      "yearDiscovered": 1774,
+      "nistFirstIonizationEnergyEv": 12.967633,
+      "nistFirstIonizationRawValue": "12.967633",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000016,
+      "nistFirstIonizationBibliographicCode": "L19191"
     },
     {
       "atomicNumber": 18,
@@ -356,7 +455,12 @@
       "boilingPointK": 87.3,
       "densityGPerCm3": 0.0017837,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 1894
+      "yearDiscovered": 1894,
+      "nistFirstIonizationEnergyEv": 15.7596119,
+      "nistFirstIonizationRawValue": "15.7596119",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 5e-7,
+      "nistFirstIonizationBibliographicCode": "L9217"
     },
     {
       "atomicNumber": 19,
@@ -371,7 +475,12 @@
       "boilingPointK": 1032,
       "densityGPerCm3": 0.89,
       "sourceCategory": "Alkali metal",
-      "yearDiscovered": 1807
+      "yearDiscovered": 1807,
+      "nistFirstIonizationEnergyEv": 4.34066373,
+      "nistFirstIonizationRawValue": "4.34066373",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 9e-8,
+      "nistFirstIonizationBibliographicCode": "L5451 , L5783 , L7185"
     },
     {
       "atomicNumber": 20,
@@ -386,7 +495,12 @@
       "boilingPointK": 1757,
       "densityGPerCm3": 1.54,
       "sourceCategory": "Alkaline earth metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 6.113154921,
+      "nistFirstIonizationRawValue": "6.1131549210",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 5e-10,
+      "nistFirstIonizationBibliographicCode": "L22848"
     },
     {
       "atomicNumber": 21,
@@ -401,7 +515,12 @@
       "boilingPointK": 3109,
       "densityGPerCm3": 2.99,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1879
+      "yearDiscovered": 1879,
+      "nistFirstIonizationEnergyEv": 6.56149,
+      "nistFirstIonizationRawValue": "6.56149",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00006,
+      "nistFirstIonizationBibliographicCode": "L7185 , L2110"
     },
     {
       "atomicNumber": 22,
@@ -416,7 +535,12 @@
       "boilingPointK": 3560,
       "densityGPerCm3": 4.5,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1791
+      "yearDiscovered": 1791,
+      "nistFirstIonizationEnergyEv": 6.82812,
+      "nistFirstIonizationRawValue": "6.828120",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L17996"
     },
     {
       "atomicNumber": 23,
@@ -431,7 +555,12 @@
       "boilingPointK": 3680,
       "densityGPerCm3": 6,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1801
+      "yearDiscovered": 1801,
+      "nistFirstIonizationEnergyEv": 6.746187,
+      "nistFirstIonizationRawValue": "6.746187",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000021,
+      "nistFirstIonizationBibliographicCode": "L17712 , L20010"
     },
     {
       "atomicNumber": 24,
@@ -446,7 +575,12 @@
       "boilingPointK": 2944,
       "densityGPerCm3": 7.15,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1797
+      "yearDiscovered": 1797,
+      "nistFirstIonizationEnergyEv": 6.76651,
+      "nistFirstIonizationRawValue": "6.76651",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00004,
+      "nistFirstIonizationBibliographicCode": "L7185 , L2832"
     },
     {
       "atomicNumber": 25,
@@ -461,7 +595,12 @@
       "boilingPointK": 2334,
       "densityGPerCm3": 7.3,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1774
+      "yearDiscovered": 1774,
+      "nistFirstIonizationEnergyEv": 7.434038,
+      "nistFirstIonizationRawValue": "7.4340380",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000012,
+      "nistFirstIonizationBibliographicCode": "L19057"
     },
     {
       "atomicNumber": 26,
@@ -476,7 +615,12 @@
       "boilingPointK": 3134,
       "densityGPerCm3": 7.874,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 7.9024681,
+      "nistFirstIonizationRawValue": "7.9024681",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000012,
+      "nistFirstIonizationBibliographicCode": "L7743c109"
     },
     {
       "atomicNumber": 27,
@@ -491,7 +635,12 @@
       "boilingPointK": 3200,
       "densityGPerCm3": 8.86,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1735
+      "yearDiscovered": 1735,
+      "nistFirstIonizationEnergyEv": 7.88101,
+      "nistFirstIonizationRawValue": "7.88101",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00012,
+      "nistFirstIonizationBibliographicCode": "L10545"
     },
     {
       "atomicNumber": 28,
@@ -506,7 +655,12 @@
       "boilingPointK": 3186,
       "densityGPerCm3": 8.912,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1751
+      "yearDiscovered": 1751,
+      "nistFirstIonizationEnergyEv": 7.639878,
+      "nistFirstIonizationRawValue": "7.639878",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000017,
+      "nistFirstIonizationBibliographicCode": "L12369"
     },
     {
       "atomicNumber": 29,
@@ -521,7 +675,12 @@
       "boilingPointK": 2835,
       "densityGPerCm3": 8.933,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 7.72638,
+      "nistFirstIonizationRawValue": "7.726380",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000004,
+      "nistFirstIonizationBibliographicCode": "L14897"
     },
     {
       "atomicNumber": 30,
@@ -536,7 +695,12 @@
       "boilingPointK": 1180,
       "densityGPerCm3": 7.134,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1746
+      "yearDiscovered": 1746,
+      "nistFirstIonizationEnergyEv": 9.394197,
+      "nistFirstIonizationRawValue": "9.394197",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L13951"
     },
     {
       "atomicNumber": 31,
@@ -551,7 +715,12 @@
       "boilingPointK": 2477,
       "densityGPerCm3": 5.91,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 1875
+      "yearDiscovered": 1875,
+      "nistFirstIonizationEnergyEv": 5.999302,
+      "nistFirstIonizationRawValue": "5.9993020",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000012,
+      "nistFirstIonizationBibliographicCode": "L5566"
     },
     {
       "atomicNumber": 32,
@@ -566,7 +735,12 @@
       "boilingPointK": 3106,
       "densityGPerCm3": 5.323,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": 1886
+      "yearDiscovered": 1886,
+      "nistFirstIonizationEnergyEv": 7.899435,
+      "nistFirstIonizationRawValue": "7.899435",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L3935 , L12369"
     },
     {
       "atomicNumber": 33,
@@ -581,7 +755,12 @@
       "boilingPointK": 887,
       "densityGPerCm3": 5.776,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 9.78855,
+      "nistFirstIonizationRawValue": "9.78855",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00025,
+      "nistFirstIonizationBibliographicCode": "L1351"
     },
     {
       "atomicNumber": 34,
@@ -596,7 +775,12 @@
       "boilingPointK": 958,
       "densityGPerCm3": 4.809,
       "sourceCategory": "Nonmetal",
-      "yearDiscovered": 1817
+      "yearDiscovered": 1817,
+      "nistFirstIonizationEnergyEv": 9.752368,
+      "nistFirstIonizationRawValue": "9.752368",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L21645"
     },
     {
       "atomicNumber": 35,
@@ -611,7 +795,12 @@
       "boilingPointK": 331.95,
       "densityGPerCm3": 3.11,
       "sourceCategory": "Halogen",
-      "yearDiscovered": 1826
+      "yearDiscovered": 1826,
+      "nistFirstIonizationEnergyEv": 11.81381,
+      "nistFirstIonizationRawValue": "11.81381",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00006,
+      "nistFirstIonizationBibliographicCode": "L351 , L67"
     },
     {
       "atomicNumber": 36,
@@ -626,7 +815,12 @@
       "boilingPointK": 119.93,
       "densityGPerCm3": 0.003733,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 1898
+      "yearDiscovered": 1898,
+      "nistFirstIonizationEnergyEv": 13.9996055,
+      "nistFirstIonizationRawValue": "13.9996055",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000002,
+      "nistFirstIonizationBibliographicCode": "L12196"
     },
     {
       "atomicNumber": 37,
@@ -641,7 +835,12 @@
       "boilingPointK": 961,
       "densityGPerCm3": 1.53,
       "sourceCategory": "Alkali metal",
-      "yearDiscovered": 1861
+      "yearDiscovered": 1861,
+      "nistFirstIonizationEnergyEv": 4.1771281,
+      "nistFirstIonizationRawValue": "4.1771281",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000012,
+      "nistFirstIonizationBibliographicCode": "L4740 , L5783"
     },
     {
       "atomicNumber": 38,
@@ -656,7 +855,12 @@
       "boilingPointK": 1655,
       "densityGPerCm3": 2.64,
       "sourceCategory": "Alkaline earth metal",
-      "yearDiscovered": 1790
+      "yearDiscovered": 1790,
+      "nistFirstIonizationEnergyEv": 5.69486745,
+      "nistFirstIonizationRawValue": "5.69486745",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 1.2e-7,
+      "nistFirstIonizationBibliographicCode": "L15350 , L5644"
     },
     {
       "atomicNumber": 39,
@@ -671,7 +875,12 @@
       "boilingPointK": 3618,
       "densityGPerCm3": 4.47,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1794
+      "yearDiscovered": 1794,
+      "nistFirstIonizationEnergyEv": 6.21726,
+      "nistFirstIonizationRawValue": "6.21726",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0001,
+      "nistFirstIonizationBibliographicCode": "L8844 , L2111 , L9735"
     },
     {
       "atomicNumber": 40,
@@ -686,7 +895,12 @@
       "boilingPointK": 4682,
       "densityGPerCm3": 6.52,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1789
+      "yearDiscovered": 1789,
+      "nistFirstIonizationEnergyEv": 6.634126,
+      "nistFirstIonizationRawValue": "6.634126",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000005,
+      "nistFirstIonizationBibliographicCode": "L21107"
     },
     {
       "atomicNumber": 41,
@@ -701,7 +915,12 @@
       "boilingPointK": 5017,
       "densityGPerCm3": 8.57,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1801
+      "yearDiscovered": 1801,
+      "nistFirstIonizationEnergyEv": 6.75885,
+      "nistFirstIonizationRawValue": "6.75885",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00004,
+      "nistFirstIonizationBibliographicCode": "L6829"
     },
     {
       "atomicNumber": 42,
@@ -716,7 +935,12 @@
       "boilingPointK": 4912,
       "densityGPerCm3": 10.2,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1778
+      "yearDiscovered": 1778,
+      "nistFirstIonizationEnergyEv": 7.09243,
+      "nistFirstIonizationRawValue": "7.09243",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00004,
+      "nistFirstIonizationBibliographicCode": "L6829"
     },
     {
       "atomicNumber": 43,
@@ -731,7 +955,12 @@
       "boilingPointK": 4538,
       "densityGPerCm3": 11,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1937
+      "yearDiscovered": 1937,
+      "nistFirstIonizationEnergyEv": 7.11938,
+      "nistFirstIonizationRawValue": "7.11938",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00003,
+      "nistFirstIonizationBibliographicCode": "L15237"
     },
     {
       "atomicNumber": 44,
@@ -746,7 +975,12 @@
       "boilingPointK": 4423,
       "densityGPerCm3": 12.1,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1827
+      "yearDiscovered": 1827,
+      "nistFirstIonizationEnergyEv": 7.3605,
+      "nistFirstIonizationRawValue": "7.36050",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00005,
+      "nistFirstIonizationBibliographicCode": "L10032"
     },
     {
       "atomicNumber": 45,
@@ -761,7 +995,12 @@
       "boilingPointK": 3968,
       "densityGPerCm3": 12.4,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1803
+      "yearDiscovered": 1803,
+      "nistFirstIonizationEnergyEv": 7.4589,
+      "nistFirstIonizationRawValue": "7.45890",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00005,
+      "nistFirstIonizationBibliographicCode": "L10032"
     },
     {
       "atomicNumber": 46,
@@ -776,7 +1015,12 @@
       "boilingPointK": 3236,
       "densityGPerCm3": 12,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1803
+      "yearDiscovered": 1803,
+      "nistFirstIonizationEnergyEv": 8.336839,
+      "nistFirstIonizationRawValue": "8.336839",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00001,
+      "nistFirstIonizationBibliographicCode": "L20363"
     },
     {
       "atomicNumber": 47,
@@ -791,7 +1035,12 @@
       "boilingPointK": 2435,
       "densityGPerCm3": 10.501,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 7.576234,
+      "nistFirstIonizationRawValue": "7.576234",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000025,
+      "nistFirstIonizationBibliographicCode": "L11835"
     },
     {
       "atomicNumber": 48,
@@ -806,7 +1055,12 @@
       "boilingPointK": 1040,
       "densityGPerCm3": 8.69,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1817
+      "yearDiscovered": 1817,
+      "nistFirstIonizationEnergyEv": 8.99382,
+      "nistFirstIonizationRawValue": "8.993820",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000016,
+      "nistFirstIonizationBibliographicCode": "L18843"
     },
     {
       "atomicNumber": 49,
@@ -821,7 +1075,12 @@
       "boilingPointK": 2345,
       "densityGPerCm3": 7.31,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 1863
+      "yearDiscovered": 1863,
+      "nistFirstIonizationEnergyEv": 5.7863558,
+      "nistFirstIonizationRawValue": "5.7863558",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 5e-7,
+      "nistFirstIonizationBibliographicCode": "L21649"
     },
     {
       "atomicNumber": 50,
@@ -836,7 +1095,12 @@
       "boilingPointK": 2875,
       "densityGPerCm3": 7.287,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 7.343918,
+      "nistFirstIonizationRawValue": "7.343918",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L3936"
     },
     {
       "atomicNumber": 51,
@@ -851,7 +1115,12 @@
       "boilingPointK": 1860,
       "densityGPerCm3": 6.685,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 8.608389,
+      "nistFirstIonizationRawValue": "8.608389",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L8844 , L6684"
     },
     {
       "atomicNumber": 52,
@@ -866,7 +1135,12 @@
       "boilingPointK": 1261,
       "densityGPerCm3": 6.232,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": 1782
+      "yearDiscovered": 1782,
+      "nistFirstIonizationEnergyEv": 9.009808,
+      "nistFirstIonizationRawValue": "9.009808",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L21109"
     },
     {
       "atomicNumber": 53,
@@ -881,7 +1155,12 @@
       "boilingPointK": 457.55,
       "densityGPerCm3": 4.93,
       "sourceCategory": "Halogen",
-      "yearDiscovered": 1811
+      "yearDiscovered": 1811,
+      "nistFirstIonizationEnergyEv": 10.451236,
+      "nistFirstIonizationRawValue": "10.451236",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000025,
+      "nistFirstIonizationBibliographicCode": "L13998 , L22518"
     },
     {
       "atomicNumber": 54,
@@ -896,7 +1175,12 @@
       "boilingPointK": 165.03,
       "densityGPerCm3": 0.005887,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 1898
+      "yearDiscovered": 1898,
+      "nistFirstIonizationEnergyEv": 12.1298437,
+      "nistFirstIonizationRawValue": "12.1298437",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000015,
+      "nistFirstIonizationBibliographicCode": "L12013 , L9794 , L6426"
     },
     {
       "atomicNumber": 55,
@@ -911,7 +1195,12 @@
       "boilingPointK": 944,
       "densityGPerCm3": 1.93,
       "sourceCategory": "Alkali metal",
-      "yearDiscovered": 1860
+      "yearDiscovered": 1860,
+      "nistFirstIonizationEnergyEv": 3.89390572743,
+      "nistFirstIonizationRawValue": "3.89390572743",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 1.7e-10,
+      "nistFirstIonizationBibliographicCode": "L19479"
     },
     {
       "atomicNumber": 56,
@@ -926,7 +1215,12 @@
       "boilingPointK": 2170,
       "densityGPerCm3": 3.62,
       "sourceCategory": "Alkaline earth metal",
-      "yearDiscovered": 1808
+      "yearDiscovered": 1808,
+      "nistFirstIonizationEnergyEv": 5.2116646,
+      "nistFirstIonizationRawValue": "5.2116646",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000012,
+      "nistFirstIonizationBibliographicCode": "L6347 , L9224"
     },
     {
       "atomicNumber": 57,
@@ -941,7 +1235,12 @@
       "boilingPointK": 3737,
       "densityGPerCm3": 6.15,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1839
+      "yearDiscovered": 1839,
+      "nistFirstIonizationEnergyEv": 5.5769,
+      "nistFirstIonizationRawValue": "5.5769",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0006,
+      "nistFirstIonizationBibliographicCode": "L3974 , L16228"
     },
     {
       "atomicNumber": 58,
@@ -956,7 +1255,12 @@
       "boilingPointK": 3697,
       "densityGPerCm3": 6.77,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1803
+      "yearDiscovered": 1803,
+      "nistFirstIonizationEnergyEv": 5.5386,
+      "nistFirstIonizationRawValue": "5.5386",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0004,
+      "nistFirstIonizationBibliographicCode": "L4277"
     },
     {
       "atomicNumber": 59,
@@ -971,7 +1275,12 @@
       "boilingPointK": 3793,
       "densityGPerCm3": 6.77,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1885
+      "yearDiscovered": 1885,
+      "nistFirstIonizationEnergyEv": 5.4702,
+      "nistFirstIonizationRawValue": "[ 5.4702 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.0004,
+      "nistFirstIonizationBibliographicCode": "L19006"
     },
     {
       "atomicNumber": 60,
@@ -986,7 +1295,12 @@
       "boilingPointK": 3347,
       "densityGPerCm3": 7.01,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1885
+      "yearDiscovered": 1885,
+      "nistFirstIonizationEnergyEv": 5.52475,
+      "nistFirstIonizationRawValue": "5.52475",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00005,
+      "nistFirstIonizationBibliographicCode": "L23155"
     },
     {
       "atomicNumber": 61,
@@ -1001,7 +1315,12 @@
       "boilingPointK": 3273,
       "densityGPerCm3": 7.26,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1945
+      "yearDiscovered": 1945,
+      "nistFirstIonizationEnergyEv": 5.58187,
+      "nistFirstIonizationRawValue": "5.58187",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00004,
+      "nistFirstIonizationBibliographicCode": "L20992"
     },
     {
       "atomicNumber": 62,
@@ -1016,7 +1335,12 @@
       "boilingPointK": 2067,
       "densityGPerCm3": 7.52,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1879
+      "yearDiscovered": 1879,
+      "nistFirstIonizationEnergyEv": 5.643722,
+      "nistFirstIonizationRawValue": "5.643722",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000021,
+      "nistFirstIonizationBibliographicCode": "L21624"
     },
     {
       "atomicNumber": 63,
@@ -1031,7 +1355,12 @@
       "boilingPointK": 1802,
       "densityGPerCm3": 5.24,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1901
+      "yearDiscovered": 1901,
+      "nistFirstIonizationEnergyEv": 5.670385,
+      "nistFirstIonizationRawValue": "5.670385",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000005,
+      "nistFirstIonizationBibliographicCode": "L13382"
     },
     {
       "atomicNumber": 64,
@@ -1046,7 +1375,12 @@
       "boilingPointK": 3546,
       "densityGPerCm3": 7.9,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1880
+      "yearDiscovered": 1880,
+      "nistFirstIonizationEnergyEv": 6.1498,
+      "nistFirstIonizationRawValue": "6.14980",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00004,
+      "nistFirstIonizationBibliographicCode": "L11798"
     },
     {
       "atomicNumber": 65,
@@ -1061,7 +1395,12 @@
       "boilingPointK": 3503,
       "densityGPerCm3": 8.23,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1843
+      "yearDiscovered": 1843,
+      "nistFirstIonizationEnergyEv": 5.8638,
+      "nistFirstIonizationRawValue": "5.8638",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0006,
+      "nistFirstIonizationBibliographicCode": "L4277"
     },
     {
       "atomicNumber": 66,
@@ -1076,7 +1415,12 @@
       "boilingPointK": 2840,
       "densityGPerCm3": 8.55,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1886
+      "yearDiscovered": 1886,
+      "nistFirstIonizationEnergyEv": 5.939061,
+      "nistFirstIonizationRawValue": "5.939061",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L22122"
     },
     {
       "atomicNumber": 67,
@@ -1091,7 +1435,12 @@
       "boilingPointK": 2973,
       "densityGPerCm3": 8.8,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1878
+      "yearDiscovered": 1878,
+      "nistFirstIonizationEnergyEv": 6.0215,
+      "nistFirstIonizationRawValue": "6.0215",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0006,
+      "nistFirstIonizationBibliographicCode": "L4277"
     },
     {
       "atomicNumber": 68,
@@ -1106,7 +1455,12 @@
       "boilingPointK": 3141,
       "densityGPerCm3": 9.07,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1843
+      "yearDiscovered": 1843,
+      "nistFirstIonizationEnergyEv": 6.1077,
+      "nistFirstIonizationRawValue": "6.1077",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.001,
+      "nistFirstIonizationBibliographicCode": "L4277"
     },
     {
       "atomicNumber": 69,
@@ -1121,7 +1475,12 @@
       "boilingPointK": 2223,
       "densityGPerCm3": 9.32,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1879
+      "yearDiscovered": 1879,
+      "nistFirstIonizationEnergyEv": 6.184402,
+      "nistFirstIonizationRawValue": "6.184402",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000009,
+      "nistFirstIonizationBibliographicCode": "L22274"
     },
     {
       "atomicNumber": 70,
@@ -1136,7 +1495,12 @@
       "boilingPointK": 1469,
       "densityGPerCm3": 6.9,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1878
+      "yearDiscovered": 1878,
+      "nistFirstIonizationEnergyEv": 6.25416,
+      "nistFirstIonizationRawValue": "6.254160",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L4980"
     },
     {
       "atomicNumber": 71,
@@ -1151,7 +1515,12 @@
       "boilingPointK": 3675,
       "densityGPerCm3": 9.84,
       "sourceCategory": "Lanthanide",
-      "yearDiscovered": 1907
+      "yearDiscovered": 1907,
+      "nistFirstIonizationEnergyEv": 5.425871,
+      "nistFirstIonizationRawValue": "5.425871",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L10494 , L1638"
     },
     {
       "atomicNumber": 72,
@@ -1166,7 +1535,12 @@
       "boilingPointK": 4876,
       "densityGPerCm3": 13.3,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1923
+      "yearDiscovered": 1923,
+      "nistFirstIonizationEnergyEv": 6.82507,
+      "nistFirstIonizationRawValue": "6.825070",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L14027 , L10033"
     },
     {
       "atomicNumber": 73,
@@ -1181,7 +1555,12 @@
       "boilingPointK": 5731,
       "densityGPerCm3": 16.4,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1802
+      "yearDiscovered": 1802,
+      "nistFirstIonizationEnergyEv": 7.549571,
+      "nistFirstIonizationRawValue": "7.549571",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000025,
+      "nistFirstIonizationBibliographicCode": "L13153"
     },
     {
       "atomicNumber": 74,
@@ -1196,7 +1575,12 @@
       "boilingPointK": 5828,
       "densityGPerCm3": 19.3,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1783
+      "yearDiscovered": 1783,
+      "nistFirstIonizationEnergyEv": 7.86403,
+      "nistFirstIonizationRawValue": "7.86403",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0001,
+      "nistFirstIonizationBibliographicCode": "L11604"
     },
     {
       "atomicNumber": 75,
@@ -1211,7 +1595,12 @@
       "boilingPointK": 5869,
       "densityGPerCm3": 20.8,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1925
+      "yearDiscovered": 1925,
+      "nistFirstIonizationEnergyEv": 7.83352,
+      "nistFirstIonizationRawValue": "7.83352",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00011,
+      "nistFirstIonizationBibliographicCode": "L11604"
     },
     {
       "atomicNumber": 76,
@@ -1226,7 +1615,12 @@
       "boilingPointK": 5285,
       "densityGPerCm3": 22.57,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1803
+      "yearDiscovered": 1803,
+      "nistFirstIonizationEnergyEv": 8.43823,
+      "nistFirstIonizationRawValue": "8.43823",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0002,
+      "nistFirstIonizationBibliographicCode": "L8105"
     },
     {
       "atomicNumber": 77,
@@ -1241,7 +1635,12 @@
       "boilingPointK": 4701,
       "densityGPerCm3": 22.42,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1803
+      "yearDiscovered": 1803,
+      "nistFirstIonizationEnergyEv": 8.96702,
+      "nistFirstIonizationRawValue": "8.96702",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00022,
+      "nistFirstIonizationBibliographicCode": "L8105"
     },
     {
       "atomicNumber": 78,
@@ -1256,7 +1655,12 @@
       "boilingPointK": 4098,
       "densityGPerCm3": 21.46,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1735
+      "yearDiscovered": 1735,
+      "nistFirstIonizationEnergyEv": 8.95883,
+      "nistFirstIonizationRawValue": "8.95883",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0001,
+      "nistFirstIonizationBibliographicCode": "L9735 , L11689"
     },
     {
       "atomicNumber": 79,
@@ -1271,7 +1675,12 @@
       "boilingPointK": 3129,
       "densityGPerCm3": 19.282,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 9.225554,
+      "nistFirstIonizationRawValue": "9.225554",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000004,
+      "nistFirstIonizationBibliographicCode": "L12088"
     },
     {
       "atomicNumber": 80,
@@ -1286,7 +1695,12 @@
       "boilingPointK": 629.88,
       "densityGPerCm3": 13.5336,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 10.437504,
+      "nistFirstIonizationRawValue": "10.437504",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L11931 , L11984"
     },
     {
       "atomicNumber": 81,
@@ -1301,7 +1715,12 @@
       "boilingPointK": 1746,
       "densityGPerCm3": 11.8,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 1861
+      "yearDiscovered": 1861,
+      "nistFirstIonizationEnergyEv": 6.1082873,
+      "nistFirstIonizationRawValue": "6.1082873",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000012,
+      "nistFirstIonizationBibliographicCode": "L16353"
     },
     {
       "atomicNumber": 82,
@@ -1316,7 +1735,12 @@
       "boilingPointK": 2022,
       "densityGPerCm3": 11.342,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": "Ancient"
+      "yearDiscovered": "Ancient",
+      "nistFirstIonizationEnergyEv": 7.4166799,
+      "nistFirstIonizationRawValue": "7.4166799",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 6e-7,
+      "nistFirstIonizationBibliographicCode": "L11569"
     },
     {
       "atomicNumber": 83,
@@ -1331,7 +1755,12 @@
       "boilingPointK": 1837,
       "densityGPerCm3": 9.807,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 1753
+      "yearDiscovered": 1753,
+      "nistFirstIonizationEnergyEv": 7.285516,
+      "nistFirstIonizationRawValue": "7.285516",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L10664 , L6247"
     },
     {
       "atomicNumber": 84,
@@ -1346,7 +1775,12 @@
       "boilingPointK": 1235,
       "densityGPerCm3": 9.32,
       "sourceCategory": "Metalloid",
-      "yearDiscovered": 1898
+      "yearDiscovered": 1898,
+      "nistFirstIonizationEnergyEv": 8.41807,
+      "nistFirstIonizationRawValue": "8.418070",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000004,
+      "nistFirstIonizationBibliographicCode": "L20887 , L20886"
     },
     {
       "atomicNumber": 85,
@@ -1361,7 +1795,12 @@
       "boilingPointK": null,
       "densityGPerCm3": 7,
       "sourceCategory": "Halogen",
-      "yearDiscovered": 1940
+      "yearDiscovered": 1940,
+      "nistFirstIonizationEnergyEv": 9.31751,
+      "nistFirstIonizationRawValue": "9.31751",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00008,
+      "nistFirstIonizationBibliographicCode": "L18394"
     },
     {
       "atomicNumber": 86,
@@ -1376,7 +1815,12 @@
       "boilingPointK": 211.45,
       "densityGPerCm3": 0.00973,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 1900
+      "yearDiscovered": 1900,
+      "nistFirstIonizationEnergyEv": 10.7485,
+      "nistFirstIonizationRawValue": "10.74850",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": "L272 , L7432"
     },
     {
       "atomicNumber": 87,
@@ -1391,7 +1835,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Alkali metal",
-      "yearDiscovered": 1939
+      "yearDiscovered": 1939,
+      "nistFirstIonizationEnergyEv": 4.0727411,
+      "nistFirstIonizationRawValue": "4.0727411",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000011,
+      "nistFirstIonizationBibliographicCode": "L10714"
     },
     {
       "atomicNumber": 88,
@@ -1406,7 +1855,12 @@
       "boilingPointK": 1413,
       "densityGPerCm3": 5,
       "sourceCategory": "Alkaline earth metal",
-      "yearDiscovered": 1898
+      "yearDiscovered": 1898,
+      "nistFirstIonizationEnergyEv": 5.2784239,
+      "nistFirstIonizationRawValue": "5.2784239",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.0000025,
+      "nistFirstIonizationBibliographicCode": "L4979"
     },
     {
       "atomicNumber": 89,
@@ -1421,7 +1875,12 @@
       "boilingPointK": 3471,
       "densityGPerCm3": 10.07,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1899
+      "yearDiscovered": 1899,
+      "nistFirstIonizationEnergyEv": 5.380235,
+      "nistFirstIonizationRawValue": "5.380235",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000012,
+      "nistFirstIonizationBibliographicCode": "L22136 , L17893"
     },
     {
       "atomicNumber": 90,
@@ -1436,7 +1895,12 @@
       "boilingPointK": 5061,
       "densityGPerCm3": 11.72,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1828
+      "yearDiscovered": 1828,
+      "nistFirstIonizationEnergyEv": 6.3067,
+      "nistFirstIonizationRawValue": "6.30670",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00025,
+      "nistFirstIonizationBibliographicCode": "L15992"
     },
     {
       "atomicNumber": 91,
@@ -1451,7 +1915,12 @@
       "boilingPointK": null,
       "densityGPerCm3": 15.37,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1913
+      "yearDiscovered": 1913,
+      "nistFirstIonizationEnergyEv": 5.89,
+      "nistFirstIonizationRawValue": "[ 5.89 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.12,
+      "nistFirstIonizationBibliographicCode": "L16359"
     },
     {
       "atomicNumber": 92,
@@ -1466,7 +1935,12 @@
       "boilingPointK": 4404,
       "densityGPerCm3": 18.95,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1789
+      "yearDiscovered": 1789,
+      "nistFirstIonizationEnergyEv": 6.19405,
+      "nistFirstIonizationRawValue": "6.19405",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00006,
+      "nistFirstIonizationBibliographicCode": "L5494 , L7765"
     },
     {
       "atomicNumber": 93,
@@ -1481,7 +1955,12 @@
       "boilingPointK": 4175,
       "densityGPerCm3": 20.25,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1940
+      "yearDiscovered": 1940,
+      "nistFirstIonizationEnergyEv": 6.265608,
+      "nistFirstIonizationRawValue": "6.265608",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000019,
+      "nistFirstIonizationBibliographicCode": "L23048"
     },
     {
       "atomicNumber": 94,
@@ -1496,7 +1975,12 @@
       "boilingPointK": 3501,
       "densityGPerCm3": 19.84,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1940
+      "yearDiscovered": 1940,
+      "nistFirstIonizationEnergyEv": 6.02576,
+      "nistFirstIonizationRawValue": "6.02576",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00025,
+      "nistFirstIonizationBibliographicCode": "L15992 , L11260"
     },
     {
       "atomicNumber": 95,
@@ -1511,7 +1995,12 @@
       "boilingPointK": 2284,
       "densityGPerCm3": 13.69,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1944
+      "yearDiscovered": 1944,
+      "nistFirstIonizationEnergyEv": 5.97381,
+      "nistFirstIonizationRawValue": "5.97381",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00025,
+      "nistFirstIonizationBibliographicCode": "L15992"
     },
     {
       "atomicNumber": 96,
@@ -1526,7 +2015,12 @@
       "boilingPointK": 3400,
       "densityGPerCm3": 13.51,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1944
+      "yearDiscovered": 1944,
+      "nistFirstIonizationEnergyEv": 5.992241,
+      "nistFirstIonizationRawValue": "5.992241",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00002,
+      "nistFirstIonizationBibliographicCode": "L22423"
     },
     {
       "atomicNumber": 97,
@@ -1541,7 +2035,12 @@
       "boilingPointK": null,
       "densityGPerCm3": 14,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1949
+      "yearDiscovered": 1949,
+      "nistFirstIonizationEnergyEv": 6.19785,
+      "nistFirstIonizationRawValue": "6.19785",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00025,
+      "nistFirstIonizationBibliographicCode": "L15992"
     },
     {
       "atomicNumber": 98,
@@ -1556,7 +2055,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1950
+      "yearDiscovered": 1950,
+      "nistFirstIonizationEnergyEv": 6.281878,
+      "nistFirstIonizationRawValue": "6.281878",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.000006,
+      "nistFirstIonizationBibliographicCode": "L22260"
     },
     {
       "atomicNumber": 99,
@@ -1571,7 +2075,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1952
+      "yearDiscovered": 1952,
+      "nistFirstIonizationEnergyEv": 6.3684,
+      "nistFirstIonizationRawValue": "6.36840",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00006,
+      "nistFirstIonizationBibliographicCode": "L22449"
     },
     {
       "atomicNumber": 100,
@@ -1586,7 +2095,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1952
+      "yearDiscovered": 1952,
+      "nistFirstIonizationEnergyEv": 6.5,
+      "nistFirstIonizationRawValue": "[ 6.50 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.07,
+      "nistFirstIonizationBibliographicCode": "L16359"
     },
     {
       "atomicNumber": 101,
@@ -1601,7 +2115,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1955
+      "yearDiscovered": 1955,
+      "nistFirstIonizationEnergyEv": 6.58,
+      "nistFirstIonizationRawValue": "[ 6.58 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.07,
+      "nistFirstIonizationBibliographicCode": "L16359"
     },
     {
       "atomicNumber": 102,
@@ -1616,7 +2135,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1957
+      "yearDiscovered": 1957,
+      "nistFirstIonizationEnergyEv": 6.62621,
+      "nistFirstIonizationRawValue": "6.62621",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.00005,
+      "nistFirstIonizationBibliographicCode": "L20870"
     },
     {
       "atomicNumber": 103,
@@ -1631,7 +2155,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Actinide",
-      "yearDiscovered": 1961
+      "yearDiscovered": 1961,
+      "nistFirstIonizationEnergyEv": 4.96,
+      "nistFirstIonizationRawValue": "4.96",
+      "nistFirstIonizationNotation": "unbracketed",
+      "nistFirstIonizationUncertaintyEv": 0.05,
+      "nistFirstIonizationBibliographicCode": "L21372"
     },
     {
       "atomicNumber": 104,
@@ -1646,7 +2175,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1964
+      "yearDiscovered": 1964,
+      "nistFirstIonizationEnergyEv": 6.02,
+      "nistFirstIonizationRawValue": "( 6.02 )",
+      "nistFirstIonizationNotation": "parentheses",
+      "nistFirstIonizationUncertaintyEv": 0.04,
+      "nistFirstIonizationBibliographicCode": "L19691"
     },
     {
       "atomicNumber": 105,
@@ -1661,7 +2195,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1967
+      "yearDiscovered": 1967,
+      "nistFirstIonizationEnergyEv": 6.8,
+      "nistFirstIonizationRawValue": "( 6.8 )",
+      "nistFirstIonizationNotation": "parentheses",
+      "nistFirstIonizationUncertaintyEv": 0.5,
+      "nistFirstIonizationBibliographicCode": "L12825"
     },
     {
       "atomicNumber": 106,
@@ -1676,7 +2215,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1974
+      "yearDiscovered": 1974,
+      "nistFirstIonizationEnergyEv": 7.8,
+      "nistFirstIonizationRawValue": "[ 7.8 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.5,
+      "nistFirstIonizationBibliographicCode": "L7830"
     },
     {
       "atomicNumber": 107,
@@ -1691,7 +2235,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1976
+      "yearDiscovered": 1976,
+      "nistFirstIonizationEnergyEv": 7.7,
+      "nistFirstIonizationRawValue": "[ 7.7 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.5,
+      "nistFirstIonizationBibliographicCode": "L13544"
     },
     {
       "atomicNumber": 108,
@@ -1706,7 +2255,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1984
+      "yearDiscovered": 1984,
+      "nistFirstIonizationEnergyEv": 7.6,
+      "nistFirstIonizationRawValue": "[ 7.6 ]",
+      "nistFirstIonizationNotation": "square-bracket",
+      "nistFirstIonizationUncertaintyEv": 0.5,
+      "nistFirstIonizationBibliographicCode": "L13544"
     },
     {
       "atomicNumber": 109,
@@ -1721,7 +2275,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1982
+      "yearDiscovered": 1982,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 110,
@@ -1736,7 +2295,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1994
+      "yearDiscovered": 1994,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 111,
@@ -1751,7 +2315,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1994
+      "yearDiscovered": 1994,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 112,
@@ -1766,7 +2335,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Transition metal",
-      "yearDiscovered": 1996
+      "yearDiscovered": 1996,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 113,
@@ -1781,7 +2355,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 2004
+      "yearDiscovered": 2004,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 114,
@@ -1796,7 +2375,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 1998
+      "yearDiscovered": 1998,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 115,
@@ -1811,7 +2395,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 2003
+      "yearDiscovered": 2003,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 116,
@@ -1826,7 +2415,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Post-transition metal",
-      "yearDiscovered": 2000
+      "yearDiscovered": 2000,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 117,
@@ -1841,7 +2435,12 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Halogen",
-      "yearDiscovered": 2010
+      "yearDiscovered": 2010,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     },
     {
       "atomicNumber": 118,
@@ -1856,7 +2455,15 @@
       "boilingPointK": null,
       "densityGPerCm3": null,
       "sourceCategory": "Noble gas",
-      "yearDiscovered": 2006
+      "yearDiscovered": 2006,
+      "nistFirstIonizationEnergyEv": null,
+      "nistFirstIonizationRawValue": null,
+      "nistFirstIonizationNotation": null,
+      "nistFirstIonizationUncertaintyEv": null,
+      "nistFirstIonizationBibliographicCode": null
     }
+  ],
+  "additionalSourceIds": [
+    "nist-asd-ionization-stages-h-ds"
   ]
 }
