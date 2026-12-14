@@ -20,6 +20,9 @@ let animationActive = false;
 let animationPhase = 0;
 let rafId = 0;
 let lastFrame = 0;
+let resizeObserver = null;
+let resizeHandler = null;
+let rendererPixelRatio = 1;
 let fallback = false;
 let fallbackCanvas = null;
 let fallbackCtx = null;
@@ -147,7 +150,8 @@ function initThree(THREEApi) {
   camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
   camera.position.set(0, 0.5, 7.5);
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.35 : 1.8));
+  rendererPixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.65);
+  renderer.setPixelRatio(rendererPixelRatio);
   renderer.setSize(width, height);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -331,6 +335,8 @@ function resizeScene() {
   if (!renderer || !camera) return;
   const width = Math.max(1, root.clientWidth);
   const height = Math.max(1, root.clientHeight);
+  const nextPixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.65);
+  if (Math.abs(nextPixelRatio - rendererPixelRatio) > 0.03) { rendererPixelRatio = nextPixelRatio; renderer.setPixelRatio(rendererPixelRatio); }
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height);
@@ -340,10 +346,8 @@ function resizeScene() {
 function handleContextLost(event) {
   event.preventDefault();
   stopLoop();
-  if (renderer) {
-    renderer.dispose();
-    renderer = null;
-  }
+  if (controls) { controls.dispose(); controls = null; }
+  if (renderer) { renderer.dispose(); renderer = null; }
   fallback = true;
   startCanvasFallback("WebGL context was lost. Canvas 2D fallback is active.");
   setStatus("CANVAS FALLBACK", true);
@@ -383,7 +387,7 @@ function startCanvasFallback(message) {
 
 function resizeFallback() {
   if (!fallbackCanvas) return;
-  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+  const ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.5);
   const width = Math.max(1, root.clientWidth);
   const height = Math.max(1, root.clientHeight);
   fallbackCanvas.width = Math.round(width * ratio);
@@ -479,47 +483,32 @@ async function playSonification() {
     if (audioContext.state === "suspended") await audioContext.resume();
     const now = audioContext.currentTime;
     const frequency = audioFrequencyFromWavenumber(mode.wavenumberCm);
-    const master = audioContext.createGain();
-    const filter = audioContext.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(2400, now);
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-    filter.connect(master);
-    master.connect(audioContext.destination);
-    [1, 2, 3].forEach((partial, index) => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = index === 0 ? "triangle" : "sine";
-      oscillator.frequency.setValueAtTime(frequency * partial, now);
-      gain.gain.setValueAtTime(index === 0 ? 1 : index === 1 ? 0.24 : 0.08, now);
-      oscillator.connect(gain);
-      gain.connect(filter);
-      oscillator.start(now);
-      oscillator.stop(now + 2.15);
-      audioNodes.push(oscillator, gain);
+    const master = audioContext.createGain(), filter = audioContext.createBiquadFilter(), compressor = audioContext.createDynamicsCompressor();
+    filter.type = "lowpass"; filter.frequency.setValueAtTime(Math.max(1800, Math.min(5200, frequency * 7)), now); filter.Q.setValueAtTime(0.72, now);
+    compressor.threshold.setValueAtTime(-24, now); compressor.knee.setValueAtTime(18, now); compressor.ratio.setValueAtTime(3.2, now); compressor.attack.setValueAtTime(0.004, now); compressor.release.setValueAtTime(0.22, now);
+    master.gain.setValueAtTime(0.0001, now); master.gain.exponentialRampToValueAtTime(0.085, now + 0.08); master.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+    filter.connect(compressor); compressor.connect(master); master.connect(audioContext.destination);
+    [{r:1,g:0.82,t:"sine"},{r:2,g:0.18,t:"sine"},{r:3,g:0.055,t:"triangle"},{r:4,g:0.018,t:"sine"}].forEach(partial => {
+      const oscillator=audioContext.createOscillator(), gain=audioContext.createGain(); oscillator.type=partial.t; oscillator.frequency.setValueAtTime(frequency*partial.r,now);
+      gain.gain.setValueAtTime(0.0001,now); gain.gain.exponentialRampToValueAtTime(partial.g,now+0.075); gain.gain.exponentialRampToValueAtTime(partial.g*0.62,now+0.34); gain.gain.exponentialRampToValueAtTime(0.0001,now+2.05);
+      oscillator.connect(gain); gain.connect(filter); oscillator.start(now); oscillator.stop(now+2.18); audioNodes.push(oscillator,gain);
     });
-    audioNodes.push(master, filter);
+    audioNodes.push(master,filter,compressor);
     byId("audio-button").disabled = true;
     byId("audio-stop").style.display = "block";
-    byId("audio-status").textContent = "Sonifying " + mode.wavenumberCm + " cm⁻¹ → " + frequency.toFixed(0) + " Hz · generated tone, not a recording.";
+    byId("audio-status").textContent = "Sonifying " + mode.wavenumberCm + " cm⁻¹ → " + frequency.toFixed(0) + " Hz · layered harmonic synthesis, not a recording.";
     audioStopTimer = window.setTimeout(stopSonification, 2200);
   } catch (error) {
     byId("audio-status").textContent = "Audio could not start: " + error.message;
   }
 }
 
-function stopSonification() {
-  window.clearTimeout(audioStopTimer);
-  audioStopTimer = 0;
-  audioNodes.forEach((node) => {
-    try { if (node.stop) node.stop(); } catch (error) { /* already stopped */ }
-    try { if (node.disconnect) node.disconnect(); } catch (error) { /* already disconnected */ }
-  });
-  audioNodes = [];
-  byId("audio-button").disabled = false;
-  byId("audio-stop").style.display = "none";
+function stopSonification(message, suspendContext) {
+  window.clearTimeout(audioStopTimer); audioStopTimer = 0;
+  audioNodes.forEach(node => { try { if (node.stop) node.stop(); } catch (error) {} try { if (node.disconnect) node.disconnect(); } catch (error) {} });
+  audioNodes = []; byId("audio-button").disabled = false; byId("audio-stop").style.display = "none";
+  if (message) byId("audio-status").textContent = message;
+  if (suspendContext && audioContext && audioContext.state === "running") audioContext.suspend().catch(() => {});
 }
 
 function resetView() {
@@ -551,19 +540,17 @@ function bindControls() {
   byId("audio-button").addEventListener("click", playSonification);
   byId("audio-stop").addEventListener("click", stopSonification);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopLoop();
+    if (document.hidden) { stopLoop(); stopSonification("Audio stopped because the page was hidden. Press play to start again.", true); }
     else if (!fallback) startLoop();
   });
-  window.addEventListener("resize", () => {
-    if (fallback) resizeFallback();
-    else resizeScene();
-  });
+  resizeHandler = () => { if (fallback) resizeFallback(); else resizeScene(); };
+  if (typeof ResizeObserver === "function") { resizeObserver = new ResizeObserver(resizeHandler); resizeObserver.observe(root); }
+  else window.addEventListener("resize", resizeHandler, { passive: true });
   window.addEventListener("pagehide", () => {
-    stopLoop();
-    stopSonification();
-    if (renderer) renderer.dispose();
-    if (controls) controls.dispose();
-  });
+    stopLoop(); stopSonification(); if (resizeObserver) resizeObserver.disconnect(); if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+    if (renderer) { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); }
+    if (controls) controls.dispose(); if (audioContext && audioContext.state !== "closed") { audioContext.close().catch(() => {}); audioContext = null; }
+  }, { once: true });
 }
 
 async function boot() {
@@ -575,10 +562,8 @@ async function boot() {
     try {
       const [THREEApi, controlsModule] = await Promise.all([import(THREE_URL), import(ORBIT_URL)]);
       window.THREEOrbitControls = controlsModule.OrbitControls;
-      const testCanvas = document.createElement("canvas");
-      const canWebGL2 = !!testCanvas.getContext("webgl2");
-      const canWebGL = !!testCanvas.getContext("webgl");
-      if (!canWebGL2 && !canWebGL) throw new Error("No WebGL context available.");
+      // The actual Three.js renderer creation is the WebGL capability check.
+      // A failure is caught below and activates the Canvas 2D fallback.
       initThree(THREEApi);
       byId("fallback-note").style.display = "none";
     } catch (error) {

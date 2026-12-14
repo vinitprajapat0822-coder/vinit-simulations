@@ -1,6 +1,7 @@
 "use strict";
 
 var CACHE_NAME = "vsh-pyq-core-v38";
+// Phase 6 scene refresh: SW script update re-runs cache.add(..., cache: "reload") for CORE_ASSETS.
 var CORE_ASSETS = [
   "./",
   "./index.html",
