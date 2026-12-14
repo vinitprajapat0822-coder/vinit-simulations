@@ -137,7 +137,7 @@ assert.ok(js.includes('electron-configurations.v1.json'));
 assert.ok(js.includes('electronCountValidated'));
 assert.ok(js.includes('renderSlaterElementOptions'));
 
-assert.match(sw, /vsh-pyq-core-v37/);
+assert.match(sw, /vsh-pyq-core-v38/);
 for (const asset of [
   './simulations/chemistry/periodic-table/periodic-table.js?v=3',
   './simulations/chemistry/periodic-table/periodic-table.css?v=3',
@@ -159,5 +159,5 @@ console.log(JSON.stringify({
   calculatedOrPredictedConfigurations: 10,
   slaterRegressionCases: ['B 2p', 'N 2p', 'Cu 3d', 'Br 4p'],
   safeDom: true,
-  cache: 'vsh-pyq-core-v37'
+  cache: 'vsh-pyq-core-v38'
 }, null, 2));
