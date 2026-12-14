@@ -175,7 +175,8 @@ function initThree(THREEApi) {
   resizeScene();
   buildMoleculeScene();
   startLoop();
-  byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);\n  setStatus("WEBGL 3D · " + qualityTools.describeVisualProfile(rendererProfile), false);
+  byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);
+  setStatus("WEBGL 3D · " + qualityTools.describeVisualProfile(rendererProfile), false);
 }
 
 function createStage() {
@@ -260,7 +261,8 @@ function buildMoleculeScene() {
     mesh.userData.base = atomPositions[index].clone();
     mesh.userData.index = index;
     mesh.userData.label = atom.label;
-    mesh.castShadow = Boolean(rendererProfile.shadows);\n    mesh.receiveShadow = Boolean(rendererProfile.shadows);
+    mesh.castShadow = Boolean(rendererProfile.shadows);
+    mesh.receiveShadow = Boolean(rendererProfile.shadows);
     moleculeGroup.add(mesh);
     const labelCanvas = document.createElement("canvas");
     labelCanvas.width = 192;
@@ -535,7 +537,8 @@ function applyVisualQuality() {
   rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality").value);
   rendererPixelRatio = qualityTools.configureStudioRenderer(THREE, renderer, root, rendererProfile);
   buildMoleculeScene();
-  byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);\n  setStatus("WEBGL2 · " + qualityTools.describeVisualProfile(rendererProfile), false);
+  byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);
+  setStatus("WEBGL2 · " + qualityTools.describeVisualProfile(rendererProfile), false);
 }
 
 function resetView() {
