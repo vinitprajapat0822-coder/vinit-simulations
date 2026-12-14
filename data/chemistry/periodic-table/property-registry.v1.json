@@ -46,15 +46,14 @@
         "crystalOrSolutionConvention"
       ],
       "primarySourceIds": [
-        "iupac-gold-book-2025"
-      ],
-      "status": "species-specific-values-required",
-      "valuesInPhase0": false,
-      "supplementalSourceIds": [
+        "iupac-gold-book-2025",
         "shannon-ionic-radii-1976"
       ],
+      "status": "Shannon-Table-1-element-ion-records-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected Shannon effective ionic radii; oxidation state, coordination number VI and high/low-spin label are stored per record. Not a complete 118-element ion table.",
+      "phase8Caveat": "492 digitized element-ion rows across 94 elements. Charge, coordination, spin and effective/crystal radius conventions are retained. This is not complete coverage of every ion state or coordination.",
       "phase8Status": "selected-Shannon-effective-radii-imported-six-coordinate"
     },
     {
@@ -72,15 +71,18 @@
         "referenceTemperature"
       ],
       "primarySourceIds": [
-        "nist-webbook-srd69"
+        "nist-webbook-srd69",
+        "nist-asd-ionization-stages-h-ds"
       ],
-      "status": "secondary-snapshot-imported-primary-validation-pending",
+      "status": "NIST-ASD-ground-state-first-ionization-data-H-to-Hs-imported",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "pubchem-folio-adapted-snapshot-2026-09-04"
       ],
       "valuesInPhase2": true,
-      "phase2Caveat": "Single PubChem IonizationEnergy field; successive stages are not provided."
+      "phase2Caveat": "Single PubChem IonizationEnergy field; successive stages are not provided.",
+      "valuesInPhase8": true,
+      "phase8Caveat": "NIST ASD v5.12 first-ionization values for 108 elements through Hs; raw source qualifier, available uncertainty and bibliography code retained. The PubChem secondary snapshot remains a separate field."
     },
     {
       "id": "successive_ionization_energies",
@@ -99,13 +101,14 @@
       "primarySourceIds": [
         "nist-asd-srd78-v5-12"
       ],
-      "status": "source-mapped-not-ingested",
+      "status": "NIST-ASD-stages-I-III-H-to-Hs-plus-selected-longer-sequences",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
-        "nist-asd-successive-ionization-selected"
+        "nist-asd-successive-ionization-selected",
+        "nist-asd-ionization-stages-h-ds"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "NIST critically evaluated selected ion sequences; all available source rows and source punctuation are retained. Only Na, Mg, Al, Ca and Fe are represented in this release.",
+      "phase8Caveat": "321 NIST rows: stage I 108, stage II 107, stage III 106 through Hs; a separate selected dataset keeps longer sequences for Na, Mg, Al, Ca and Fe.",
       "phase8Status": "NIST-ASD-successive-ionization-series-imported-selected-elements"
     },
     {
@@ -717,8 +720,13 @@
         "measurementBasis"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
-      "valuesInPhase0": false
+      "status": "source-separated-multi-reservoir-compilation-imported-Z1-94",
+      "valuesInPhase0": false,
+      "valuesInPhase8": true,
+      "supplementalSourceIds": [
+        "wikipedia-element-abundance-data-page-2025"
+      ],
+      "phase8Caveat": "780 source values across 13 independent published columns for 94 elements. Reservoir-specific units are retained; Z=95–118 remain missing. This is a CC BY-SA 4.0 derivative compilation, not one primary measurement set; columns are not averaged."
     },
     {
       "id": "hydration_enthalpy",
@@ -783,13 +791,13 @@
         "limitingOrFinite"
       ],
       "primarySourceIds": [],
-      "status": "source-gap-needs-audited-reference",
+      "status": "selected-aqueous-limiting-ionic-conductivities-imported-298.15K",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "atkins-limiting-ionic-conductivities-2023"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected ionic limiting molar conductivities at infinite dilution in water, 298.15 K. Not an element-level property or finite-concentration electrolyte conductivity.",
+      "phase8Caveat": "13 selected ionic limiting molar conductivities at infinite dilution in water, 298.15 K; values are a secondary transcription from an attributed textbook table, not neutral-element or finite-concentration measurements.",
       "phase8Status": "selected-aqueous-limiting-ionic-conductivities-imported-298.15K"
     },
     {
