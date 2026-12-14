@@ -327,8 +327,9 @@
       "mirrorUrl": "https://seshadri-resources.materials.ucsb.edu/shannon-radii.html",
       "publisher": "R. D. Shannon; Acta Crystallographica A",
       "versionOrDate": "Acta Cryst. (1976), A32, 751–767; DOI 10.1107/S0567739476001551",
-      "use": "Effective ionic radii indexed by ion charge, coordination number, geometry and spin state. Phase 8 imports selected six-coordinate ions only.",
-      "limitations": "Ionic radii are model/structure-dependent conventions, not isolated free-ion hard-sphere sizes. Values must not be compared across coordination/spin conventions without context. The UCSB page is a digitised mirror of Shannon Table 1."
+      "use": "Digitized Shannon Table 1 records for element ions, retaining charge, coordination label, spin state, effective ionic radius and crystal radius.",
+      "limitations": "The 492-row digitized table covers 94 elements but not every ion state or coordination. Values are conventional structure-derived radii, not isolated gas-phase hard-sphere sizes; hydrated radii are not included. Consult the original paper for detailed remark codes.",
+      "datasetUrl": "https://raw.githubusercontent.com/materialsproject/pymatgen/main/dev_scripts/periodic_table_resources/Shannon_Radii.csv"
     },
     {
       "id": "nist-asd-successive-ionization-selected",
@@ -354,7 +355,30 @@
       "versionOrDate": "11th edition reference table; values represented at 298.15 K (25 °C); accessed 2026-12-14",
       "use": "Selected limiting ionic molar conductivities in water at infinite dilution, per mole of ion as written. Imported values are in S m² mol⁻¹.",
       "limitations": "The linked page is a secondary transcription of a textbook table, not the original publisher table. It is not a conductivity value for a bare element or finite-concentration electrolyte; it is specific to aqueous ions at 298.15 K and infinite dilution."
+    },
+    {
+      "id": "nist-asd-ionization-stages-h-ds",
+      "name": "NIST Atomic Spectra Database — ionization energy stages I–III for H–Hs",
+      "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+      "sampleQueryUrls": [
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20I&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20II&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20III&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on"
+      ],
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "NIST ASD SRD 78 v5.12; content last updated 2024-11; accessed 2026-12-14",
+      "use": "Ground-state first, second and third ionization energies for all NIST query results through Hs (Z=108), including uncertainty and bibliography outputs when available.",
+      "limitations": "Only stages I–III are imported for H–Hs. NIST square-bracket and parenthesis qualifiers are retained. An unbracketed value is not automatically asserted to be a direct measurement. Z=109–118 are absent."
+    },
+    {
+      "id": "wikipedia-element-abundance-data-page-2025",
+      "name": "Abundances of the elements — source-separated reservoir tables",
+      "url": "https://en.wikipedia.org/wiki/Abundances_of_the_elements_(data_page)",
+      "publisher": "Wikipedia contributors; underlying references include CRC Handbook (85th ed.), Kaye & Laby, Greenwood & Earnshaw, and Ahrens",
+      "versionOrDate": "Page revision 2025-04-25; accessed 2026-12-14; CC BY-SA 4.0",
+      "use": "Independent published source columns for continental crust, upper crust, seawater, Sun and Solar System abundance. Raw values and blanks are retained for Z=1–94.",
+      "limitations": "Derivative compilation, not a single primary measurement set. Columns use different reservoir bases and units and must not be averaged. Z=95–118 and atmospheric/universe-wide abundance are not available."
     }
   ],
-  "recordCount": 38
+  "recordCount": 40
 }
