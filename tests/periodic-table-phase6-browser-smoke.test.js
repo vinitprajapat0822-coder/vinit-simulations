@@ -9,6 +9,25 @@ for(const r of routes)for(const mobile of [false,true]){const {c,p,size}=await o
 if(!mobile&&r.includes('molecular-studio')){await p.click('#audio-button');await p.waitForFunction(()=>/Sonifying|unavailable|could not start/i.test(document.querySelector('#audio-status')?.textContent||''));await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});await p.waitForFunction(()=>/page was hidden/i.test(document.querySelector('#audio-status')?.textContent||''));}
 if(!mobile&&r.includes('solid-state-studio')){await p.click('[data-mode="spectrum"]');await p.click('#audio-play');await p.waitForFunction(()=>/Line 1\/|could not start|unavailable/i.test(document.querySelector('#audio-status')?.textContent||''));await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});await p.waitForFunction(()=>/page was hidden/i.test(document.querySelector('#audio-status')?.textContent||''));}
 await p.setViewportSize({width:844,height:390});await p.waitForTimeout(150);const resized=await p.evaluate(()=>({w:innerWidth,doc:document.documentElement.scrollWidth,plot:document.querySelector('#plot')?.width||null}));assert.ok(resized.doc<=resized.w+1);results.push({route:r,mobile,size,resized});await c.close();}
+const labRoute='/simulations/chemistry/periodic-table/ion-properties-lab.html';
+for(const mobile of [false,true]){
+ const c=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:768},deviceScaleFactor:mobile?2:1,isMobile:mobile,hasTouch:mobile});
+ const p=await c.newPage();p.on('pageerror',e=>errors.push(labRoute+': '+e.message));
+ await p.goto(origin+labRoute,{waitUntil:'domcontentloaded',timeout:60000});
+ await p.waitForFunction(()=>document.querySelectorAll('#radius-select option').length===23&&document.querySelectorAll('#ie-element option').length===5&&document.querySelectorAll('#conductivity-select option').length===13&&document.querySelector('#conductivity-value')?.textContent!=='—',{timeout:60000});
+ await p.selectOption('#radius-select','Mg2-cn6-na');
+ await p.waitForFunction(()=>document.querySelector('#radius-value')?.textContent==='72');
+ await p.selectOption('#ie-element','Mg');
+ await p.waitForFunction(()=>document.querySelector('#ie-count')?.textContent==='12');
+ await p.selectOption('#conductivity-select','Na+');
+ await p.waitForFunction(()=>document.querySelector('#conductivity-value')?.textContent==='0.00501');
+ const size=await p.evaluate(()=>({w:innerWidth,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+ assert.ok(size.doc<=size.w+1&&size.body<=size.w+1,labRoute+' '+JSON.stringify(size));
+ fs.mkdirSync(out,{recursive:true});
+ await p.screenshot({path:path.join(out,'ion-properties-lab'+(mobile?'-mobile':'-desktop')+'.png'),fullPage:true});
+ results.push({route:labRoute,mobile,size,checks:{ionicRadii:23,successiveIonizationElements:5,conductivityIons:13,mg2RadiusPm:72,mgIonizationStages:12,naConductivitySm2Mol:0.00501}});
+ await c.close();
+}
 for(const r of routes.slice(0,2)){const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await c.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(t==='webgl'||t==='webgl2'||t==='experimental-webgl')return null;return g.call(this,t,o);};});const p=await c.newPage();p.on('pageerror',e=>errors.push(r+' fallback: '+e.message));await p.goto(origin+r,{waitUntil:'domcontentloaded',timeout:60000});await p.waitForFunction(()=>/CANVAS 2D|CANVAS FALLBACK/.test((document.querySelector('#renderer-status')||document.querySelector('#render-status'))?.textContent||''),{timeout:60000});await p.screenshot({path:path.join(out,r.split('/').pop().replace('.html','')+'-no-webgl.png'),fullPage:true});await c.close();}
 assert.deepEqual(errors,[],'Browser errors: '+errors.join(' | '));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({result:'PASS',browser:'Chromium',viewports:['1366x768 desktop','390x844 mobile touch emulation','844x390 resize'],results,noWebGLFallback:'PASS',pageErrors:errors,physicalAndroid:'NOT TESTED'},null,2));process.stdout.write(JSON.stringify({result:'PASS',profiles:results.length,screenshots:out},null,2)+'\n');
 }catch(e){process.stderr.write((e&&e.stack)||String(e));process.exitCode=1;}finally{if(browser)await browser.close();server.kill('SIGTERM');}})();
