@@ -118,7 +118,7 @@ jobs:
         run: node tests/periodic-table-phase4-solid-state.test.js
       # Re-run complete Phase 3 compound, Slater and Fajans suite after UI surface-disclaimer assertion alignment.
 
-      - name: Run hub regression and catalog integrity checks
+      - name: Validate Periodic Table Phase 5 X-ray diffraction lab\n        run: node tests/periodic-table-phase5-xrd.test.js\n\n      - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
       - name: Audit all live simulation pages and runtime dependencies
