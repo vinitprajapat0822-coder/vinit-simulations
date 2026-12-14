@@ -20,10 +20,12 @@ const sw=fs.readFileSync(path.join(root,'vsh-pyq-sw.js'),'utf8');
 const mainHtml=fs.readFileSync(path.join(root,'simulations/chemistry/periodic-table/index.html'),'utf8');
 const mainJs=fs.readFileSync(path.join(root,'simulations/chemistry/periodic-table/periodic-table.js'),'utf8');
 const sourceIds=new Set(sources.sources.map(x=>x.id));
-for(const dataset of [radii,selectedIonization,nist,conductivity]){
+for(const dataset of [radii,selectedIonization,conductivity]){
  assert.ok(dataset.sourceIds.every(id=>sourceIds.has(id)),'dataset source ID must resolve');
  assert.ok(dataset.records.every(row=>sourceIds.has(row.sourceId)),'record source ID must resolve');
 }
+assert.ok(sourceIds.has(nist.sourceId),'NIST dataset source ID must resolve');
+assert.ok(nist.records.every(row=>sourceIds.has(row.sourceId)),'NIST record source ID must resolve');
 assert.ok(sourceIds.has(abundance.sourceId),'abundance compilation source must resolve');
 assert.equal(radii.recordCount,492);
 assert.equal(radii.elementCount,94);
