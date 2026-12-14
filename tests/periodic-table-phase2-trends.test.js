@@ -60,6 +60,15 @@ assert.ok(registry.properties.find(p => p.id === 'electron_affinity').valuesInPh
 assert.ok(registry.properties.find(p => p.id === 'melting_point'));
 assert.ok(registry.properties.find(p => p.id === 'boiling_point'));
 assert.ok(registry.properties.find(p => p.id === 'oxidation_states'));
+assert.equal(trends.accessedDate, '2026-12-14');
+assert.equal(trends.coverage.nistFirstIonizationEnergyEv.available, 108);
+assert.equal(trends.coverage.nistFirstIonizationEnergyEv.missing, 10);
+assert.equal(trends.records.filter(row => typeof row.nistFirstIonizationEnergyEv === 'number').length, 108);
+assert.equal(trends.records.find(row => row.symbol === 'H').nistFirstIonizationEnergyEv, 13.598434599702);
+assert.equal(trends.records.find(row => row.symbol === 'Hs').nistFirstIonizationNotation, 'square-bracket');
+assert.equal(trends.records.find(row => row.symbol === 'H').nistFirstIonizationNotation, 'parentheses');
+assert.ok(sources.sources.some(source => source.id === 'nist-asd-ionization-stages-h-ds'));
+assert.ok(registry.properties.find(p => p.id === 'first_ionization_energy').valuesInPhase8);
 
 const context = { window: {} };
 vm.runInNewContext(js, context, { filename: 'periodic-table.js', timeout: 5000 });
@@ -68,6 +77,11 @@ assert.ok(core);
 const en = core.trendMeta('electronegativityPauling');
 const radius = core.trendMeta('pubchemAtomicRadiusPm');
 const affinity = core.trendMeta('electronAffinityEv');
+const nistFirst = core.trendMeta('nistFirstIonizationEnergyEv');
+assert.equal(nistFirst.unit, 'eV');
+assert.equal(core.numericValue(trends.records.find(row => row.symbol === 'H'), 'nistFirstIonizationEnergyEv'), 13.598434599702);
+assert.equal(core.numericValue(trends.records.find(row => row.symbol === 'Mt'), 'nistFirstIonizationEnergyEv'), null);
+assert.equal(core.getTrendStats(trends.records, 'nistFirstIonizationEnergyEv').available, 108);
 assert.equal(en.unit, 'Pauling');
 assert.equal(radius.unit, 'pm');
 assert.match(radius.note || radius.caveat || trends.propertyDefinitions.pubchemAtomicRadiusPm.caveat, /definition/i);
@@ -88,6 +102,7 @@ for (const id of [
   'trend-legend', 'trend-chart', 'trend-chart-caption', 'trend-audio-button',
   'trend-audio-status', 'trend-family-colors'
 ]) assert.ok(html.includes('id="' + id + '"'), 'missing Phase 2 UI node: ' + id);
+assert.match(html, /value="nistFirstIonizationEnergyEv"/);
 
 assert.match(html, /periodic-table\.css\?v=3/);
 assert.match(html, /periodic-table\.js\?v=3/);
@@ -109,6 +124,7 @@ assert.match(sw, /vsh-pyq-core-v39/);
 assert.ok(sw.includes('./simulations/chemistry/periodic-table/periodic-table.js?v=3'));
 assert.ok(sw.includes('./simulations/chemistry/periodic-table/periodic-table.css?v=3'));
 assert.ok(sw.includes('./data/chemistry/periodic-table/trend-values.v1.json'));
+assert.ok(sw.includes('./data/chemistry/periodic-table/nist-ionization-energies.v1.json'));
 assert.ok(sw.includes('/data/chemistry/periodic-table/trend-values.v1.json'));
 assert.match(sw, /NETWORK_FIRST_ASSETS/);
 
