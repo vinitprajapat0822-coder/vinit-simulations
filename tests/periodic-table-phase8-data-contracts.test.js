@@ -96,7 +96,7 @@ assert.doesNotMatch(js,/\.innerHTML\s*=/);
 assert.match(mainHtml,/value="nistFirstIonizationEnergyEv"/);
 assert.match(mainJs,/label: "First ionization energy \(NIST ASD v5\.12\)"/);
 assert.match(mainJs,/nistFirstIonizationEnergyEv/);
-assert.match(sw,/vsh-pyq-core-v39/);
+assert.match(sw,/vsh-pyq-core-v40/);
 for(const asset of [
  'ionic-radii.v1.json','successive-ionization-energies.v1.json','nist-ionization-energies.v1.json',
  'elemental-abundance.v1.json','limiting-ionic-conductivities.v1.json',
