@@ -92,7 +92,7 @@ function drawFallback(){
 }
 function fallback(reason){stopLoop();if(state.playing)stopAudio(false,"Audio stopped because the 3D renderer fell back.",true);state.fallback=true;if(state.controls)state.controls.dispose();if(state.renderer){state.renderer.dispose();state.renderer=null;}root.querySelectorAll("canvas").forEach(c=>c.remove());ui.fallback.hidden=false;$("fallback-note").hidden=false;$("fallback-note").textContent="Canvas 2D scientific fallback active. "+reason;status("CANVAS 2D · FALLBACK ACTIVE","fallback");drawFallback();}
 function createRenderer(){
- try{state.profile=resolveVisualProfile(ui.quality.value);state.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance",stencil:false,depth:true});state.pixelRatio=configureStudioRenderer(THREE,state.renderer,root,state.profile);state.renderer.setSize(root.clientWidth||1,root.clientHeight||1,false);root.appendChild(state.renderer.domElement);
+ try{state.profile=resolveVisualProfile(ui.quality.value);ui.qualityStatus.textContent=describeVisualProfile(state.profile);state.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance",stencil:false,depth:true});state.pixelRatio=configureStudioRenderer(THREE,state.renderer,root,state.profile);state.renderer.setSize(root.clientWidth||1,root.clientHeight||1,false);root.appendChild(state.renderer.domElement);
  state.renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback("The WebGL context was lost.");});
  state.scene=new THREE.Scene();state.scene.background=new THREE.Color(0x030a17);state.scene.fog=new THREE.FogExp2(0x030a17,.012);state.camera=new THREE.PerspectiveCamera(40,1,.1,250);state.camera.position.set(13,10,15);
  state.controls=new OrbitControls(state.camera,state.renderer.domElement);state.controls.enableDamping=true;state.controls.dampingFactor=.055;state.controls.rotateSpeed=.58;state.controls.zoomSpeed=.78;state.controls.panSpeed=.55;state.controls.autoRotate=false;state.controls.addEventListener("change",renderOnce);
@@ -127,16 +127,33 @@ async function playAudio(){
    if(state.audioIndex>=lines.length){stopAudio(true,"Sequence complete · source-mapped synthetic sonification, not photon audio or a recording.");return;}
    const index=state.audioIndex,line=lines[index],max=Math.max(...lines.map(x=>x.relativeIntensity));
    const frequency=mapWavelengthToAudiblePitch(line.wavelengthNm,Math.min(...lines.map(x=>x.wavelengthNm)),Math.max(...lines.map(x=>x.wavelengthNm)));
-   await sonifier.playTone({frequency,duration:.23,intensity:.28+.72*Math.sqrt(line.relativeIntensity/max),pan:-.7+1.4*(index/Math.max(1,lines.length-1))});
+   try{
+    await sonifier.playTone({frequency,duration:.23,intensity:.28+.72*Math.sqrt(line.relativeIntensity/max),pan:-.7+1.4*(index/Math.max(1,lines.length-1))});
+   }catch(error){
+    state.playing=false;
+    ui.audioStatus.textContent="Audio could not start: "+(error&&error.message?error.message:"unsupported browser audio feature.");
+    return;
+   }
+   if(!state.playing)return;
    ui.audioStatus.textContent="Line "+(index+1)+"/"+lines.length+" · "+line.label+" · "+line.wavelengthNm.toFixed(4)+" nm → "+frequency.toFixed(0)+" Hz · synthetic mapping"+(sonifier.spatial?" · HRTF":"");
-   state.audioIndex++;state.audioTimer=setTimeout(step,265);
+   state.audioIndex++;
+   state.audioTimer=setTimeout(()=>{step().catch(error=>{state.playing=false;ui.audioStatus.textContent="Audio could not start: "+(error&&error.message?error.message:"unsupported browser audio feature.");});},265);
   };
-  step();
- }catch(e){state.playing=false;ui.audioStatus.textContent=e&&e.message?e.message:"Audio could not start.";}
+  await step();
+ }catch(e){
+  state.playing=false;
+  ui.audioStatus.textContent=e&&e.message?"Audio could not start: "+e.message:"Audio could not start.";
+ }
 }
+
 function applyVisualQuality(){
- if(!state.renderer)return;
  state.profile=resolveVisualProfile(ui.quality.value);
+ ui.qualityStatus.textContent=describeVisualProfile(state.profile);
+ if(state.fallback||!state.renderer){
+  status("CANVAS 2D · "+describeVisualProfile(state.profile),"fallback");
+  drawFallback();
+  return;
+ }
  state.pixelRatio=configureStudioRenderer(THREE,state.renderer,root,state.profile);
  state.renderer.setSize(root.clientWidth||1,root.clientHeight||1,false);
  renderCurrent();
