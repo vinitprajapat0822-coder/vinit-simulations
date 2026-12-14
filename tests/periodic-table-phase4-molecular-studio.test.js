@@ -65,7 +65,7 @@ assert.match(js, /WebGL context was lost/i);
 assert.match(js, /startCanvasFallback/);
 assert.match(js, /audioFrequencyFromWavenumber/);
 assert.match(js, /ScientificSonifier/);
-assert.match(js, /scientific-audio-engine\\.js\\?v=1/);
+assert.match(js, /scientific-audio-engine\.js\?v=1/);
 assert.match(audioEngine, /AudioContext/);
 assert.match(audioEngine, /createDynamicsCompressor/);
 assert.match(audioEngine, /createPanner/);
