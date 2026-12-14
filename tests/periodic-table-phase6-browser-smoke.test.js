@@ -14,18 +14,22 @@ for(const mobile of [false,true]){
  const c=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:768},deviceScaleFactor:mobile?2:1,isMobile:mobile,hasTouch:mobile});
  const p=await c.newPage();p.on('pageerror',e=>errors.push(labRoute+': '+e.message));
  await p.goto(origin+labRoute,{waitUntil:'domcontentloaded',timeout:60000});
- await p.waitForFunction(()=>document.querySelectorAll('#radius-select option').length===23&&document.querySelectorAll('#ie-element option').length===5&&document.querySelectorAll('#conductivity-select option').length===13&&document.querySelector('#conductivity-value')?.textContent!=='—',{timeout:60000});
- await p.selectOption('#radius-select','Mg2-cn6-na');
- await p.waitForFunction(()=>document.querySelector('#radius-value')?.textContent==='72');
+ await p.waitForFunction(()=>document.querySelectorAll('#radius-select option').length===492&&document.querySelectorAll('#ie-element option').length===108&&document.querySelectorAll('#conductivity-select option').length===13&&document.querySelectorAll('#abundance-column option').length===13&&document.querySelector('#conductivity-value')?.textContent!=='—',{timeout:60000});
+ const mgRadius=await p.locator('#radius-select option').filter({hasText:/^Mg2\+ · CN VI/}).first().getAttribute('value');
+ assert.ok(mgRadius,'Mg2+ with coordination VI must exist in the Shannon selector');
+ await p.selectOption('#radius-select',mgRadius);
+ await p.waitForFunction(()=>Math.abs(Number(document.querySelector('#radius-value')?.textContent)-72)<1e-9);
  await p.selectOption('#ie-element','Mg');
  await p.waitForFunction(()=>document.querySelector('#ie-count')?.textContent==='12');
  await p.selectOption('#conductivity-select','Na+');
  await p.waitForFunction(()=>document.querySelector('#conductivity-value')?.textContent==='0.00501');
+ await p.selectOption('#abundance-column','C1');
+ await p.waitForFunction(()=>/\b94\s*\/\s*118\b/.test(document.querySelector('#abundance-coverage')?.textContent||''));
  const size=await p.evaluate(()=>({w:innerWidth,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  assert.ok(size.doc<=size.w+1&&size.body<=size.w+1,labRoute+' '+JSON.stringify(size));
  fs.mkdirSync(out,{recursive:true});
  await p.screenshot({path:path.join(out,'ion-properties-lab'+(mobile?'-mobile':'-desktop')+'.png'),fullPage:true});
- results.push({route:labRoute,mobile,size,checks:{ionicRadii:23,successiveIonizationElements:5,conductivityIons:13,mg2RadiusPm:72,mgIonizationStages:12,naConductivitySm2Mol:0.00501}});
+ results.push({route:labRoute,mobile,size,checks:{ionicRadii:492,successiveIonizationElements:108,abundanceSourceColumns:13,conductivityIons:13,mg2RadiusPm:72,mgIonizationStages:12,naConductivitySm2Mol:0.00501}});
  await c.close();
 }
 for(const r of routes.slice(0,2)){const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await c.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(t==='webgl'||t==='webgl2'||t==='experimental-webgl')return null;return g.call(this,t,o);};});const p=await c.newPage();p.on('pageerror',e=>errors.push(r+' fallback: '+e.message));await p.goto(origin+r,{waitUntil:'domcontentloaded',timeout:60000});await p.waitForFunction(()=>/CANVAS 2D|CANVAS FALLBACK/.test((document.querySelector('#renderer-status')||document.querySelector('#render-status'))?.textContent||''),{timeout:60000});await p.screenshot({path:path.join(out,r.split('/').pop().replace('.html','')+'-no-webgl.png'),fullPage:true});await c.close();}
