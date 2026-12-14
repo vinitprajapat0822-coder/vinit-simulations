@@ -522,10 +522,15 @@ async function playSonification() {
   }
 }
 
-function stopSonification(message) {
+function stopSonification(message, suspendContext) {
   window.clearTimeout(audioStopTimer);
   audioStopTimer = 0;
-  if (sonifier) sonifier.stop();
+  if (sonifier) {
+    sonifier.stop();
+    if (suspendContext && sonifier.context && sonifier.context.state === "running") {
+      sonifier.context.suspend().catch(() => {});
+    }
+  }
   audioNodes = [];
   byId("audio-button").disabled = false;
   byId("audio-stop").style.display = "none";
