@@ -48,13 +48,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "selected-Shannon-effective-radii-imported-six-coordinate",
+      "status": "species-specific-values-required",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "shannon-ionic-radii-1976"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected Shannon effective ionic radii; oxidation state, coordination number VI and high/low-spin label are stored per record. Not a complete 118-element ion table."
+      "phase8Caveat": "Selected Shannon effective ionic radii; oxidation state, coordination number VI and high/low-spin label are stored per record. Not a complete 118-element ion table.",
+      "phase8Status": "selected-Shannon-effective-radii-imported-six-coordinate"
     },
     {
       "id": "first_ionization_energy",
@@ -98,13 +99,14 @@
       "primarySourceIds": [
         "nist-asd-srd78-v5-12"
       ],
-      "status": "NIST-ASD-successive-ionization-series-imported-selected-elements",
+      "status": "source-mapped-not-ingested",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "nist-asd-successive-ionization-selected"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "NIST critically evaluated selected ion sequences; all available source rows and source punctuation are retained. Only Na, Mg, Al, Ca and Fe are represented in this release."
+      "phase8Caveat": "NIST critically evaluated selected ion sequences; all available source rows and source punctuation are retained. Only Na, Mg, Al, Ca and Fe are represented in this release.",
+      "phase8Status": "NIST-ASD-successive-ionization-series-imported-selected-elements"
     },
     {
       "id": "electron_affinity",
@@ -319,13 +321,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "compound-specific-oxidation-state-and-stoichiometry-scope-defined",
+      "status": "multiple-values-not-single-trend",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "iupac-gold-book-2025"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Represented through explicit compound formula and oxidation-state context, not as a single universal element scalar."
+      "phase8Caveat": "Represented through explicit compound formula and oxidation-state context, not as a single universal element scalar.",
+      "phase8Status": "compound-specific-oxidation-state-and-stoichiometry-scope-defined"
     },
     {
       "id": "valency_with_respect_to_hydrogen",
@@ -344,13 +347,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "compound-specific-oxidation-state-and-stoichiometry-scope-defined",
+      "status": "multiple-values-not-single-trend",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "iupac-gold-book-2025"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Represented through explicit compound formula and oxidation-state context, not as a single universal element scalar."
+      "phase8Caveat": "Represented through explicit compound formula and oxidation-state context, not as a single universal element scalar.",
+      "phase8Status": "compound-specific-oxidation-state-and-stoichiometry-scope-defined"
     },
     {
       "id": "hydride_stability",
@@ -779,13 +783,14 @@
         "limitingOrFinite"
       ],
       "primarySourceIds": [],
-      "status": "selected-aqueous-limiting-ionic-conductivities-imported-298.15K",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "atkins-limiting-ionic-conductivities-2023"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected ionic limiting molar conductivities at infinite dilution in water, 298.15 K. Not an element-level property or finite-concentration electrolyte conductivity."
+      "phase8Caveat": "Selected ionic limiting molar conductivities at infinite dilution in water, 298.15 K. Not an element-level property or finite-concentration electrolyte conductivity.",
+      "phase8Status": "selected-aqueous-limiting-ionic-conductivities-imported-298.15K"
     },
     {
       "id": "bond_length",
@@ -804,14 +809,15 @@
         "method"
       ],
       "primarySourceIds": [],
-      "status": "selected-NIST-molecular-model-and-Group16-hydride-bond-lengths",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "nist-webbook-srd69",
         "cbse-chemistry-2026-27-group16-hydrides"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected molecular and hydride examples only; not a full element-wide bond-length series."
+      "phase8Caveat": "Selected molecular and hydride examples only; not a full element-wide bond-length series.",
+      "phase8Status": "selected-NIST-molecular-model-and-Group16-hydride-bond-lengths"
     },
     {
       "id": "bond_enthalpy",
@@ -829,13 +835,14 @@
         "meanOrSpecific"
       ],
       "primarySourceIds": [],
-      "status": "selected-Group16-hydride-bond-dissociation-enthalpies",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "cbse-chemistry-2026-27-group16-hydrides"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected E–H bond dissociation enthalpies for Group 16 hydrides; not mean bond enthalpy for all bonds or all elements."
+      "phase8Caveat": "Selected E–H bond dissociation enthalpies for Group 16 hydrides; not mean bond enthalpy for all bonds or all elements.",
+      "phase8Status": "selected-Group16-hydride-bond-dissociation-enthalpies"
     },
     {
       "id": "bond_order",
@@ -869,13 +876,14 @@
         "temperature"
       ],
       "primarySourceIds": [],
-      "status": "selected-NIST-molecular-geometry-models",
+      "status": "source-gap-needs-audited-reference",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "nist-webbook-srd69"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Selected molecular geometries only; bond angle is species/conformation dependent."
+      "phase8Caveat": "Selected molecular geometries only; bond angle is species/conformation dependent.",
+      "phase8Status": "selected-NIST-molecular-geometry-models"
     },
     {
       "id": "potential_energy_surface",
@@ -934,13 +942,14 @@
       "primarySourceIds": [
         "iupac-gold-book-2025"
       ],
-      "status": "concept-source-mapped-term-confirmation-pending",
+      "status": "probable-term-needs-final-confirmation",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "iupac-gold-book-2025"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Jahn–Teller is treated as the probable intended term; original voice phrase remains provisional until user confirmation."
+      "phase8Caveat": "Jahn–Teller is treated as the probable intended term; original voice phrase remains provisional until user confirmation.",
+      "phase8Status": "concept-source-mapped-term-confirmation-pending"
     },
     {
       "id": "inert_pair_effect",
@@ -960,13 +969,14 @@
       "primarySourceIds": [
         "iupac-periodic-table-2022"
       ],
-      "status": "concept-and-source-mapping-defined-values-pending",
+      "status": "conceptual-model-and-evidence-required",
       "valuesInPhase0": false,
       "supplementalSourceIds": [
         "iupac-gold-book-2025"
       ],
       "valuesInPhase8": true,
-      "phase8Caveat": "Qualitative concept requires oxidation-state and compound-specific examples; no universal numerical score is assigned."
+      "phase8Caveat": "Qualitative concept requires oxidation-state and compound-specific examples; no universal numerical score is assigned.",
+      "phase8Status": "concept-and-source-mapping-defined-values-pending"
     },
     {
       "id": "fajans_rule_effect",
