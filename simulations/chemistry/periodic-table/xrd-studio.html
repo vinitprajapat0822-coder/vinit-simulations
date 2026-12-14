@@ -99,7 +99,7 @@ function render(){
  const s=state.structures.find(x=>x.id===el.material.value);if(!s)return;
  state.peaks=calculate(s,Number(el.wavelength.value),Number(el.angle.value));$("lambda-value").textContent=Number(el.wavelength.value).toFixed(4)+" Å"+(Math.abs(Number(el.wavelength.value)-1.5406)<.0001?" · Cu Kα₁":"");$("angle-value").textContent=el.angle.value+"°";$("peak-count").textContent=state.peaks.length;$("system").textContent=s.crystalSystem;$("cell-a").textContent=s.unitCell.a.toFixed(4)+" Å";$("space-group").textContent=s.spaceGroup.symbol+" (#"+s.spaceGroup.number+")";$("cod-link").href=s.cifUrl;
  el.rows.replaceChildren();
- state.peaks.forEach((p,i)=>{const tr=document.createElement("tr");tr.dataset.key=String(i);tr.innerHTML="";[p.hkl,p.angle.toFixed(3),p.d.toFixed(4),p.intensity.toFixed(1)+"%",String(p.multiplicity)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});tr.addEventListener("click",()=>selectPeak(p));el.rows.appendChild(tr);});
+ state.peaks.forEach((p,i)=>{const tr=document.createElement("tr");tr.dataset.key=String(i);[p.hkl,p.angle.toFixed(3),p.d.toFixed(4),p.intensity.toFixed(1)+"%",String(p.multiplicity)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});tr.addEventListener("click",()=>selectPeak(p));el.rows.appendChild(tr);});
  if(!state.peaks.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No allowed reflections for the selected wavelength and angle window.";tr.appendChild(td);el.rows.appendChild(tr);}
  selectPeak(state.peaks[0]||null);setStatus("SOURCE-LINKED · MODEL CALCULATED");
 }
