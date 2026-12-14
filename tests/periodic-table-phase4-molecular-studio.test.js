@@ -56,7 +56,7 @@ assert.deepEqual(ammonia.modes.map((m) => m.wavenumberCm), [3337, 950, 3444, 162
 assert.deepEqual(methane.modes.map((m) => m.wavenumberCm), [2917, 1534, 3019, 1306]);
 
 assert.match(html, /three@0\.187\.0/);
-assert.match(html, /molecular-studio\.js\?v=1/);
+assert.match(html, /molecular-studio\.js\?v=2/);
 assert.match(html, /Canvas 2D fallback/i);
 assert.match(html, /not an actual acoustic recording/i);
 assert.match(js, /WebGL context was lost/i);
@@ -73,7 +73,7 @@ assert.match(index, /molecular-studio\.html/);
 assert.match(sw, /vsh-pyq-core-v40/);
 for (const asset of [
   './simulations/chemistry/periodic-table/molecular-studio.html',
-  './simulations/chemistry/periodic-table/molecular-studio.js?v=1',
+  './simulations/chemistry/periodic-table/molecular-studio.js?v=2',
   './data/chemistry/periodic-table/molecular-models.v1.json',
   '/simulations/chemistry/periodic-table/molecular-studio.html',
   '/simulations/chemistry/periodic-table/molecular-studio.js',
