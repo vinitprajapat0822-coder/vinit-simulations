@@ -34,8 +34,8 @@ var CORE_ASSETS = [
   "./data/jee-main/pyq/imported/jee-main-2026-04-02-shift-1-id-key-register.json",
   "./data/jee-main/analytics/syllabus-edition-2027.json",
   "./simulations/chemistry/periodic-table/index.html",
-  "./simulations/chemistry/periodic-table/periodic-table.css?v=4",
-  "./simulations/chemistry/periodic-table/periodic-table.js?v=4",
+  "./simulations/chemistry/periodic-table/periodic-table.css?v=3",
+  "./simulations/chemistry/periodic-table/periodic-table.js?v=3",
   "./data/chemistry/periodic-table/elements.v1.json",
   "./data/chemistry/periodic-table/property-registry.v1.json",
   "./data/chemistry/periodic-table/sources.v1.json",
@@ -56,7 +56,9 @@ var CORE_ASSETS = [
   "./data/chemistry/periodic-table/ionic-radii.v1.json",
   "./data/chemistry/periodic-table/successive-ionization-energies.v1.json",
   "./data/chemistry/periodic-table/limiting-ionic-conductivities.v1.json",
-  "./data/chemistry/periodic-table/phase8-data-audit.v1.json"
+  "./data/chemistry/periodic-table/nist-ionization-energies.v1.json",
+  "./data/chemistry/periodic-table/elemental-abundance.v1.json",
+    "./data/chemistry/periodic-table/phase8-data-audit.v1.json"
 ];
 
 var NETWORK_FIRST_ASSETS = [
@@ -120,7 +122,9 @@ var NETWORK_FIRST_ASSETS = [
   "/data/chemistry/periodic-table/ionic-radii.v1.json",
   "/data/chemistry/periodic-table/successive-ionization-energies.v1.json",
   "/data/chemistry/periodic-table/limiting-ionic-conductivities.v1.json",
-  "/data/chemistry/periodic-table/phase8-data-audit.v1.json"
+  "/data/chemistry/periodic-table/nist-ionization-energies.v1.json",
+  "/data/chemistry/periodic-table/elemental-abundance.v1.json",
+    "/data/chemistry/periodic-table/phase8-data-audit.v1.json"
 ];
 
 function isNetworkFirstAsset(url) {
