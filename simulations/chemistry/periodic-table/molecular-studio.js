@@ -175,7 +175,7 @@ function initThree(THREEApi) {
   resizeScene();
   buildMoleculeScene();
   startLoop();
-  setStatus("WEBGL 3D · ACTIVE", false);
+  byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);\n  setStatus("WEBGL 3D · " + qualityTools.describeVisualProfile(rendererProfile), false);
 }
 
 function createStage() {
@@ -535,7 +535,7 @@ function applyVisualQuality() {
   rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality").value);
   rendererPixelRatio = qualityTools.configureStudioRenderer(THREE, renderer, root, rendererProfile);
   buildMoleculeScene();
-  setStatus("WEBGL2 · " + qualityTools.describeVisualProfile(rendererProfile), false);
+  byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);\n  setStatus("WEBGL2 · " + qualityTools.describeVisualProfile(rendererProfile), false);
 }
 
 function resetView() {
