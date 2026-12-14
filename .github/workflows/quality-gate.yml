@@ -127,6 +127,9 @@ jobs:
       - name: Validate Periodic Table Phase 7 coverage matrix and source references
         run: node tests/periodic-table-phase7-data-audit.test.js
 
+      - name: Validate Periodic Table Phase 8 ion datasets and solution properties
+        run: node tests/periodic-table-phase8-ion-properties.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
