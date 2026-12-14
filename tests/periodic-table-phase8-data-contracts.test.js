@@ -57,6 +57,8 @@ assert.equal(abundance.records.length,118);
 assert.equal(abundance.coverage.sourceElements,94);
 assert.equal(Object.keys(abundance.coverage.sourceColumns).length,13);
 assert.equal(abundance.coverage.availableSourceValues,780);
+assert.equal(abundance.coverage.sourceColumns.C1.available,88);
+assert.equal(abundance.coverage.sourceColumns.C1.missing,30);
 assert.equal(abundance.records.find(x=>x.symbol==='H').earthContinentalCrust.C1.numericValue,0.0014);
 assert.ok(abundance.records.filter(x=>x.atomicNumber>=95).every(x=>
  Object.values(x.earthContinentalCrust).every(v=>v.numericValue===null)&&
