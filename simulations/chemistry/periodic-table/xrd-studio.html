@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b17"><meta name="description" content="Interactive X-ray powder diffraction teaching laboratory using source-linked COD crystal structures and Bragg-law calculations.">
+<title>X-Ray Diffraction Laboratory · Vinit Simulation Hub</title>
+<link rel="icon" href="/assets/vsh-glass-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b17;--panel:rgba(10,23,43,.88);--line:rgba(133,184,225,.17);--text:#edf6ff;--muted:#91a9c4;--cyan:#79e0f5;--teal:#83e2c3;--mono:"DM Mono",monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}body{background:radial-gradient(ellipse at 52% 8%,rgba(28,91,137,.23),transparent 42%),linear-gradient(145deg,#030812,#0a172b 60%,#040a16)}
+button,select,input{font:inherit}button,a,select,input{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(12px,3vw,34px);border-bottom:1px solid var(--line);background:rgba(3,10,22,.72);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(120,221,248,.35);border-radius:12px;color:#b4f1ff;background:linear-gradient(145deg,rgba(44,128,165,.3),rgba(41,45,87,.25));font-weight:850}.brand strong{display:block;font-size:10px;letter-spacing:.13em}.brand small{display:block;margin-top:3px;color:var(--muted);font:8px var(--mono);letter-spacing:.12em}
+.nav{display:flex;gap:7px;flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:rgba(12,29,51,.7);color:#c9e0f3;text-decoration:none;font-size:9px;font-weight:700}
+main{width:min(1500px,100%);margin:auto;padding:clamp(14px,2.5vw,30px)}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}.eyebrow,.kicker{color:#8bc9e9;font:9px var(--mono);letter-spacing:.15em}.hero h1{margin:8px 0 0;font-size:clamp(27px,4vw,46px);letter-spacing:-.055em;line-height:1.04}.hero h1 span{color:#82e1f5;text-shadow:0 0 25px rgba(95,213,240,.18)}.hero p{max-width:850px;margin:10px 0 0;color:#9db5ce;font-size:11px;line-height:1.7}
+.status{padding:8px 11px;border:1px solid rgba(126,228,196,.24);border-radius:99px;color:#9debd3;background:rgba(44,126,103,.1);font:8px var(--mono);white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.72fr);gap:13px;align-items:start}.card{min-width:0;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:0 18px 54px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+.plot-card{padding:14px;overflow:hidden}.plot-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.plot-head strong{font-size:11px}.plot-head span{color:#7fa6c4;font:8px var(--mono)}canvas{display:block;width:100%;height:360px;margin-top:8px;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:#91a9c4;font:8px var(--mono)}.legend i{display:inline-block;width:16px;height:2px;margin:0 5px 2px 0;background:#79e0f5;box-shadow:0 0 8px #79e0f5}.legend i.grid{background:#42617c;box-shadow:none}
+.side{display:grid;gap:11px}.controls{padding:14px}.controls h2,.detail h2{margin:5px 0 12px;font-size:13px}.field{display:grid;gap:6px;margin:11px 0}.field label{color:#92acc5;font:8px var(--mono);letter-spacing:.09em;text-transform:uppercase}.field select,.field input{width:100%;min-height:39px;padding:0 10px;border:1px solid rgba(124,204,230,.22);border-radius:9px;background:#0a1d34;color:#e6f5ff;font-size:10px}.field input[type=range]{padding:0;accent-color:#79e0f5}.readout{display:flex;justify-content:space-between;color:#9db5ce;font:9px var(--mono)}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.metric{padding:9px;border:1px solid rgba(133,176,215,.12);border-radius:9px;background:rgba(3,13,26,.42)}.metric span{display:block;color:#829db9;font:7px var(--mono);text-transform:uppercase}.metric strong{display:block;margin-top:5px;color:#e5f5ff;font:13px var(--mono)}
+.detail{padding:14px}.detail p{margin:7px 0;color:#94abc4;font-size:9px;line-height:1.65}.source{display:inline-block;margin-top:8px;color:#9cdef0;font:8px var(--mono);text-underline-offset:3px}.table-wrap{margin-top:13px;overflow:auto;border:1px solid rgba(133,176,215,.12);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:490px;font:8px var(--mono)}th,td{padding:9px 8px;text-align:right;border-bottom:1px solid rgba(133,176,215,.1);white-space:nowrap}th{color:#8eb3ce;background:rgba(5,16,31,.8);font-weight:500}td{color:#c9dced}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover,tbody tr[aria-selected=true]{background:rgba(83,183,217,.12)}
+.note{margin-top:13px;padding:12px 13px;border:1px solid rgba(242,194,119,.2);border-radius:12px;background:rgba(84,57,20,.16);color:#e6c99c;font-size:8px;line-height:1.65}.note strong{color:#f4dcb7}
+footer{margin-top:16px;color:#6f89a6;font:8px var(--mono);line-height:1.7}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-column:1/-1}.hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.side{grid-template-columns:1fr}.detail{grid-column:auto}canvas{height:285px}.hero h1{font-size:32px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:rise .45s ease both}@keyframes rise{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark">V</span><span><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · ELEMENTAL OBSERVATORY</small></span></a><nav class="nav" aria-label="Observatory navigation"><a href="./index.html">Periodic Table</a><a href="./solid-state-studio.html">Crystal & Orbital Lab</a><a href="./molecular-studio.html">Molecular Studio</a><a href="/#simulations">← Chemistry Labs</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">PHASE 5 · CRYSTALLOGRAPHY & DIFFRACTION</div><h1>X-Ray <span>Diffraction Lab</span></h1><p>Explore how a periodic crystal lattice produces a powder-diffraction pattern. Change the radiation wavelength, inspect allowed reflections and connect each peak to its Miller indices and Bragg angle.</p></div><div class="status" id="status" role="status" aria-live="polite">LOADING CRYSTAL DATA</div></section>
+<div class="layout">
+<section class="card plot-card"><div class="plot-head"><strong>Calculated powder diffraction pattern</strong><span>INTENSITY · RELATIVE / MODELLED</span></div><canvas id="plot" aria-label="Calculated X-ray diffraction intensity against two-theta angle"></canvas><div class="legend"><span><i></i>Calculated reflection profile</span><span><i class="grid"></i>Angle grid</span><span>Tap a peak to inspect hkl</span></div>
+<div class="table-wrap"><table><thead><tr><th>Reflection (hkl)</th><th>2θ (°)</th><th>d (Å)</th><th>Relative model intensity</th><th>Multiplicity</th></tr></thead><tbody id="rows"><tr><td colspan="5">Loading reflections…</td></tr></tbody></table></div></section>
+<aside class="side">
+<section class="card controls"><div class="kicker">INSTRUMENT CONTROLS</div><h2>Diffraction setup</h2>
+<div class="field"><label for="material">Crystal structure</label><select id="material"></select></div>
+<div class="field"><label for="wavelength">X-ray wavelength λ</label><input id="wavelength" type="range" min="0.5" max="2.5" step="0.0001" value="1.5406"><div class="readout"><span>0.50 Å</span><strong id="lambda-value">1.5406 Å · Cu Kα₁</strong><span>2.50 Å</span></div></div>
+<div class="field"><label for="max-angle">Maximum 2θ angle</label><input id="max-angle" type="range" min="30" max="150" step="5" value="100"><div class="readout"><span>30°</span><strong id="angle-value">100°</strong><span>150°</span></div></div>
+<div class="metric-grid"><div class="metric"><span>Reflections</span><strong id="peak-count">—</strong></div><div class="metric"><span>Crystal system</span><strong id="system">—</strong></div><div class="metric"><span>Unit-cell a</span><strong id="cell-a">—</strong></div><div class="metric"><span>Space group</span><strong id="space-group">—</strong></div></div></section>
+<section class="card detail"><div class="kicker">SELECTED REFLECTION</div><h2 id="selected-title">Choose a diffraction peak</h2><p id="selected-copy">Select a row in the reflection table or tap a peak in the plot to inspect its Miller indices, interplanar spacing and Bragg-law calculation.</p><div class="metric-grid"><div class="metric"><span>Bragg angle θ</span><strong id="theta">—</strong></div><div class="metric"><span>Interplanar d</span><strong id="spacing">—</strong></div></div><a id="cod-link" class="source" href="#" target="_blank" rel="noopener noreferrer">Open COD crystal record ↗</a></section>
+</aside></div>
+<div class="note"><strong>Scientific model boundary.</strong> Peak positions are calculated from the supplied unit-cell metrics using the reciprocal metric tensor and first-order Bragg condition nλ = 2d sinθ. Relative peak strengths use a simplified atomic-number-weighted structure-factor teaching approximation. They are not measured or publication-grade intensities: wavelength-dependent atomic form factors, anomalous dispersion, thermal factors, Lorentz-polarization, absorption, preferred orientation, detector response and instrumental broadening are not modelled. The displayed COD cell parameters are not silently assigned measurement conditions.</div>
+<footer>Data: VSH crystal-structures.v1.json · Crystallography Open Database (COD) CIF references. Model: ideal periodic lattice; kinematic single-scattering approximation. Audio and experimental measurements are not implied.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),state={structures:[],peaks:[],selected:null,range:100};
+const Z={Na:11,Cl:17,C:6,Zn:30,S:16};
+const el={material:$("material"),wavelength:$("wavelength"),angle:$("max-angle"),canvas:$("plot"),rows:$("rows")};
+function setStatus(s){$("status").textContent=s;}
+function reciprocalMetric(cell){
+ const r=Math.PI/180,a=cell.a,b=cell.b,c=cell.c,al=cell.alpha*r,be=cell.beta*r,ga=cell.gamma*r;
+ const G=[[a*a,a*b*Math.cos(ga),a*c*Math.cos(be)],[a*b*Math.cos(ga),b*b,b*c*Math.cos(al)],[a*c*Math.cos(be),b*c*Math.cos(al),c*c]];
+ const det=G[0][0]*(G[1][1]*G[2][2]-G[1][2]*G[2][1])-G[0][1]*(G[1][0]*G[2][2]-G[1][2]*G[2][0])+G[0][2]*(G[1][0]*G[2][1]-G[1][1]*G[2][0]);
+ if(!Number.isFinite(det)||Math.abs(det)<1e-12)throw Error("Unit-cell metric is singular.");
+ return [[(G[1][1]*G[2][2]-G[1][2]*G[2][1])/det,(G[0][2]*G[2][1]-G[0][1]*G[2][2])/det,(G[0][1]*G[1][2]-G[0][2]*G[1][1])/det],[(G[1][2]*G[2][0]-G[1][0]*G[2][2])/det,(G[0][0]*G[2][2]-G[0][2]*G[2][0])/det,(G[0][2]*G[1][0]-G[0][0]*G[1][2])/det],[(G[1][0]*G[2][1]-G[1][1]*G[2][0])/det,(G[0][1]*G[2][0]-G[0][0]*G[2][1])/det,(G[0][0]*G[1][1]-G[0][1]*G[1][0])/det]];
+}
+function dSpacing(h,k,l,gi){const v=[h,k,l],s=v.reduce((sum,x,i)=>sum+x*v.reduce((inner,y,j)=>inner+y*gi[i][j],0),0);return s>0?1/Math.sqrt(s):Infinity;}
+function structureFactorSquared(h,k,l,structure){
+ let re=0,im=0;
+ structure.atoms.forEach(group=>group.fractional.forEach(p=>{const z=Z[group.element]||1,phase=2*Math.PI*(h*p[0]+k*p[1]+l*p[2]);re+=z*Math.cos(phase);im+=z*Math.sin(phase);}));
+ return re*re+im*im;
+}
+function calculate(structure,lambda,max2theta){
+ const gi=reciprocalMetric(structure.unitCell),raw=[];
+ for(let h=0;h<=8;h++)for(let k=-8;k<=8;k++)for(let l=-8;l<=8;l++){
+  if(h===0&&k===0&&l===0)continue;
+  const d=dSpacing(h,k,l,gi),ratio=lambda/(2*d);if(!(ratio>0&&ratio<=1))continue;
+  const angle=2*Math.asin(ratio)*180/Math.PI;if(angle>max2theta)continue;
+  const f2=structureFactorSquared(h,k,l,structure);if(f2<1e-7)continue;
+  raw.push({h,k,l,d,angle,intensity:f2,hkl:"("+h+" "+k+" "+l+")"});
+ }
+ raw.sort((a,b)=>a.angle-b.angle);
+ const grouped=[];
+ raw.forEach(p=>{let g=grouped.find(x=>Math.abs(x.angle-p.angle)<0.015);if(!g){g={...p,multiplicity:0,rawIntensity:0,indices:[]};grouped.push(g);}g.multiplicity++;g.rawIntensity+=p.intensity;g.indices.push(p.hkl);});
+ const max=grouped.reduce((m,p)=>Math.max(m,p.rawIntensity),0)||1;
+ grouped.forEach(p=>{p.intensity=100*p.rawIntensity/max;p.hkl=p.indices.slice(0,3).join(", ")+(p.indices.length>3?" …":"");});
+ return grouped;
+}
+function draw(){
+ const canvas=el.canvas,rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(320,rect.width),h=Math.max(240,rect.height);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext("2d");if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const left=43,right=13,top=18,bottom=35,pw=w-left-right,ph=h-top-bottom,max=Number(el.angle.value),peaks=state.peaks;
+ ctx.font="9px 'DM Mono',monospace";ctx.strokeStyle="rgba(107,145,178,.18)";ctx.fillStyle="#8da8c4";ctx.lineWidth=1;
+ for(let i=0;i<=5;i++){const y=top+ph*i/5;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(String(100-i*20),5,y+3);}
+ for(let x=0;x<=max;x+=10){const px=left+pw*x/max;ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,top+ph);ctx.stroke();ctx.fillText(String(x),px-5,h-13);}
+ ctx.fillStyle="#91abc4";ctx.fillText("2θ (degrees)",w/2-35,h-2);
+ const base=top+ph;ctx.beginPath();ctx.moveTo(left,base);ctx.lineTo(w-right,base);ctx.strokeStyle="rgba(140,180,211,.4)";ctx.stroke();
+ peaks.forEach(p=>{const x=left+pw*p.angle/max,y=base-ph*p.intensity/100;ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,y);ctx.strokeStyle=state.selected===p?"#fff":"#79e0f5";ctx.lineWidth=state.selected===p?3:1.8;ctx.shadowColor="#79e0f5";ctx.shadowBlur=state.selected===p?13:5;ctx.stroke();ctx.shadowBlur=0;});
+ if(!peaks.length){ctx.fillStyle="#a8bfd6";ctx.fillText("No allowed reflections in this angle range.",left+12,top+30);}
+}
+function selectPeak(p){state.selected=p;$("selected-title").textContent=p?"Miller indices "+p.hkl:"Choose a diffraction peak";$("selected-copy").textContent=p?"d = "+p.d.toFixed(4)+" Å. Bragg check: λ = 2d sinθ = "+(2*p.d*Math.sin(p.angle*Math.PI/360)).toFixed(4)+" Å. Equivalent reflections are grouped into one powder-family entry.":"Select a reflection to inspect the Bragg-law calculation.";$("theta").textContent=p?(p.angle/2).toFixed(3)+"°":"—";$("spacing").textContent=p?p.d.toFixed(4)+" Å":"—";Array.from(el.rows.children).forEach(tr=>tr.setAttribute("aria-selected",String(tr.dataset.key===String(state.peaks.indexOf(p)))));draw();}
+function render(){
+ const s=state.structures.find(x=>x.id===el.material.value);if(!s)return;
+ state.peaks=calculate(s,Number(el.wavelength.value),Number(el.angle.value));$("lambda-value").textContent=Number(el.wavelength.value).toFixed(4)+" Å"+(Math.abs(Number(el.wavelength.value)-1.5406)<.0001?" · Cu Kα₁":"");$("angle-value").textContent=el.angle.value+"°";$("peak-count").textContent=state.peaks.length;$("system").textContent=s.crystalSystem;$("cell-a").textContent=s.unitCell.a.toFixed(4)+" Å";$("space-group").textContent=s.spaceGroup.symbol+" (#"+s.spaceGroup.number+")";$("cod-link").href=s.cifUrl;
+ el.rows.replaceChildren();
+ state.peaks.forEach((p,i)=>{const tr=document.createElement("tr");tr.dataset.key=String(i);tr.innerHTML="";[p.hkl,p.angle.toFixed(3),p.d.toFixed(4),p.intensity.toFixed(1)+"%",String(p.multiplicity)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});tr.addEventListener("click",()=>selectPeak(p));el.rows.appendChild(tr);});
+ if(!state.peaks.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No allowed reflections for the selected wavelength and angle window.";tr.appendChild(td);el.rows.appendChild(tr);}
+ selectPeak(state.peaks[0]||null);setStatus("SOURCE-LINKED · MODEL CALCULATED");
+}
+function init(){
+ fetch("/data/chemistry/periodic-table/crystal-structures.v1.json").then(r=>{if(!r.ok)throw Error("Crystal dataset unavailable ("+r.status+").");return r.json();}).then(data=>{
+  if(data.schemaVersion!=="1.0.0"||!Array.isArray(data.structures)||data.structures.length!==4)throw Error("Unexpected crystal dataset schema.");
+  state.structures=data.structures;
+  state.structures.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name+" · COD "+s.codId;el.material.appendChild(o);});
+  render();
+ }).catch(err=>{setStatus("DATA ERROR");$("rows").textContent=err.message;});
+}
+el.material.addEventListener("change",render);el.wavelength.addEventListener("input",render);el.angle.addEventListener("input",render);
+el.canvas.addEventListener("click",event=>{if(!state.peaks.length)return;const rect=el.canvas.getBoundingClientRect(),x=event.clientX-rect.left,max=Number(el.angle.value),left=43,pw=rect.width-56,angle=(x-left)/pw*max;if(angle<0||angle>max)return;let best=state.peaks[0];state.peaks.forEach(p=>{if(Math.abs(p.angle-angle)<Math.abs(best.angle-angle))best=p;});selectPeak(best);});
+window.addEventListener("resize",draw);init();
+})();
+</script>
+</body></html>
