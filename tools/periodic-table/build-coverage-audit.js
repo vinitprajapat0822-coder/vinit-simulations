@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const ROOT = path.resolve(__dirname, '../../..');
+const ROOT = path.resolve(__dirname, '../..');
 const DATA = path.join(ROOT, 'data/chemistry/periodic-table');
 function loadBundle() {
   const files = ['elements.v1.json','property-registry.v1.json','sources.v1.json','trend-values.v1.json','electron-configurations.v1.json','compound-trends.v1.json','molecular-models.v1.json','crystal-structures.v1.json','atomic-spectral-lines.v1.json'];
@@ -97,7 +97,7 @@ function buildCoverageAudit(data) {
     return {
       id:p.id,label:p.label,scope:p.scope,registryStatus:p.status||"unspecified",
       acceptedUnits:p.acceptedUnits||[],requiredContextFields:p.requiredContextFields||[],
-      sourceIds:sourcesForProperty,sourceReferencesResolved:sourcesForProperty.every(id=>sourceIds.has(id)),
+      sourceIds:sourcesForProperty,sourceReferencesResolved:sourcesForProperty.length ? sourcesForProperty.every(id=>sourceIds.has(id)) : null,
       selectedModuleIds:selected[p.id]?.modules||[],
       selectedSeriesKind:selected[p.id]?.kind||null,
       coverageCounts:counts
