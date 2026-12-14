@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "auditId": "vsh-elemental-observatory-phase8-selected-context-datasets",
+  "generatedDate": "2026-12-14",
+  "summary": {
+    "selectedShannonIonicRadiusRecords": 23,
+    "NISTSuccessiveIonizationRecords": 45,
+    "NISTElements": 5,
+    "limitingIonicConductivityRecords": 13,
+    "newDatasets": 3,
+    "selectedDatasetRecords": 81
+  },
+  "propertyStatus": {
+    "ionic_radius": "selected coordination- and spin-resolved Shannon values imported",
+    "successive_ionization_energies": "selected NIST ionisation sequences imported",
+    "molar_conductivity": "selected aqueous infinite-dilution ionic values imported",
+    "hydrated_ionic_radius": "not imported; operational radius requires explicit hydration/measurement convention",
+    "elemental_abundance": "not imported; reservoir-specific source values still need direct primary/compiled dataset audit",
+    "electropositivity": "not a universal standard numeric scale; qualitative/definition policy only",
+    "valency_with_respect_to_oxygen": "compound-specific oxidation state and stoichiometry, not an element scalar",
+    "valency_with_respect_to_hydrogen": "compound-specific oxidation state and stoichiometry, not an element scalar",
+    "bond_length": "selected existing molecular/hydride geometry data only",
+    "bond_angle": "selected existing molecular geometry data only",
+    "bond_enthalpy": "selected Group 16 hydride examples only",
+    "bond_order": "not fully populated in a species-resolved dataset",
+    "potential_energy_surface": "not ingested",
+    "lattice_energy": "not ingested",
+    "jahnteller_effect": "concept mapped; voice-note term still needs final confirmation",
+    "inert_pair_effect": "concept source-mapped; selected compound-context examples remain to be added",
+    "fajans_rule_effect": "qualitative Fajans module already exists; no invented numeric percent"
+  },
+  "caveats": [
+    "Coverage extension is selected contextual data, not 118-element completion.",
+    "Ionic radii use Shannon effective ionic radius convention and preserve coordination/spin context.",
+    "Successive ionization energies use NIST ASD v5.12 values for five elements only; source punctuation is preserved.",
+    "Conductivity values are aqueous limiting ionic conductivities at 298.15 K and infinite dilution, not element-level measurements.",
+    "No data are fabricated for hydrated ionic radius, abundance, potential-energy surfaces or lattice energy."
+  ]
+}
