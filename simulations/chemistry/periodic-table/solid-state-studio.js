@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
   resolveVisualProfile, configureStudioRenderer, createStudioEnvironment,
-  addStudioLighting, makeAtomMaterial, makeBondMaterial, makeDensityMaterial,
+  addStudioLighting, applyStudioSceneProfile, makeAtomMaterial, makeBondMaterial, makeDensityMaterial,
   describeVisualProfile
 } from "./scientific-scene-quality.js?v=1";
 import { ScientificSonifier, mapWavelengthToAudiblePitch } from "./scientific-audio-engine.js?v=1";

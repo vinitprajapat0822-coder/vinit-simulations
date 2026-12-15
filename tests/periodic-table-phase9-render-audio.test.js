@@ -69,6 +69,7 @@ assert.match(molecular,/createStage/);
 assert.match(solid,/makeDensityMaterial/);
 assert.match(solid,/InstancedMesh/);
 assert.match(solid,/HRTF spatialisation|HRTF/);
+assert.match(solid,/addStudioLighting, applyStudioSceneProfile/);
 assert.match(solid,/new ResizeObserver\(resize\)/);
 
 // The original Canvas fallback, visibility cleanup and reduced-motion controls remain present.
