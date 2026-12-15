@@ -17,6 +17,9 @@ const workflow=fs.readFileSync(path.join(root,'.github/workflows/quality-gate.ym
 
 // Adaptive physically based rendering profiles: desktop detail, mobile DPR and battery limits.
 assert.match(quality,/resolveVisualProfile/);
+assert.match(quality,/pointer:\s*coarse/);
+assert.match(quality,/applyStudioSceneProfile/);
+assert.match(quality,/updateStudioLighting/);
 assert.match(quality,/maxPixelRatio/);
 assert.match(quality,/particleBudget/);
 assert.match(quality,/MeshPhysicalMaterial/);
@@ -49,6 +52,7 @@ for(const [name,js,html] of [
  assert.match(js,/resolveVisualProfile/);
  assert.match(js,/configureStudioRenderer/);
  assert.match(js,/createStudioEnvironment|environmentHandle/);
+ assert.match(js,/applyStudioSceneProfile/);
  assert.match(js,/ScientificSonifier/);
  assert.match(js,/setSpatial|setSpatial\(/);
  assert.match(html,/id="visual-quality"/);
@@ -65,6 +69,7 @@ assert.match(molecular,/createStage/);
 assert.match(solid,/makeDensityMaterial/);
 assert.match(solid,/InstancedMesh/);
 assert.match(solid,/HRTF spatialisation|HRTF/);
+assert.match(solid,/new ResizeObserver\(resize\)/);
 
 // The original Canvas fallback, visibility cleanup and reduced-motion controls remain present.
 assert.match(molecular,/startCanvasFallback/);

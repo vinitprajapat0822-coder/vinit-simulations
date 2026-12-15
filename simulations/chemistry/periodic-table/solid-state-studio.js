@@ -11,7 +11,7 @@ const sonifier = new ScientificSonifier();
 "use strict";
 const root=document.getElementById("scene-root");if(!root)return;const $=(id)=>document.getElementById(id);
 const ui={fallback:$("fallback-canvas"),status:$("render-status"),caption:$("scene-caption"),title:$("info-title"),text:$("info-text"),source:$("source-link"),structure:$("structure-select"),orbital:$("orbital-select"),spectrum:$("spectrum-select"),lineList:$("line-list"),play:$("audio-play"),pause:$("audio-pause"),stop:$("audio-stop"),mute:$("audio-mute"),volume:$("audio-volume"),audioStatus:$("audio-status"),quality:$("visual-quality"),qualityStatus:$("quality-status"),spatial:$("audio-spatial")};
-const state={data:null,spectra:null,mode:"crystal",selectedOrbital:"2p-z",scene:null,camera:null,renderer:null,controls:null,content:null,resizeObserver:null,raf:0,lastFrame:0,samples:[],pixelRatio:1,fallback:false,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches,audio:null,master:null,audioNodes:[],audioTimer:0,audioIndex:0,playing:false,muted:false,envTarget:null,environmentHandle:null,profile:null};
+const state={data:null,spectra:null,mode:"crystal",selectedOrbital:"2p-z",scene:null,camera:null,renderer:null,controls:null,content:null,resizeObserver:null,raf:0,lastFrame:0,samples:[],pixelRatio:1,fallback:false,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches,audio:null,master:null,audioNodes:[],audioTimer:0,audioIndex:0,playing:false,muted:false,envTarget:null,environmentHandle:null,profile:null,lights:null};
 const MATERIALS={C:{color:0x9aaec4,radius:.23,metalness:.2,roughness:.24},Na:{color:0xf0c57b,radius:.30,metalness:.62,roughness:.24},Cl:{color:0x80dfad,radius:.30,metalness:.06,roughness:.26},Zn:{color:0x83d7ee,radius:.30,metalness:.75,roughness:.22},S:{color:0xf2ca68,radius:.30,metalness:.1,roughness:.28}};
 const ORBITAL_COLORS={"1s":0x6eddf4,"2p-z":0x82aaff,"3d-xy":0xb59cff,"3d-z2":0xf0c77a};
 function status(text,kind){ui.status.textContent=text;ui.status.dataset.state=kind||"ready";}
@@ -96,12 +96,36 @@ function createRenderer(){
  state.renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback("The WebGL context was lost.");});
  state.scene=new THREE.Scene();state.scene.background=new THREE.Color(0x030a17);state.scene.fog=new THREE.FogExp2(0x030a17,.012);state.camera=new THREE.PerspectiveCamera(40,1,.1,250);state.camera.position.set(13,10,15);
  state.controls=new OrbitControls(state.camera,state.renderer.domElement);state.controls.enableDamping=true;state.controls.dampingFactor=.055;state.controls.rotateSpeed=.58;state.controls.zoomSpeed=.78;state.controls.panSpeed=.55;state.controls.autoRotate=false;state.controls.addEventListener("change",renderOnce);
- addStudioLighting(THREE,state.scene,state.profile);
+ state.lights=addStudioLighting(THREE,state.scene,state.profile);
  state.environmentHandle=createStudioEnvironment(THREE,state.renderer,state.scene,state.profile);state.envTarget=state.environmentHandle.target;ui.qualityStatus.textContent=describeVisualProfile(state.profile);
  state.content=new THREE.Group();state.scene.add(state.content);const pts=randomStars(),geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));state.scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x9acaf2,size:.055,transparent:true,opacity:.48,depthWrite:false})));resize();status("WEBGL2 · "+describeVisualProfile(state.profile));return true;
  }catch(e){fallback(e&&e.message?e.message:"WebGL2 renderer could not be created.");return false;}
 }
-function resize(){if(state.fallback){drawFallback();return;}if(!state.renderer)return;const w=Math.max(1,root.clientWidth),h=Math.max(1,root.clientHeight);state.renderer.setSize(w,h,false);state.camera.aspect=w/h;state.camera.updateProjectionMatrix();renderOnce();}
+function resize(){
+ if(state.fallback){drawFallback();return;}
+ if(!state.renderer)return;
+ const nextProfile=resolveVisualProfile(ui.quality.value);
+ const profileChanged=!state.profile||
+  state.profile.highDetail!==nextProfile.highDetail||
+  state.profile.shadows!==nextProfile.shadows||
+  state.profile.maxPixelRatio!==nextProfile.maxPixelRatio||
+  state.profile.particleBudget!==nextProfile.particleBudget||
+  state.profile.particleSize!==nextProfile.particleSize||
+  state.profile.environmentIntensity!==nextProfile.environmentIntensity||
+  state.profile.exposure!==nextProfile.exposure;
+ state.profile=nextProfile;
+ if(profileChanged){
+  state.pixelRatio=configureStudioRenderer(THREE,state.renderer,root,state.profile);
+  applyStudioSceneProfile(state.scene,state.lights,state.profile);
+  ui.qualityStatus.textContent=describeVisualProfile(state.profile);
+ }else{
+  const nextRatio=Math.min(devicePixelRatio||1,state.profile.maxPixelRatio);
+  if(Math.abs(nextRatio-state.pixelRatio)>.03){state.pixelRatio=nextRatio;state.renderer.setPixelRatio(nextRatio);}
+ }
+ const w=Math.max(1,root.clientWidth),h=Math.max(1,root.clientHeight);
+ state.renderer.setSize(w,h,false);state.camera.aspect=w/h;state.camera.updateProjectionMatrix();
+ if(profileChanged)renderCurrent();else renderOnce();
+}
 function renderOnce(){if(state.renderer&&!state.fallback)state.renderer.render(state.scene,state.camera);}
 function frame(now){state.raf=0;if(document.hidden||state.fallback)return;if(state.controls)state.controls.update();if(state.content&&!state.reduced&&state.lastFrame)state.content.rotation.y+=Math.min(.05,(now-state.lastFrame)/1000)*.10;renderOnce();if(state.lastFrame){state.samples.push(now-state.lastFrame);if(state.samples.length>60)state.samples.shift();if(state.samples.length===60)adaptQuality();}state.lastFrame=now;state.raf=requestAnimationFrame(frame);}
 function adaptQuality(){if(!state.renderer||state.fallback||!state.profile)return;const avg=state.samples.reduce((a,b)=>a+b,0)/state.samples.length,min=state.profile.mobile?.82:.88,max=state.profile.maxPixelRatio;let next=state.pixelRatio;if(avg>25)next=Math.max(min,next-.10);else if(avg<16)next=Math.min(max,next+.025);if(Math.abs(next-state.pixelRatio)>.015){state.pixelRatio=next;state.renderer.setPixelRatio(next);resize();}}
@@ -155,6 +179,7 @@ function applyVisualQuality(){
   return;
  }
  state.pixelRatio=configureStudioRenderer(THREE,state.renderer,root,state.profile);
+ applyStudioSceneProfile(state.scene,state.lights,state.profile);
  state.renderer.setSize(root.clientWidth||1,root.clientHeight||1,false);
  renderCurrent();
  status("WEBGL2 · "+describeVisualProfile(state.profile));
@@ -169,6 +194,9 @@ function bind(){document.querySelectorAll("[data-mode]").forEach(b=>b.addEventLi
  ui.quality.addEventListener("change",applyVisualQuality);}
 function visibility(){if(document.hidden){stopLoop();if(state.playing)stopAudio(false,"Sonification paused because the page was hidden. Press Play to continue.",true);}else if(state.fallback)drawFallback();else startLoop();}
 function cleanup(){stopLoop();stopAudio(true);if(state.resizeObserver)state.resizeObserver.disconnect();if(state.controls)state.controls.dispose();if(state.renderer){state.renderer.dispose();state.renderer.forceContextLoss();}if(state.envTarget)state.envTarget.dispose();if(state.environmentHandle)state.environmentHandle.dispose();sonifier.close();}
-async function init(){try{const urls=["/data/chemistry/periodic-table/crystal-structures.v1.json","/data/chemistry/periodic-table/atomic-spectral-lines.v1.json"],responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-cache"})));responses.forEach(r=>{if(!r.ok)throw Error("Scientific data request failed ("+r.status+").");});const payload=await Promise.all(responses.map(r=>r.json()));validate(payload[0],payload[1]);state.data=payload[0];state.spectra=payload[1];state.data.structures.forEach(s=>option(ui.structure,s.id,s.name));state.spectra.species.forEach(s=>option(ui.spectrum,s.id,s.label));ui.structure.value=state.data.structures[0].id;ui.spectrum.value=state.spectra.species[0].id;state.selectedOrbital=ui.orbital.value;bind();const ok=createRenderer();if(ok){if(typeof ResizeObserver==="function"){state.resizeObserver=new ResizeObserver(resize);state.resizeObserver.observe(root);}else addEventListener("resize",resize,{passive:true});}renderCurrent();startLoop();document.addEventListener("visibilitychange",visibility);addEventListener("pagehide",cleanup,{once:true});}catch(e){status("DATA OR RENDERER ERROR","error");ui.text.textContent=e&&e.message?e.message:"Scientific data could not be loaded.";}}
+async function init(){try{const urls=["/data/chemistry/periodic-table/crystal-structures.v1.json","/data/chemistry/periodic-table/atomic-spectral-lines.v1.json"],responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-cache"})));responses.forEach(r=>{if(!r.ok)throw Error("Scientific data request failed ("+r.status+").");});const payload=await Promise.all(responses.map(r=>r.json()));validate(payload[0],payload[1]);state.data=payload[0];state.spectra=payload[1];state.data.structures.forEach(s=>option(ui.structure,s.id,s.name));state.spectra.species.forEach(s=>option(ui.spectrum,s.id,s.label));ui.structure.value=state.data.structures[0].id;ui.spectrum.value=state.spectra.species[0].id;state.selectedOrbital=ui.orbital.value;bind();createRenderer();
+ if(typeof ResizeObserver==="function"){state.resizeObserver=new ResizeObserver(resize);state.resizeObserver.observe(root);}
+ else addEventListener("resize",resize,{passive:true});
+ renderCurrent();startLoop();document.addEventListener("visibilitychange",visibility);addEventListener("pagehide",cleanup,{once:true});}catch(e){status("DATA OR RENDERER ERROR","error");ui.text.textContent=e&&e.message?e.message:"Scientific data could not be loaded.";}}
 init();
 })();

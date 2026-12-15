@@ -1,7 +1,10 @@
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 export function resolveVisualProfile(preset = "auto", viewport = window, device = navigator) {
-  const mobile = viewport.matchMedia ? viewport.matchMedia("(max-width: 760px)").matches : viewport.innerWidth < 760;
+  const narrowViewport = viewport.matchMedia ? viewport.matchMedia("(max-width: 760px)").matches : viewport.innerWidth < 760;
+  // Keep phone/tablet profiles conservative in landscape, where viewport width alone is misleading.
+  const coarsePointer = viewport.matchMedia ? viewport.matchMedia("(pointer: coarse)").matches : Number(device.maxTouchPoints) > 0;
+  const mobile = narrowViewport || (coarsePointer && viewport.innerWidth < 1100);
   const memory = Number(device.deviceMemory) || 4;
   const constrained = mobile || memory <= 4;
   const mode = ["auto", "high", "battery"].includes(preset) ? preset : "auto";
@@ -77,7 +80,38 @@ export function addStudioLighting(THREE, scene, profile) {
   const warm = new THREE.PointLight(0x987dff, profile.highDetail ? 30 : 18, 26, 2);
   warm.position.set(6, -3, 4);
   [hemi, key, fill, rim, warm].forEach(light => scene.add(light));
-  return { hemi, key, fill, rim, warm };
+  const lights = { hemi, key, fill, rim, warm };
+  updateStudioLighting(lights, profile);
+  return lights;
+}
+
+export function updateStudioLighting(lights, profile) {
+  if (!lights || !profile) return;
+  const high = Boolean(profile.highDetail);
+  if (lights.hemi) lights.hemi.intensity = high ? 1.55 : 1.2;
+  if (lights.key) {
+    lights.key.intensity = high ? 4.1 : 3.2;
+    lights.key.castShadow = Boolean(profile.shadows);
+    if (lights.key.shadow) {
+      const mapSize = profile.shadows ? 1536 : 512;
+      lights.key.shadow.mapSize.set(mapSize, mapSize);
+      lights.key.shadow.camera.near = 0.5;
+      lights.key.shadow.camera.far = 48;
+      lights.key.shadow.bias = -0.00015;
+      lights.key.shadow.normalBias = 0.025;
+      lights.key.shadow.camera.updateProjectionMatrix?.();
+    }
+  }
+  if (lights.rim) lights.rim.intensity = high ? 52 : 34;
+  if (lights.warm) lights.warm.intensity = high ? 30 : 18;
+}
+
+export function applyStudioSceneProfile(scene, lights, profile) {
+  if (!profile) return;
+  updateStudioLighting(lights, profile);
+  if (scene && "environmentIntensity" in scene) {
+    scene.environmentIntensity = profile.environmentIntensity;
+  }
 }
 
 export function makeAtomMaterial(THREE, style, profile) {

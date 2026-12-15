@@ -35,6 +35,7 @@ let audioStopTimer = 0;
 let qualityTools = null;
 let rendererProfile = null;
 let environmentHandle = null;
+let studioLights = null;
 let sonifier = null;
 
 const ELEMENT_STYLE = {
@@ -165,7 +166,7 @@ function initThree(THREEApi) {
   controls.maxDistance = 12;
   controls.target.set(0, 0, 0);
   controls.addEventListener("change", requestRender);
-  qualityTools.addStudioLighting(THREE, scene, rendererProfile);
+  studioLights = qualityTools.addStudioLighting(THREE, scene, rendererProfile);
   environmentHandle = qualityTools.createStudioEnvironment(THREE, renderer, scene, rendererProfile);
   createStarField();
   createStage();
@@ -361,12 +362,31 @@ function resizeScene() {
   if (!renderer || !camera) return;
   const width = Math.max(1, root.clientWidth);
   const height = Math.max(1, root.clientHeight);
-  rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality")?.value || "auto");
-  const nextPixelRatio = Math.min(window.devicePixelRatio || 1, rendererProfile.maxPixelRatio);
-  if (Math.abs(nextPixelRatio - rendererPixelRatio) > 0.03) { rendererPixelRatio = nextPixelRatio; renderer.setPixelRatio(rendererPixelRatio); }
+  const nextProfile = qualityTools.resolveVisualProfile(byId("visual-quality")?.value || "auto");
+  const profileChanged = !rendererProfile ||
+    rendererProfile.highDetail !== nextProfile.highDetail ||
+    rendererProfile.shadows !== nextProfile.shadows ||
+    rendererProfile.maxPixelRatio !== nextProfile.maxPixelRatio ||
+    rendererProfile.particleBudget !== nextProfile.particleBudget ||
+    rendererProfile.particleSize !== nextProfile.particleSize ||
+    rendererProfile.environmentIntensity !== nextProfile.environmentIntensity ||
+    rendererProfile.exposure !== nextProfile.exposure;
+  rendererProfile = nextProfile;
+  if (profileChanged) {
+    rendererPixelRatio = qualityTools.configureStudioRenderer(THREE, renderer, root, rendererProfile);
+    qualityTools.applyStudioSceneProfile(scene, studioLights, rendererProfile);
+    buildMoleculeScene();
+    byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);
+  } else {
+    const nextPixelRatio = Math.min(window.devicePixelRatio || 1, rendererProfile.maxPixelRatio);
+    if (Math.abs(nextPixelRatio - rendererPixelRatio) > 0.03) {
+      rendererPixelRatio = nextPixelRatio;
+      renderer.setPixelRatio(rendererPixelRatio);
+    }
+    renderer.setSize(width, height, false);
+  }
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
-  renderer.setSize(width, height);
   requestRender();
 }
 
@@ -541,6 +561,7 @@ function applyVisualQuality() {
   if (!renderer || !qualityTools) return;
   rendererProfile = qualityTools.resolveVisualProfile(byId("visual-quality").value);
   rendererPixelRatio = qualityTools.configureStudioRenderer(THREE, renderer, root, rendererProfile);
+  qualityTools.applyStudioSceneProfile(scene, studioLights, rendererProfile);
   buildMoleculeScene();
   byId("quality-status").textContent = qualityTools.describeVisualProfile(rendererProfile);
   setStatus("WEBGL2 · " + qualityTools.describeVisualProfile(rendererProfile), false);
