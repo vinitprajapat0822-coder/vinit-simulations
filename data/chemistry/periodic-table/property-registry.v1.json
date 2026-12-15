@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-periodic-table-property-registry",
+  "recordCount": 45,
+  "valuePolicy": "Registry only. Numeric and categorical values live in versioned property-specific datasets. Each record must carry source, citation locator, units, conditions, uncertainty/qualification and validation status. An element property is not assumed to be a universal scalar when its chemical species or environment changes.",
+  "comparisonPolicy": "Never compare records unless their definitions, units, reference conditions, chemical species, and measurement conventions are compatible.",
+  "properties": [
+    {
+      "id": "atomic_radius",
+      "label": "Atomic radius",
+      "scope": "element",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "pm"
+      ],
+      "requiredContextFields": [
+        "radiusDefinition",
+        "phase",
+        "coordination",
+        "bondingModel"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "secondary-value-imported-radius-definition-unspecified",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "PubChem AtomicRadius field; radius type is not specified in the adapted export."
+    },
+    {
+      "id": "ionic_radius",
+      "label": "Ionic radius",
+      "scope": "ion",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "pm"
+      ],
+      "requiredContextFields": [
+        "ionCharge",
+        "coordinationNumber",
+        "spinState",
+        "coordinationGeometry",
+        "crystalOrSolutionConvention"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025",
+        "shannon-ionic-radii-1976"
+      ],
+      "status": "Shannon-Table-1-element-ion-records-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [],
+      "valuesInPhase8": true,
+      "phase8Caveat": "492 digitized element-ion rows across 94 elements. Charge, coordination, spin and effective/crystal radius conventions are retained. This is not complete coverage of every ion state or coordination.",
+      "phase8Status": "selected-Shannon-effective-radii-imported-six-coordinate"
+    },
+    {
+      "id": "first_ionization_energy",
+      "label": "First ionization energy",
+      "scope": "atom",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "gasPhase",
+        "groundState",
+        "referenceTemperature"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69",
+        "nist-asd-ionization-stages-h-ds"
+      ],
+      "status": "NIST-ASD-ground-state-first-ionization-data-H-to-Hs-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Single PubChem IonizationEnergy field; successive stages are not provided.",
+      "valuesInPhase8": true,
+      "phase8Caveat": "NIST ASD v5.12 first-ionization values for 108 elements through Hs; raw source qualifier, available uncertainty and bibliography code retained. The PubChem secondary snapshot remains a separate field."
+    },
+    {
+      "id": "successive_ionization_energies",
+      "label": "Successive ionization energies",
+      "scope": "atom_or_ion",
+      "valueType": "series",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "chargeState",
+        "electronRemoved",
+        "gasPhase"
+      ],
+      "primarySourceIds": [
+        "nist-asd-srd78-v5-12"
+      ],
+      "status": "NIST-ASD-stages-I-III-H-to-Hs-plus-selected-longer-sequences",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "nist-asd-successive-ionization-selected",
+        "nist-asd-ionization-stages-h-ds"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "321 NIST rows: stage I 108, stage II 107, stage III 106 through Hs; a separate selected dataset keeps longer sequences for Na, Mg, Al, Ca and Fe.",
+      "phase8Status": "NIST-ASD-successive-ionization-series-imported-selected-elements"
+    },
+    {
+      "id": "electron_affinity",
+      "label": "Electron affinity",
+      "scope": "atom_or_molecule",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "neutralSpecies",
+        "gasPhase",
+        "signConvention"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "secondary-snapshot-imported-source-sign-preserved",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Source sign and eV values are preserved without conversion."
+    },
+    {
+      "id": "electronegativity",
+      "label": "Electronegativity",
+      "scope": "element_in_bonding_context",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "dimensionless"
+      ],
+      "requiredContextFields": [
+        "scale:Pauling|Mulliken|Allen|other"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "pauling-scale-secondary-snapshot-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Pauling scale only; missing values remain unavailable."
+    },
+    {
+      "id": "electropositivity",
+      "label": "Electropositivity",
+      "scope": "element_or_bonding_context",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative"
+      ],
+      "requiredContextFields": [
+        "definitionAndDerivation"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "definition-policy-required",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "metallic_character",
+      "label": "Metallic character",
+      "scope": "element",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative"
+      ],
+      "requiredContextFields": [
+        "propertyDefinition",
+        "physicalOrChemicalCriterion"
+      ],
+      "primarySourceIds": [
+        "iupac-periodic-table-2022"
+      ],
+      "status": "Group15-qualitative-example-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "oxidizing_nature",
+      "label": "Oxidizing nature / oxidizing power",
+      "scope": "species_or_redox_couple",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "V",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "redoxCouple",
+        "oxidationState",
+        "solvent",
+        "pH",
+        "temperature",
+        "standardState"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "halogen-standard-redox-couples-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "openstax-standard-reduction-potentials"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "reducing_nature",
+      "label": "Reducing nature / reducing power",
+      "scope": "species_or_redox_couple",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "V",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "redoxCouple",
+        "oxidationState",
+        "solvent",
+        "pH",
+        "temperature",
+        "standardState"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "Group15-and-Group16-hydride-trends-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module",
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "screening_effect",
+      "label": "Screening / shielding effect",
+      "scope": "atom_or_ion_model",
+      "valueType": "model",
+      "acceptedUnits": [
+        "dimensionless"
+      ],
+      "requiredContextFields": [
+        "orbital",
+        "chargeState",
+        "model",
+        "method"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "Slater-calculator-config-input-added-model-estimate",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-slater-rules",
+        "pubchem-electron-configuration-secondary"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "effective_nuclear_charge",
+      "label": "Effective nuclear charge (Zeff)",
+      "scope": "electron_in_atom_or_ion",
+      "valueType": "model",
+      "acceptedUnits": [
+        "effective_charge_units"
+      ],
+      "requiredContextFields": [
+        "orbital",
+        "chargeState",
+        "method",
+        "configuration"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "Slater-calculator-config-input-added-model-estimate",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-slater-rules",
+        "pubchem-electron-configuration-secondary"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "valency_with_respect_to_oxygen",
+      "label": "Valency / oxidation-state pattern with respect to oxygen",
+      "scope": "element_in_compound",
+      "valueType": "multi",
+      "acceptedUnits": [
+        "oxidation-state",
+        "stoichiometric-ratio"
+      ],
+      "requiredContextFields": [
+        "compoundFormula",
+        "oxidationState",
+        "chargeBalance"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "multiple-values-not-single-trend",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Represented through explicit compound formula and oxidation-state context, not as a single universal element scalar.",
+      "phase8Status": "compound-specific-oxidation-state-and-stoichiometry-scope-defined"
+    },
+    {
+      "id": "valency_with_respect_to_hydrogen",
+      "label": "Valency / stoichiometric pattern with respect to hydrogen",
+      "scope": "element_in_compound",
+      "valueType": "multi",
+      "acceptedUnits": [
+        "oxidation-state",
+        "stoichiometric-ratio"
+      ],
+      "requiredContextFields": [
+        "compoundFormula",
+        "oxidationState",
+        "chargeBalance"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "multiple-values-not-single-trend",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Represented through explicit compound formula and oxidation-state context, not as a single universal element scalar.",
+      "phase8Status": "compound-specific-oxidation-state-and-stoichiometry-scope-defined"
+    },
+    {
+      "id": "hydride_stability",
+      "label": "Hydride stability",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "kJ mol-1",
+        "°C"
+      ],
+      "requiredContextFields": [
+        "hydrideFormula",
+        "phase",
+        "decompositionReaction",
+        "pressure",
+        "temperature"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "qualitative-Group15-and-Group16-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module",
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "hydride_acidic_character",
+      "label": "Acidic character of hydrides",
+      "scope": "compound_or_species",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "pKa",
+        "equilibrium-constant"
+      ],
+      "requiredContextFields": [
+        "solvent",
+        "temperature",
+        "hydrideFormula",
+        "conjugateBase"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "aqueous-Group16-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "hydride_basic_character",
+      "label": "Basic character of hydrides",
+      "scope": "compound_or_species",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "pKa",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "solvent",
+        "temperature",
+        "protonAffinity",
+        "gasBasicity"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "qualitative-Group15-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "oxide_basic_character",
+      "label": "Basic character of oxides",
+      "scope": "compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "pKa"
+      ],
+      "requiredContextFields": [
+        "oxideFormula",
+        "oxidationState",
+        "solvent",
+        "reaction"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "qualitative-Period3-and-Group15-context-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-period3-oxide-acidbase",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "oxide_acidic_character",
+      "label": "Acidic character of oxides",
+      "scope": "compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "pKa"
+      ],
+      "requiredContextFields": [
+        "oxideFormula",
+        "oxidationState",
+        "solvent",
+        "reaction"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "qualitative-Period3-and-Group15-context-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-period3-oxide-acidbase",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "oxide_amphoteric_character",
+      "label": "Amphoteric character of oxides",
+      "scope": "compound",
+      "valueType": "categorical",
+      "acceptedUnits": [
+        "categorical"
+      ],
+      "requiredContextFields": [
+        "oxideFormula",
+        "acidReaction",
+        "baseReaction",
+        "conditions"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "qualitative-reaction-context-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-period3-oxide-acidbase",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "oxoacid_strength",
+      "label": "Strength of oxoacids",
+      "scope": "compound_or_acid_species",
+      "valueType": "scalar_or_series",
+      "acceptedUnits": [
+        "pKa",
+        "Ka"
+      ],
+      "requiredContextFields": [
+        "oxoacidFormula",
+        "solvent",
+        "temperature",
+        "ionicStrength",
+        "protonationStep"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "status": "qualitative-family-rules-imported-no-unscoped-pKa",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-oxoacid-trends"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "halide_covalent_character",
+      "label": "Covalent character of halides",
+      "scope": "compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "model-output"
+      ],
+      "requiredContextFields": [
+        "halideFormula",
+        "cationCharge",
+        "cationSize",
+        "anionPolarizability",
+        "structure"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "fajans-qualitative-comparisons-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-fajans-rules",
+        "ciet-ncert-group15-module"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "carbonate_thermal_stability",
+      "label": "Thermal stability of carbonates",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "carbonateFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-group2-thermal-salts",
+        "egyankosh-periodicity-unit10"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "nitrate_thermal_stability",
+      "label": "Thermal stability of nitrates",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "nitrateFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "libretexts-group2-thermal-salts"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "sulfate_thermal_stability",
+      "label": "Thermal stability of sulfates",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "sulfateFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "egyankosh-periodicity-unit10"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "hydroxide_thermal_stability",
+      "label": "Thermal stability of hydroxides",
+      "scope": "compound",
+      "valueType": "contextual",
+      "acceptedUnits": [
+        "°C",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "hydroxideFormula",
+        "decompositionReaction",
+        "atmosphere",
+        "pressure",
+        "heatingRate",
+        "phase"
+      ],
+      "primarySourceIds": [],
+      "status": "Group2-qualitative-series-imported",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "kahe-group2-hydroxide-stability"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "density",
+      "label": "Density",
+      "scope": "element_or_material",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "kg m-3",
+        "g cm-3"
+      ],
+      "requiredContextFields": [
+        "phase",
+        "temperature",
+        "pressure",
+        "purity",
+        "allotrope"
+      ],
+      "primarySourceIds": [],
+      "status": "secondary-snapshot-imported-conditions-limited",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "valuesInPhase2": true,
+      "phase2Caveat": "Phase and reference conditions are not fully normalised."
+    },
+    {
+      "id": "elemental_abundance",
+      "label": "Elemental abundance",
+      "scope": "element_in_reservoir",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "mass-fraction",
+        "mole-fraction",
+        "ppm",
+        "ppb"
+      ],
+      "requiredContextFields": [
+        "reservoir:Earth-crust|ocean|atmosphere|solar|universe",
+        "measurementBasis"
+      ],
+      "primarySourceIds": [],
+      "status": "source-separated-multi-reservoir-compilation-imported-Z1-94",
+      "valuesInPhase0": false,
+      "valuesInPhase8": true,
+      "supplementalSourceIds": [
+        "wikipedia-element-abundance-data-page-2025"
+      ],
+      "phase8Caveat": "780 source values across 13 independent published columns for 94 elements. Reservoir-specific units are retained; Z=95–118 remain missing. This is a CC BY-SA 4.0 derivative compilation, not one primary measurement set; columns are not averaged."
+    },
+    {
+      "id": "hydration_enthalpy",
+      "label": "Hydration enthalpy / hydration energy",
+      "scope": "ion",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "ionCharge",
+        "solvent",
+        "temperature",
+        "standardState",
+        "signConvention",
+        "convention"
+      ],
+      "primarySourceIds": [],
+      "status": "selected-ion-298K-values-imported-convention-noted",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "york-chemistry-databook-hydration",
+        "egyankosh-periodicity-unit10"
+      ],
+      "valuesInPhase3": true,
+      "phase3ScopeCaveat": "The Observatory stores compound/species-level rules or values with explicit family and condition context; it is not a single elemental constant."
+    },
+    {
+      "id": "hydrated_ionic_radius",
+      "label": "Hydrated ionic radius",
+      "scope": "ion_in_solution",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "pm"
+      ],
+      "requiredContextFields": [
+        "ionCharge",
+        "solvent",
+        "temperature",
+        "concentration",
+        "measurementModel",
+        "coordination"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "molar_conductivity",
+      "label": "Molar conductivity",
+      "scope": "electrolyte_or_ion_in_solution",
+      "valueType": "scalar_or_curve",
+      "acceptedUnits": [
+        "S m2 mol-1",
+        "S cm2 mol-1"
+      ],
+      "requiredContextFields": [
+        "electrolyteOrIon",
+        "solvent",
+        "temperature",
+        "concentration",
+        "limitingOrFinite"
+      ],
+      "primarySourceIds": [],
+      "status": "selected-aqueous-limiting-ionic-conductivities-imported-298.15K",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "atkins-limiting-ionic-conductivities-2023"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "13 selected ionic limiting molar conductivities at infinite dilution in water, 298.15 K; values are a secondary transcription from an attributed textbook table, not neutral-element or finite-concentration measurements.",
+      "phase8Status": "selected-aqueous-limiting-ionic-conductivities-imported-298.15K"
+    },
+    {
+      "id": "bond_length",
+      "label": "Bond length",
+      "scope": "bond_in_molecule_or_solid",
+      "valueType": "scalar_or_distribution",
+      "acceptedUnits": [
+        "pm",
+        "angstrom"
+      ],
+      "requiredContextFields": [
+        "bondIdentity",
+        "molecularGeometry",
+        "phase",
+        "temperature",
+        "method"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "nist-webbook-srd69",
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Selected molecular and hydride examples only; not a full element-wide bond-length series.",
+      "phase8Status": "selected-NIST-molecular-model-and-Group16-hydride-bond-lengths"
+    },
+    {
+      "id": "bond_enthalpy",
+      "label": "Bond enthalpy / bond strength",
+      "scope": "bond_type_in_species",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "species",
+        "bondType",
+        "gasPhase",
+        "temperature",
+        "meanOrSpecific"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Selected E–H bond dissociation enthalpies for Group 16 hydrides; not mean bond enthalpy for all bonds or all elements.",
+      "phase8Status": "selected-Group16-hydride-bond-dissociation-enthalpies"
+    },
+    {
+      "id": "bond_order",
+      "label": "Bond order",
+      "scope": "bond_in_species",
+      "valueType": "model",
+      "acceptedUnits": [
+        "dimensionless"
+      ],
+      "requiredContextFields": [
+        "species",
+        "electronicState",
+        "bondOrderModel"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "bond_angle",
+      "label": "Bond angle",
+      "scope": "molecule_or_complex",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "degree"
+      ],
+      "requiredContextFields": [
+        "molecule",
+        "conformation",
+        "phase",
+        "temperature"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Selected molecular geometries only; bond angle is species/conformation dependent.",
+      "phase8Status": "selected-NIST-molecular-geometry-models"
+    },
+    {
+      "id": "potential_energy_surface",
+      "label": "Potential-energy curve / surface",
+      "scope": "molecule_or_interaction",
+      "valueType": "curve",
+      "acceptedUnits": [
+        "eV",
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "coordinates",
+        "electronicState",
+        "method",
+        "basisSet",
+        "environment"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "lattice_energy",
+      "label": "Lattice energy / lattice enthalpy",
+      "scope": "ionic_solid",
+      "valueType": "scalar_or_cycle",
+      "acceptedUnits": [
+        "kJ mol-1"
+      ],
+      "requiredContextFields": [
+        "solidFormula",
+        "formationOrDissociationConvention",
+        "thermochemicalCycle",
+        "polymorph"
+      ],
+      "primarySourceIds": [],
+      "status": "source-gap-needs-audited-reference",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "jahnteller_effect",
+      "label": "Jahn-Teller effect (probable interpretation of voice-note 'Jet effect')",
+      "scope": "ion_or_complex_or_crystal",
+      "valueType": "structure_or_model",
+      "acceptedUnits": [
+        "bond-length-distortion",
+        "energy-splitting"
+      ],
+      "requiredContextFields": [
+        "oxidationState",
+        "electronConfiguration",
+        "coordinationGeometry",
+        "spinState",
+        "temperature"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "probable-term-needs-final-confirmation",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Jahn–Teller is treated as the probable intended term; original voice phrase remains provisional until user confirmation.",
+      "phase8Status": "concept-source-mapped-term-confirmation-pending"
+    },
+    {
+      "id": "inert_pair_effect",
+      "label": "Inert-pair effect",
+      "scope": "element_in_compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative",
+        "energy-difference"
+      ],
+      "requiredContextFields": [
+        "group",
+        "oxidationState",
+        "compound",
+        "relativisticContext"
+      ],
+      "primarySourceIds": [
+        "iupac-periodic-table-2022"
+      ],
+      "status": "conceptual-model-and-evidence-required",
+      "valuesInPhase0": false,
+      "supplementalSourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "valuesInPhase8": true,
+      "phase8Caveat": "Qualitative concept requires oxidation-state and compound-specific examples; no universal numerical score is assigned.",
+      "phase8Status": "concept-and-source-mapping-defined-values-pending"
+    },
+    {
+      "id": "fajans_rule_effect",
+      "label": "Fajans' rule / polarisation and covalent character",
+      "scope": "ionic_compound",
+      "valueType": "qualitative_or_derived",
+      "acceptedUnits": [
+        "qualitative"
+      ],
+      "requiredContextFields": [
+        "cationCharge",
+        "cationRadius",
+        "anionRadius",
+        "anionPolarizability",
+        "structure"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "status": "probable-interpretation-of-voice-note-fcx-seed",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "dissociation_potential_unresolved",
+      "label": "Unresolved voice-note term: '5 digestion potential'",
+      "scope": "unresolved",
+      "valueType": "unresolved",
+      "acceptedUnits": [],
+      "requiredContextFields": [
+        "original-phrase-and-user-confirmation"
+      ],
+      "primarySourceIds": [],
+      "status": "awaiting-term-confirmation",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "strength_of_csc_unresolved",
+      "label": "Unresolved voice-note term: 'strength of CSC' (possible oxoacid-strength reference)",
+      "scope": "unresolved",
+      "valueType": "unresolved",
+      "acceptedUnits": [],
+      "requiredContextFields": [
+        "original-phrase-and-user-confirmation"
+      ],
+      "primarySourceIds": [],
+      "status": "awaiting-term-confirmation",
+      "valuesInPhase0": false
+    },
+    {
+      "id": "melting_point",
+      "label": "Melting point",
+      "scope": "element_or_material",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "K"
+      ],
+      "requiredContextFields": [
+        "phase",
+        "allotrope",
+        "pressure",
+        "purity",
+        "measurementMethod"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "status": "secondary-snapshot-imported-conditions-limited",
+      "valuesInPhase0": false,
+      "valuesInPhase2": true
+    },
+    {
+      "id": "boiling_point",
+      "label": "Boiling point",
+      "scope": "element_or_material",
+      "valueType": "scalar",
+      "acceptedUnits": [
+        "K"
+      ],
+      "requiredContextFields": [
+        "phase",
+        "pressure",
+        "purity",
+        "measurementMethod"
+      ],
+      "primarySourceIds": [
+        "nist-webbook-srd69"
+      ],
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "status": "secondary-snapshot-imported-pressure-context-limited",
+      "valuesInPhase0": false,
+      "valuesInPhase2": true
+    },
+    {
+      "id": "oxidation_states",
+      "label": "Reported oxidation states",
+      "scope": "element_in_compound",
+      "valueType": "categorical-series",
+      "acceptedUnits": [
+        "oxidation-state"
+      ],
+      "requiredContextFields": [
+        "compoundFormula",
+        "species",
+        "phase",
+        "chemicalEnvironment"
+      ],
+      "primarySourceIds": [
+        "iupac-gold-book-2025"
+      ],
+      "supplementalSourceIds": [
+        "pubchem-folio-adapted-snapshot-2026-09-04"
+      ],
+      "status": "reported-categorical-list-imported",
+      "valuesInPhase0": false,
+      "valuesInPhase2": true
+    }
+  ]
+}

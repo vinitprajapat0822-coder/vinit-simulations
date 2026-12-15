@@ -1,0 +1,6334 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-element-abundance-source-resolved",
+  "accessedDate": "2026-12-14",
+  "sourceId": "wikipedia-element-abundance-data-page-2025",
+  "sourcePage": "https://en.wikipedia.org/wiki/Abundances_of_the_elements_(data_page)",
+  "sourceRevisionDate": "2025-04-25",
+  "license": "CC BY-SA 4.0; attribution and share-alike obligations apply.",
+  "attribution": "Independent table columns transcribed from the Wikipedia data page, attributed there to the CRC Handbook of Chemistry and Physics (85th ed.), Kaye & Laby Tables of Physical and Chemical Constants, Greenwood & Earnshaw's Chemistry of the Elements, and Ahrens (ed.), Global Earth Physics.",
+  "policy": "Each source column remains an independent published estimate. Blanks stay null. No averaging, harmonisation or universal recommended value is inferred.",
+  "reservoirs": {
+    "earthContinentalCrust": {
+      "unit": "kg element per kg rock (mass fraction)",
+      "columns": {
+        "C1": "CRC Handbook 85th ed. — bulk crust (kg/kg)",
+        "C2": "Kaye & Laby — bulk crust (kg/kg)",
+        "C3": "Greenwood & Earnshaw — bulk crust (kg/kg)",
+        "C4": "Ahrens (Taylor) — bulk crust (kg/kg)",
+        "C5": "Ahrens (Wänke) — bulk crust (kg/kg)",
+        "C6": "Ahrens (Weaver) — bulk crust (kg/kg)"
+      }
+    },
+    "earthUpperCrust": {
+      "unit": "kg element per kg rock (mass fraction)",
+      "columns": {
+        "U1": "Ahrens (Taylor) — upper crust (kg/kg)",
+        "U2": "Ahrens (Shaw) — upper crust (kg/kg)"
+      }
+    },
+    "seaWater": {
+      "unit": "kg element per litre seawater (mass concentration)",
+      "columns": {
+        "W1": "CRC Handbook 85th ed. — seawater (kg/L)",
+        "W2": "Kaye & Laby — seawater (kg/L)"
+      }
+    },
+    "sunAndSolarSystem": {
+      "unit": "atom abundance relative to silicon = 1",
+      "columns": {
+        "S1": "Kaye & Laby — Sun, atoms relative to Si=1",
+        "Y1": "Kaye & Laby — Solar System, atoms relative to Si=1",
+        "Y2": "Ahrens — Solar System, atoms relative to Si=1"
+      }
+    }
+  },
+  "coverage": {
+    "sourceElements": 94,
+    "totalElementRecords": 118,
+    "sourceColumns": {
+      "C1": {
+        "available": 88,
+        "missing": 30,
+        "description": "CRC Handbook 85th ed. — bulk crust (kg/kg)"
+      },
+      "C2": {
+        "available": 72,
+        "missing": 46,
+        "description": "Kaye & Laby — bulk crust (kg/kg)"
+      },
+      "C3": {
+        "available": 76,
+        "missing": 42,
+        "description": "Greenwood & Earnshaw — bulk crust (kg/kg)"
+      },
+      "C4": {
+        "available": 62,
+        "missing": 56,
+        "description": "Ahrens (Taylor) — bulk crust (kg/kg)"
+      },
+      "C5": {
+        "available": 57,
+        "missing": 61,
+        "description": "Ahrens (Wänke) — bulk crust (kg/kg)"
+      },
+      "C6": {
+        "available": 31,
+        "missing": 87,
+        "description": "Ahrens (Weaver) — bulk crust (kg/kg)"
+      },
+      "U1": {
+        "available": 62,
+        "missing": 56,
+        "description": "Ahrens (Taylor) — upper crust (kg/kg)"
+      },
+      "U2": {
+        "available": 39,
+        "missing": 79,
+        "description": "Ahrens (Shaw) — upper crust (kg/kg)"
+      },
+      "W1": {
+        "available": 81,
+        "missing": 37,
+        "description": "CRC Handbook 85th ed. — seawater (kg/L)"
+      },
+      "W2": {
+        "available": 69,
+        "missing": 49,
+        "description": "Kaye & Laby — seawater (kg/L)"
+      },
+      "S1": {
+        "available": 56,
+        "missing": 62,
+        "description": "Kaye & Laby — Sun, atoms relative to Si=1"
+      },
+      "Y1": {
+        "available": 83,
+        "missing": 35,
+        "description": "Kaye & Laby — Solar System, atoms relative to Si=1"
+      },
+      "Y2": {
+        "available": 4,
+        "missing": 114,
+        "description": "Ahrens — Solar System, atoms relative to Si=1"
+      }
+    },
+    "availableSourceValues": 780
+  },
+  "records": [
+    {
+      "atomicNumber": 1,
+      "symbol": "H",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.40×10−3",
+          "numericValue": 0.0014
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": "1.52 0 ×10−3",
+          "numericValue": 0.00152
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.08×10−1",
+          "numericValue": 0.10800000000000001
+        },
+        "W2": {
+          "rawValue": "1.1×10−1",
+          "numericValue": 0.11000000000000001
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.8×104",
+          "numericValue": 28000
+        },
+        "Y1": {
+          "rawValue": "2.8×104*",
+          "numericValue": 28000
+        },
+        "Y2": {
+          "rawValue": "2.79×104",
+          "numericValue": 27900
+        }
+      }
+    },
+    {
+      "atomicNumber": 2,
+      "symbol": "He",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8×10−9",
+          "numericValue": 8e-9
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "7×10−12",
+          "numericValue": 7e-12
+        },
+        "W2": {
+          "rawValue": "7.2×10−12",
+          "numericValue": 7.2e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.7×103",
+          "numericValue": 2700
+        },
+        "Y1": {
+          "rawValue": "2.7×103*",
+          "numericValue": 2700
+        },
+        "Y2": {
+          "rawValue": "2.72×103",
+          "numericValue": 2720
+        }
+      }
+    },
+    {
+      "atomicNumber": 3,
+      "symbol": "Li",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.0×10−5",
+          "numericValue": 0.00002
+        },
+        "C2": {
+          "rawValue": "2.0×10−5",
+          "numericValue": 0.00002
+        },
+        "C3": {
+          "rawValue": "1.8×10−5",
+          "numericValue": 0.000018
+        },
+        "C4": {
+          "rawValue": "1.3×10−5",
+          "numericValue": 0.000013000000000000001
+        },
+        "C5": {
+          "rawValue": "1.37×10−5",
+          "numericValue": 0.000013700000000000003
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2. 0 ×10−5",
+          "numericValue": 0.00002
+        },
+        "U2": {
+          "rawValue": "2.2×10−5",
+          "numericValue": 0.000022000000000000003
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.8×10−7",
+          "numericValue": 1.8e-7
+        },
+        "W2": {
+          "rawValue": "1.7×10−7",
+          "numericValue": 1.7e-7
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "4.0×10−7",
+          "numericValue": 4e-7
+        },
+        "Y1": {
+          "rawValue": "5.7×10−5",
+          "numericValue": 0.000057
+        },
+        "Y2": {
+          "rawValue": "5.71×10−5 (9.2%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 4,
+      "symbol": "Be",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.8×10−6",
+          "numericValue": 0.0000028
+        },
+        "C2": {
+          "rawValue": "2.0×10−6",
+          "numericValue": 0.000002
+        },
+        "C3": {
+          "rawValue": "2×10−6",
+          "numericValue": 0.000002
+        },
+        "C4": {
+          "rawValue": "1.5 00 ×10−6",
+          "numericValue": 0.0000015
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3. 000 ×10−6",
+          "numericValue": 0.000003
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "5.6×10−12",
+          "numericValue": 5.5999999999999996e-12
+        },
+        "W2": {
+          "rawValue": "6×10−13",
+          "numericValue": 6.000000000000001e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "4.0×10−7",
+          "numericValue": 4e-7
+        },
+        "Y1": {
+          "rawValue": "7.0×10−7",
+          "numericValue": 7e-7
+        },
+        "Y2": {
+          "rawValue": "7.30×10−7 (9.5%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 5,
+      "symbol": "B",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.0×10−5",
+          "numericValue": 0.00001
+        },
+        "C2": {
+          "rawValue": "7.0×10−6",
+          "numericValue": 0.000007
+        },
+        "C3": {
+          "rawValue": "9×10−6",
+          "numericValue": 0.000009
+        },
+        "C4": {
+          "rawValue": "1. 0000 ×10−5",
+          "numericValue": 0.00001
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.5 000 ×10−5",
+          "numericValue": 0.000015000000000000002
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4.44×10−6",
+          "numericValue": 0.00000444
+        },
+        "W2": {
+          "rawValue": "4.4×10−6",
+          "numericValue": 0.0000044
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.1×10−5",
+          "numericValue": 0.000011000000000000001
+        },
+        "Y1": {
+          "rawValue": "2.1×10−5",
+          "numericValue": 0.000021000000000000002
+        },
+        "Y2": {
+          "rawValue": "2.12×10−5 (10%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 6,
+      "symbol": "C",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.00×10−4",
+          "numericValue": 0.0002
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": "1.8 0 ×10−4",
+          "numericValue": 0.00018
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "3.76×10−3",
+          "numericValue": 0.00376
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.8×10−5",
+          "numericValue": 0.000028
+        },
+        "W2": {
+          "rawValue": "2.8×10−5",
+          "numericValue": 0.000028
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.0×101",
+          "numericValue": 10
+        },
+        "Y1": {
+          "rawValue": "1.0×101*",
+          "numericValue": 10
+        },
+        "Y2": {
+          "rawValue": "1.01×101",
+          "numericValue": 10.1
+        }
+      }
+    },
+    {
+      "atomicNumber": 7,
+      "symbol": "N",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.9×10−5",
+          "numericValue": 0.000019
+        },
+        "C2": {
+          "rawValue": "2.0×10−5",
+          "numericValue": 0.00002
+        },
+        "C3": {
+          "rawValue": "1.9×10−5",
+          "numericValue": 0.000019
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "5×10−7",
+          "numericValue": 5e-7
+        },
+        "W2": {
+          "rawValue": "1.6×10−5",
+          "numericValue": 0.000016000000000000003
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.1×100",
+          "numericValue": 3.1
+        },
+        "Y1": {
+          "rawValue": "3.1×100*",
+          "numericValue": 3.1
+        },
+        "Y2": {
+          "rawValue": "3.13×100",
+          "numericValue": 3.13
+        }
+      }
+    },
+    {
+      "atomicNumber": 8,
+      "symbol": "O",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4.61×10−1",
+          "numericValue": 0.4610000000000001
+        },
+        "C2": {
+          "rawValue": "3.7×10−1",
+          "numericValue": 0.37000000000000005
+        },
+        "C3": {
+          "rawValue": "4.55 000 ×10−1",
+          "numericValue": 0.455
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "8.57×10−1",
+          "numericValue": 0.8570000000000001
+        },
+        "W2": {
+          "rawValue": "8.8×10−1",
+          "numericValue": 0.8800000000000001
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.4×101",
+          "numericValue": 24
+        },
+        "Y1": {
+          "rawValue": "2.4×101*",
+          "numericValue": 24
+        },
+        "Y2": {
+          "rawValue": "2.38×101 (10%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 9,
+      "symbol": "F",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5.85×10−4",
+          "numericValue": 0.000585
+        },
+        "C2": {
+          "rawValue": "4.6×10−4",
+          "numericValue": 0.00045999999999999996
+        },
+        "C3": {
+          "rawValue": "5.44×10−4",
+          "numericValue": 0.0005440000000000001
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "5.25×10−4",
+          "numericValue": 0.0005250000000000001
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.3×10−6",
+          "numericValue": 0.0000013
+        },
+        "W2": {
+          "rawValue": "1.3×10−6",
+          "numericValue": 0.0000013
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 1.0×10−3",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "8.5×10−4",
+          "numericValue": 0.0008500000000000001
+        },
+        "Y2": {
+          "rawValue": "8.43×10−4 (15%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 10,
+      "symbol": "Ne",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5×10−9",
+          "numericValue": 5e-9
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.2×10−10",
+          "numericValue": 1.2e-10
+        },
+        "W2": {
+          "rawValue": "1.2×10−10",
+          "numericValue": 1.2e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.0×100",
+          "numericValue": 3
+        },
+        "Y1": {
+          "rawValue": "3.0×100*",
+          "numericValue": 3
+        },
+        "Y2": {
+          "rawValue": "3.44×100 (14%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 11,
+      "symbol": "Na",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.36×10−2",
+          "numericValue": 0.0236
+        },
+        "C2": {
+          "rawValue": "2.3×10−2",
+          "numericValue": 0.023
+        },
+        "C3": {
+          "rawValue": "2.27 00 ×10−2",
+          "numericValue": 0.0227
+        },
+        "C4": {
+          "rawValue": "2.3 000 ×10−2",
+          "numericValue": 0.023
+        },
+        "C5": {
+          "rawValue": "2.44 00 ×10−2",
+          "numericValue": 0.0244
+        },
+        "C6": {
+          "rawValue": "3.1 000 ×10−2",
+          "numericValue": 0.031000000000000003
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.89×10−2",
+          "numericValue": 0.028900000000000002
+        },
+        "U2": {
+          "rawValue": "2.57×10−2",
+          "numericValue": 0.0257
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.08×10−2",
+          "numericValue": 0.0108
+        },
+        "W2": {
+          "rawValue": "1.1×10−2",
+          "numericValue": 0.011000000000000001
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "6.0×10−2",
+          "numericValue": 0.06
+        },
+        "Y1": {
+          "rawValue": "5.7×10−2",
+          "numericValue": 0.057
+        },
+        "Y2": {
+          "rawValue": "5.74×10−2 (7.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 12,
+      "symbol": "Mg",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.33×10−2",
+          "numericValue": 0.0233
+        },
+        "C2": {
+          "rawValue": "2.8×10−2",
+          "numericValue": 0.027999999999999997
+        },
+        "C3": {
+          "rawValue": "2.764 0 ×10−2",
+          "numericValue": 0.027639999999999998
+        },
+        "C4": {
+          "rawValue": "3.20×10−2",
+          "numericValue": 0.032
+        },
+        "C5": {
+          "rawValue": "2.37×10−2",
+          "numericValue": 0.023700000000000002
+        },
+        "C6": {
+          "rawValue": "1.69×10−2",
+          "numericValue": 0.0169
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.33×10−2",
+          "numericValue": 0.013300000000000001
+        },
+        "U2": {
+          "rawValue": "1.35×10−2",
+          "numericValue": 0.013500000000000002
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.29×10−3",
+          "numericValue": 0.0012900000000000001
+        },
+        "W2": {
+          "rawValue": "1.3×10−3",
+          "numericValue": 0.0013000000000000002
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.0×100",
+          "numericValue": 1
+        },
+        "Y1": {
+          "rawValue": "1.1×100",
+          "numericValue": 1.1
+        },
+        "Y2": {
+          "rawValue": "1.074×100 (3.8%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 13,
+      "symbol": "Al",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8.23×10−2",
+          "numericValue": 0.08230000000000001
+        },
+        "C2": {
+          "rawValue": "8.0×10−2",
+          "numericValue": 0.08
+        },
+        "C3": {
+          "rawValue": "8.3 000 ×10−2",
+          "numericValue": 0.083
+        },
+        "C4": {
+          "rawValue": "8.41 00 ×10−2",
+          "numericValue": 0.08410000000000001
+        },
+        "C5": {
+          "rawValue": "8.305 0 ×10−2",
+          "numericValue": 0.08305
+        },
+        "C6": {
+          "rawValue": "8.52 00 ×10−2",
+          "numericValue": 0.0852
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "8.04 00 ×10−2",
+          "numericValue": 0.0804
+        },
+        "U2": {
+          "rawValue": "7.74 00 ×10−2",
+          "numericValue": 0.07740000000000001
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−9",
+          "numericValue": 2e-9
+        },
+        "W2": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "8.3×10−2",
+          "numericValue": 0.083
+        },
+        "Y1": {
+          "rawValue": "8.5×10−2",
+          "numericValue": 0.085
+        },
+        "Y2": {
+          "rawValue": "8.49×10−2 (3.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 14,
+      "symbol": "Si",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.82×10−1",
+          "numericValue": 0.282
+        },
+        "C2": {
+          "rawValue": "2.7×10−1",
+          "numericValue": 0.27
+        },
+        "C3": {
+          "rawValue": "2.72 000 ×10−1",
+          "numericValue": 0.272
+        },
+        "C4": {
+          "rawValue": "2.677×10−1",
+          "numericValue": 0.2677
+        },
+        "C5": {
+          "rawValue": "2.81×10−1",
+          "numericValue": 0.281
+        },
+        "C6": {
+          "rawValue": "2.95×10−1",
+          "numericValue": 0.29500000000000004
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.08×10−1",
+          "numericValue": 0.30800000000000005
+        },
+        "U2": {
+          "rawValue": "3.04×10−1",
+          "numericValue": 0.30400000000000005
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.2×10−6",
+          "numericValue": 0.0000022
+        },
+        "W2": {
+          "rawValue": "2.9×10−6",
+          "numericValue": 0.0000028999999999999998
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.0×100",
+          "numericValue": 1
+        },
+        "Y1": {
+          "rawValue": "1.0×100",
+          "numericValue": 1
+        },
+        "Y2": {
+          "rawValue": "1.0×100 (4.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 15,
+      "symbol": "P",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.05×10−3",
+          "numericValue": 0.0010500000000000002
+        },
+        "C2": {
+          "rawValue": "1.0×10−3",
+          "numericValue": 0.001
+        },
+        "C3": {
+          "rawValue": "1.12 0 ×10−3",
+          "numericValue": 0.0011200000000000001
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "7.63×10−4",
+          "numericValue": 0.000763
+        },
+        "C6": {
+          "rawValue": "8.3 0 ×10−4",
+          "numericValue": 0.0008300000000000001
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "6×10−8",
+          "numericValue": 6.000000000000001e-8
+        },
+        "W2": {
+          "rawValue": "8.8×10−8",
+          "numericValue": 8.800000000000001e-8
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "8.0×10−3",
+          "numericValue": 0.008
+        },
+        "Y1": {
+          "rawValue": "1.0×10−2",
+          "numericValue": 0.01
+        },
+        "Y2": {
+          "rawValue": "1.04×10−2 (10%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 16,
+      "symbol": "S",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.50×10−4",
+          "numericValue": 0.00035
+        },
+        "C2": {
+          "rawValue": "3.0×10−4",
+          "numericValue": 0.00030000000000000003
+        },
+        "C3": {
+          "rawValue": "3.4 0 ×10−4",
+          "numericValue": 0.00034
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "8.81×10−4",
+          "numericValue": 0.0008810000000000001
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "9.05×10−4",
+          "numericValue": 0.0009050000000000001
+        },
+        "W2": {
+          "rawValue": "9.0×10−4",
+          "numericValue": 0.0009000000000000001
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "4.5×10−1",
+          "numericValue": 0.45
+        },
+        "Y1": {
+          "rawValue": "5.2×10−1",
+          "numericValue": 0.52
+        },
+        "Y2": {
+          "rawValue": "5.15×10−1 (13%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 17,
+      "symbol": "Cl",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.45×10−4",
+          "numericValue": 0.000145
+        },
+        "C2": {
+          "rawValue": "1.9×10−4",
+          "numericValue": 0.00019
+        },
+        "C3": {
+          "rawValue": "1.26×10−4",
+          "numericValue": 0.000126
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "1.9 00 ×10−3",
+          "numericValue": 0.0019
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.94×10−2",
+          "numericValue": 0.0194
+        },
+        "W2": {
+          "rawValue": "1.9×10−2",
+          "numericValue": 0.019
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 9.0×10−3",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "5.2×10−3",
+          "numericValue": 0.005200000000000001
+        },
+        "Y2": {
+          "rawValue": "5.24×10−3 (15%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 18,
+      "symbol": "Ar",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.5×10−6",
+          "numericValue": 0.0000035
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4.5×10−7",
+          "numericValue": 4.5e-7
+        },
+        "W2": {
+          "rawValue": "4.5×10−7",
+          "numericValue": 4.5e-7
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.0×10−1*",
+          "numericValue": 0.1
+        },
+        "Y1": {
+          "rawValue": "1.0×10−1*",
+          "numericValue": 0.1
+        },
+        "Y2": {
+          "rawValue": "1.01×10−1 (6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 19,
+      "symbol": "K",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.09×10−2",
+          "numericValue": 0.0209
+        },
+        "C2": {
+          "rawValue": "1.7×10−2",
+          "numericValue": 0.017
+        },
+        "C3": {
+          "rawValue": "1.84 00 ×10−2",
+          "numericValue": 0.0184
+        },
+        "C4": {
+          "rawValue": "9.1 00 ×10−3",
+          "numericValue": 0.0091
+        },
+        "C5": {
+          "rawValue": "1.76 00 ×10−2",
+          "numericValue": 0.0176
+        },
+        "C6": {
+          "rawValue": "1.7 000 ×10−2",
+          "numericValue": 0.017
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.8 000 ×10−2",
+          "numericValue": 0.027999999999999997
+        },
+        "U2": {
+          "rawValue": "2.57 00 ×10−2",
+          "numericValue": 0.0257
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3.99×10−4",
+          "numericValue": 0.00039900000000000005
+        },
+        "W2": {
+          "rawValue": "3.9×10−4",
+          "numericValue": 0.00039
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.7×10−3",
+          "numericValue": 0.0037
+        },
+        "Y1": {
+          "rawValue": "3.8×10−3",
+          "numericValue": 0.0038
+        },
+        "Y2": {
+          "rawValue": "3.77×10−3 (7.7%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 20,
+      "symbol": "Ca",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4.15×10−2",
+          "numericValue": 0.0415
+        },
+        "C2": {
+          "rawValue": "5.1×10−2",
+          "numericValue": 0.051
+        },
+        "C3": {
+          "rawValue": "4.66 00 ×10−2",
+          "numericValue": 0.0466
+        },
+        "C4": {
+          "rawValue": "5.29 00 ×10−2",
+          "numericValue": 0.0529
+        },
+        "C5": {
+          "rawValue": "4.92 00 ×10−2",
+          "numericValue": 0.0492
+        },
+        "C6": {
+          "rawValue": "3.4 000 ×10−2",
+          "numericValue": 0.034
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3. 0000 ×10−2",
+          "numericValue": 0.03
+        },
+        "U2": {
+          "rawValue": "2.95 00 ×10−2",
+          "numericValue": 0.029500000000000002
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4.12×10−4",
+          "numericValue": 0.00041200000000000004
+        },
+        "W2": {
+          "rawValue": "4.1×10−4",
+          "numericValue": 0.00041
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "6.4×10−2",
+          "numericValue": 0.064
+        },
+        "Y1": {
+          "rawValue": "6.1×10−2",
+          "numericValue": 0.061
+        },
+        "Y2": {
+          "rawValue": "6.11×10−2 (7.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 21,
+      "symbol": "Sc",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.2×10−5",
+          "numericValue": 0.000022000000000000003
+        },
+        "C2": {
+          "rawValue": "2.2×10−5",
+          "numericValue": 0.000022000000000000003
+        },
+        "C3": {
+          "rawValue": "2.5×10−5",
+          "numericValue": 0.000025
+        },
+        "C4": {
+          "rawValue": "3. 0 ×10−5",
+          "numericValue": 0.000030000000000000004
+        },
+        "C5": {
+          "rawValue": "2.14×10−5",
+          "numericValue": 0.000021400000000000002
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.1×10−5",
+          "numericValue": 0.000011000000000000001
+        },
+        "U2": {
+          "rawValue": "7×10−6",
+          "numericValue": 0.000007
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "6×10−13",
+          "numericValue": 6.000000000000001e-13
+        },
+        "W2": {
+          "rawValue": "&lt; 4×10−12",
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.5×10−5",
+          "numericValue": 0.000035000000000000004
+        },
+        "Y1": {
+          "rawValue": "3.4×10−5",
+          "numericValue": 0.000034
+        },
+        "Y2": {
+          "rawValue": "3.42×10−5 (8.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 22,
+      "symbol": "Ti",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5.65×10−3",
+          "numericValue": 0.0056500000000000005
+        },
+        "C2": {
+          "rawValue": "8.6×10−3",
+          "numericValue": 0.0086
+        },
+        "C3": {
+          "rawValue": "6.32 0 ×10−3",
+          "numericValue": 0.00632
+        },
+        "C4": {
+          "rawValue": "5.4 00 ×10−3",
+          "numericValue": 0.0054
+        },
+        "C5": {
+          "rawValue": "5.25 0 ×10−3",
+          "numericValue": 0.00525
+        },
+        "C6": {
+          "rawValue": "3.6 00 ×10−3",
+          "numericValue": 0.0036000000000000003
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3. 000 ×10−3",
+          "numericValue": 0.003
+        },
+        "U2": {
+          "rawValue": "3.12 0 ×10−3",
+          "numericValue": 0.0031200000000000004
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "W2": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.7×10−3",
+          "numericValue": 0.0027
+        },
+        "Y1": {
+          "rawValue": "2.4×10−3",
+          "numericValue": 0.0024
+        },
+        "Y2": {
+          "rawValue": "2.40×10−3 (5.0%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 23,
+      "symbol": "V",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.20×10−4",
+          "numericValue": 0.00012
+        },
+        "C2": {
+          "rawValue": "1.7×10−4",
+          "numericValue": 0.00017
+        },
+        "C3": {
+          "rawValue": "1.36×10−4",
+          "numericValue": 0.00013600000000000003
+        },
+        "C4": {
+          "rawValue": "2.3 0 ×10−4",
+          "numericValue": 0.00022999999999999998
+        },
+        "C5": {
+          "rawValue": "1.34×10−4",
+          "numericValue": 0.000134
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "6. 0 ×10−5",
+          "numericValue": 0.00006000000000000001
+        },
+        "U2": {
+          "rawValue": "5.3×10−5",
+          "numericValue": 0.000053
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.5×10−9",
+          "numericValue": 2.5e-9
+        },
+        "W2": {
+          "rawValue": "1.9×10−9",
+          "numericValue": 1.9e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.8×10−4",
+          "numericValue": 0.00028
+        },
+        "Y1": {
+          "rawValue": "2.9×10−4",
+          "numericValue": 0.00029
+        },
+        "Y2": {
+          "rawValue": "2.93×10−4 (5.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 24,
+      "symbol": "Cr",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.02×10−4",
+          "numericValue": 0.00010200000000000001
+        },
+        "C2": {
+          "rawValue": "9.6×10−5",
+          "numericValue": 0.000096
+        },
+        "C3": {
+          "rawValue": "1.22×10−4",
+          "numericValue": 0.000122
+        },
+        "C4": {
+          "rawValue": "1.85×10−4",
+          "numericValue": 0.00018500000000000002
+        },
+        "C5": {
+          "rawValue": "1.46×10−4",
+          "numericValue": 0.000146
+        },
+        "C6": {
+          "rawValue": "5.6×10−5",
+          "numericValue": 0.000056
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.5×10−5",
+          "numericValue": 0.000035000000000000004
+        },
+        "U2": {
+          "rawValue": "3.5×10−5",
+          "numericValue": 0.000035000000000000004
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3×10−10",
+          "numericValue": 3e-10
+        },
+        "W2": {
+          "rawValue": "2×10−10",
+          "numericValue": 2e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.3×10−2",
+          "numericValue": 0.013000000000000001
+        },
+        "Y1": {
+          "rawValue": "1.3×10−2",
+          "numericValue": 0.013000000000000001
+        },
+        "Y2": {
+          "rawValue": "1.35×10−2 (7.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 25,
+      "symbol": "Mn",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "9.50×10−4",
+          "numericValue": 0.00095
+        },
+        "C2": {
+          "rawValue": "1.0×10−3",
+          "numericValue": 0.001
+        },
+        "C3": {
+          "rawValue": "1.06 0 ×10−3",
+          "numericValue": 0.0010600000000000002
+        },
+        "C4": {
+          "rawValue": "1.4 00 ×10−3",
+          "numericValue": 0.0014
+        },
+        "C5": {
+          "rawValue": "8.47×10−4",
+          "numericValue": 0.0008470000000000001
+        },
+        "C6": {
+          "rawValue": "1. 000 ×10−3",
+          "numericValue": 0.001
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "6. 00 ×10−4",
+          "numericValue": 0.0006000000000000001
+        },
+        "U2": {
+          "rawValue": "5.27×10−4",
+          "numericValue": 0.000527
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−10",
+          "numericValue": 2e-10
+        },
+        "W2": {
+          "rawValue": "1.9×10−9",
+          "numericValue": 1.9e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "6.9×10−3",
+          "numericValue": 0.006900000000000001
+        },
+        "Y1": {
+          "rawValue": "9.5×10−3",
+          "numericValue": 0.0095
+        },
+        "Y2": {
+          "rawValue": "9.55×10−3 (9.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 26,
+      "symbol": "Fe",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5.63×10−2",
+          "numericValue": 0.0563
+        },
+        "C2": {
+          "rawValue": "5.8×10−2",
+          "numericValue": 0.057999999999999996
+        },
+        "C3": {
+          "rawValue": "6.2 000 ×10−2",
+          "numericValue": 0.062000000000000006
+        },
+        "C4": {
+          "rawValue": "7.07×10−2",
+          "numericValue": 0.0707
+        },
+        "C5": {
+          "rawValue": "4.92×10−2",
+          "numericValue": 0.0492
+        },
+        "C6": {
+          "rawValue": "3.8×10−2",
+          "numericValue": 0.038
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.50×10−2",
+          "numericValue": 0.035
+        },
+        "U2": {
+          "rawValue": "3.09×10−2",
+          "numericValue": 0.0309
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−9",
+          "numericValue": 2e-9
+        },
+        "W2": {
+          "rawValue": "3.4×10−9",
+          "numericValue": 3.4000000000000003e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "9.0×10−1",
+          "numericValue": 0.9
+        },
+        "Y1": {
+          "rawValue": "9.0×10−1",
+          "numericValue": 0.9
+        },
+        "Y2": {
+          "rawValue": "9.00×10−1 (2.7%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 27,
+      "symbol": "Co",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.5×10−5",
+          "numericValue": 0.000025
+        },
+        "C2": {
+          "rawValue": "2.8×10−5",
+          "numericValue": 0.000028
+        },
+        "C3": {
+          "rawValue": "2.9×10−5",
+          "numericValue": 0.000029
+        },
+        "C4": {
+          "rawValue": "2.9×10−5",
+          "numericValue": 0.000029
+        },
+        "C5": {
+          "rawValue": "2.54×10−5",
+          "numericValue": 0.0000254
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1. 0 ×10−5",
+          "numericValue": 0.00001
+        },
+        "U2": {
+          "rawValue": "1.2×10−5",
+          "numericValue": 0.000012
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−11",
+          "numericValue": 2e-11
+        },
+        "W2": {
+          "rawValue": "3.9×10−10",
+          "numericValue": 3.9e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.3×10−3",
+          "numericValue": 0.0023
+        },
+        "Y1": {
+          "rawValue": "2.3×10−3",
+          "numericValue": 0.0023
+        },
+        "Y2": {
+          "rawValue": "2.25×10−3 (6.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 28,
+      "symbol": "Ni",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8.4×10−5",
+          "numericValue": 0.00008400000000000001
+        },
+        "C2": {
+          "rawValue": "7.2×10−5",
+          "numericValue": 0.000072
+        },
+        "C3": {
+          "rawValue": "9.9×10−5",
+          "numericValue": 0.00009900000000000001
+        },
+        "C4": {
+          "rawValue": "1.05×10−4",
+          "numericValue": 0.000105
+        },
+        "C5": {
+          "rawValue": "6.95×10−5",
+          "numericValue": 0.00006950000000000001
+        },
+        "C6": {
+          "rawValue": "3.5×10−5",
+          "numericValue": 0.000035000000000000004
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2×10−5",
+          "numericValue": 0.00002
+        },
+        "U2": {
+          "rawValue": "1.9×10−5",
+          "numericValue": 0.000019
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "5.6×10−10",
+          "numericValue": 5.6e-10
+        },
+        "W2": {
+          "rawValue": "6.6×10−9",
+          "numericValue": 6.6e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "5.0×10−2",
+          "numericValue": 0.05
+        },
+        "Y1": {
+          "rawValue": "5.0×10−2",
+          "numericValue": 0.05
+        },
+        "Y2": {
+          "rawValue": "4.93×10−2 (5.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 29,
+      "symbol": "Cu",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "6.0×10−5",
+          "numericValue": 0.00006000000000000001
+        },
+        "C2": {
+          "rawValue": "5.8×10−5",
+          "numericValue": 0.000058
+        },
+        "C3": {
+          "rawValue": "6.8×10−5",
+          "numericValue": 0.000068
+        },
+        "C4": {
+          "rawValue": "7.5×10−5",
+          "numericValue": 0.00007500000000000001
+        },
+        "C5": {
+          "rawValue": "4.7×10−5",
+          "numericValue": 0.000047000000000000004
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.5×10−5",
+          "numericValue": 0.000025
+        },
+        "U2": {
+          "rawValue": "1.4×10−5",
+          "numericValue": 0.000014
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.5×10−10",
+          "numericValue": 2.5e-10
+        },
+        "W2": {
+          "rawValue": "2.3×10−8",
+          "numericValue": 2.2999999999999998e-8
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "4.5×10−4",
+          "numericValue": 0.00045000000000000004
+        },
+        "Y1": {
+          "rawValue": "5.2×10−4",
+          "numericValue": 0.0005200000000000001
+        },
+        "Y2": {
+          "rawValue": "5.22×10−4 (11%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 30,
+      "symbol": "Zn",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "7.0×10−5",
+          "numericValue": 0.00007000000000000001
+        },
+        "C2": {
+          "rawValue": "8.2×10−5",
+          "numericValue": 0.000082
+        },
+        "C3": {
+          "rawValue": "7.6×10−5",
+          "numericValue": 0.000076
+        },
+        "C4": {
+          "rawValue": "8. 0 ×10−5",
+          "numericValue": 0.00008
+        },
+        "C5": {
+          "rawValue": "7.6×10−5",
+          "numericValue": 0.000076
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "7.1×10−5",
+          "numericValue": 0.000071
+        },
+        "U2": {
+          "rawValue": "5.2×10−5",
+          "numericValue": 0.000052000000000000004
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4.9×10−9",
+          "numericValue": 4.900000000000001e-9
+        },
+        "W2": {
+          "rawValue": "1.1×10−8",
+          "numericValue": 1.1000000000000001e-8
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.1×10−3",
+          "numericValue": 0.0011
+        },
+        "Y1": {
+          "rawValue": "1.3×10−3",
+          "numericValue": 0.0013000000000000002
+        },
+        "Y2": {
+          "rawValue": "1.26×10−3 (4.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 31,
+      "symbol": "Ga",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.9×10−5",
+          "numericValue": 0.000019
+        },
+        "C2": {
+          "rawValue": "1.7×10−5",
+          "numericValue": 0.000017
+        },
+        "C3": {
+          "rawValue": "1.9×10−5",
+          "numericValue": 0.000019
+        },
+        "C4": {
+          "rawValue": "1.8×10−5",
+          "numericValue": 0.000018
+        },
+        "C5": {
+          "rawValue": "1.86×10−5",
+          "numericValue": 0.0000186
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.7×10−5",
+          "numericValue": 0.000017
+        },
+        "U2": {
+          "rawValue": "1.4×10−5",
+          "numericValue": 0.000014
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        },
+        "W2": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.1×10−5",
+          "numericValue": 0.000021000000000000002
+        },
+        "Y1": {
+          "rawValue": "3.8×10−5",
+          "numericValue": 0.000038
+        },
+        "Y2": {
+          "rawValue": "3.78×10−5 (6.9%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 32,
+      "symbol": "Ge",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.5×10−6",
+          "numericValue": 0.0000015
+        },
+        "C2": {
+          "rawValue": "1.3×10−6",
+          "numericValue": 0.0000013
+        },
+        "C3": {
+          "rawValue": "1.5×10−6",
+          "numericValue": 0.0000015
+        },
+        "C4": {
+          "rawValue": "1.6×10−6",
+          "numericValue": 0.0000016
+        },
+        "C5": {
+          "rawValue": "1.32×10−6",
+          "numericValue": 0.00000132
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.6×10−6",
+          "numericValue": 0.0000016
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "5×10−11",
+          "numericValue": 4.9999999999999995e-11
+        },
+        "W2": {
+          "rawValue": "6×10−11",
+          "numericValue": 6e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "7.2×10−5",
+          "numericValue": 0.000072
+        },
+        "Y1": {
+          "rawValue": "1.2×10−4",
+          "numericValue": 0.00012
+        },
+        "Y2": {
+          "rawValue": "1.19×10−4 (9.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 33,
+      "symbol": "As",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.8×10−6",
+          "numericValue": 0.0000018
+        },
+        "C2": {
+          "rawValue": "2.0×10−6",
+          "numericValue": 0.000002
+        },
+        "C3": {
+          "rawValue": "1.8×10−6",
+          "numericValue": 0.0000018
+        },
+        "C4": {
+          "rawValue": "1.0×10−6",
+          "numericValue": 0.000001
+        },
+        "C5": {
+          "rawValue": "2.03×10−6",
+          "numericValue": 0.0000020299999999999996
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.5×10−6",
+          "numericValue": 0.0000015
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3.7×10−9",
+          "numericValue": 3.7000000000000005e-9
+        },
+        "W2": {
+          "rawValue": "2.6×10−9",
+          "numericValue": 2.6e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "6.6×10−6",
+          "numericValue": 0.0000065999999999999995
+        },
+        "Y2": {
+          "rawValue": "6.56×10−6 (12%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 34,
+      "symbol": "Se",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5×10−8",
+          "numericValue": 5e-8
+        },
+        "C2": {
+          "rawValue": "5×10−8",
+          "numericValue": 5e-8
+        },
+        "C3": {
+          "rawValue": "5×10−8",
+          "numericValue": 5e-8
+        },
+        "C4": {
+          "rawValue": "5×10−8",
+          "numericValue": 5e-8
+        },
+        "C5": {
+          "rawValue": "1.53×10−7",
+          "numericValue": 1.53e-7
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5×10−8",
+          "numericValue": 5e-8
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−10",
+          "numericValue": 2e-10
+        },
+        "W2": {
+          "rawValue": "9.0×10−11",
+          "numericValue": 9e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "6.3×10−5",
+          "numericValue": 0.000063
+        },
+        "Y2": {
+          "rawValue": "6.21×10−5 (6.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 35,
+      "symbol": "Br",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.4×10−6",
+          "numericValue": 0.0000024
+        },
+        "C2": {
+          "rawValue": "4.0×10−6",
+          "numericValue": 0.000004
+        },
+        "C3": {
+          "rawValue": "2.5×10−6",
+          "numericValue": 0.0000024999999999999998
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "6.95×10−6",
+          "numericValue": 0.0000069499999999999995
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "6.73×10−5",
+          "numericValue": 0.00006730000000000001
+        },
+        "W2": {
+          "rawValue": "6.7×10−5",
+          "numericValue": 0.000067
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.2×10−5",
+          "numericValue": 0.000012
+        },
+        "Y2": {
+          "rawValue": "1.18×10−5 (19%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 36,
+      "symbol": "Kr",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1×10−10",
+          "numericValue": 1e-10
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.1×10−10",
+          "numericValue": 2.1000000000000002e-10
+        },
+        "W2": {
+          "rawValue": "2.1×10−10",
+          "numericValue": 2.1000000000000002e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "4.8×10−5",
+          "numericValue": 0.000048
+        },
+        "Y2": {
+          "rawValue": "4.50×10−5 (18%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 37,
+      "symbol": "Rb",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "9.0×10−5",
+          "numericValue": 0.00009
+        },
+        "C2": {
+          "rawValue": "7.0×10−5",
+          "numericValue": 0.00007000000000000001
+        },
+        "C3": {
+          "rawValue": "7.8×10−5",
+          "numericValue": 0.000078
+        },
+        "C4": {
+          "rawValue": "3.2×10−5",
+          "numericValue": 0.000032000000000000005
+        },
+        "C5": {
+          "rawValue": "7.90×10−5",
+          "numericValue": 0.00007900000000000001
+        },
+        "C6": {
+          "rawValue": "6.1×10−5",
+          "numericValue": 0.000061
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.12×10−4",
+          "numericValue": 0.00011200000000000001
+        },
+        "U2": {
+          "rawValue": "1.1 0 ×10−4",
+          "numericValue": 0.00011000000000000002
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.2×10−7",
+          "numericValue": 1.2e-7
+        },
+        "W2": {
+          "rawValue": "1.2×10−7",
+          "numericValue": 1.2e-7
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.1×10−5",
+          "numericValue": 0.000011000000000000001
+        },
+        "Y1": {
+          "rawValue": "7.0×10−6",
+          "numericValue": 0.000007
+        },
+        "Y2": {
+          "rawValue": "7.09×10−6 (6.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 38,
+      "symbol": "Sr",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.70×10−4",
+          "numericValue": 0.00037000000000000005
+        },
+        "C2": {
+          "rawValue": "4.5×10−4",
+          "numericValue": 0.00045000000000000004
+        },
+        "C3": {
+          "rawValue": "3.84×10−4",
+          "numericValue": 0.000384
+        },
+        "C4": {
+          "rawValue": "2.6 0 ×10−4",
+          "numericValue": 0.00026000000000000003
+        },
+        "C5": {
+          "rawValue": "2.93×10−4",
+          "numericValue": 0.000293
+        },
+        "C6": {
+          "rawValue": "5.03×10−4",
+          "numericValue": 0.0005030000000000001
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.5 0 ×10−4",
+          "numericValue": 0.00035
+        },
+        "U2": {
+          "rawValue": "3.16×10−4",
+          "numericValue": 0.00031600000000000004
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "7.9×10−6",
+          "numericValue": 0.0000079
+        },
+        "W2": {
+          "rawValue": "8.1×10−6",
+          "numericValue": 0.000008099999999999999
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.2×10−5",
+          "numericValue": 0.000022000000000000003
+        },
+        "Y1": {
+          "rawValue": "2.4×10−5",
+          "numericValue": 0.000024
+        },
+        "Y2": {
+          "rawValue": "2.35×10−5 (8.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 39,
+      "symbol": "Y",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.3×10−5",
+          "numericValue": 0.000033
+        },
+        "C2": {
+          "rawValue": "3.5×10−7",
+          "numericValue": 3.5e-7
+        },
+        "C3": {
+          "rawValue": "3.1×10−5",
+          "numericValue": 0.000031
+        },
+        "C4": {
+          "rawValue": "2. 0 ×10−5",
+          "numericValue": 0.00002
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": "1.4×10−5",
+          "numericValue": 0.000014
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.2×10−5",
+          "numericValue": 0.000022000000000000003
+        },
+        "U2": {
+          "rawValue": "2.1×10−5",
+          "numericValue": 0.000021000000000000002
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.3×10−11",
+          "numericValue": 1.3e-11
+        },
+        "W2": {
+          "rawValue": "1.3×10−12",
+          "numericValue": 1.3000000000000001e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "4.9×10−6",
+          "numericValue": 0.0000049000000000000005
+        },
+        "Y1": {
+          "rawValue": "4.6×10−6",
+          "numericValue": 0.000004599999999999999
+        },
+        "Y2": {
+          "rawValue": "4.64×10−6 (6.0%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 40,
+      "symbol": "Zr",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.65×10−4",
+          "numericValue": 0.000165
+        },
+        "C2": {
+          "rawValue": "1.4×10−4",
+          "numericValue": 0.00014
+        },
+        "C3": {
+          "rawValue": "1.62×10−4",
+          "numericValue": 0.000162
+        },
+        "C4": {
+          "rawValue": "1. 00 ×10−4",
+          "numericValue": 0.0001
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": "2.1 0 ×10−4",
+          "numericValue": 0.00021
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.9 0 ×10−4",
+          "numericValue": 0.00019
+        },
+        "U2": {
+          "rawValue": "2.4 0 ×10−4",
+          "numericValue": 0.00024
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        },
+        "W2": {
+          "rawValue": "2.6×10−11",
+          "numericValue": 2.6e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.12×10−5",
+          "numericValue": 0.000011200000000000001
+        },
+        "Y1": {
+          "rawValue": "1.14×10−5",
+          "numericValue": 0.0000114
+        },
+        "Y2": {
+          "rawValue": "1.14×10−5 (6.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 41,
+      "symbol": "Nb",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.0×10−5",
+          "numericValue": 0.00002
+        },
+        "C2": {
+          "rawValue": "2.0×10−5",
+          "numericValue": 0.00002
+        },
+        "C3": {
+          "rawValue": "2. 0 ×10−5",
+          "numericValue": 0.00002
+        },
+        "C4": {
+          "rawValue": "1.1 000 ×10−5",
+          "numericValue": 0.000011000000000000001
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": "1.3 000 ×10−5",
+          "numericValue": 0.000013000000000000001
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.5 000 ×10−5",
+          "numericValue": 0.000025
+        },
+        "U2": {
+          "rawValue": "2.6 000 ×10−5",
+          "numericValue": 0.000026000000000000002
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1×10−11",
+          "numericValue": 1e-11
+        },
+        "W2": {
+          "rawValue": "1.5×10−11",
+          "numericValue": 1.5e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "7.0×10−7",
+          "numericValue": 7e-7
+        },
+        "Y1": {
+          "rawValue": "7.0×10−7",
+          "numericValue": 7e-7
+        },
+        "Y2": {
+          "rawValue": "6.98×10−7 (1.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 42,
+      "symbol": "Mo",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.2×10−6",
+          "numericValue": 0.0000012
+        },
+        "C2": {
+          "rawValue": "1.2×10−6",
+          "numericValue": 0.0000012
+        },
+        "C3": {
+          "rawValue": "1.2×10−6",
+          "numericValue": 0.0000012
+        },
+        "C4": {
+          "rawValue": "1. 000 ×10−6",
+          "numericValue": 0.000001
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.5 00 ×10−6",
+          "numericValue": 0.0000015
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1×10−8",
+          "numericValue": 1e-8
+        },
+        "W2": {
+          "rawValue": "1.0×10−8",
+          "numericValue": 1e-8
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.3×10−6",
+          "numericValue": 0.0000022999999999999996
+        },
+        "Y1": {
+          "rawValue": "2.6×10−6",
+          "numericValue": 0.0000026
+        },
+        "Y2": {
+          "rawValue": "2.55×10−6 (5.5%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 43,
+      "symbol": "Tc",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 44,
+      "symbol": "Ru",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": "1×10−10",
+          "numericValue": 1e-10
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "7×10−13",
+          "numericValue": 7e-13
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.9×10−6",
+          "numericValue": 0.0000018999999999999998
+        },
+        "Y1": {
+          "rawValue": "1.9×10−6",
+          "numericValue": 0.0000018999999999999998
+        },
+        "Y2": {
+          "rawValue": "1.86×10−6 (5.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 45,
+      "symbol": "Rh",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": "1×10−10",
+          "numericValue": 1e-10
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "4.0×10−7",
+          "numericValue": 4e-7
+        },
+        "Y1": {
+          "rawValue": "3.4×10−7",
+          "numericValue": 3.4e-7
+        },
+        "Y2": {
+          "rawValue": "3.44×10−7 (8%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 46,
+      "symbol": "Pd",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.5×10−8",
+          "numericValue": 1.5000000000000002e-8
+        },
+        "C2": {
+          "rawValue": "3×10−9",
+          "numericValue": 3.0000000000000004e-9
+        },
+        "C3": {
+          "rawValue": "1.5×10−8",
+          "numericValue": 1.5000000000000002e-8
+        },
+        "C4": {
+          "rawValue": "1.0×10−9",
+          "numericValue": 1e-9
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5×10−10",
+          "numericValue": 5e-10
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.4×10−6",
+          "numericValue": 0.0000014
+        },
+        "Y1": {
+          "rawValue": "1.4×10−6",
+          "numericValue": 0.0000014
+        },
+        "Y2": {
+          "rawValue": "1.39×10−6 (6.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 47,
+      "symbol": "Ag",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "7.5×10−8",
+          "numericValue": 7.5e-8
+        },
+        "C2": {
+          "rawValue": "8×10−8",
+          "numericValue": 8e-8
+        },
+        "C3": {
+          "rawValue": "8×10−8",
+          "numericValue": 8e-8
+        },
+        "C4": {
+          "rawValue": "8. 0 ×10−8",
+          "numericValue": 8e-8
+        },
+        "C5": {
+          "rawValue": "6.95×10−8",
+          "numericValue": 6.950000000000001e-8
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5. 0 ×10−8",
+          "numericValue": 5e-8
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4×10−11",
+          "numericValue": 4e-11
+        },
+        "W2": {
+          "rawValue": "2.8×10−10",
+          "numericValue": 2.8e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 2.0×10−7",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "4.9×10−7",
+          "numericValue": 4.9e-7
+        },
+        "Y2": {
+          "rawValue": "4.86×10−7 (2.9%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 48,
+      "symbol": "Cd",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.5×10−7",
+          "numericValue": 1.5e-7
+        },
+        "C2": {
+          "rawValue": "1.8×10−7",
+          "numericValue": 1.8e-7
+        },
+        "C3": {
+          "rawValue": "1.6×10−7",
+          "numericValue": 1.6e-7
+        },
+        "C4": {
+          "rawValue": "9.8×10−8",
+          "numericValue": 9.8e-8
+        },
+        "C5": {
+          "rawValue": "1. 00 ×10−7",
+          "numericValue": 1e-7
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "9.8×10−8",
+          "numericValue": 9.8e-8
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.1×10−10",
+          "numericValue": 1.1000000000000001e-10
+        },
+        "W2": {
+          "rawValue": "1.1×10−10",
+          "numericValue": 1.1000000000000001e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.0×10−6",
+          "numericValue": 0.000002
+        },
+        "Y1": {
+          "rawValue": "1.6×10−6",
+          "numericValue": 0.0000016
+        },
+        "Y2": {
+          "rawValue": "1.61×10−6 (6.5%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 49,
+      "symbol": "In",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.5×10−7",
+          "numericValue": 2.5e-7
+        },
+        "C2": {
+          "rawValue": "2×10−7",
+          "numericValue": 2e-7
+        },
+        "C3": {
+          "rawValue": "2.4×10−7",
+          "numericValue": 2.4e-7
+        },
+        "C4": {
+          "rawValue": "5. 0 ×10−8",
+          "numericValue": 5e-8
+        },
+        "C5": {
+          "rawValue": "6.95×10−8",
+          "numericValue": 6.950000000000001e-8
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5. 0 ×10−8",
+          "numericValue": 5e-8
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−8",
+          "numericValue": 2e-8
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 1.3×10−6",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.9×10−7",
+          "numericValue": 1.8999999999999998e-7
+        },
+        "Y2": {
+          "rawValue": "1.84×10−7 (6.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 50,
+      "symbol": "Sn",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.3×10−6",
+          "numericValue": 0.0000022999999999999996
+        },
+        "C2": {
+          "rawValue": "1.5×10−6",
+          "numericValue": 0.0000015
+        },
+        "C3": {
+          "rawValue": "2.1×10−6",
+          "numericValue": 0.0000021
+        },
+        "C4": {
+          "rawValue": "2.5 00 ×10−6",
+          "numericValue": 0.0000024999999999999998
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5.5 00 ×10−6",
+          "numericValue": 0.0000055
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4×10−12",
+          "numericValue": 4e-12
+        },
+        "W2": {
+          "rawValue": "8.1×10−10",
+          "numericValue": 8.1e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 3.0×10−6",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.9×10−6",
+          "numericValue": 0.0000039
+        },
+        "Y2": {
+          "rawValue": "3.82×10−6 (9.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 51,
+      "symbol": "Sb",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2×10−7",
+          "numericValue": 2e-7
+        },
+        "C2": {
+          "rawValue": "2×10−7",
+          "numericValue": 2e-7
+        },
+        "C3": {
+          "rawValue": "2×10−7",
+          "numericValue": 2e-7
+        },
+        "C4": {
+          "rawValue": "2. 00 ×10−7",
+          "numericValue": 2e-7
+        },
+        "C5": {
+          "rawValue": "2.03×10−7",
+          "numericValue": 2.0299999999999998e-7
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2. 00 ×10−7",
+          "numericValue": 2e-7
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.4×10−10",
+          "numericValue": 2.4e-10
+        },
+        "W2": {
+          "rawValue": "3.3×10−10",
+          "numericValue": 3.3e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 3.0×10−7",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.1×10−7",
+          "numericValue": 3.1e-7
+        },
+        "Y2": {
+          "rawValue": "3.09×10−7 (18%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 52,
+      "symbol": "Te",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "2.03×10−9",
+          "numericValue": 2.03e-9
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "4.9×10−6",
+          "numericValue": 0.0000049000000000000005
+        },
+        "Y2": {
+          "rawValue": "4.81×10−6 (10%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 53,
+      "symbol": "I",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4.5×10−7",
+          "numericValue": 4.5e-7
+        },
+        "C2": {
+          "rawValue": "5×10−7",
+          "numericValue": 5e-7
+        },
+        "C3": {
+          "rawValue": "4.6×10−7",
+          "numericValue": 4.5999999999999994e-7
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "1.54 0 ×10−6",
+          "numericValue": 0.0000015399999999999999
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "6×10−8",
+          "numericValue": 6.000000000000001e-8
+        },
+        "W2": {
+          "rawValue": "6.4×10−8",
+          "numericValue": 6.4e-8
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "9.0×10−7",
+          "numericValue": 9e-7
+        },
+        "Y2": {
+          "rawValue": "9.00×10−7 (21%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 54,
+      "symbol": "Xe",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "5×10−11",
+          "numericValue": 4.9999999999999995e-11
+        },
+        "W2": {
+          "rawValue": "4.7×10−11",
+          "numericValue": 4.7e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "4.8×10−6",
+          "numericValue": 0.0000048
+        },
+        "Y2": {
+          "rawValue": "4.70×10−6 (20%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 55,
+      "symbol": "Cs",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3×10−6",
+          "numericValue": 0.000003
+        },
+        "C2": {
+          "rawValue": "1.6×10−6",
+          "numericValue": 0.0000016
+        },
+        "C3": {
+          "rawValue": "2.6×10−6",
+          "numericValue": 0.0000026
+        },
+        "C4": {
+          "rawValue": "1. 000 ×10−6",
+          "numericValue": 0.000001
+        },
+        "C5": {
+          "rawValue": "1.31 0 ×10−6",
+          "numericValue": 0.00000131
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.7 00 ×10−6",
+          "numericValue": 0.0000037
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3×10−10",
+          "numericValue": 3e-10
+        },
+        "W2": {
+          "rawValue": "3.0×10−10",
+          "numericValue": 3e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.7×10−7",
+          "numericValue": 3.7e-7
+        },
+        "Y2": {
+          "rawValue": "3.72×10−7 (5.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 56,
+      "symbol": "Ba",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4.25×10−4",
+          "numericValue": 0.00042500000000000003
+        },
+        "C2": {
+          "rawValue": "3.8×10−4",
+          "numericValue": 0.00038
+        },
+        "C3": {
+          "rawValue": "3.9 0 ×10−4",
+          "numericValue": 0.00039
+        },
+        "C4": {
+          "rawValue": "2.5 0000 ×10−4",
+          "numericValue": 0.00025
+        },
+        "C5": {
+          "rawValue": "5.42 000 ×10−4",
+          "numericValue": 0.0005420000000000001
+        },
+        "C6": {
+          "rawValue": "7.07 000 ×10−4",
+          "numericValue": 0.0007070000000000001
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5.5 0000 ×10−4",
+          "numericValue": 0.00055
+        },
+        "U2": {
+          "rawValue": "1.07 0000 ×10−3",
+          "numericValue": 0.00107
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.3×10−8",
+          "numericValue": 1.3e-8
+        },
+        "W2": {
+          "rawValue": "2.1×10−8",
+          "numericValue": 2.1000000000000003e-8
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.8×10−6",
+          "numericValue": 0.0000037999999999999996
+        },
+        "Y1": {
+          "rawValue": "4.5×10−6",
+          "numericValue": 0.0000045
+        },
+        "Y2": {
+          "rawValue": "4.49×10−6 (6.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 57,
+      "symbol": "La",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.9×10−5",
+          "numericValue": 0.000039
+        },
+        "C2": {
+          "rawValue": "5.0×10−5",
+          "numericValue": 0.00005
+        },
+        "C3": {
+          "rawValue": "3.5×10−5",
+          "numericValue": 0.000035000000000000004
+        },
+        "C4": {
+          "rawValue": "1.6 000 ×10−5",
+          "numericValue": 0.000016000000000000003
+        },
+        "C5": {
+          "rawValue": "2.9 000 ×10−5",
+          "numericValue": 0.000029
+        },
+        "C6": {
+          "rawValue": "2.8 000 ×10−5",
+          "numericValue": 0.000028
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3. 0000 ×10−5",
+          "numericValue": 0.000030000000000000004
+        },
+        "U2": {
+          "rawValue": "3.2 00 ×10−6",
+          "numericValue": 0.0000032
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3.4×10−12",
+          "numericValue": 3.3999999999999996e-12
+        },
+        "W2": {
+          "rawValue": "3.4×10−12",
+          "numericValue": 3.3999999999999996e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "5.0×10−7",
+          "numericValue": 5e-7
+        },
+        "Y1": {
+          "rawValue": "4.4×10−7",
+          "numericValue": 4.4e-7
+        },
+        "Y2": {
+          "rawValue": "4.46×10−7 (2.0%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 58,
+      "symbol": "Ce",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "6.65×10−5",
+          "numericValue": 0.0000665
+        },
+        "C2": {
+          "rawValue": "8.3×10−5",
+          "numericValue": 0.00008300000000000001
+        },
+        "C3": {
+          "rawValue": "6.6×10−5",
+          "numericValue": 0.000066
+        },
+        "C4": {
+          "rawValue": "3.3 000 ×10−5",
+          "numericValue": 0.000033
+        },
+        "C5": {
+          "rawValue": "5.42 00 ×10−5",
+          "numericValue": 0.0000542
+        },
+        "C6": {
+          "rawValue": "5.7 000 ×10−5",
+          "numericValue": 0.000057
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "6.4 000 ×10−5",
+          "numericValue": 0.00006400000000000001
+        },
+        "U2": {
+          "rawValue": "6.5 000 ×10−5",
+          "numericValue": 0.00006500000000000001
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.2×10−12",
+          "numericValue": 1.2e-12
+        },
+        "W2": {
+          "rawValue": "1.2×10−12",
+          "numericValue": 1.2e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.0×10−6",
+          "numericValue": 0.000001
+        },
+        "Y1": {
+          "rawValue": "1.1×10−6",
+          "numericValue": 0.0000011
+        },
+        "Y2": {
+          "rawValue": "1.136×10−6 (1.7%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 59,
+      "symbol": "Pr",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "9.2×10−6",
+          "numericValue": 0.000009199999999999998
+        },
+        "C2": {
+          "rawValue": "1.3×10−5",
+          "numericValue": 0.000013000000000000001
+        },
+        "C3": {
+          "rawValue": "9.1×10−6",
+          "numericValue": 0.0000091
+        },
+        "C4": {
+          "rawValue": "3.9 00 ×10−6",
+          "numericValue": 0.0000039
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "7.1 00 ×10−6",
+          "numericValue": 0.000007099999999999999
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "6.4×10−13",
+          "numericValue": 6.400000000000001e-13
+        },
+        "W2": {
+          "rawValue": "6.4×10−13",
+          "numericValue": 6.400000000000001e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "1.4×10−7",
+          "numericValue": 1.3999999999999998e-7
+        },
+        "Y1": {
+          "rawValue": "1.7×10−7",
+          "numericValue": 1.7e-7
+        },
+        "Y2": {
+          "rawValue": "1.669×10−7 (2.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 60,
+      "symbol": "Nd",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4.15×10−5",
+          "numericValue": 0.000041500000000000006
+        },
+        "C2": {
+          "rawValue": "4.4×10−5",
+          "numericValue": 0.000044000000000000006
+        },
+        "C3": {
+          "rawValue": "4. 0 ×10−5",
+          "numericValue": 0.00004
+        },
+        "C4": {
+          "rawValue": "1.6 000 ×10−5",
+          "numericValue": 0.000016000000000000003
+        },
+        "C5": {
+          "rawValue": "2.54 00 ×10−5",
+          "numericValue": 0.0000254
+        },
+        "C6": {
+          "rawValue": "2.3 000 ×10−5",
+          "numericValue": 0.000023
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.6 000 ×10−5",
+          "numericValue": 0.000026000000000000002
+        },
+        "U2": {
+          "rawValue": "2.6 000 ×10−5",
+          "numericValue": 0.000026000000000000002
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.8×10−12",
+          "numericValue": 2.7999999999999998e-12
+        },
+        "W2": {
+          "rawValue": "2.8×10−12",
+          "numericValue": 2.7999999999999998e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "9.0×10−7",
+          "numericValue": 9e-7
+        },
+        "Y1": {
+          "rawValue": "8.3×10−7",
+          "numericValue": 8.3e-7
+        },
+        "Y2": {
+          "rawValue": "8.279×10−7 (1.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 61,
+      "symbol": "Pm",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 62,
+      "symbol": "Sm",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "7.05×10−6",
+          "numericValue": 0.000007049999999999999
+        },
+        "C2": {
+          "rawValue": "7.7×10−6",
+          "numericValue": 0.000007699999999999999
+        },
+        "C3": {
+          "rawValue": "7.0×10−6",
+          "numericValue": 0.000007
+        },
+        "C4": {
+          "rawValue": "3.5 00 ×10−6",
+          "numericValue": 0.0000035
+        },
+        "C5": {
+          "rawValue": "5.59 0 ×10−6",
+          "numericValue": 0.00000559
+        },
+        "C6": {
+          "rawValue": "4.1 00 ×10−6",
+          "numericValue": 0.0000041
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "4.5 00 ×10−6",
+          "numericValue": 0.0000045
+        },
+        "U2": {
+          "rawValue": "4.5 00 ×10−6",
+          "numericValue": 0.0000045
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4.5×10−13",
+          "numericValue": 4.5e-13
+        },
+        "W2": {
+          "rawValue": "4.5×10−13",
+          "numericValue": 4.5e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.0×10−7",
+          "numericValue": 3e-7
+        },
+        "Y1": {
+          "rawValue": "2.6×10−7",
+          "numericValue": 2.6e-7
+        },
+        "Y2": {
+          "rawValue": "2.582×10−7 (1.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 63,
+      "symbol": "Eu",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.0×10−6",
+          "numericValue": 0.000002
+        },
+        "C2": {
+          "rawValue": "2.2×10−6",
+          "numericValue": 0.0000022
+        },
+        "C3": {
+          "rawValue": "2.1×10−6",
+          "numericValue": 0.0000021
+        },
+        "C4": {
+          "rawValue": "1.1 00 ×10−6",
+          "numericValue": 0.0000011
+        },
+        "C5": {
+          "rawValue": "1.407×10−6",
+          "numericValue": 0.000001407
+        },
+        "C6": {
+          "rawValue": "1.09 0 ×10−6",
+          "numericValue": 0.00000109
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "8.8 0 ×10−7",
+          "numericValue": 8.8e-7
+        },
+        "U2": {
+          "rawValue": "9.4 0 ×10−7",
+          "numericValue": 9.4e-7
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.3×10−13",
+          "numericValue": 1.3e-13
+        },
+        "W2": {
+          "rawValue": "1.3×10−13",
+          "numericValue": 1.3e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "9.0×10−8",
+          "numericValue": 9e-8
+        },
+        "Y1": {
+          "rawValue": "9.7×10−8",
+          "numericValue": 9.7e-8
+        },
+        "Y2": {
+          "rawValue": "9.73×10−8 (1.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 64,
+      "symbol": "Gd",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "6.2×10−6",
+          "numericValue": 0.0000062
+        },
+        "C2": {
+          "rawValue": "6.3×10−6",
+          "numericValue": 0.0000063
+        },
+        "C3": {
+          "rawValue": "6.1×10−6",
+          "numericValue": 0.000006099999999999999
+        },
+        "C4": {
+          "rawValue": "3.3 00 ×10−6",
+          "numericValue": 0.0000032999999999999997
+        },
+        "C5": {
+          "rawValue": "8.14 0 ×10−6",
+          "numericValue": 0.00000814
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.8 00 ×10−6",
+          "numericValue": 0.0000037999999999999996
+        },
+        "U2": {
+          "rawValue": "2.8 00 ×10−6",
+          "numericValue": 0.0000028
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "7×10−13",
+          "numericValue": 7e-13
+        },
+        "W2": {
+          "rawValue": "7.0×10−13",
+          "numericValue": 7e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.7×10−7",
+          "numericValue": 3.7e-7
+        },
+        "Y1": {
+          "rawValue": "3.3×10−7",
+          "numericValue": 3.2999999999999996e-7
+        },
+        "Y2": {
+          "rawValue": "3.30×10−7 (1.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 65,
+      "symbol": "Tb",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.2×10−6",
+          "numericValue": 0.0000012
+        },
+        "C2": {
+          "rawValue": "1.0×10−6",
+          "numericValue": 0.000001
+        },
+        "C3": {
+          "rawValue": "1.2×10−6",
+          "numericValue": 0.0000012
+        },
+        "C4": {
+          "rawValue": "6. 00 ×10−7",
+          "numericValue": 6e-7
+        },
+        "C5": {
+          "rawValue": "1.02 0 ×10−6",
+          "numericValue": 0.00000102
+        },
+        "C6": {
+          "rawValue": "5.3 0 ×10−7",
+          "numericValue": 5.3e-7
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "6.4 0 ×10−7",
+          "numericValue": 6.4e-7
+        },
+        "U2": {
+          "rawValue": "4.8 0 ×10−7",
+          "numericValue": 4.8e-7
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.4×10−13",
+          "numericValue": 1.3999999999999998e-13
+        },
+        "W2": {
+          "rawValue": "1.4×10−12",
+          "numericValue": 1.3999999999999999e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 2.0×10−8",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "6.0×10−8",
+          "numericValue": 6.000000000000001e-8
+        },
+        "Y2": {
+          "rawValue": "6.03×10−8 (2.2%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 66,
+      "symbol": "Dy",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5.2×10−6",
+          "numericValue": 0.0000052
+        },
+        "C2": {
+          "rawValue": "8.5×10−6",
+          "numericValue": 0.0000085
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": "3.7 00 ×10−6",
+          "numericValue": 0.0000037
+        },
+        "C5": {
+          "rawValue": "6.102×10−6",
+          "numericValue": 0.000006102
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.5 00 ×10−6",
+          "numericValue": 0.0000035
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "9.1×10−13",
+          "numericValue": 9.1e-13
+        },
+        "W2": {
+          "rawValue": "9.1×10−13",
+          "numericValue": 9.1e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.5×10−7",
+          "numericValue": 3.5e-7
+        },
+        "Y1": {
+          "rawValue": "4.0×10−7",
+          "numericValue": 4e-7
+        },
+        "Y2": {
+          "rawValue": "3.942×10−7 (1.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 67,
+      "symbol": "Ho",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.3×10−6",
+          "numericValue": 0.0000013
+        },
+        "C2": {
+          "rawValue": "1.6×10−6",
+          "numericValue": 0.0000016
+        },
+        "C3": {
+          "rawValue": "1.3×10−6",
+          "numericValue": 0.0000013
+        },
+        "C4": {
+          "rawValue": "7.8 0 ×10−7",
+          "numericValue": 7.799999999999999e-7
+        },
+        "C5": {
+          "rawValue": "1.86 0 ×10−6",
+          "numericValue": 0.00000186
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "8. 00 ×10−7",
+          "numericValue": 8e-7
+        },
+        "U2": {
+          "rawValue": "6.2 0 ×10−7",
+          "numericValue": 6.2e-7
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2.2×10−13",
+          "numericValue": 2.2000000000000002e-13
+        },
+        "W2": {
+          "rawValue": "2.2×10−13",
+          "numericValue": 2.2000000000000002e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 5.0×10−8",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "8.9×10−8",
+          "numericValue": 8.9e-8
+        },
+        "Y2": {
+          "rawValue": "8.89×10−8 (2.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 68,
+      "symbol": "Er",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.5×10−6",
+          "numericValue": 0.0000035
+        },
+        "C2": {
+          "rawValue": "3.6×10−6",
+          "numericValue": 0.0000036
+        },
+        "C3": {
+          "rawValue": "3.5×10−6",
+          "numericValue": 0.0000035
+        },
+        "C4": {
+          "rawValue": "2.2 00 ×10−6",
+          "numericValue": 0.0000022
+        },
+        "C5": {
+          "rawValue": "3.39 0 ×10−6",
+          "numericValue": 0.00000339
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.3 00 ×10−6",
+          "numericValue": 0.0000022999999999999996
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "8.7×10−13",
+          "numericValue": 8.699999999999999e-13
+        },
+        "W2": {
+          "rawValue": "8.7×10−12",
+          "numericValue": 8.7e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.4×10−7",
+          "numericValue": 2.4e-7
+        },
+        "Y1": {
+          "rawValue": "2.5×10−7",
+          "numericValue": 2.5e-7
+        },
+        "Y2": {
+          "rawValue": "2.508×10−7 (1.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 69,
+      "symbol": "Tm",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5.2×10−7",
+          "numericValue": 5.2e-7
+        },
+        "C2": {
+          "rawValue": "5.2×10−7",
+          "numericValue": 5.2e-7
+        },
+        "C3": {
+          "rawValue": "5×10−7",
+          "numericValue": 5e-7
+        },
+        "C4": {
+          "rawValue": "3.2 0 ×10−7",
+          "numericValue": 3.2e-7
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": "2.4 0 ×10−7",
+          "numericValue": 2.4e-7
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.3 0 ×10−7",
+          "numericValue": 3.2999999999999996e-7
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.7×10−13",
+          "numericValue": 1.7e-13
+        },
+        "W2": {
+          "rawValue": "1.7×10−13",
+          "numericValue": 1.7e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 3.0×10−8",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.8×10−8",
+          "numericValue": 3.7999999999999996e-8
+        },
+        "Y2": {
+          "rawValue": "3.78×10−8 (2.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 70,
+      "symbol": "Yb",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.2×10−6",
+          "numericValue": 0.0000032
+        },
+        "C2": {
+          "rawValue": "3.4×10−6",
+          "numericValue": 0.0000033999999999999996
+        },
+        "C3": {
+          "rawValue": "3.1×10−6",
+          "numericValue": 0.0000031
+        },
+        "C4": {
+          "rawValue": "2.2 00 ×10−6",
+          "numericValue": 0.0000022
+        },
+        "C5": {
+          "rawValue": "3.39 0 ×10−6",
+          "numericValue": 0.00000339
+        },
+        "C6": {
+          "rawValue": "1.53 0 ×10−6",
+          "numericValue": 0.00000153
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.2 00 ×10−6",
+          "numericValue": 0.0000022
+        },
+        "U2": {
+          "rawValue": "1.5 00 ×10−6",
+          "numericValue": 0.0000015
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "8.2×10−13",
+          "numericValue": 8.199999999999999e-13
+        },
+        "W2": {
+          "rawValue": "8.2×10−13",
+          "numericValue": 8.199999999999999e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "3.4×10−7",
+          "numericValue": 3.4e-7
+        },
+        "Y1": {
+          "rawValue": "2.5×10−7",
+          "numericValue": 2.5e-7
+        },
+        "Y2": {
+          "rawValue": "2.479×10−7 (1.6%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 71,
+      "symbol": "Lu",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8×10−7",
+          "numericValue": 8e-7
+        },
+        "C2": {
+          "rawValue": "8×10−7",
+          "numericValue": 8e-7
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": "3. 00 ×10−7",
+          "numericValue": 3e-7
+        },
+        "C5": {
+          "rawValue": "5.76×10−7",
+          "numericValue": 5.76e-7
+        },
+        "C6": {
+          "rawValue": "2.3 0 ×10−7",
+          "numericValue": 2.2999999999999997e-7
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "3.2 0 ×10−7",
+          "numericValue": 3.2e-7
+        },
+        "U2": {
+          "rawValue": "2.3 0 ×10−7",
+          "numericValue": 2.2999999999999997e-7
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.5×10−13",
+          "numericValue": 1.5000000000000002e-13
+        },
+        "W2": {
+          "rawValue": "1.5×10−13",
+          "numericValue": 1.5000000000000002e-13
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 1.5×10−7",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.7×10−8",
+          "numericValue": 3.7e-8
+        },
+        "Y2": {
+          "rawValue": "3.67×10−8 (1.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 72,
+      "symbol": "Hf",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "3.0×10−6",
+          "numericValue": 0.000003
+        },
+        "C2": {
+          "rawValue": "4×10−6",
+          "numericValue": 0.000004
+        },
+        "C3": {
+          "rawValue": "2.8×10−6",
+          "numericValue": 0.0000028
+        },
+        "C4": {
+          "rawValue": "3. 000 ×10−6",
+          "numericValue": 0.000003
+        },
+        "C5": {
+          "rawValue": "3.46 0 ×10−6",
+          "numericValue": 0.00000346
+        },
+        "C6": {
+          "rawValue": "4.7 00 ×10−6",
+          "numericValue": 0.0000047
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5.8 00 ×10−6",
+          "numericValue": 0.0000057999999999999995
+        },
+        "U2": {
+          "rawValue": "5.8 00 ×10−6",
+          "numericValue": 0.0000057999999999999995
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "7×10−12",
+          "numericValue": 7e-12
+        },
+        "W2": {
+          "rawValue": "&lt; 8×10−12",
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.1×10−7",
+          "numericValue": 2.1e-7
+        },
+        "Y1": {
+          "rawValue": "1.5×10−7",
+          "numericValue": 1.5e-7
+        },
+        "Y2": {
+          "rawValue": "1.54×10−7 (1.9%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 73,
+      "symbol": "Ta",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.0×10−6",
+          "numericValue": 0.000002
+        },
+        "C2": {
+          "rawValue": "2.4×10−6",
+          "numericValue": 0.0000024
+        },
+        "C3": {
+          "rawValue": "1.7×10−6",
+          "numericValue": 0.0000016999999999999998
+        },
+        "C4": {
+          "rawValue": "1. 000 ×10−6",
+          "numericValue": 0.000001
+        },
+        "C5": {
+          "rawValue": "2.203×10−6",
+          "numericValue": 0.000002203
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.2 00 ×10−6",
+          "numericValue": 0.0000022
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−12",
+          "numericValue": 2e-12
+        },
+        "W2": {
+          "rawValue": "&lt; 2.5×10−12",
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.8×10−8",
+          "numericValue": 3.7999999999999996e-8
+        },
+        "Y2": {
+          "rawValue": "2.07×10−8 (1.8%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 74,
+      "symbol": "W",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.25×10−6",
+          "numericValue": 0.0000012499999999999999
+        },
+        "C2": {
+          "rawValue": "1.0×10−6",
+          "numericValue": 0.000001
+        },
+        "C3": {
+          "rawValue": "1.2×10−6",
+          "numericValue": 0.0000012
+        },
+        "C4": {
+          "rawValue": "1. 000 ×10−6",
+          "numericValue": 0.000001
+        },
+        "C5": {
+          "rawValue": "1.31 0 ×10−6",
+          "numericValue": 0.00000131
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2. 000 ×10−6",
+          "numericValue": 0.000002
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1×10−10",
+          "numericValue": 1e-10
+        },
+        "W2": {
+          "rawValue": "&lt; 1×10−12",
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 3.6×10−7",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.3×10−7",
+          "numericValue": 1.3e-7
+        },
+        "Y2": {
+          "rawValue": "1.33×10−7 (5.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 75,
+      "symbol": "Re",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "7×10−10",
+          "numericValue": 7.000000000000001e-10
+        },
+        "C2": {
+          "rawValue": "4×10−10",
+          "numericValue": 4e-10
+        },
+        "C3": {
+          "rawValue": "7×10−10",
+          "numericValue": 7.000000000000001e-10
+        },
+        "C4": {
+          "rawValue": "5×10−10",
+          "numericValue": 5e-10
+        },
+        "C5": {
+          "rawValue": "1.02×10−9",
+          "numericValue": 1.02e-9
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "5×10−10",
+          "numericValue": 5e-10
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4×10−12",
+          "numericValue": 4e-12
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "5.0×10−8",
+          "numericValue": 5e-8
+        },
+        "Y2": {
+          "rawValue": "5.17×10−8 (9.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 76,
+      "symbol": "Os",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.5×10−9",
+          "numericValue": 1.5000000000000002e-9
+        },
+        "C2": {
+          "rawValue": "2×10−10",
+          "numericValue": 2e-10
+        },
+        "C3": {
+          "rawValue": "5×10−9",
+          "numericValue": 5e-9
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": "1.02×10−9",
+          "numericValue": 1.02e-9
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "8.0×10−7",
+          "numericValue": 8e-7
+        },
+        "Y1": {
+          "rawValue": "6.7×10−7",
+          "numericValue": 6.699999999999999e-7
+        },
+        "Y2": {
+          "rawValue": "6.75×10−7 (6.3%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 77,
+      "symbol": "Ir",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "C2": {
+          "rawValue": "2×10−10",
+          "numericValue": 2e-10
+        },
+        "C3": {
+          "rawValue": "1×10−9",
+          "numericValue": 1e-9
+        },
+        "C4": {
+          "rawValue": "1×10−10",
+          "numericValue": 1e-10
+        },
+        "C5": {
+          "rawValue": "1.02×10−9",
+          "numericValue": 1.02e-9
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2×10−11",
+          "numericValue": 2e-11
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "6.0×10−7",
+          "numericValue": 6e-7
+        },
+        "Y1": {
+          "rawValue": "6.6×10−7",
+          "numericValue": 6.599999999999999e-7
+        },
+        "Y2": {
+          "rawValue": "6.61×10−7 (6.1%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 78,
+      "symbol": "Pt",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5×10−9",
+          "numericValue": 5e-9
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": "1×10−8",
+          "numericValue": 1e-8
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 1.8×10−6",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.34×10−6",
+          "numericValue": 0.00000134
+        },
+        "Y2": {
+          "rawValue": "1.34×10−6 (7.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 79,
+      "symbol": "Au",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4×10−9",
+          "numericValue": 4e-9
+        },
+        "C2": {
+          "rawValue": "2×10−9",
+          "numericValue": 2e-9
+        },
+        "C3": {
+          "rawValue": "4×10−9",
+          "numericValue": 4e-9
+        },
+        "C4": {
+          "rawValue": "3.0×10−9",
+          "numericValue": 3.0000000000000004e-9
+        },
+        "C5": {
+          "rawValue": "4.07×10−9",
+          "numericValue": 4.07e-9
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.8×10−9",
+          "numericValue": 1.8000000000000002e-9
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "4×10−12",
+          "numericValue": 4e-12
+        },
+        "W2": {
+          "rawValue": "1.1×10−11",
+          "numericValue": 1.1e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 3.0×10−7",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.9×10−7",
+          "numericValue": 1.8999999999999998e-7
+        },
+        "Y2": {
+          "rawValue": "1.87×10−7 (15%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 80,
+      "symbol": "Hg",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8.5×10−8",
+          "numericValue": 8.500000000000001e-8
+        },
+        "C2": {
+          "rawValue": "2×10−8",
+          "numericValue": 2e-8
+        },
+        "C3": {
+          "rawValue": "8×10−8",
+          "numericValue": 8e-8
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        },
+        "W2": {
+          "rawValue": "1.5×10−10",
+          "numericValue": 1.5e-10
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "3.4×10−7",
+          "numericValue": 3.4e-7
+        },
+        "Y2": {
+          "rawValue": "3.40×10−7 (12%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 81,
+      "symbol": "Tl",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8.5×10−7",
+          "numericValue": 8.499999999999999e-7
+        },
+        "C2": {
+          "rawValue": "4.7×10−7",
+          "numericValue": 4.7e-7
+        },
+        "C3": {
+          "rawValue": "7×10−7",
+          "numericValue": 7e-7
+        },
+        "C4": {
+          "rawValue": "3.6 0 ×10−7",
+          "numericValue": 3.6e-7
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "7.5 0 ×10−7",
+          "numericValue": 7.5e-7
+        },
+        "U2": {
+          "rawValue": "5.2 0 ×10−7",
+          "numericValue": 5.2e-7
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.9×10−11",
+          "numericValue": 1.9e-11
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "about 2.0×10−7",
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.9×10−7",
+          "numericValue": 1.8999999999999998e-7
+        },
+        "Y2": {
+          "rawValue": "1.84×10−7 (9.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 82,
+      "symbol": "Pb",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.4×10−5",
+          "numericValue": 0.000014
+        },
+        "C2": {
+          "rawValue": "1.0×10−5",
+          "numericValue": 0.00001
+        },
+        "C3": {
+          "rawValue": "1.3×10−5",
+          "numericValue": 0.000013000000000000001
+        },
+        "C4": {
+          "rawValue": "8. 000 ×10−6",
+          "numericValue": 0.000008
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": "1.5 000 ×10−5",
+          "numericValue": 0.000015000000000000002
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2. 0000 ×10−5",
+          "numericValue": 0.00002
+        },
+        "U2": {
+          "rawValue": "1.7 000 ×10−5",
+          "numericValue": 0.000017
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        },
+        "W2": {
+          "rawValue": "3×10−11",
+          "numericValue": 3e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "2.0×10−6",
+          "numericValue": 0.000002
+        },
+        "Y1": {
+          "rawValue": "3.1×10−6",
+          "numericValue": 0.0000031
+        },
+        "Y2": {
+          "rawValue": "3.15×10−6 (7.8%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 83,
+      "symbol": "Bi",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "8.5×10−9",
+          "numericValue": 8.5e-9
+        },
+        "C2": {
+          "rawValue": "4×10−9",
+          "numericValue": 4e-9
+        },
+        "C3": {
+          "rawValue": "8×10−9",
+          "numericValue": 8e-9
+        },
+        "C4": {
+          "rawValue": "6. 0 ×10−8",
+          "numericValue": 6.000000000000001e-8
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.27×10−7",
+          "numericValue": 1.2699999999999999e-7
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "2×10−11",
+          "numericValue": 2e-11
+        },
+        "W2": {
+          "rawValue": "2×10−11",
+          "numericValue": 2e-11
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.4×10−7",
+          "numericValue": 1.3999999999999998e-7
+        },
+        "Y2": {
+          "rawValue": "1.44×10−7 (8.2%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 84,
+      "symbol": "Po",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2×10−16",
+          "numericValue": 2e-16
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1.5×10−20",
+          "numericValue": 1.4999999999999998e-20
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 85,
+      "symbol": "At",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 86,
+      "symbol": "Rn",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "4×10−19",
+          "numericValue": 4e-19
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "6×10−22",
+          "numericValue": 6e-22
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 87,
+      "symbol": "Fr",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 88,
+      "symbol": "Ra",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "9×10−13",
+          "numericValue": 9e-13
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "8.9×10−17",
+          "numericValue": 8.9e-17
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 89,
+      "symbol": "Ac",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "5.5×10−16",
+          "numericValue": 5.5e-16
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 90,
+      "symbol": "Th",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "9.6×10−6",
+          "numericValue": 0.0000096
+        },
+        "C2": {
+          "rawValue": "5.8×10−6",
+          "numericValue": 0.0000057999999999999995
+        },
+        "C3": {
+          "rawValue": "8.1×10−6",
+          "numericValue": 0.000008099999999999999
+        },
+        "C4": {
+          "rawValue": "3.5 00 ×10−6",
+          "numericValue": 0.0000035
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": "5.7 00 ×10−6",
+          "numericValue": 0.0000057
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "1.07 00 ×10−5",
+          "numericValue": 0.000010700000000000001
+        },
+        "U2": {
+          "rawValue": "1. 0000 ×10−5",
+          "numericValue": 0.00001
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "1×10−12",
+          "numericValue": 1e-12
+        },
+        "W2": {
+          "rawValue": "1.5×10−12",
+          "numericValue": 1.5e-12
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": "5.0×10−8",
+          "numericValue": 5e-8
+        },
+        "Y1": {
+          "rawValue": "4.5×10−8",
+          "numericValue": 4.5e-8
+        },
+        "Y2": {
+          "rawValue": "3.35×10−8 (5.7%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 91,
+      "symbol": "Pa",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "1.4×10−12",
+          "numericValue": 1.3999999999999999e-12
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "5×10−17",
+          "numericValue": 5.0000000000000005e-17
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 92,
+      "symbol": "U",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": "2.7×10−6",
+          "numericValue": 0.0000027
+        },
+        "C2": {
+          "rawValue": "1.6×10−6",
+          "numericValue": 0.0000016
+        },
+        "C3": {
+          "rawValue": "2.3×10−6",
+          "numericValue": 0.0000022999999999999996
+        },
+        "C4": {
+          "rawValue": "9.1 0 ×10−7",
+          "numericValue": 9.1e-7
+        },
+        "C5": {
+          "rawValue": "1.2 00 ×10−6",
+          "numericValue": 0.0000012
+        },
+        "C6": {
+          "rawValue": "1.3 00 ×10−6",
+          "numericValue": 0.0000013
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": "2.8 00 ×10−6",
+          "numericValue": 0.0000028
+        },
+        "U2": {
+          "rawValue": "2.5 00 ×10−6",
+          "numericValue": 0.0000024999999999999998
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": "3.2×10−9",
+          "numericValue": 3.2000000000000005e-9
+        },
+        "W2": {
+          "rawValue": "3.3×10−9",
+          "numericValue": 3.3e-9
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": "1.8×10−8",
+          "numericValue": 1.8000000000000002e-8
+        },
+        "Y2": {
+          "rawValue": "9.00×10−9 (8.4%)",
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 93,
+      "symbol": "Np",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 94,
+      "symbol": "Pu",
+      "earthContinentalCrust": {
+        "C1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C2": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C3": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C4": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C5": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "C6": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "earthUpperCrust": {
+        "U1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "U2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "seaWater": {
+        "W1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "W2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      },
+      "sunAndSolarSystem": {
+        "S1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y1": {
+          "rawValue": null,
+          "numericValue": null
+        },
+        "Y2": {
+          "rawValue": null,
+          "numericValue": null
+        }
+      }
+    },
+    {
+      "atomicNumber": 95,
+      "symbol": "Am",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 96,
+      "symbol": "Cm",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 97,
+      "symbol": "Bk",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 98,
+      "symbol": "Cf",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 99,
+      "symbol": "Es",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 100,
+      "symbol": "Fm",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 101,
+      "symbol": "Md",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 102,
+      "symbol": "No",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 103,
+      "symbol": "Lr",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 104,
+      "symbol": "Rf",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 105,
+      "symbol": "Db",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 106,
+      "symbol": "Sg",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 107,
+      "symbol": "Bh",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 108,
+      "symbol": "Hs",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 109,
+      "symbol": "Mt",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 110,
+      "symbol": "Ds",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 111,
+      "symbol": "Rg",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 112,
+      "symbol": "Cn",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 113,
+      "symbol": "Nh",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 114,
+      "symbol": "Fl",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 115,
+      "symbol": "Mc",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 116,
+      "symbol": "Lv",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 117,
+      "symbol": "Ts",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    },
+    {
+      "atomicNumber": 118,
+      "symbol": "Og",
+      "earthContinentalCrust": {},
+      "earthUpperCrust": {},
+      "seaWater": {},
+      "sunAndSolarSystem": {}
+    }
+  ],
+  "limitations": [
+    "Source rows cover Z=1–94; Z=95–118 remain empty.",
+    "Crust estimates can disagree, especially for trace elements; compare named source columns rather than averaging.",
+    "Seawater values are kg/L, while solar values are atom counts relative to silicon=1.",
+    "Atmospheric and universe-wide abundance are not included."
+  ]
+}

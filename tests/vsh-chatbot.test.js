@@ -36,7 +36,7 @@ vm.runInNewContext(read("vsh-knowledge.js"), { window: sandboxWindow, document: 
 const k = sandboxWindow.VSH_KNOWLEDGE;
 assert.ok(k, "knowledge base must export window.VSH_KNOWLEDGE");
 assert.equal(k.inventory.catalogEntries, 150);
-assert.equal(k.inventory.liveLabs, 131);
+assert.equal(k.inventory.liveLabs, 132);
 assert.equal(k.inventory.categories, 18);
 assert.equal(k.inventory.syllabusChapters, 54);
 assert.equal(k.inventory.syllabusTopics, 169);
@@ -185,7 +185,7 @@ assert.match(css, /vsh-ai-intro-greeting/);
 const sw = read("vsh-pyq-sw.js");
 const social = read("vsh-pyq-social.js");
 const practice = read("vsh-pyq-practice.js");
-assert.match(sw, /vsh-pyq-core-v32/);
+assert.match(sw, /vsh-pyq-core-v40/);
 assert.match(sw, /\/vsh-knowledge\.js/);
 assert.match(sw, /\/vsh-chatbot\.css/);
 assert.match(sw, /\/vsh-chatbot\.js/);
@@ -226,7 +226,7 @@ console.log(JSON.stringify({
   pyqInventory: k.pyq.total,
   scopeBlockedRequests: 2,
   safeDom: true,
-  serviceWorkerCache: "vsh-pyq-core-v32"
+  serviceWorkerCache: "vsh-pyq-core-v40"
 }, null, 2));
 
 

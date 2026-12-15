@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "title": "Molecular Motion & Spectral Studio",
+  "provenance": {
+    "spectralDataset": "NIST Chemistry WebBook, vibrational/electronic energy levels compiled by Takehiko Shimanouchi (1972)",
+    "spectralPhase": "Gas phase fundamentals / selected gas-phase values where explicitly listed",
+    "geometry": "Idealized VSEPR geometry using representative textbook bond lengths and angles; not a quantum-chemistry optimized structure",
+    "sonification": "Generated Web Audio tones mapped from measured wavenumbers; not an acoustic recording of a molecule"
+  },
+  "molecules": [
+    {
+      "id": "water",
+      "name": "Water",
+      "formula": "H₂O",
+      "shape": "Bent (C₂v)",
+      "description": "A bent triatomic molecule. The oxygen atom is central; the H–O–H angle is approximately 104.5°.",
+      "geometry": {"bondLengthAngstrom": 0.9572, "bondAngleDegrees": 104.5, "basis": "Representative gas-phase geometry"},
+      "atoms": [
+        {"element":"O","label":"O","position":[0,0,0]},
+        {"element":"H","label":"H₁","position":[0.7586,0.5837,0]},
+        {"element":"H","label":"H₂","position":[-0.7586,0.5837,0]}
+      ],
+      "bonds": [[0,1],[0,2]],
+      "modes": [
+        {"id":"symmetric-stretch","name":"Symmetric stretch","wavenumberCm":3657,"symmetry":"a₁","rating":"A","displacements":[[0,0,0],[0.13,0.10,0],[-0.13,0.10,0]],"note":"Both O–H bonds stretch in phase."},
+        {"id":"bend","name":"H–O–H bend","wavenumberCm":1595,"symmetry":"a₁","rating":"A","displacements":[[0,0,0],[-0.13,0.12,0],[0.13,0.12,0]],"note":"The H–O–H angle changes; displacement is exaggerated for visibility."},
+        {"id":"asymmetric-stretch","name":"Asymmetric stretch","wavenumberCm":3756,"symmetry":"b₁","rating":"A","displacements":[[0,0,0],[0.13,0.10,0],[0.13,-0.10,0]],"note":"The two O–H bonds move out of phase."}
+      ],
+      "source": {"label":"NIST Chemistry WebBook · Water","url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=C0F","citation":"Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, NBS, 1972, pp. 1–160."}
+    },
+    {
+      "id": "ammonia",
+      "name": "Ammonia",
+      "formula": "NH₃",
+      "shape": "Trigonal pyramidal (C₃v)",
+      "description": "A trigonal-pyramidal molecule with nitrogen at the apex and three equivalent N–H bonds.",
+      "geometry": {"bondLengthAngstrom": 1.012, "bondAngleDegrees": 106.7, "basis": "Representative gas-phase geometry"},
+      "atoms": [
+        {"element":"N","label":"N","position":[0,0,0]},
+        {"element":"H","label":"H₁","position":[0.94,0,0.38]},
+        {"element":"H","label":"H₂","position":[-0.47,0.814,0.38]},
+        {"element":"H","label":"H₃","position":[-0.47,-0.814,0.38]}
+      ],
+      "bonds": [[0,1],[0,2],[0,3]],
+      "modes": [
+        {"id":"symmetric-stretch","name":"Symmetric stretch","wavenumberCm":3337,"symmetry":"a₁","rating":"A","displacements":[[0,0,0],[0.12,0,0.05],[-0.06,0.104,0.05],[-0.06,-0.104,0.05]],"note":"All three N–H bonds stretch in phase."},
+        {"id":"symmetric-deformation","name":"Symmetric deformation","wavenumberCm":950,"symmetry":"a₁","rating":"C","displacements":[[0,0,0.08],[0,0,-0.06],[0,0,-0.06],[0,0,-0.06]],"note":"Umbrella-like inversion coordinate; displacement is illustrative."},
+        {"id":"degenerate-stretch","name":"Degenerate stretch","wavenumberCm":3444,"symmetry":"e","rating":"A","displacements":[[0,0,0],[0.12,0,0],[-0.06,-0.104,0.03],[-0.06,0.104,-0.03]],"note":"Representative component of a doubly-degenerate mode."},
+        {"id":"degenerate-deformation","name":"Degenerate deformation","wavenumberCm":1627,"symmetry":"e","rating":"A","displacements":[[0,0,0],[0,0.12,0],[-0.104,-0.06,0],[0.104,-0.06,0]],"note":"Representative component of a doubly-degenerate mode."}
+      ],
+      "source": {"label":"NIST Chemistry WebBook · Ammonia","url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Mask=C08","citation":"Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, NBS, 1972, pp. 1–160."}
+    },
+    {
+      "id": "methane",
+      "name": "Methane",
+      "formula": "CH₄",
+      "shape": "Tetrahedral (Tᵈ)",
+      "description": "A tetrahedral molecule with four equivalent C–H bonds directed toward the corners of a tetrahedron.",
+      "geometry": {"bondLengthAngstrom": 1.087, "bondAngleDegrees": 109.47, "basis": "Representative gas-phase geometry"},
+      "atoms": [
+        {"element":"C","label":"C","position":[0,0,0]},
+        {"element":"H","label":"H₁","position":[0.628,0.628,0.628]},
+        {"element":"H","label":"H₂","position":[0.628,-0.628,-0.628]},
+        {"element":"H","label":"H₃","position":[-0.628,0.628,-0.628]},
+        {"element":"H","label":"H₄","position":[-0.628,-0.628,0.628]}
+      ],
+      "bonds": [[0,1],[0,2],[0,3],[0,4]],
+      "modes": [
+        {"id":"symmetric-stretch","name":"Symmetric stretch","wavenumberCm":2917,"symmetry":"a₁","rating":"A","displacements":[[0,0,0],[0.08,0.08,0.08],[0.08,-0.08,-0.08],[-0.08,0.08,-0.08],[-0.08,-0.08,0.08]],"note":"All four C–H bonds stretch in phase."},
+        {"id":"degenerate-deformation","name":"Degenerate deformation","wavenumberCm":1534,"symmetry":"e","rating":"A","displacements":[[0,0,0],[0.10,-0.10,0],[0.10,0.10,0],[-0.10,-0.10,0],[-0.10,0.10,0]],"note":"Representative component of a doubly-degenerate deformation."},
+        {"id":"degenerate-stretch","name":"Degenerate stretch","wavenumberCm":3019,"symmetry":"t₂","rating":"A","displacements":[[0,0,0],[0.10,0,0],[0.10,0,0],[-0.10,0,0],[-0.10,0,0]],"note":"Representative component of a triply-degenerate stretch."},
+        {"id":"degenerate-deformation-c","name":"Degenerate deformation (ν₄)","wavenumberCm":1306,"symmetry":"t₂","rating":"C","displacements":[[0,0,0],[0,0.10,-0.10],[0,-0.10,0.10],[0,0.10,0.10],[0,-0.10,-0.10]],"note":"Representative component; NIST rating C indicates 3–6 cm⁻¹ uncertainty."}
+      ],
+      "source": {"label":"NIST Chemistry WebBook · Methane","url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=FFFFFF","citation":"Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, NBS, 1972, pp. 1–160."}
+    }
+  ]
+}

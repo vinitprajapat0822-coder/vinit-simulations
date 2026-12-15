@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-periodic-table-compound-trends",
+  "accessedDate": "2026-12-13",
+  "valuePolicy": "Each module is scoped to a specified compound family, species, solvent, oxidation state or standard-state convention. Qualitative trend orders are educational summaries, not universal elemental constants. Numeric values retain source-reported conditions. Unsupported values are omitted rather than inferred.",
+  "moduleCount": 12,
+  "modules": [
+    {
+      "id": "group15-hydrides",
+      "category": "hydrides",
+      "title": "Group 15 hydrides · EH₃",
+      "subtitle": "Thermal stability, Lewis basicity and reducing power",
+      "summary": "The common hydride series is NH₃, PH₃, AsH₃, SbH₃ and BiH₃. The E–H bond weakens down the group, while the central-atom lone pair becomes less available for donation.",
+      "rankings": [
+        {
+          "label": "Thermal stability · high to low",
+          "order": "NH₃ > PH₃ > AsH₃ > SbH₃ > BiH₃",
+          "species": [
+            "NH₃",
+            "PH₃",
+            "AsH₃",
+            "SbH₃",
+            "BiH₃"
+          ],
+          "direction": "decreases-down-group"
+        },
+        {
+          "label": "Lewis basicity · high to low",
+          "order": "NH₃ > PH₃ > AsH₃ > SbH₃ > BiH₃",
+          "species": [
+            "NH₃",
+            "PH₃",
+            "AsH₃",
+            "SbH₃",
+            "BiH₃"
+          ],
+          "direction": "decreases-down-group"
+        },
+        {
+          "label": "Reducing power · low to high",
+          "order": "NH₃ < PH₃ < AsH₃ < SbH₃ < BiH₃",
+          "species": [
+            "NH₃",
+            "PH₃",
+            "AsH₃",
+            "SbH₃",
+            "BiH₃"
+          ],
+          "direction": "increases-down-group"
+        }
+      ],
+      "mechanism": "Central-atom size increases down the group and E–H bond strength decreases, so thermal stability falls. The diffuse lone pair becomes a poorer Lewis base; weaker E–H bonds also make the heavier hydrides stronger reducing agents in the source's qualitative series.",
+      "exceptions": [
+        "Do not confuse Lewis basicity with aqueous Brønsted basicity numbers without specifying solvent and protonation equilibrium.",
+        "NH₃ has an anomalously high boiling point within the series because intermolecular hydrogen bonding is important."
+      ],
+      "examTrap": "Thermal stability and Lewis basicity decrease down Group 15; reducing power increases. These directions are not interchangeable.",
+      "conditions": "Qualitative Group 15 hydride trends from the CIET–NCERT Class XII teaching module; no numerical pKa or decomposition temperature is asserted.",
+      "sourceIds": [
+        "ciet-ncert-group15-module"
+      ]
+    },
+    {
+      "id": "group16-hydrides",
+      "category": "hydrides",
+      "title": "Group 16 hydrides · H₂E",
+      "subtitle": "Acidity, E–H bond weakening and thermal stability",
+      "summary": "The table below preserves the CBSE 2026–27 support table values. Aqueous first dissociation constants are explicitly identified as aqueous values at 298 K.",
+      "rankings": [
+        {
+          "label": "Acidic character in water · low to high",
+          "order": "H₂O < H₂S < H₂Se < H₂Te",
+          "species": [
+            "H₂O",
+            "H₂S",
+            "H₂Se",
+            "H₂Te"
+          ],
+          "direction": "increases-down-group"
+        },
+        {
+          "label": "Thermal stability · high to low",
+          "order": "H₂O > H₂S > H₂Se > H₂Te",
+          "species": [
+            "H₂O",
+            "H₂S",
+            "H₂Se",
+            "H₂Te"
+          ],
+          "direction": "decreases-down-group"
+        },
+        {
+          "label": "Reducing power · low to high",
+          "order": "H₂O < H₂S < H₂Se < H₂Te",
+          "species": [
+            "H₂O",
+            "H₂S",
+            "H₂Se",
+            "H₂Te"
+          ],
+          "direction": "increases-down-group"
+        }
+      ],
+      "numericTable": {
+        "label": "CBSE Group 16 hydride values",
+        "conditions": "Melting/boiling point and bond lengths as tabulated; first dissociation constant is in aqueous solution at 298 K.",
+        "columns": [
+          {
+            "key": "meltingPointK",
+            "label": "m.p. (K)",
+            "unit": "K"
+          },
+          {
+            "key": "boilingPointK",
+            "label": "b.p. (K)",
+            "unit": "K"
+          },
+          {
+            "key": "bondLengthPm",
+            "label": "E–H distance (pm)",
+            "unit": "pm"
+          },
+          {
+            "key": "bondDissociationEnthalpyKJMol",
+            "label": "E–H dissociation ΔH (kJ mol⁻¹)",
+            "unit": "kJ mol⁻¹"
+          },
+          {
+            "key": "firstDissociationConstant",
+            "label": "Kₐ₁ (aq, 298 K)",
+            "unit": ""
+          }
+        ],
+        "rows": [
+          {
+            "species": "H₂O",
+            "meltingPointK": 273,
+            "boilingPointK": 373,
+            "bondLengthPm": 96,
+            "bondDissociationEnthalpyKJMol": 463,
+            "firstDissociationConstant": 1.8e-16
+          },
+          {
+            "species": "H₂S",
+            "meltingPointK": 188,
+            "boilingPointK": 213,
+            "bondLengthPm": 134,
+            "bondDissociationEnthalpyKJMol": 347,
+            "firstDissociationConstant": 1.3e-7
+          },
+          {
+            "species": "H₂Se",
+            "meltingPointK": 208,
+            "boilingPointK": 232,
+            "bondLengthPm": 146,
+            "bondDissociationEnthalpyKJMol": 276,
+            "firstDissociationConstant": 0.00013
+          },
+          {
+            "species": "H₂Te",
+            "meltingPointK": 222,
+            "boilingPointK": 269,
+            "bondLengthPm": 169,
+            "bondDissociationEnthalpyKJMol": 238,
+            "firstDissociationConstant": 0.0023
+          }
+        ]
+      },
+      "mechanism": "Down the group, the E–H bond gets longer and weaker. This makes proton release easier in aqueous solution, reduces thermal stability, and increases the reducing tendency. Water's unusually high boiling point is a separate hydrogen-bonding effect.",
+      "exceptions": [
+        "Boiling point does not follow a simple smooth down-group mass trend at H₂O: hydrogen bonding makes water's boiling point much higher than those of H₂S, H₂Se and H₂Te.",
+        "Kₐ values are aqueous and at 298 K; do not use them as gas-phase acidities."
+      ],
+      "examTrap": "For Group 16 hydrides: acidity and reducing power increase down the group, while thermal stability and E–H bond dissociation enthalpy decrease.",
+      "conditions": "CBSE Chemistry Supplementary Part II 2026–27, Table 7.4; Kₐ data explicitly marked aqueous, 298 K.",
+      "sourceIds": [
+        "cbse-chemistry-2026-27-group16-hydrides"
+      ]
+    },
+    {
+      "id": "period3-oxides",
+      "category": "oxides",
+      "title": "Period 3 oxides",
+      "subtitle": "Basic → amphoteric → acidic",
+      "summary": "For the selected highest oxides, acid character generally increases from left to right across Period 3.",
+      "rankings": [
+        {
+          "label": "Acid character · low to high",
+          "order": "Na₂O < MgO < Al₂O₃ (amphoteric) < SiO₂ < P₄O₁₀ < SO₃ < Cl₂O₇",
+          "species": [
+            "Na₂O",
+            "MgO",
+            "Al₂O₃",
+            "SiO₂",
+            "P₄O₁₀",
+            "SO₃",
+            "Cl₂O₇"
+          ],
+          "direction": "increases-across-period"
+        }
+      ],
+      "examples": [
+        {
+          "formula": "Na₂O",
+          "character": "Strongly basic",
+          "reaction": "Na₂O + H₂O → 2NaOH"
+        },
+        {
+          "formula": "MgO",
+          "character": "Basic",
+          "reaction": "Reacts with acids; sparingly soluble in water"
+        },
+        {
+          "formula": "Al₂O₃",
+          "character": "Amphoteric",
+          "reaction": "Reacts with both acids and strong bases"
+        },
+        {
+          "formula": "SiO₂",
+          "character": "Acidic oxide (network solid)",
+          "reaction": "Reacts with strong bases; does not simply form a strong acid by dissolving in water"
+        },
+        {
+          "formula": "P₄O₁₀",
+          "character": "Acidic",
+          "reaction": "Forms phosphoric acid with water"
+        },
+        {
+          "formula": "SO₃",
+          "character": "Strongly acidic",
+          "reaction": "SO₃ + H₂O → H₂SO₄"
+        },
+        {
+          "formula": "Cl₂O₇",
+          "character": "Strongly acidic",
+          "reaction": "Cl₂O₇ + H₂O → 2HClO₄"
+        }
+      ],
+      "mechanism": "Metallic character and ionic oxide character fall across the period while non-metallic/covalent oxide character rises. The cationic centre in high oxidation states polarises O²⁻ less as the character shifts to covalent molecular oxides.",
+      "exceptions": [
+        "The simplest trend is for the highest oxides/highest oxidation states. Lower oxides can behave differently.",
+        "Al₂O₃ is the standard amphoteric example. SiO₂ is a weakly acidic network oxide, not an amphoteric oxide in the same everyday aqueous sense."
+      ],
+      "examTrap": "Always identify the exact oxide and oxidation state before assigning acidic/basic/amphoteric character.",
+      "conditions": "Period 3 examples adapted from Chemistry LibreTexts' acid-base comparison; character depends on the selected oxide and reaction medium.",
+      "sourceIds": [
+        "libretexts-period3-oxide-acidbase"
+      ]
+    },
+    {
+      "id": "group15-oxides",
+      "category": "oxides",
+      "title": "Group 15 oxides",
+      "subtitle": "Oxidation state and down-group acid character",
+      "summary": "Group 15 forms mainly E₂O₃ and E₂O₅ families. Higher oxidation-state oxides are more acidic than lower oxidation-state analogues.",
+      "rankings": [
+        {
+          "label": "Acid character of E₂O₃ · high to low down the group",
+          "order": "N₂O₃ / P₂O₃ acidic → As₂O₃ / Sb₂O₃ amphoteric → Bi₂O₃ predominantly basic",
+          "species": [
+            "N₂O₃",
+            "P₂O₃",
+            "As₂O₃",
+            "Sb₂O₃",
+            "Bi₂O₃"
+          ],
+          "direction": "decreases-down-group"
+        }
+      ],
+      "examples": [
+        {
+          "formula": "N₂O₅ vs N₂O₃",
+          "character": "+5 oxide more acidic",
+          "reaction": "Higher oxidation state gives stronger acidic oxide character"
+        },
+        {
+          "formula": "P₂O₅ / P₄O₁₀",
+          "character": "Acidic",
+          "reaction": "Non-metallic oxide"
+        },
+        {
+          "formula": "As₂O₃, Sb₂O₃",
+          "character": "Amphoteric",
+          "reaction": "Both acidic and basic reactions"
+        },
+        {
+          "formula": "Bi₂O₃",
+          "character": "Predominantly basic",
+          "reaction": "Heavier metallic member"
+        }
+      ],
+      "mechanism": "Electronegativity and non-metallic character generally decrease down Group 15, while metallic character rises. For a fixed E₂O₃ family this shifts oxide character from acidic toward amphoteric and basic.",
+      "exceptions": [
+        "Do not compare different stoichiometries as if they were the same oxide family. E₂O₅ and E₂O₃ have different oxidation states.",
+        "Group 15 oxidation-state stability also changes down the group due to the inert-pair effect; +3 becomes more favoured relative to +5."
+      ],
+      "examTrap": "Compare same oxidation-state oxide families first, then compare +3 with +5 for one element.",
+      "conditions": "CIET–NCERT Group 15 module, qualitative teaching trend.",
+      "sourceIds": [
+        "ciet-ncert-group15-module"
+      ]
+    },
+    {
+      "id": "fajans-halides",
+      "category": "halides",
+      "title": "Fajans' rule · covalent character in halides",
+      "subtitle": "Polarising cation + polarizable anion",
+      "summary": "Covalent character in an ionic compound rises when the cation polarises the anion electron cloud more strongly.",
+      "rankings": [
+        {
+          "label": "Cation polarising power · typical factors",
+          "order": "smaller cation + larger positive charge + pseudo-noble-gas d¹⁰ core → stronger polarising power",
+          "species": [
+            "Na⁺",
+            "Mg²⁺",
+            "Al³⁺"
+          ],
+          "direction": "qualitative"
+        },
+        {
+          "label": "Anion polarizability",
+          "order": "F⁻ < Cl⁻ < Br⁻ < I⁻",
+          "species": [
+            "F⁻",
+            "Cl⁻",
+            "Br⁻",
+            "I⁻"
+          ],
+          "direction": "increases-down-halide-group"
+        }
+      ],
+      "examples": [
+        {
+          "formula": "NaCl / MgCl₂ / AlCl₃",
+          "character": "Covalent character increases",
+          "reaction": "NaCl < MgCl₂ < AlCl₃"
+        },
+        {
+          "formula": "LiF / LiCl / LiBr / LiI",
+          "character": "Covalent character increases with anion size",
+          "reaction": "LiF < LiCl < LiBr < LiI"
+        },
+        {
+          "formula": "BiF₃",
+          "character": "Predominantly ionic in the cited Group 15 set",
+          "reaction": "Specific element/halide exception; do not universalise a single rule"
+        }
+      ],
+      "mechanism": "A small, highly charged cation has high charge density and distorts the anion. Large anions have more diffuse electron clouds and are easier to polarise. The distorted electron cloud increases shared-electron/covalent contribution.",
+      "exceptions": [
+        "Covalent character is qualitative here; VSH does not output an invented numerical covalent percentage.",
+        "Coordination, crystal structure, cation configuration and the actual halide formula also matter."
+      ],
+      "examTrap": "For Fajans' rule, state both sides: cation polarising power and anion polarizability. Do not explain with only 'bigger ion'.",
+      "conditions": "Qualitative Fajans model supported by university teaching materials and Group 15 halide examples from CIET–NCERT.",
+      "sourceIds": [
+        "libretexts-fajans-rules",
+        "ciet-ncert-group15-module"
+      ]
+    },
+    {
+      "id": "group2-carbonates-nitrates",
+      "category": "thermal-stability",
+      "title": "Group 2 carbonates and nitrates",
+      "subtitle": "Larger cation → lower polarising power → greater thermal stability",
+      "summary": "The thermal stability of Group 2 carbonates and nitrates generally increases down the group.",
+      "rankings": [
+        {
+          "label": "Carbonate thermal stability · low to high",
+          "order": "BeCO₃ < MgCO₃ < CaCO₃ < SrCO₃ < BaCO₃",
+          "species": [
+            "BeCO₃",
+            "MgCO₃",
+            "CaCO₃",
+            "SrCO₃",
+            "BaCO₃"
+          ],
+          "direction": "increases-down-group"
+        },
+        {
+          "label": "Nitrate thermal stability · low to high",
+          "order": "Be(NO₃)₂ < Mg(NO₃)₂ < Ca(NO₃)₂ < Sr(NO₃)₂ < Ba(NO₃)₂",
+          "species": [
+            "Be(NO₃)₂",
+            "Mg(NO₃)₂",
+            "Ca(NO₃)₂",
+            "Sr(NO₃)₂",
+            "Ba(NO₃)₂"
+          ],
+          "direction": "increases-down-group"
+        }
+      ],
+      "equations": [
+        {
+          "label": "Carbonate decomposition",
+          "formula": "MCO₃(s) → MO(s) + CO₂(g)"
+        },
+        {
+          "label": "Nitrate decomposition",
+          "formula": "2M(NO₃)₂(s) → 2MO(s) + 4NO₂(g) + O₂(g)"
+        }
+      ],
+      "mechanism": "Down Group 2 the M²⁺ radius increases and its charge density/polarising power decreases. The large carbonate/nitrate anions are distorted less, so the anion bonds are weakened less and more energy is required for decomposition.",
+      "exceptions": [
+        "Decomposition temperature depends on atmosphere, pressure, heating rate and solid form; this module shows the robust series, not one universal temperature.",
+        "Beryllium has anomalous covalent character and compound behaviour; handle it as the first member, not as an ordinary large ionic solid."
+      ],
+      "examTrap": "Thermal stability increases down Group 2 for carbonates and nitrates; smaller cation has greater polarising power and destabilises the anion.",
+      "conditions": "Qualitative Group 2 teaching trend; reaction stoichiometry shown for divalent Group 2 compounds.",
+      "sourceIds": [
+        "libretexts-group2-thermal-salts",
+        "egyankosh-periodicity-unit10"
+      ]
+    },
+    {
+      "id": "group2-sulfates-hydroxides",
+      "category": "thermal-stability",
+      "title": "Group 2 sulfates and hydroxides",
+      "subtitle": "Keep thermal stability separate from solubility",
+      "summary": "The cited Group 2 teaching sources report increasing thermal stability down the group for sulfates and hydroxides. Their solubility trends are a separate property and must not be inferred from the thermal trend.",
+      "rankings": [
+        {
+          "label": "Sulfate thermal stability · low to high",
+          "order": "BeSO₄ < MgSO₄ < CaSO₄ < SrSO₄ < BaSO₄",
+          "species": [
+            "BeSO₄",
+            "MgSO₄",
+            "CaSO₄",
+            "SrSO₄",
+            "BaSO₄"
+          ],
+          "direction": "increases-down-group"
+        },
+        {
+          "label": "Hydroxide thermal stability · low to high",
+          "order": "Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂ < Sr(OH)₂ < Ba(OH)₂",
+          "species": [
+            "Be(OH)₂",
+            "Mg(OH)₂",
+            "Ca(OH)₂",
+            "Sr(OH)₂",
+            "Ba(OH)₂"
+          ],
+          "direction": "increases-down-group"
+        }
+      ],
+      "equations": [
+        {
+          "label": "Sulfate decomposition (high-temperature context)",
+          "formula": "MSO₄(s) → MO(s) + SO₃(g)"
+        },
+        {
+          "label": "Hydroxide decomposition",
+          "formula": "M(OH)₂(s) → MO(s) + H₂O(g)"
+        }
+      ],
+      "mechanism": "For these cited Group 2 series, increasing cation size lowers polarising power and raises the energy needed to distort/decompose the oxyanion or hydroxide lattice. The exact enthalpy and onset temperature are compound- and method-dependent.",
+      "exceptions": [
+        "Hydroxide solubility increases down Group 2, but that does not mean its thermal stability decreases. These are different thermodynamic properties.",
+        "The eGyanKosh unit explicitly lists Group 2 carbonate/sulfate stability; the KAHE material gives hydroxide decomposition enthalpies increasing from Be to Ba."
+      ],
+      "examTrap": "Do not mix solubility, lattice enthalpy, hydration enthalpy and thermal stability. They are related but not interchangeable.",
+      "conditions": "Qualitative Group 2 trend; hydroxide source gives ΔH values +54, +81, +109, +127, +146 kJ mol⁻¹ for Be→Ba in its teaching table.",
+      "sourceIds": [
+        "egyankosh-periodicity-unit10",
+        "kahe-group2-hydroxide-stability"
+      ]
+    },
+    {
+      "id": "halogen-redox",
+      "category": "redox",
+      "title": "Halogen oxidising power",
+      "subtitle": "Standard reduction potentials at 25 °C",
+      "summary": "For the stated X₂(g/l/s) + 2e⁻ → 2X⁻(aq) half-reactions, the more positive reduction potential corresponds to the stronger oxidising agent under the stated standard conditions.",
+      "rankings": [
+        {
+          "label": "Oxidising strength · high to low",
+          "order": "F₂ > Cl₂ > Br₂ > I₂",
+          "species": [
+            "F₂",
+            "Cl₂",
+            "Br₂",
+            "I₂"
+          ],
+          "direction": "decreases-down-group"
+        }
+      ],
+      "numericTable": {
+        "label": "Standard reduction potentials",
+        "conditions": "25 °C; standard aqueous ion activity convention; retain the physical state indicated for the halogen.",
+        "columns": [
+          {
+            "key": "potentialV",
+            "label": "E° (V)",
+            "unit": "V"
+          }
+        ],
+        "rows": [
+          {
+            "species": "F₂(g) + 2e⁻ → 2F⁻(aq)",
+            "potentialV": 2.866
+          },
+          {
+            "species": "Cl₂(g) + 2e⁻ → 2Cl⁻(aq)",
+            "potentialV": 1.35827
+          },
+          {
+            "species": "Br₂(aq) + 2e⁻ → 2Br⁻(aq)",
+            "potentialV": 1.0873
+          },
+          {
+            "species": "I₂(s) + 2e⁻ → 2I⁻(aq)",
+            "potentialV": 0.5355
+          }
+        ]
+      },
+      "mechanism": "E° measures the driving force for the specified reduction half-reaction relative to the standard hydrogen electrode. Higher E° means the oxidised member is a stronger oxidising agent for that couple.",
+      "exceptions": [
+        "Reducing power of halide ions is the reverse comparison: I⁻ is more readily oxidised than F⁻ in the usual aqueous halogen-displacement context.",
+        "Do not use a single element label 'oxidising nature' without naming the actual redox couple, solvent, pH and temperature."
+      ],
+      "examTrap": "Oxidising agent gets reduced. Read the direction of the half-reaction before interpreting E°.",
+      "conditions": "OpenStax selected standard reduction potential table at 25 °C; bromine state here follows the OpenStax table's Br₂(aq) entry.",
+      "sourceIds": [
+        "openstax-standard-reduction-potentials"
+      ]
+    },
+    {
+      "id": "oxoacid-strength",
+      "category": "oxoacids",
+      "title": "Oxoacid strength",
+      "subtitle": "Separate oxygen-count and central-atom electronegativity effects",
+      "summary": "For related oxoacids of the same central atom, more oxygen atoms / higher oxidation state generally increases acid strength. For hypohalous acids HOX with the same oxygen count, the central-atom electronegativity trend controls the comparison.",
+      "rankings": [
+        {
+          "label": "Chlorine oxoacids · acid strength low to high",
+          "order": "HClO < HClO₂ < HClO₃ < HClO₄",
+          "species": [
+            "HClO",
+            "HClO₂",
+            "HClO₃",
+            "HClO₄"
+          ],
+          "direction": "increases-with-oxygen-count"
+        },
+        {
+          "label": "Hypohalous acids · acid strength high to low",
+          "order": "HOCl > HOBr > HOI",
+          "species": [
+            "HOCl",
+            "HOBr",
+            "HOI"
+          ],
+          "direction": "decreases-with-central-atom-electronegativity-down-group"
+        }
+      ],
+      "mechanism": "Additional oxygen atoms withdraw electron density inductively and stabilise the conjugate base through delocalisation. With the same HOX structure and same oxygen count, a more electronegative X withdraws electron density more strongly through the O–H bond.",
+      "exceptions": [
+        "Do not apply one ordering to unrelated oxyacids without matching central atom, oxidation state, protonation step and solvent.",
+        "Polyprotic acids have different pKa values for each dissociation step."
+      ],
+      "examTrap": "Same central atom: more O usually means stronger oxoacid. Same number of O: compare central atom electronegativity.",
+      "conditions": "Qualitative acidity comparisons; no unsupported pKa numbers are supplied in this module.",
+      "sourceIds": [
+        "libretexts-oxoacid-trends"
+      ]
+    },
+    {
+      "id": "hydration-enthalpy",
+      "category": "solution-ions",
+      "title": "Hydration enthalpy of ions",
+      "subtitle": "Charge density, ion size and a stated 298 K data convention",
+      "summary": "The source data show more negative hydration enthalpy for smaller ions of the same charge. Higher charge magnitude also makes hydration strongly exothermic, subject to the single-ion convention used.",
+      "rankings": [
+        {
+          "label": "Group 1 cations · more negative to less negative",
+          "order": "Li⁺ > Na⁺ > K⁺ in hydration magnitude",
+          "species": [
+            "Li⁺",
+            "Na⁺",
+            "K⁺"
+          ],
+          "direction": "magnitude-decreases-down-group"
+        },
+        {
+          "label": "Group 2 cations · more negative to less negative",
+          "order": "Mg²⁺ > Ca²⁺ > Sr²⁺ > Ba²⁺ in hydration magnitude",
+          "species": [
+            "Mg²⁺",
+            "Ca²⁺",
+            "Sr²⁺",
+            "Ba²⁺"
+          ],
+          "direction": "magnitude-decreases-down-group"
+        }
+      ],
+      "numericTable": {
+        "label": "Selected standard ion hydration enthalpies",
+        "conditions": "298 K, kJ mol⁻¹. Negative values denote exothermic hydration under the databook's listed convention.",
+        "columns": [
+          {
+            "key": "hydrationEnthalpyKJMol",
+            "label": "ΔH°hyd (kJ mol⁻¹)",
+            "unit": "kJ mol⁻¹"
+          }
+        ],
+        "rows": [
+          {
+            "species": "Li⁺",
+            "hydrationEnthalpyKJMol": -520
+          },
+          {
+            "species": "Na⁺",
+            "hydrationEnthalpyKJMol": -405
+          },
+          {
+            "species": "K⁺",
+            "hydrationEnthalpyKJMol": -321
+          },
+          {
+            "species": "Mg²⁺",
+            "hydrationEnthalpyKJMol": -1920
+          },
+          {
+            "species": "Ca²⁺",
+            "hydrationEnthalpyKJMol": -1650
+          },
+          {
+            "species": "Sr²⁺",
+            "hydrationEnthalpyKJMol": -1480
+          },
+          {
+            "species": "Ba²⁺",
+            "hydrationEnthalpyKJMol": -1360
+          }
+        ]
+      },
+      "mechanism": "A smaller ion with the same charge has higher charge density and stronger ion–dipole attraction to water, so hydration is more exothermic. A 2+ ion generally hydrates more strongly than a 1+ ion of comparable size.",
+      "exceptions": [
+        "Single-ion hydration enthalpies depend on extrathermodynamic convention and reference scale; compare values only within the same table.",
+        "Hydration enthalpy is not the same as solubility: solubility also depends on lattice enthalpy and entropy."
+      ],
+      "examTrap": "Use both lattice and hydration terms when reasoning about solubility. A larger hydration magnitude alone does not prove a salt is more soluble.",
+      "conditions": "University of York Chemistry Data Book, ion hydration enthalpies at 298 K; source notes principal underlying references in the table.",
+      "sourceIds": [
+        "york-chemistry-databook-hydration",
+        "egyankosh-periodicity-unit10"
+      ]
+    },
+    {
+      "id": "carbocation-stability",
+      "category": "organic-species",
+      "title": "Carbocation stability",
+      "subtitle": "Structure and resonance, not a periodic-table constant",
+      "summary": "Carbocations are carbon-containing intermediates. Their stability depends on substitution, resonance, adjacent heteroatoms, solvent and structure; they are not assigned to the element tiles as a fixed elemental property.",
+      "rankings": [
+        {
+          "label": "Simple alkyl carbocations · low to high",
+          "order": "CH₃⁺ < 1° < 2° < 3°",
+          "species": [
+            "CH₃⁺",
+            "1°",
+            "2°",
+            "3°"
+          ],
+          "direction": "increases-with-alkyl-substitution"
+        },
+        {
+          "label": "Resonance-stabilised examples",
+          "order": "Allylic and benzylic cations gain resonance stabilisation; compare like substitution patterns",
+          "species": [
+            "Allylic",
+            "Benzylic"
+          ],
+          "direction": "resonance-stabilised"
+        }
+      ],
+      "mechanism": "Alkyl substitution can stabilise positive charge through σ donation/hyperconjugation and inductive effects. Allylic and benzylic cations gain additional stabilisation by delocalising charge over a π system.",
+      "exceptions": [
+        "A single universal total ordering for every allylic, benzylic and substituted carbocation is not valid; compare explicit structures.",
+        "Vinyl and aryl cations are not treated as ordinary primary alkyl cations."
+      ],
+      "examTrap": "Draw the actual resonance forms and identify the carbocation centre before ranking. SN1 rate follows the stability of the carbocation-like intermediate only when other conditions are comparable.",
+      "conditions": "OpenStax Organic Chemistry; qualitative structural comparison, not periodic trend data.",
+      "sourceIds": [
+        "openstax-carbocation-stability"
+      ]
+    },
+    {
+      "id": "metallic-character-group15",
+      "category": "element-trends",
+      "title": "Metallic character and electropositivity",
+      "subtitle": "A family example with a non-metal → metalloid → metal progression",
+      "summary": "Metallic character generally rises down a group and falls across a period. Group 15 provides a clear classification progression in the cited course material.",
+      "rankings": [
+        {
+          "label": "Group 15 metallic character · low to high",
+          "order": "N < P < As < Sb < Bi",
+          "species": [
+            "N",
+            "P",
+            "As",
+            "Sb",
+            "Bi"
+          ],
+          "direction": "increases-down-group"
+        }
+      ],
+      "examples": [
+        {
+          "formula": "N and P",
+          "character": "Non-metals",
+          "reaction": "Higher ionisation enthalpy and non-metallic behaviour"
+        },
+        {
+          "formula": "As and Sb",
+          "character": "Metalloids",
+          "reaction": "Intermediate physical and chemical behaviour"
+        },
+        {
+          "formula": "Bi",
+          "character": "Metal",
+          "reaction": "Heaviest common Group 15 member; metallic character is strongest in the series"
+        }
+      ],
+      "mechanism": "Down the group, atomic size increases and the outer electron is generally held less strongly, so losing electrons becomes more favourable and metallic/electropositive character rises.",
+      "exceptions": [
+        "Electropositivity is a qualitative tendency, not simply 1/electronegativity, and cannot be given a universal measured number.",
+        "Down-group trends can show irregularities from poor d/f shielding and inert-pair effects."
+      ],
+      "examTrap": "Metallic character, electropositivity and reducing power are related ideas, but they are not identical quantities.",
+      "conditions": "CIET–NCERT Group 15 teaching module and general periodic trend.",
+      "sourceIds": [
+        "ciet-ncert-group15-module",
+        "egyankosh-periodicity-unit10"
+      ]
+    }
+  ]
+}

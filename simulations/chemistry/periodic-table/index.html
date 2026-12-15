@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Explore all 118 chemical elements in VSH's interactive long-form periodic table with verified identity and CIAAW atomic-weight references.">
+  <title>Elemental Observatory · Vinit Simulation Hub</title>
+  <link rel="icon" href="/assets/vsh-glass-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./periodic-table.css?v=3">
+  <script defer src="./periodic-table.js?v=3"></script>
+</head>
+<body>
+  <div class="observatory-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Return to Vinit Simulation Hub">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-copy"><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · ELEMENTAL OBSERVATORY</small></span>
+      </a>
+      <a class="back-link" href="./molecular-studio.html">Molecular Studio ↗</a>
+      <a class="back-link" href="./solid-state-studio.html">Crystal & Orbital Lab ↗</a>
+      <a class="back-link" href="./xrd-studio.html">X-Ray Diffraction ↗</a>
+      <a class="back-link" href="./ion-properties-lab.html">Ion & Solution Lab ↗</a>
+      <a class="back-link" href="/#simulations">← Back to Chemistry Labs</a>
+    </header>
+
+    <main class="page-content">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SCIENTIFIC DATA · INTERACTIVE EXPLORER</p>
+          <h1>Periodic <span>Table</span></h1>
+          <p class="hero-description">118 elements. One long-form map. Explore source-attributed periodic trends, compare element properties and inspect scientific data gaps.</p>
+          <div class="hero-meta">
+            <span><strong id="element-count">118</strong> ELEMENTS</span>
+            <span><strong>18</strong> GROUPS</span>
+            <span><strong>7</strong> PERIODS</span>
+            <span class="source-status"><i aria-hidden="true"></i> SOURCE-ATTRIBUTED DATA</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit-core"><span>118</span><small>ELEMENTS</small></div>
+          <span class="orbit-particle particle-one"></span>
+          <span class="orbit-particle particle-two"></span>
+          <span class="orbit-particle particle-three"></span>
+        </div>
+      </section>
+
+      <section class="toolbar panel" aria-label="Periodic table controls">
+        <label class="search-wrap">
+          <span class="control-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search elements</span>
+          <input id="element-search" type="search" placeholder="Search name, symbol or atomic number…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="visually-hidden">Filter by family</span>
+          <select id="family-filter">
+            <option value="all">All families</option>
+            <option value="alkali-metal">Alkali metals</option>
+            <option value="alkaline-earth-metal">Alkaline earth metals</option>
+            <option value="transition-metal">Transition metals</option>
+            <option value="group-12-metal">Group 12 metals</option>
+            <option value="post-transition-metal">Post-transition metals</option>
+            <option value="metalloid">Metalloids</option>
+            <option value="other-nonmetal">Other nonmetals</option>
+            <option value="halogen">Halogens</option>
+            <option value="noble-gas">Noble gases</option>
+            <option value="lanthanoid">Lanthanoids</option>
+            <option value="actinoid">Actinoids</option>
+            <option value="classification-varies">Classification varies</option>
+            <option value="predicted">Predicted / uncertain</option>
+          </select>
+        </label>
+        <label class="select-wrap block-select">
+          <span class="visually-hidden">Filter by block</span>
+          <select id="block-filter">
+            <option value="all">All blocks</option>
+            <option value="s">s-block</option>
+            <option value="p">p-block</option>
+            <option value="d">d-block</option>
+            <option value="f">f-block</option>
+          </select>
+        </label>
+        <button id="clear-filters" class="clear-button" type="button">Reset</button>
+      </section>
+
+      <section class="legend panel" aria-label="Element family legend">
+        <div class="legend-heading"><span>ELEMENT FAMILIES</span><span class="legend-hint">Select a tile to inspect</span></div>
+        <div class="legend-items">
+          <span class="legend-item"><i class="swatch alkali"></i>Alkali metal</span>
+          <span class="legend-item"><i class="swatch alkaline"></i>Alkaline earth</span>
+          <span class="legend-item"><i class="swatch transition"></i>Transition metal</span>
+          <span class="legend-item"><i class="swatch post"></i>Post-transition</span>
+          <span class="legend-item"><i class="swatch metalloid"></i>Metalloid</span>
+          <span class="legend-item"><i class="swatch nonmetal"></i>Other nonmetal</span>
+          <span class="legend-item"><i class="swatch halogen"></i>Halogen</span>
+          <span class="legend-item"><i class="swatch noble"></i>Noble gas</span>
+          <span class="legend-item"><i class="swatch lanthanoid"></i>Lanthanoid</span>
+          <span class="legend-item"><i class="swatch actinoid"></i>Actinoid</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="table-column" aria-label="Long-form periodic table">
+          <div class="table-heading">
+            <div>
+              <span class="section-kicker">LONG-FORM LAYOUT</span>
+              <h2>Explore the elements</h2>
+            </div>
+            <p id="result-count" role="status" aria-live="polite">Loading 118 elements…</p>
+          </div>
+
+          <div class="table-scroll panel" tabindex="0" aria-label="Scrollable periodic table. Use the element buttons to inspect details.">
+            <div class="table-inner">
+              <div class="periodic-grid" id="main-periodic-grid">
+                <div class="grid-corner" aria-hidden="true">PERIOD</div>
+              </div>
+              <div class="f-block-group">
+                <div class="f-block-title"><span>f-BLOCK</span><small>LANTHANOID SERIES · Ce–Lu</small></div>
+                <div class="f-block-grid" id="lanthanoid-grid"></div>
+              </div>
+              <div class="f-block-group">
+                <div class="f-block-title"><span>f-BLOCK</span><small>ACTINOID SERIES · Th–Lr</small></div>
+                <div class="f-block-grid" id="actinoid-grid"></div>
+              </div>
+            </div>
+          </div>
+          <p class="table-footnote">The detached f-block rows are visually expanded below the main grid. La and Ac remain in the Group 3 positions, as in the chosen long-form layout.</p>
+        </section>
+
+        <aside class="inspector panel" aria-labelledby="inspector-title">
+          <div class="inspector-topline">
+            <span class="section-kicker">ELEMENT INSPECTOR</span>
+            <span class="inspector-live"><i></i> LIVE SELECTION</span>
+          </div>
+          <div id="element-detail" class="element-detail" aria-live="polite">
+            <div class="empty-inspector">
+              <div class="empty-symbol" aria-hidden="true">✳</div>
+              <h2 id="inspector-title">Select an element</h2>
+              <p>Choose any tile on the periodic table to inspect its scientific identity and source-attributed data.</p>
+            </div>
+          </div>
+          <div class="inspector-divider"></div>
+          <div class="inspector-note">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <p>The Trend Engine now maps available source-reported values. Spectra, documented crystal structures and detailed 3D material scenes are planned for later Observatory phases.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="trend-explorer panel" aria-labelledby="trend-heading">
+        <div class="trend-topline">
+          <div>
+            <span class="section-kicker">PERIODIC TREND ENGINE · PHASE 2</span>
+            <h2 id="trend-heading">Explore property trends</h2>
+            <p class="trend-intro">Choose a property to recolour the 118-element table and inspect its values across atomic number.</p>
+          </div>
+          <span class="trend-source-badge"><i></i> SOURCE-SCOPED SNAPSHOTS · ACCESSED 2026-12-14</span>
+        </div>
+
+        <div class="trend-controls">
+          <label class="trend-select-wrap">
+            <span class="visually-hidden">Select a periodic trend</span>
+            <select id="trend-property">
+              <option value="electronegativityPauling">Electronegativity · Pauling</option>
+              <option value="pubchemAtomicRadiusPm">Atomic radius · PubChem reported</option>
+              <option value="ionizationEnergyEv">Ionization energy · eV</option>
+              <option value="nistFirstIonizationEnergyEv">First ionization energy · NIST ASD</option>
+              <option value="electronAffinityEv">Electron affinity · eV</option>
+              <option value="densityGPerCm3">Density · g cm⁻³</option>
+              <option value="meltingPointK">Melting point · K</option>
+              <option value="boilingPointK">Boiling point · K</option>
+            </select>
+          </label>
+          <button id="trend-family-colors" class="trend-reset-button" type="button">Show family colours</button>
+        </div>
+
+        <div class="trend-summary">
+          <div>
+            <span class="section-kicker">SELECTED PROPERTY</span>
+            <h3 id="trend-title">Electronegativity (Pauling)</h3>
+            <p id="trend-note">Pauling-scale values only. Missing values remain blank.</p>
+          </div>
+          <div class="trend-coverage" id="trend-coverage" role="status" aria-live="polite">Loading trend values…</div>
+        </div>
+
+        <div class="trend-dashboard">
+          <div class="trend-stats-column">
+            <div class="trend-stat-grid" id="trend-stats">
+              <div class="stat-card"><span>Available</span><strong>—</strong></div>
+              <div class="stat-card"><span>Minimum</span><strong>—</strong></div>
+              <div class="stat-card"><span>Maximum</span><strong>—</strong></div>
+            </div>
+            <div class="trend-heatmap-key">
+              <span class="section-kicker">TABLE COLOUR SCALE</span>
+              <div class="trend-legend" id="trend-legend">
+                <span class="legend-low">Low</span>
+                <span class="trend-legend-gradient"></span>
+                <span class="legend-high">High</span>
+              </div>
+              <p>Neutral tiles mean that this source snapshot has no value for the selected property.</p>
+            </div>
+            <div class="trend-audio-card">
+              <div>
+                <strong>Trend sonification</strong>
+                <p id="trend-audio-status">Generated trend sonification · not a recording</p>
+              </div>
+              <button id="trend-audio-button" class="trend-audio-button" type="button" aria-pressed="false">Sonify selected trend</button>
+            </div>
+          </div>
+
+          <div class="trend-chart-card">
+            <div class="trend-chart-heading">
+              <div><span class="section-kicker">118 ELEMENTS · SOURCE VALUES</span><strong>Property vs atomic number</strong></div>
+              <span class="chart-live-dot">LIVE MAP</span>
+            </div>
+            <div class="trend-chart-wrap">
+              <canvas id="trend-chart" role="img" aria-label="Line chart of the selected periodic property plotted against atomic number"></canvas>
+            </div>
+            <p id="trend-chart-caption" class="trend-chart-caption">Missing observations create visible gaps. Values are not interpolated.</p>
+          </div>
+        </div>
+
+        <div class="trend-provenance">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p>Values are from an adapted PubChem periodic-table snapshot dated 4 September 2026. Coverage is incomplete and some conditions or definitions are unspecified. Atomic-radius values are shown as reported, without assigning a radius type. Electron-affinity signs are preserved as supplied. Do not treat this snapshot as a primary NIST or CIAAW measurement table.</p>
+          <a href="https://folio.evanzhou.org/tessera/data/periodic_table" target="_blank" rel="noopener noreferrer">Dataset notes ↗</a>
+        </div>
+
+        <div class="oxidation-reference">
+          <span class="section-kicker">CHEMICAL CONTEXT</span>
+          <p>Reported oxidation states are included in the element inspector. They describe possible states across compounds, not one fixed valency or a universal stability order.</p>
+        </div>
+      </section>
+
+      <section class="compound-observatory panel" aria-labelledby="compound-heading">
+        <div class="compound-topline">
+          <div>
+            <span class="section-kicker">COMPOUND & SPECIES ATLAS · PHASE 3</span>
+            <h2 id="compound-heading">Explore chemistry beyond the element</h2>
+            <p class="compound-intro">Hydrides, oxides, halides, oxy-salts, redox couples, hydrated ions and organic intermediates. Each comparison is tied to its compound family and stated conditions.</p>
+          </div>
+          <span class="compound-source-badge"><i></i> CONTEXT-AWARE SCIENCE</span>
+        </div>
+
+        <div class="compound-controls">
+          <label class="compound-select-wrap">
+            <span class="visually-hidden">Choose a compound trend module</span>
+            <select id="compound-module">
+              <option value="group15-hydrides">Group 15 hydrides · EH₃</option>
+              <option value="group16-hydrides">Group 16 hydrides · H₂E</option>
+              <option value="period3-oxides">Period 3 oxides</option>
+              <option value="group15-oxides">Group 15 oxides</option>
+              <option value="fajans-halides">Fajans’ rule · covalent character</option>
+              <option value="group2-carbonates-nitrates">Group 2 carbonates and nitrates</option>
+              <option value="group2-sulfates-hydroxides">Group 2 sulfates and hydroxides</option>
+              <option value="halogen-redox">Halogen oxidising power</option>
+              <option value="oxoacid-strength">Oxoacid strength</option>
+              <option value="hydration-enthalpy">Ion hydration enthalpy</option>
+              <option value="carbocation-stability">Carbocation stability</option>
+              <option value="metallic-character-group15">Metallic character · Group 15</option>
+            </select>
+          </label>
+          <span class="compound-context-chip">SELECT A FAMILY · VIEW ORDER · CHECK EXCEPTIONS</span>
+        </div>
+
+        <div id="compound-panel" class="compound-module-panel" aria-live="polite">
+          <p class="compound-loading">Loading compound and species reference modules…</p>
+        </div>
+
+        <div id="compound-chart-card" class="compound-chart-card is-hidden">
+          <div class="compound-chart-heading">
+            <div><span class="section-kicker">SOURCE-REPORTED NUMERIC VALUES</span><strong>Contextual comparison</strong></div>
+            <span class="chart-live-dot">MODULE DATA</span>
+          </div>
+          <div class="compound-chart-wrap">
+            <canvas id="compound-chart" role="img" aria-label="Chart for the selected compound comparison"></canvas>
+          </div>
+        </div>
+
+        <div class="phase3-tools-grid">
+          <section class="phase3-tool-card fajans-tool" aria-labelledby="fajans-heading">
+            <div class="phase3-tool-heading">
+              <span class="section-kicker">INTERACTIVE POLARISATION MODEL</span>
+              <h3 id="fajans-heading">Fajans’ rule visualiser</h3>
+              <p>Adjust cation charge, cation size and anion size. The deformation shown is illustrative—not a measured electron-density surface.</p>
+            </div>
+            <div class="fajans-controls">
+              <label><span>Cation charge</span><select id="fajans-charge"><option value="1">+1</option><option value="2" selected>+2</option><option value="3">+3</option></select></label>
+              <label><span>Cation size</span><select id="fajans-cation-size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label>
+              <label><span>Anion size</span><select id="fajans-anion-size"><option value="small">Small</option><option value="medium">Medium</option><option value="large" selected>Large</option></select></label>
+            </div>
+            <div class="fajans-scene">
+              <svg id="fajans-svg" viewBox="0 0 360 160" role="img" aria-label="Illustrative cation polarising an anion electron cloud"></svg>
+            </div>
+            <strong id="fajans-level" class="fajans-level">Qualitative polarisation tendency</strong>
+            <p id="fajans-caption" class="fajans-caption">Adjust the three controls to compare a qualitative Fajans-rule case.</p>
+          </section>
+
+          <section class="phase3-tool-card slater-tool" aria-labelledby="slater-heading">
+            <div class="phase3-tool-heading">
+              <span class="section-kicker">QUANTUM-CHEMISTRY APPROXIMATION</span>
+              <h3 id="slater-heading">Shielding & effective nuclear charge</h3>
+              <p>Choose an element and occupied subshell. Inspect each contribution to Slater’s shielding constant before calculating Z<sub>eff</sub>.</p>
+            </div>
+            <div class="slater-controls">
+              <label><span>Element</span><select id="slater-element" aria-label="Select element for Slater calculation"></select></label>
+              <label><span>Target subshell</span><select id="slater-orbital" aria-label="Select target electron subshell"></select></label>
+            </div>
+            <p id="slater-status" class="slater-status" role="status" aria-live="polite">Validating source-listed configurations…</p>
+            <div id="slater-summary" class="slater-summary">
+              <p class="compound-loading">Choose an element to calculate shielding and effective nuclear charge.</p>
+            </div>
+            <div id="slater-breakdown" class="slater-breakdown"></div>
+            <p class="slater-method-note">Slater’s rules are a semi-empirical model. Calculated and predicted superheavy configurations are visibly flagged. Z<sub>eff</sub> here is not a directly measured charge.</p>
+          </section>
+        </div>
+
+        <div class="compound-safety-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>Scientific scope:</strong> thermal stability, solubility, hydration enthalpy, lattice enthalpy, reducing power and oxidising power are different quantities. Compound trends are displayed only within their stated families and conditions. The sonification and visual models are generated representations, not real laboratory recordings or measured electron-density images.</p>
+        </div>
+      </section>
+
+      <section class="data-footer panel">
+        <div>
+          <span class="section-kicker">DATA PROVENANCE</span>
+          <h2>Reference-first chemistry</h2>
+          <p>Element identity and group numbering follow the IUPAC long-form convention. Abridged atomic weights use CIAAW 2024; radioactive mass-number labels use CIAAW/NUBASE 2026. Trend maps use a separately identified PubChem-adapted 2026-09-04 snapshot. Compound modules retain source-specific species, solvent, temperature and reaction-context limitations.</p>
+        </div>
+        <div class="source-links">
+          <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC table ↗</a>
+          <a href="https://www.ciaaw.org/abridged-atomic-weights.htm" target="_blank" rel="noopener noreferrer">CIAAW weights ↗</a>
+          <a href="https://www.ciaaw.org/radioactive-elements.htm" target="_blank" rel="noopener noreferrer">NUBASE 2026 ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>VSH ELEMENTAL OBSERVATORY</span>
+      <span>Phase 3 · compound & species trend atlas</span>
+    </footer>
+  </div>
+</body>
+</html>

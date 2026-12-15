@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "auditId": "vsh-elemental-observatory-phase8-source-coverage",
+  "generatedDate": "2026-12-14",
+  "summary": {
+    "elementRecords": 118,
+    "propertyDefinitions": 45,
+    "ShannonIonicRadiusRecords": 492,
+    "ShannonElements": 94,
+    "NISTIonizationRecords": 321,
+    "NISTStageI": 108,
+    "NISTStageII": 107,
+    "NISTStageIII": 106,
+    "NISTQualifierCounts": {
+      "parentheses": 24,
+      "unbracketed": 193,
+      "square-bracket": 104
+    },
+    "selectedLongerIonizationRecords": 45,
+    "selectedLongerIonizationElements": 5,
+    "limitingIonicConductivityRecords": 13,
+    "abundanceElementRecords": 118,
+    "abundanceSourceElements": 94,
+    "abundanceColumns": 13,
+    "abundanceNumericValues": 780,
+    "elementsMissingAbundanceSource": 24
+  },
+  "datasets": {
+    "ionicRadii": {
+      "file": "ionic-radii.v1.json",
+      "records": 492,
+      "elements": 94,
+      "coordinationLabels": 16,
+      "chargeUnspecifiedRows": 1,
+      "negativeEffectiveRadiusRows": 4,
+      "sourceIds": [
+        "shannon-ionic-radii-1976"
+      ]
+    },
+    "nistIonization": {
+      "file": "nist-ionization-energies.v1.json",
+      "records": 321,
+      "stages": [
+        {
+          "stage": 1,
+          "spectrumLabel": "I",
+          "available": 108,
+          "missing": 10,
+          "queryUrl": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20I&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on"
+        },
+        {
+          "stage": 2,
+          "spectrumLabel": "II",
+          "available": 107,
+          "missing": 11,
+          "queryUrl": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20II&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on"
+        },
+        {
+          "stage": 3,
+          "spectrumLabel": "III",
+          "available": 106,
+          "missing": 12,
+          "queryUrl": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20III&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on"
+        }
+      ],
+      "notationPolicy": {
+        "unbracketed": "No bracket qualifier is printed in the NIST output; this does not independently assert direct measurement.",
+        "squareBracket": "NIST: interpolation, extrapolation, or semi-empirical procedure relying on some known experimental values.",
+        "parentheses": "NIST: ab-initio calculation or another method not involving evaluated experimental data."
+      },
+      "sourceId": "nist-asd-ionization-stages-h-ds"
+    },
+    "elementalAbundance": {
+      "file": "elemental-abundance.v1.json",
+      "coverage": {
+        "sourceElements": 94,
+        "totalElementRecords": 118,
+        "sourceColumns": {
+          "C1": {
+            "available": 88,
+            "missing": 30,
+            "description": "CRC Handbook 85th ed. — bulk crust (kg/kg)"
+          },
+          "C2": {
+            "available": 72,
+            "missing": 46,
+            "description": "Kaye & Laby — bulk crust (kg/kg)"
+          },
+          "C3": {
+            "available": 76,
+            "missing": 42,
+            "description": "Greenwood & Earnshaw — bulk crust (kg/kg)"
+          },
+          "C4": {
+            "available": 62,
+            "missing": 56,
+            "description": "Ahrens (Taylor) — bulk crust (kg/kg)"
+          },
+          "C5": {
+            "available": 57,
+            "missing": 61,
+            "description": "Ahrens (Wänke) — bulk crust (kg/kg)"
+          },
+          "C6": {
+            "available": 31,
+            "missing": 87,
+            "description": "Ahrens (Weaver) — bulk crust (kg/kg)"
+          },
+          "U1": {
+            "available": 62,
+            "missing": 56,
+            "description": "Ahrens (Taylor) — upper crust (kg/kg)"
+          },
+          "U2": {
+            "available": 39,
+            "missing": 79,
+            "description": "Ahrens (Shaw) — upper crust (kg/kg)"
+          },
+          "W1": {
+            "available": 81,
+            "missing": 37,
+            "description": "CRC Handbook 85th ed. — seawater (kg/L)"
+          },
+          "W2": {
+            "available": 69,
+            "missing": 49,
+            "description": "Kaye & Laby — seawater (kg/L)"
+          },
+          "S1": {
+            "available": 56,
+            "missing": 62,
+            "description": "Kaye & Laby — Sun, atoms relative to Si=1"
+          },
+          "Y1": {
+            "available": 83,
+            "missing": 35,
+            "description": "Kaye & Laby — Solar System, atoms relative to Si=1"
+          },
+          "Y2": {
+            "available": 4,
+            "missing": 114,
+            "description": "Ahrens — Solar System, atoms relative to Si=1"
+          }
+        },
+        "availableSourceValues": 780
+      },
+      "license": "CC BY-SA 4.0; attribution and share-alike obligations apply.",
+      "sourcePage": "https://en.wikipedia.org/wiki/Abundances_of_the_elements_(data_page)"
+    },
+    "selectedLongerIonization": {
+      "file": "successive-ionization-energies.v1.json",
+      "records": 45,
+      "elements": [
+        "Na",
+        "Mg",
+        "Al",
+        "Ca",
+        "Fe"
+      ]
+    },
+    "limitingConductivity": {
+      "file": "limiting-ionic-conductivities.v1.json",
+      "records": 13,
+      "conditions": "water, 298.15 K, infinite dilution",
+      "sourceId": "atkins-limiting-ionic-conductivities-2023"
+    }
+  },
+  "propertyStatus": {
+    "ionic_radius": "Broad Shannon Table 1 digitized source rows imported; 492 rows/94 elements. Coordination and spin dependent; not complete ion-state matrix.",
+    "first_ionization_energy": "NIST ASD first-ionization energy field integrated alongside the older PubChem snapshot; 108 records through Hs.",
+    "successive_ionization_energies": "321 NIST stage I–III rows through Hs plus selected longer sequences for 5 elements.",
+    "elemental_abundance": "780 independent source-column values across 13 columns and 94 elements; missing source cells and Z95–118 remain null.",
+    "molar_conductivity": "13 selected ionic limiting conductivities at 298.15 K in water at infinite dilution; secondary textbook transcription.",
+    "hydrated_ionic_radius": "Not imported; operational radius depends on solvent, temperature, concentration, coordination and measurement model.",
+    "electropositivity": "No universal standard numerical scale; keep definition-specific qualitative treatment.",
+    "valency_with_respect_to_oxygen": "Compound-specific oxidation state/stoichiometry; not a universal elemental scalar.",
+    "valency_with_respect_to_hydrogen": "Compound-specific oxidation state/stoichiometry; not a universal elemental scalar.",
+    "bond_length": "Selected molecular and hydride examples only.",
+    "bond_angle": "Selected molecular geometry examples only.",
+    "bond_enthalpy": "Selected Group 16 hydride examples only.",
+    "bond_order": "No complete species-resolved dataset imported.",
+    "potential_energy_surface": "Not ingested.",
+    "lattice_energy": "Not ingested.",
+    "jahnteller_effect": "Concept source-mapped; exact voice-typed term remains unresolved.",
+    "inert_pair_effect": "Concept source-mapped; quantitative compound-context examples remain incomplete.",
+    "fajans_rule_effect": "Qualitative Fajans module exists; no invented numeric covalent percentages."
+  },
+  "caveats": [
+    "NIST source punctuation and uncertainties are retained. Unbracketed data are not automatically claimed as direct measurements.",
+    "Shannon effective and crystal radii depend on charge/coordination/spin convention; they are not hydrated ionic radii.",
+    "Abundance source columns have different units and source bases. They are independent estimates and are not averaged; Z95–Z118 remain unavailable.",
+    "Conductivity belongs to named ions in water at a stated temperature/concentration limit, not to a neutral element.",
+    "Coverage counts report imported records, not independent accuracy percentages."
+  ]
+}

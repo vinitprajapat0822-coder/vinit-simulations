@@ -98,6 +98,41 @@ jobs:
       - name: Run dedicated next-20 Physics enhancement tests
         run: node tests/next20-physics-enhancements.test.js
 
+      - name: Validate periodic-table Phase 0 scientific data registry
+        run: node tests/periodic-table-phase0-audit.test.js
+
+      # Phase 1: periodic-table route, verified mass references, live-lab inventory and v33 cache regression checks.
+      - name: Validate Periodic Table Phase 1 UI, CIAAW data and filters
+        run: node tests/periodic-table-phase1-ui.test.js
+
+      - name: Validate Periodic Table Phase 2 trend engine and data coverage
+        run: node tests/periodic-table-phase2-trends.test.js
+
+      - name: Validate Periodic Table Phase 3 compound atlas and Slater calculations
+        run: node tests/periodic-table-phase3-context.test.js
+
+      - name: Validate Periodic Table Phase 4 molecular studio, spectral data and audio safeguards
+        run: node tests/periodic-table-phase4-molecular-studio.test.js
+
+      - name: Validate Periodic Table Phase 4 solid-state crystallography and atomic spectral lab
+        run: node tests/periodic-table-phase4-solid-state.test.js
+      # Re-run complete Phase 3 compound, Slater and Fajans suite after UI surface-disclaimer assertion alignment.
+
+      - name: Validate Periodic Table Phase 5 X-ray diffraction lab
+        run: node tests/periodic-table-phase5-xrd.test.js
+
+      - name: Validate Periodic Table Phase 6 device-readiness contracts
+        run: node tests/periodic-table-phase6-readiness.test.js
+
+      - name: Validate Periodic Table Phase 7 coverage matrix and source references
+        run: node tests/periodic-table-phase7-data-audit.test.js
+
+      - name: Validate Periodic Table Phase 8 ion datasets and solution properties
+        run: node tests/periodic-table-phase8-data-contracts.test.js
+
+      - name: Validate Periodic Table Phase 9 rendering and audio contracts
+        run: node tests/periodic-table-phase9-render-audio.test.js
+
       - name: Run hub regression and catalog integrity checks
         run: node tests/quality-gate.test.js
 
@@ -142,3 +177,28 @@ jobs:
 
       - name: Validate verified question trend aggregation
         run: node tests/pyq-analytics.test.js
+
+  browser-smoke:
+    name: Desktop and mobile browser smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install temporary Playwright test dependency
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser smoke and capture screenshots
+        run: node tests/periodic-table-phase6-browser-smoke.test.js
+      - name: Upload Phase 6 screenshots and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase6-browser-screenshots
+          path: artifacts/phase6/
+          if-no-files-found: warn
+          retention-days: 7

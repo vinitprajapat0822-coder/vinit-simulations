@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-periodic-table-source-registry",
+  "accessedDate": "2026-12-14",
+  "sources": [
+    {
+      "id": "iupac-periodic-table-2022",
+      "name": "IUPAC Periodic Table of the Elements",
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "publisher": "IUPAC",
+      "versionOrDate": "Release dated 2022-05-04",
+      "use": "Element names, symbols, conventional long-form layout, group numbering 1-18, lanthanoid/actinoid collective names.",
+      "limitations": "This release is not the latest atomic-weight table. Prefer current CIAAW values for atomic weights."
+    },
+    {
+      "id": "ciaaw-atomic-weights-2024",
+      "name": "Standard Atomic Weights",
+      "url": "https://www.ciaaw.org/atomic-weights.htm",
+      "publisher": "CIAAW",
+      "versionOrDate": "2024 table; current table based on Atomic Weights 2021 with 2024 revisions",
+      "use": "Standard atomic weights for normal materials; preserve interval values, uncertainty notation and footnotes.",
+      "limitations": "No standard atomic weight is assigned to many radioactive elements; ranges are not to be collapsed to a single number."
+    },
+    {
+      "id": "ciaaw-radioactive-nubase-2026",
+      "name": "Radioactive Elements / NUBASE 2026",
+      "url": "https://www.ciaaw.org/radioactive-elements.htm",
+      "publisher": "CIAAW; NUBASE2026 cited evaluation",
+      "versionOrDate": "NUBASE 2026",
+      "use": "Most-stable known isotope mass numbers and half-lives for radioactive elements.",
+      "limitations": "Some elements have more than one isotope with indistinguishable longest lifetime; do not force a single representative mass number."
+    },
+    {
+      "id": "nist-webbook-srd69",
+      "name": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/chemistry/",
+      "publisher": "NIST",
+      "versionOrDate": "Data update shown as 2025",
+      "use": "Ionization energetics, electron affinity, proton affinity, acidity, thermochemistry, phase-change data, vibrational/electronic spectra where available.",
+      "limitations": "Coverage is species-dependent and incomplete; always retain phase, pressure, temperature and exact source reference."
+    },
+    {
+      "id": "nist-asd-srd78-v5-12",
+      "name": "NIST Atomic Spectra Database, SRD 78",
+      "url": "https://www.nist.gov/pml/atomic-spectra-database",
+      "publisher": "NIST",
+      "versionOrDate": "Version 5.12; data content last updated November 2024",
+      "use": "Observed atomic/ionic spectral lines, wavelengths, energy levels, transition probabilities where available, ground states and ionization energies.",
+      "limitations": "Coverage differs by element, ion, wavelength range and transition; do not synthesize missing lines as measurements."
+    },
+    {
+      "id": "pubchem-periodic-table-secondary",
+      "name": "PubChem Periodic Table PUG REST JSON",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+      "publisher": "NCBI PubChem",
+      "versionOrDate": "Live endpoint; snapshot accessed 2026-12-13",
+      "use": "Secondary cross-check for 118 element identities and common fields including configuration, electronegativity, atomic radius, ionization energy, electron affinity, oxidation states, state, melting/boiling points, density, group-block label and discovery year.",
+      "limitations": "Use as a cross-check, not sole primary authority. Definitions, rounding, provenance and measurement conditions are not consistently sufficient for VSH's scientific-value contract."
+    },
+    {
+      "id": "cod-cc0",
+      "name": "Crystallography Open Database",
+      "url": "https://www.crystallography.net/cod/",
+      "publisher": "COD contributors",
+      "versionOrDate": "Live database; page reported 535109 entries and latest deposit dated 2026-12-11 at access time",
+      "use": "Experimental crystal-structure records and CIF data for documented structures.",
+      "limitations": "Open data is CC0; acknowledge original structure contributors. Coverage is not guaranteed for every pure element, allotrope, phase or condition."
+    },
+    {
+      "id": "iupac-gold-book-2025",
+      "name": "IUPAC Compendium of Chemical Terminology (Gold Book)",
+      "url": "https://goldbook.iupac.org/",
+      "publisher": "IUPAC",
+      "versionOrDate": "5th edition, online version 5.0.0 (2025)",
+      "use": "Definitions and terminology for ionization energy, electron affinity, electronegativity, oxidation state, bond enthalpy and Jahn-Teller effect.",
+      "limitations": "Definitions are not a universal numeric property dataset. Term-specific licensing is CC BY-SA 4.0; preserve attribution and licence notices if reproducing definitions."
+    },
+    {
+      "id": "mdn-web-audio",
+      "name": "MDN Web Audio API Best Practices",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+      "publisher": "MDN",
+      "versionOrDate": "Live web documentation accessed 2026-12-13",
+      "use": "User-gesture audio activation, suspend/resume state and explicit playback controls.",
+      "limitations": "Browser autoplay policies vary; audio must have visible user controls and no surprise autoplay."
+    },
+    {
+      "id": "threejs-webglrenderer",
+      "name": "Three.js WebGLRenderer Documentation",
+      "url": "https://threejs.org/docs/pages/WebGLRenderer",
+      "publisher": "Three.js",
+      "versionOrDate": "Current docs accessed 2026-12-13; VSH solar-system lab currently imports three@0.187.0",
+      "use": "WebGL2 renderer requirements, drawing buffer and GPU resource lifecycle.",
+      "limitations": "WebGL1 is not supported by Three.js since r163; fallback must be a separate 2D renderer rather than WebGL1."
+    },
+    {
+      "id": "threejs-instancedmesh",
+      "name": "Three.js InstancedMesh Documentation",
+      "url": "https://threejs.org/docs/pages/InstancedMesh.html",
+      "publisher": "Three.js",
+      "versionOrDate": "Current docs accessed 2026-12-13",
+      "use": "Efficient rendering of many periodic-table tiles sharing geometry/material while reducing draw calls.",
+      "limitations": "Different visual classes may require a small number of instance batches/material groups."
+    },
+    {
+      "id": "react-three-fiber-v9",
+      "name": "React Three Fiber v9 Migration Guide",
+      "url": "https://r3f.docs.pmnd.rs/tutorials/v9-migration-guide",
+      "publisher": "Poimandres",
+      "versionOrDate": "v9 compatibility guidance for React 19",
+      "use": "Optional React component integration for an isolated periodic-table route.",
+      "limitations": "VSH currently has no root package.json/build manifest and is static/vanilla. Do not convert the entire site; first prove a route-isolated build and pinned dependency strategy."
+    },
+    {
+      "id": "ciaaw-abridged-atomic-weights-2024",
+      "name": "CIAAW Abridged Standard Atomic Weights 2024",
+      "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+      "publisher": "Commission on Isotopic Abundances and Atomic Weights",
+      "versionOrDate": "Abridged Standard Atomic Weights 2024; table accessed 2026-12-13",
+      "use": "The 2024 abridged recommended atomic weights and stated uncertainties for element tiles and overview inspector.",
+      "limitations": "Abridged table uses uncertainties/abridged precision. Radioactive elements marked with em dash have no standard atomic weight; use the separate NUBASE 2026 mass-number compilation where available."
+    },
+    {
+      "id": "pubchem-folio-adapted-snapshot-2026-09-04",
+      "name": "PubChem periodic-table export — Folio adapted snapshot",
+      "url": "https://assets.evanzhou.org/tessera/csv/periodic_table.csv",
+      "referencePage": "https://folio.evanzhou.org/tessera/data/periodic_table",
+      "publisher": "NCBI PubChem (underlying data); Evan Zhou / Folio (adapted CSV)",
+      "versionOrDate": "Snapshot 2026-09-04; accessed 2026-12-13",
+      "use": "Secondary 118-element snapshot with Pauling electronegativity, PubChem atomic-radius field, ionisation energy, electron affinity, oxidation states, physical state, melting/boiling points and density.",
+      "limitations": "Folio labels this an adapted PubChem dataset. Coverage: 23 EN, 19 radius, 16 ionisation, 61 affinity, 22 density, 15 melting and 25 boiling values missing. Atomic-radius definition and some experimental conditions are unspecified. Not a primary NIST/CIAAW measurement compilation."
+    },
+    {
+      "id": "ciet-ncert-group15-module",
+      "name": "CIET–NCERT Chemistry 03: p-block Elements (Group 15), Part 1",
+      "url": "https://ciet.nic.in/moocspdf/Chemistry03/lech_10701_e-Content.pdf",
+      "publisher": "Central Institute of Educational Technology, NCERT",
+      "versionOrDate": "Class XII Chemistry 03, module lech_10701; online PDF accessed 2026-12-13",
+      "use": "Group 15 hydride thermal stability, reducing power, Lewis basicity; Group 15 oxide acidity and halide context.",
+      "limitations": "Teaching module qualitative trends. Does not supply condition-specific equilibrium or full compound thermochemistry. PDF page extraction supported relevant sections around the hydride/oxide/halide discussion; screenshot preview was unavailable in the reader."
+    },
+    {
+      "id": "cbse-chemistry-2026-27-group16-hydrides",
+      "name": "CBSE Chemistry Supplementary Part II 2026–27: Group 16 Hydrides",
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27_RM.pdf",
+      "publisher": "Central Board of Secondary Education",
+      "versionOrDate": "CBSE Academic 2026–27 curriculum supporting material; accessed 2026-12-13",
+      "use": "H2O/H2S/H2Se/H2Te melting/boiling points, H–E distances, bond dissociation enthalpies, formation enthalpies and aqueous first dissociation constants.",
+      "limitations": "Table values and aqueous dissociation constants at 298 K are retained as the educational source reports them; they are not universal gas-phase acidities."
+    },
+    {
+      "id": "libretexts-period3-oxide-acidbase",
+      "name": "Chemistry LibreTexts: Acid-base Behaviour of Period 3 Oxides",
+      "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Period/Period_3_Elements/Acid-base_Behavior_of_the_Oxides",
+      "publisher": "Chemistry LibreTexts",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Period 3 oxide acidic/basic/amphoteric behaviour and restriction that the simple trend is clearest for the highest oxides/highest oxidation states.",
+      "limitations": "Acid-base labels depend on oxide formula and reaction conditions; silica does not simply behave like a soluble aqueous acidic oxide."
+    },
+    {
+      "id": "libretexts-group2-thermal-salts",
+      "name": "Chemistry LibreTexts: Thermal Stability of Group 2 Nitrates and Carbonates",
+      "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Elements_Organized_by_Block/1_s-Block_Elements/Group__2_Elements:_The_Alkaline_Earth_Metals/1Group_2:_Chemical_Reactions_of_Alkali_Earth_Metals/The_Thermal_Stability_of_the_Nitrates_and_Carbonates",
+      "publisher": "Chemistry LibreTexts",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Group 2 carbonate and nitrate decomposition reactions; thermal stability increases down the group.",
+      "limitations": "Qualitative series; decomposition temperatures depend on atmosphere, pressure, heating rate, sample form and criteria."
+    },
+    {
+      "id": "egyankosh-periodicity-unit10",
+      "name": "eGyanKosh Unit 10: Periodicity and Representative Elements",
+      "url": "https://www.egyankosh.ac.in/bitstream/123456789/7576/1/Unit-10.pdf",
+      "publisher": "Indira Gandhi National Open University (IGNOU), eGyanKosh",
+      "versionOrDate": "Unit 10 accessed 2026-12-13",
+      "use": "Slater's rules; group 2 carbonate and sulfate thermal stability; hydration/lattice energy context; salt stability dependence on anion size.",
+      "limitations": "Teaching-source summary. It states the large-anion/small-anion rules as broad trends; the Observatory keeps compound-family-specific rules separate rather than treating them as universal."
+    },
+    {
+      "id": "kahe-group2-hydroxide-stability",
+      "name": "Karpagam Academy of Higher Education: Group 2 Compound Trends",
+      "url": "https://kahedu.edu.in/naac/C-3/Additional%20documents/E-content/535.pdf",
+      "publisher": "Karpagam Academy of Higher Education",
+      "versionOrDate": "Teaching material accessed 2026-12-13",
+      "use": "Group 2 hydroxide thermal decomposition enthalpies and trend increasing down the group.",
+      "limitations": "Teaching dataset; values are source-reported illustrative decomposition enthalpies. Experimental decomposition depends on phase and method."
+    },
+    {
+      "id": "openstax-standard-reduction-potentials",
+      "name": "OpenStax Chemistry: Electrode and Cell Potentials",
+      "url": "https://openstax.org/books/chemistry-atoms-first-2e/pages/16-3-electrode-and-cell-potentials",
+      "publisher": "OpenStax",
+      "versionOrDate": "Chemistry: Atoms First 2e; accessed 2026-12-13",
+      "use": "Standard reduction potential definition and representative halogen half-cell E° values at 25 °C.",
+      "limitations": "Potentials apply to the stated half-reaction and standard-state conventions; redox power depends on solvent, activity, pH and species."
+    },
+    {
+      "id": "york-chemistry-databook-hydration",
+      "name": "University of York Chemistry Data Book: Standard Ion Hydration Enthalpies",
+      "url": "https://www.york.ac.uk/media/chemistry/informationforundergraduates/Former%20Databook%20%28before%202023-24%29.pdf",
+      "publisher": "University of York, Department of Chemistry",
+      "versionOrDate": "Revised October 2009; reprinted September 2021",
+      "use": "Standard ion hydration enthalpies at 298 K for selected alkali and alkaline-earth cations and halide anions.",
+      "limitations": "Compilation cites its underlying thermochemical literature; convention, reference state and tabulation differences matter. Values are not called measured single-ion absolutes independent of convention."
+    },
+    {
+      "id": "libretexts-slater-rules",
+      "name": "Chemistry LibreTexts: Slater's Rules for Shielding",
+      "url": "https://chem.libretexts.org/Courses/University_of_California_Davis/UCD_Chem_110A%3A_Physical_Chemistry__I/UCD_Chem_110A%3A_Physical_Chemistry_I_%28Larsen%29/Text/07%3A_Approximation_Methods/7.01%3A_Slater%27s_Rules_for_Shielding",
+      "publisher": "Chemistry LibreTexts; UC Davis Physical Chemistry course material",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Slater coefficients, grouping, example calculations and Zeff = Z − S.",
+      "limitations": "Semi-empirical approximation; other methods such as Hartree–Fock give better optimized effective charges. A Slater estimate is not a measured orbital-specific charge."
+    },
+    {
+      "id": "libretexts-fajans-rules",
+      "name": "Chemistry LibreTexts: Fajans' Rules and Polarisation",
+      "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemical_Principles_%28Dickerson%29/07%3A_The_Periodic_Table/5.01%3A_Hydrogen_Oxygen_and_Water",
+      "publisher": "Chemistry LibreTexts",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Cation polarising power, anion polarizability and qualitative covalent character framework; used together with eGyanKosh/IGNOU teaching material.",
+      "limitations": "Qualitative model. Covalent character depends on crystal structure, electronic configuration and bond environment; no universal numeric 'covalent character score' is inferred."
+    },
+    {
+      "id": "libretexts-oxoacid-trends",
+      "name": "Chemistry LibreTexts: Trends of Oxyacids",
+      "url": "https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/04%3A_Inorganic_Acids_and_Bases/4.02%3A_Arrhenius_Bronsted_and_Lowry/4.2.02%3A_Trends_of_Oxyacids",
+      "publisher": "Chemistry LibreTexts; Calvin University course material",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Oxoacid acidity trends with central-atom oxidation state/number of attached oxygens.",
+      "limitations": "Trends apply to specified related acid families and solvent. pKa values must be tied to protonation step, medium and temperature."
+    },
+    {
+      "id": "openstax-carbocation-stability",
+      "name": "OpenStax Organic Chemistry: Characteristics of the SN1 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-5-characteristics-of-the-sn1-reaction",
+      "publisher": "OpenStax",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Alkyl carbocation stability and resonance stabilisation of allylic/benzylic cations.",
+      "limitations": "Carbocation stability is species- and solvent-dependent; do not rank unlike resonance and substitution patterns without a defined structure."
+    },
+    {
+      "id": "pubchem-electron-configuration-secondary",
+      "name": "PubChem periodic-table export — Folio adapted snapshot",
+      "url": "https://assets.evanzhou.org/tessera/csv/periodic_table.csv",
+      "referencePage": "https://folio.evanzhou.org/tessera/data/periodic_table",
+      "publisher": "NCBI PubChem underlying data; Evan Zhou / Folio adapted CSV",
+      "versionOrDate": "Snapshot 2026-09-04; accessed 2026-12-13",
+      "use": "Source-listed configurations for 118 elements used as calculator input, with noble-gas shorthand expanded for count validation.",
+      "limitations": "Some superheavy configurations are explicitly marked calculated or predicted. The calculator labels these and treats all Slater outputs as approximate model results."
+    },
+    {
+      "id": "cod-1000041-nacl",
+      "name": "COD 1000041 — sodium chloride (halite), Fm-3m",
+      "url": "https://www.crystallography.net/cod/1000041.cif",
+      "publisher": "Crystallography Open Database; Abrahams & Bernstein (1965)",
+      "versionOrDate": "COD entry 1000041; accessed 2026-12-13",
+      "use": "Rock-salt cell metrics, space group and conventional-cell Na/Cl positions.",
+      "limitations": "Temperature is not supplied in the displayed record; atom radii and connectors are display encodings."
+    },
+    {
+      "id": "cod-9008564-diamond",
+      "name": "COD 9008564 — diamond cubic carbon, Fd-3m",
+      "url": "https://www.crystallography.net/cod/9008564.cif",
+      "publisher": "Crystallography Open Database; Wyckoff, Crystal Structures (1963)",
+      "versionOrDate": "COD entry 9008564; CIF revision 2010-06-10; accessed 2026-12-13",
+      "use": "Diamond cell metrics, space group and conventional-cell carbon positions.",
+      "limitations": "Measurement temperature is not supplied in the cited CIF."
+    },
+    {
+      "id": "cod-9008569-graphite",
+      "name": "COD 9008569 — hexagonal graphite, P63mc",
+      "url": "https://www.crystallography.net/cod/9008569.cif",
+      "publisher": "Crystallography Open Database; Wyckoff, Crystal Structures (1963)",
+      "versionOrDate": "COD entry 9008569; CIF revision 2010-06-10; accessed 2026-12-13",
+      "use": "Hexagonal graphite metrics and conventional-cell sites expanded from two asymmetric carbon positions.",
+      "limitations": "Viewer presents a symmetry-expanded teaching cell; measurement temperature is not supplied."
+    },
+    {
+      "id": "cod-9000107-zns",
+      "name": "COD 9000107 — sphalerite (zinc blende), F-43m",
+      "url": "https://www.crystallography.net/cod/9000107.cif",
+      "publisher": "Crystallography Open Database; Skinner (1961) structure record",
+      "versionOrDate": "COD entry 9000107; accessed 2026-12-13",
+      "use": "Zinc-blende cell metric, space group and two conventional-cell sublattices.",
+      "limitations": "Temperature and pressure are not inferred when absent from the record."
+    },
+    {
+      "id": "nist-hydrogen-strong-lines",
+      "name": "NIST Handbook — strong spectral lines of hydrogen (H I)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Selected H I Balmer component wavelengths in air and source-table relative intensities.",
+      "limitations": "Selected components and intensities are compilation-specific, not universal emission probabilities."
+    },
+    {
+      "id": "nist-sodium-strong-lines",
+      "name": "NIST Handbook — strong spectral lines of sodium (Na I)",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm",
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "Na I D2 and D1 wavelengths and table-relative intensities.",
+      "limitations": "Relative intensities are not absolute transition probabilities."
+    },
+    {
+      "id": "threejs-0-187-solid-state",
+      "name": "Three.js 0.187.0 — WebGLRenderer, InstancedMesh and OrbitControls",
+      "url": "https://threejs.org/docs/",
+      "publisher": "Three.js project",
+      "versionOrDate": "VSH pinned version 0.187.0; accessed 2026-12-13",
+      "use": "Route-isolated 3D rendering, instanced crystal models, PBR materials and touch controls.",
+      "limitations": "WebGL2 is required; this route implements a Canvas 2D fallback."
+    },
+    {
+      "id": "mdn-web-audio-phase4",
+      "name": "MDN Web Audio API best practices",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+      "publisher": "MDN Web Docs",
+      "versionOrDate": "Accessed 2026-12-13",
+      "use": "AudioContext user-gesture start/resume and explicit playback controls.",
+      "limitations": "Output is synthetic sonification, not a recording; playback depends on browser/device support."
+    },
+    {
+      "id": "shannon-ionic-radii-1976",
+      "name": "Shannon revised effective ionic radii",
+      "url": "https://journals.iucr.org/paper?S0567739476001551=",
+      "mirrorUrl": "https://seshadri-resources.materials.ucsb.edu/shannon-radii.html",
+      "publisher": "R. D. Shannon; Acta Crystallographica A",
+      "versionOrDate": "Acta Cryst. (1976), A32, 751–767; DOI 10.1107/S0567739476001551",
+      "use": "Digitized Shannon Table 1 records for element ions, retaining charge, coordination label, spin state, effective ionic radius and crystal radius.",
+      "limitations": "The 492-row digitized table covers 94 elements but not every ion state or coordination. Values are conventional structure-derived radii, not isolated gas-phase hard-sphere sizes; hydrated radii are not included. Consult the original paper for detailed remark codes.",
+      "datasetUrl": "https://raw.githubusercontent.com/materialsproject/pymatgen/main/dev_scripts/periodic_table_resources/Shannon_Radii.csv"
+    },
+    {
+      "id": "nist-asd-successive-ionization-selected",
+      "name": "NIST Atomic Spectra Database — selected successive ionization energies",
+      "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+      "sampleQueryUrls": [
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Na&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Mg&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Al&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Ca&unc_out=on&units=1",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?biblio=on&e_out=0&format=0&shells_out=on&sp_name_out=on&spectra=Fe&unc_out=on&units=1"
+      ],
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "NIST ASD SRD 78, version 5.12; data content last updated November 2024; accessed 2026-12-14",
+      "use": "Critically evaluated ionization energies for atoms and ions. Selected Na, Mg, Al, Ca and Fe sequences imported with eV units and NIST display notation preserved.",
+      "limitations": "The dataset is a selected subset, not all 118 elements. Square brackets and parentheses in NIST outputs are preserved as reported; do not infer an uncertainty class from the punctuation without the NIST notation guide."
+    },
+    {
+      "id": "atkins-limiting-ionic-conductivities-2023",
+      "name": "Atkins & de Paula — limiting ionic molar conductivities (selected table)",
+      "url": "https://cpoli.github.io/chemistrykit/_modules/chemistrykit/electrochem/systems/conductivity.html",
+      "publisher": "Values attributed by the cited implementation to P. Atkins and J. de Paula, Physical Chemistry, 11th edition, Table 16C.2",
+      "versionOrDate": "11th edition reference table; values represented at 298.15 K (25 °C); accessed 2026-12-14",
+      "use": "Selected limiting ionic molar conductivities in water at infinite dilution, per mole of ion as written. Imported values are in S m² mol⁻¹.",
+      "limitations": "The linked page is a secondary transcription of a textbook table, not the original publisher table. It is not a conductivity value for a bare element or finite-concentration electrolyte; it is specific to aqueous ions at 298.15 K and infinite dilution."
+    },
+    {
+      "id": "nist-asd-ionization-stages-h-ds",
+      "name": "NIST Atomic Spectra Database — ionization energy stages I–III for H–Hs",
+      "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+      "sampleQueryUrls": [
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20I&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20II&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on",
+        "https://physics.nist.gov/cgi-bin/ASD/ie.pl?at_num_out=on&e_out=0&el_name_out=on&sp_name_out=on&format=0&order=0&spectra=H-Ds%20III&submit=Retrieve%20Data&units=1&unc_out=on&biblio=on"
+      ],
+      "publisher": "National Institute of Standards and Technology",
+      "versionOrDate": "NIST ASD SRD 78 v5.12; content last updated 2024-11; accessed 2026-12-14",
+      "use": "Ground-state first, second and third ionization energies for all NIST query results through Hs (Z=108), including uncertainty and bibliography outputs when available.",
+      "limitations": "Only stages I–III are imported for H–Hs. NIST square-bracket and parenthesis qualifiers are retained. An unbracketed value is not automatically asserted to be a direct measurement. Z=109–118 are absent."
+    },
+    {
+      "id": "wikipedia-element-abundance-data-page-2025",
+      "name": "Abundances of the elements — source-separated reservoir tables",
+      "url": "https://en.wikipedia.org/wiki/Abundances_of_the_elements_(data_page)",
+      "publisher": "Wikipedia contributors; underlying references include CRC Handbook (85th ed.), Kaye & Laby, Greenwood & Earnshaw, and Ahrens",
+      "versionOrDate": "Page revision 2025-04-25; accessed 2026-12-14; CC BY-SA 4.0",
+      "use": "Independent published source columns for continental crust, upper crust, seawater, Sun and Solar System abundance. Raw values and blanks are retained for Z=1–94.",
+      "limitations": "Derivative compilation, not a single primary measurement set. Columns use different reservoir bases and units and must not be averaged. Z=95–118 and atmospheric/universe-wide abundance are not available."
+    }
+  ],
+  "recordCount": 40
+}

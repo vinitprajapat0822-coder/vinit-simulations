@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-solid-state-crystal-structures",
+  "generatedAt": "2026-12-13",
+  "dataPolicy": "Crystallographic positions and lattice metrics are linked to COD CIF records. Sphere radii, colours, material finish and neighbour cylinders are display encodings, not measured atomic radii, bond orders, electron-density surfaces or specimen photographs.",
+  "structures": [
+    {
+      "id": "nacl-rock-salt",
+      "name": "Sodium chloride · rock salt",
+      "formula": "NaCl",
+      "codId": "1000041",
+      "phase": "Halite; rock-salt structure",
+      "crystalSystem": "cubic",
+      "spaceGroup": {
+        "symbol": "Fm-3m",
+        "number": 225
+      },
+      "unitCell": {
+        "a": 5.62,
+        "b": 5.62,
+        "c": 5.62,
+        "alpha": 90,
+        "beta": 90,
+        "gamma": 90,
+        "unit": "Å",
+        "temperatureK": null,
+        "pressure": "not specified in displayed COD record"
+      },
+      "sitesPerConventionalCell": 8,
+      "bondCutoffAngstrom": 3.15,
+      "cifUrl": "https://www.crystallography.net/cod/1000041.cif",
+      "sourceId": "cod-1000041-nacl",
+      "originalCitation": "Abrahams, S. C.; Bernstein, J. L. (1965). Accuracy of an automatic diffractometer: measurement of the sodium chloride structure factors. Acta Crystallographica.",
+      "coordinateMethod": "Conventional Fm-3m rock-salt cell represented by symmetry-equivalent face-centred Na and Cl sites.",
+      "conditionsNote": "COD lists a = b = c = 5.620 Å; measurement temperature is not inferred.",
+      "atoms": [
+        {
+          "element": "Na",
+          "fractional": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0
+            ]
+          ]
+        },
+        {
+          "element": "Cl",
+          "fractional": [
+            [
+              0.5,
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0,
+              0
+            ],
+            [
+              0,
+              0.5,
+              0
+            ],
+            [
+              0,
+              0,
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diamond-cubic",
+      "name": "Diamond · cubic carbon",
+      "formula": "C",
+      "codId": "9008564",
+      "phase": "Diamond allotrope",
+      "crystalSystem": "cubic",
+      "spaceGroup": {
+        "symbol": "Fd-3m :1",
+        "number": 227
+      },
+      "unitCell": {
+        "a": 3.56679,
+        "b": 3.56679,
+        "c": 3.56679,
+        "alpha": 90,
+        "beta": 90,
+        "gamma": 90,
+        "unit": "Å",
+        "temperatureK": null,
+        "pressure": "not specified in displayed COD CIF"
+      },
+      "sitesPerConventionalCell": 8,
+      "bondCutoffAngstrom": 1.82,
+      "cifUrl": "https://www.crystallography.net/cod/9008564.cif",
+      "sourceId": "cod-9008564-diamond",
+      "originalCitation": "Wyckoff, R. W. G. (1963). Crystal Structures, 2nd ed., Vol. 1, pp. 7–83. Interscience Publishers.",
+      "coordinateMethod": "Eight conventional-cell carbon sites symmetry-expanded from the COD CIF asymmetric site using Fd-3m origin choice :1.",
+      "conditionsNote": "The CIF reports a = b = c = 3.56679 Å; measurement temperature is not supplied.",
+      "atoms": [
+        {
+          "element": "C",
+          "fractional": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0
+            ],
+            [
+              0.25,
+              0.25,
+              0.25
+            ],
+            [
+              0.25,
+              0.75,
+              0.75
+            ],
+            [
+              0.75,
+              0.25,
+              0.75
+            ],
+            [
+              0.75,
+              0.75,
+              0.25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hexagonal-graphite",
+      "name": "Graphite · hexagonal layered carbon",
+      "formula": "C",
+      "codId": "9008569",
+      "phase": "Hexagonal graphite stacking",
+      "crystalSystem": "hexagonal",
+      "spaceGroup": {
+        "symbol": "P63mc",
+        "number": 186
+      },
+      "unitCell": {
+        "a": 2.456,
+        "b": 2.456,
+        "c": 6.696,
+        "alpha": 90,
+        "beta": 90,
+        "gamma": 120,
+        "unit": "Å",
+        "temperatureK": null,
+        "pressure": "not specified in displayed COD CIF"
+      },
+      "sitesPerConventionalCell": 4,
+      "bondCutoffAngstrom": 1.68,
+      "cifUrl": "https://www.crystallography.net/cod/9008569.cif",
+      "sourceId": "cod-9008569-graphite",
+      "originalCitation": "Wyckoff, R. W. G. (1963). Crystal Structures, 2nd ed., Vol. 1, pp. 7–83. Interscience Publishers.",
+      "coordinateMethod": "Four conventional-cell carbon positions expanded from two asymmetric COD CIF carbon sites under the P63mc symmetry operations.",
+      "conditionsNote": "The CIF reports a = b = 2.456 Å, c = 6.696 Å and gamma = 120°; measurement temperature is not supplied.",
+      "atoms": [
+        {
+          "element": "C",
+          "fractional": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0.5
+            ],
+            [
+              0.3333333333333333,
+              0.6666666666666666,
+              0
+            ],
+            [
+              0.6666666666666666,
+              0.3333333333333333,
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zinc-blende-zns",
+      "name": "Zinc sulfide · zinc blende",
+      "formula": "ZnS",
+      "codId": "9000107",
+      "phase": "Sphalerite (zinc-blende) phase",
+      "crystalSystem": "cubic",
+      "spaceGroup": {
+        "symbol": "F-43m",
+        "number": 216
+      },
+      "unitCell": {
+        "a": 5.409,
+        "b": 5.409,
+        "c": 5.409,
+        "alpha": 90,
+        "beta": 90,
+        "gamma": 90,
+        "unit": "Å",
+        "temperatureK": null,
+        "pressure": "not specified in displayed COD record"
+      },
+      "sitesPerConventionalCell": 8,
+      "bondCutoffAngstrom": 2.75,
+      "cifUrl": "https://www.crystallography.net/cod/9000107.cif",
+      "sourceId": "cod-9000107-zns",
+      "originalCitation": "Skinner, B. J. (1961). Sphalerite structure record as catalogued by the Crystallography Open Database.",
+      "coordinateMethod": "Conventional zinc-blende F-43m cell represented by a face-centred sublattice and a quarter-cell-offset tetrahedral sublattice.",
+      "conditionsNote": "The cited entry lists a = 5.409 Å; measurement temperature and pressure are not inferred.",
+      "atoms": [
+        {
+          "element": "S",
+          "fractional": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0
+            ]
+          ]
+        },
+        {
+          "element": "Zn",
+          "fractional": [
+            [
+              0.25,
+              0.25,
+              0.25
+            ],
+            [
+              0.25,
+              0.75,
+              0.75
+            ],
+            [
+              0.75,
+              0.25,
+              0.75
+            ],
+            [
+              0.75,
+              0.75,
+              0.25
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

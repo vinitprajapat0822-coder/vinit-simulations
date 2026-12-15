@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-nist-visible-spectral-lines",
+  "generatedAt": "2026-12-13",
+  "wavelengthConvention": "Selected NIST source-reported air wavelengths. Hydrogen entries identify selected components of fine-structure lines; tabulated intensities are source-table-relative.",
+  "sonification": {
+    "method": "inverse-wavelength-linear-octave-map-v1",
+    "mapping": "q = ((1/lambda) - (1/lambda_max)) / ((1/lambda_min) - (1/lambda_max)); f_audio = 220 * 2^q Hz.",
+    "rangeHz": [
+      220,
+      440
+    ],
+    "note": "This maps electromagnetic wavelength ordering to synthetic audible pitches. It is not physical photon frequency, a sound recording, or sound emitted through air by an isolated atom."
+  },
+  "species": [
+    {
+      "id": "hydrogen-neutral-hi",
+      "element": "H",
+      "label": "Hydrogen · H I",
+      "sourceId": "nist-hydrogen-strong-lines",
+      "sourceUrl": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+      "citation": "NIST Handbook of Basic Atomic Spectroscopic Data, Strong Lines of Hydrogen (H), H I entries; wavelengths above 2000 Å are tabulated in air.",
+      "intensityNote": "Selected table-relative intensities are as listed by NIST; they are not universal emission probabilities or absolute sample intensities.",
+      "lines": [
+        {
+          "id": "h-epsilon",
+          "label": "Hε · Balmer epsilon",
+          "transition": "n = 7 → 2",
+          "wavelengthNm": 388.9049,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 6
+        },
+        {
+          "id": "h-delta",
+          "label": "Hδ · Balmer delta",
+          "transition": "n = 6 → 2",
+          "wavelengthNm": 397.0072,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 8
+        },
+        {
+          "id": "h-gamma",
+          "label": "Hγ · Balmer gamma",
+          "transition": "n = 5 → 2",
+          "wavelengthNm": 434.0462,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 30
+        },
+        {
+          "id": "h-beta",
+          "label": "Hβ · Balmer beta",
+          "transition": "n = 4 → 2",
+          "wavelengthNm": 486.13615,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 60
+        },
+        {
+          "id": "h-alpha",
+          "label": "Hα · Balmer alpha",
+          "transition": "n = 3 → 2",
+          "wavelengthNm": 656.28518,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 180
+        }
+      ]
+    },
+    {
+      "id": "sodium-neutral-nai",
+      "element": "Na",
+      "label": "Sodium · Na I D doublet",
+      "sourceId": "nist-sodium-strong-lines",
+      "sourceUrl": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm",
+      "citation": "NIST Handbook of Basic Atomic Spectroscopic Data, Strong Lines of Sodium (Na), Na I entries.",
+      "intensityNote": "D2/D1 intensities are from the NIST strong-lines table; they are not absolute transition probabilities.",
+      "lines": [
+        {
+          "id": "na-d2",
+          "label": "Na D2",
+          "transition": "Na I · 5889.950 Å",
+          "wavelengthNm": 588.995,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 1000
+        },
+        {
+          "id": "na-d1",
+          "label": "Na D1",
+          "transition": "Na I · 5895.924 Å",
+          "wavelengthNm": 589.5924,
+          "wavelengthMedium": "air",
+          "relativeIntensity": 500
+        }
+      ]
+    }
+  ]
+}

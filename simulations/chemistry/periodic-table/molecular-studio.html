@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a16">
+  <meta name="description" content="Explore molecular geometry, vibrational modes and source-attributed spectral sonification in VSH's 3D Molecular Studio.">
+  <title>Molecular Motion & Spectral Studio · VSH</title>
+  <link rel="icon" href="/assets/vsh-glass-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#050a16;--panel:rgba(8,18,36,.82);--line:rgba(133,180,226,.19);--text:#edf6ff;--muted:#91a8c4;--cyan:#79dafa;--mint:#7de4c2;--mono:"DM Mono",ui-monospace,monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}body{overflow-x:hidden}
+    button,select,input{font:inherit}button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .studio{min-height:100vh;background:radial-gradient(ellipse at 50% 40%,rgba(27,75,115,.23),transparent 42%),linear-gradient(145deg,#050a16,#09152a 55%,#050b18)}
+    .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px clamp(14px,3vw,34px);border-bottom:1px solid rgba(138,184,229,.13);background:rgba(4,10,21,.62);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(121,218,250,.32);border-radius:13px;color:#a9edff;background:linear-gradient(145deg,rgba(41,118,158,.3),rgba(17,34,64,.55));font-weight:800}
+    .brand-copy strong{display:block;font-size:11px;letter-spacing:.13em}.brand-copy small{display:block;margin-top:3px;color:var(--muted);font:9px var(--mono);letter-spacing:.12em}
+    .top-actions{display:flex;gap:8px;align-items:center}.top-link{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(13,31,55,.75);color:#cce1f7;text-decoration:none;font-size:10px;font-weight:700}
+    .page{width:min(1500px,100%);margin:0 auto;padding:clamp(18px,3vw,34px)}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:20px}.eyebrow{margin:0 0 9px;color:#8dc9ed;font:10px var(--mono);letter-spacing:.18em}.hero h1{margin:0;font-size:clamp(27px,4vw,48px);letter-spacing:-.055em;line-height:1.04}.hero h1 span{color:#85ddfa}.hero p:last-child{max-width:760px;margin:12px 0 0;color:#a3b8d1;font-size:13px;line-height:1.65}
+    .status{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(125,228,194,.22);border-radius:999px;color:#9cebd2;background:rgba(45,142,113,.09);font:9px var(--mono);letter-spacing:.08em}
+    .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.82fr);gap:16px;align-items:stretch}
+    .scene-card,.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 20px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(16px)}
+    .scene-card{position:relative;min-height:570px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,rgba(24,66,103,.48),rgba(7,16,33,.82) 64%,#050b18)}
+    #scene-root{position:absolute;inset:0}#scene-root canvas{display:block;width:100%;height:100%;touch-action:none}
+    .scene-overlay{position:absolute;z-index:1;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+    .scene-tag{padding:7px 9px;border:1px solid rgba(153,197,237,.17);border-radius:9px;background:rgba(5,14,28,.66);color:#b9d1eb;font:9px var(--mono);backdrop-filter:blur(10px)}
+    .scene-hint{position:absolute;z-index:1;bottom:14px;left:16px;padding:7px 9px;border-radius:8px;background:rgba(5,14,28,.6);color:#8da7c4;font-size:9px;pointer-events:none}
+    .side{display:flex;flex-direction:column;gap:14px}.panel{padding:17px}
+    .section-kicker{color:#84b9de;font:9px var(--mono);letter-spacing:.15em}.molecule-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:9px 0 6px}.molecule-title h2{margin:0;font-size:25px;letter-spacing:-.04em}.formula{color:#a8e9ff;font:18px var(--mono)}
+    .muted{color:var(--muted);font-size:11px;line-height:1.6}.geometry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.metric{padding:10px;border:1px solid rgba(139,179,219,.13);border-radius:11px;background:rgba(3,11,23,.46)}.metric span{display:block;color:#8ea7c5;font-size:9px}.metric strong{display:block;margin-top:6px;font:13px var(--mono);color:#edf7ff}
+    .control-label{display:block;margin:0 0 7px;color:#b5c9df;font-size:10px;font-weight:700}.select{width:100%;min-height:42px;padding:0 12px;border:1px solid rgba(137,183,225,.2);border-radius:10px;background:#0b1930;color:#e8f4ff}
+    .control-row{display:flex;gap:9px;margin-top:12px}.button{min-height:40px;padding:0 12px;border:1px solid rgba(132,185,228,.22);border-radius:10px;background:rgba(24,53,83,.72);color:#dceeff;font-size:10px;font-weight:750;cursor:pointer}.button.primary{border-color:rgba(121,218,250,.43);background:linear-gradient(135deg,rgba(37,128,165,.43),rgba(56,80,147,.35));color:#f0fbff}.button:disabled{opacity:.5;cursor:not-allowed}
+    .mode-info{margin-top:12px;padding:11px;border:1px solid rgba(121,218,250,.14);border-radius:12px;background:rgba(23,73,103,.13)}.mode-info strong{display:block;font-size:11px}.mode-info p{margin:6px 0 0;color:#9db4ce;font-size:10px;line-height:1.55}
+    .spectrum-list{display:grid;gap:7px;margin-top:12px}.spectrum-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 10px;border:1px solid rgba(139,179,219,.12);border-radius:10px;background:rgba(4,12,25,.42);text-align:left;color:inherit;cursor:pointer}.spectrum-row[aria-pressed="true"]{border-color:rgba(121,218,250,.5);background:rgba(30,92,125,.2)}.spectrum-row span{font-size:10px}.spectrum-row small{display:block;margin-top:3px;color:#809bb8;font:9px var(--mono)}.spectrum-row b{color:#b9eaff;font:11px var(--mono);white-space:nowrap}
+    .audio-box{margin-top:13px;padding:12px;border:1px solid rgba(125,228,194,.17);border-radius:13px;background:linear-gradient(135deg,rgba(34,105,89,.14),rgba(18,40,64,.2))}.audio-box p{margin:6px 0 10px;color:#9cb4ce;font-size:9px;line-height:1.55}.audio-box .button{width:100%}
+    .disclaimer{margin-top:16px;padding:13px 15px;border:1px solid rgba(255,199,117,.18);border-radius:13px;background:rgba(111,73,23,.08);color:#c7b99f;font-size:10px;line-height:1.6}.disclaimer strong{color:#f0d29b}
+    .source-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}.source-row a{color:#8dddf7;font-size:10px;text-decoration:none}.source-row a:hover{text-decoration:underline}
+    .fallback-note{position:absolute;z-index:2;left:16px;right:16px;top:52px;padding:8px 10px;border:1px solid rgba(255,202,124,.25);border-radius:9px;background:rgba(67,43,12,.62);color:#f2d5a8;font-size:9px;display:none}
+    @media(max-width:980px){.layout{grid-template-columns:1fr}.scene-card{min-height:520px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.side .panel:first-child{grid-row:span 2}}
+    @media(max-width:620px){.topbar{padding:11px 12px}.brand-copy strong{font-size:9px}.brand-copy small{font-size:8px}.top-link{min-height:34px;padding:0 9px;font-size:9px}.page{padding:16px 12px 24px}.hero{display:block}.status{display:inline-flex;margin-top:12px}.layout{gap:12px}.scene-card{min-height:420px;border-radius:16px}.side{display:flex}.panel{padding:14px;border-radius:15px}.molecule-title h2{font-size:22px}.spectrum-row{padding:8px}.geometry-grid{gap:7px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+
+<style>
+.quality-control{margin-top:12px;padding:11px;border:1px solid rgba(121,218,250,.16);border-radius:11px;background:rgba(6,18,34,.45)}.quality-control small{display:block;margin-top:6px;color:#8ea9c4;font:9px var(--mono)}.audio-control{display:flex;align-items:center;gap:9px;margin-top:10px;color:#98b1c9;font-size:9px}.audio-control input[type=range]{flex:1;min-width:0;accent-color:#7edcf3}.audio-check{justify-content:flex-start}.audio-check input{accent-color:#7de4c4}
+</style>
+</head>
+<body>
+  <div class="studio">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Return to Elemental Observatory">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-copy"><strong>VINIT SIMULATION HUB</strong><small>CHEMISTRY · MOLECULAR STUDIO · PHASE 9</small></span>
+      </a>
+      <nav class="top-actions" aria-label="Studio navigation">
+        <a class="top-link" href="./index.html">← Observatory</a>
+        <a class="top-link" href="./solid-state-studio.html">Solid-State Lab</a>
+        <a class="top-link" href="/#simulations">All Labs</a>
+      </nav>
+    </header>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PHASE 4 · 3D MOLECULAR REALISM & SPECTRAL EXPERIENCE</p>
+          <h1>Molecular Motion <span>& Spectral Studio</span></h1>
+          <p>Inspect molecular geometry in an interactive 3D scene, explore source-attributed vibrational modes and hear a carefully labelled scientific sonification derived from gas-phase spectral wavenumbers.</p>
+        </div>
+        <span id="renderer-status" class="status" role="status" aria-live="polite">INITIALISING VIEWPORT</span>
+      </section>
+      <div class="layout">
+        <section class="scene-card" aria-label="Interactive three-dimensional molecule viewer">
+          <div id="scene-root"></div>
+          <div class="scene-overlay"><span id="scene-formula" class="scene-tag">H₂O · BENT</span><span id="scene-mode" class="scene-tag">REST GEOMETRY</span></div>
+          <div id="fallback-note" class="fallback-note">WebGL is unavailable. Canvas 2D fallback is active; molecular data and controls remain available.</div>
+          <div class="scene-hint">Drag to rotate · Pinch / wheel to zoom · Select a vibrational mode to animate</div>
+        </section>
+        <aside class="side">
+          <section class="panel">
+            <span class="section-kicker">MOLECULAR PROFILE</span>
+            <div class="molecule-title"><h2 id="molecule-name">Water</h2><span id="molecule-formula" class="formula">H₂O</span></div>
+            <p id="molecule-description" class="muted">Loading molecular data…</p>
+            <div class="geometry-grid">
+              <div class="metric"><span>MOLECULAR SHAPE</span><strong id="molecule-shape">Bent</strong></div>
+              <div class="metric"><span>BOND LENGTH</span><strong id="bond-length">0.957 Å</strong></div>
+              <div class="metric"><span>BOND ANGLE</span><strong id="bond-angle">104.5°</strong></div>
+              <div class="metric"><span>ATOMS / BONDS</span><strong id="atom-bond-count">3 / 2</strong></div>
+            </div>
+            <div class="source-row"><a id="molecule-source" href="https://webbook.nist.gov/" target="_blank" rel="noopener noreferrer">Open NIST spectral source ↗</a></div>
+          </section>
+          <section class="panel">
+            <span class="section-kicker">SCENE CONTROLS</span>
+            <label class="control-label" for="molecule-select">Select molecule</label>
+            <select id="molecule-select" class="select"></select>
+            <label class="control-label" for="mode-select" style="margin-top:13px">Vibrational mode</label>
+            <select id="mode-select" class="select"></select>
+            <div class="control-row"><button id="animate-button" class="button primary" type="button">Animate mode</button><button id="reset-button" class="button" type="button">Reset view</button></div>
+            <div class="quality-control">
+              <label class="control-label" for="visual-quality">Visual quality profile</label>
+              <select id="visual-quality" class="select">
+                <option value="auto" selected>Auto · device adaptive</option>
+                <option value="high">High fidelity · desktop preferred</option>
+                <option value="battery">Battery saver · reduced GPU load</option>
+              </select>
+              <small id="quality-status">Adaptive physically based rendering.</small>
+            </div>
+            <div id="mode-info" class="mode-info" aria-live="polite"><strong>Mode information</strong><p>Select a mode to inspect its measured wavenumber and qualitative displacement pattern.</p></div>
+          </section>
+          <section class="panel">
+            <span class="section-kicker">VIBRATIONAL SPECTRUM · SOURCE MAPPED</span>
+            <div id="spectrum-list" class="spectrum-list" aria-label="Available vibrational modes"></div>
+            <div class="audio-box">
+              <span class="section-kicker">SCIENTIFIC SONIFICATION</span>
+              <p id="audio-explanation">A measured gas-phase wavenumber is mapped to a synthetic audible pitch with harmonic timbre. It is not a microphone recording or a sound emitted by an isolated molecule.</p>
+              <button id="audio-button" class="button primary" type="button">Hear selected mode</button>
+              <button id="audio-stop" class="button" type="button" style="display:none;margin-top:7px">Stop audio</button>
+              <label class="audio-control" for="audio-volume">Sonification level <input id="audio-volume" type="range" min="0" max="0.55" step="0.01" value="0.22"></label>
+              <label class="audio-control audio-check"><input id="audio-spatial" type="checkbox"> HRTF spatial audio · headphones recommended</label>
+              <p id="audio-status" role="status" aria-live="polite">Audio is off until the user starts the synthetic sonification.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <section class="disclaimer">
+        <strong>Scientific fidelity note:</strong> the 3D atoms and bonds are a high-quality educational rendering, not literal electron-density surfaces. Geometry uses representative VSEPR/reference values; atom radii and bond thickness are visually enhanced and not to scale. Vibrational frequencies are source-attributed NIST gas-phase data. Mode vectors are explanatory illustrations, not a force-field or ab-initio normal-mode calculation. Audio is frequency-mapped multi-partial synthesis, not an actual acoustic recording.
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./molecular-studio.js?v=2"></script>
+</body>
+</html>

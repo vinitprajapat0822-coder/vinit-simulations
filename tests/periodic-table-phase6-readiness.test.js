@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),dir=path.join(root,'simulations/chemistry/periodic-table');
+const m=fs.readFileSync(path.join(dir,'molecular-studio.js'),'utf8'),s=fs.readFileSync(path.join(dir,'solid-state-studio.js'),'utf8'),audio=fs.readFileSync(path.join(dir,'scientific-audio-engine.js'),'utf8'),x=fs.readFileSync(path.join(dir,'xrd-studio.html'),'utf8'),sw=fs.readFileSync(path.join(root,'vsh-pyq-sw.js'),'utf8');
+assert.match(m,/new ResizeObserver/);assert.match(m,/Audio stopped because the page was hidden/);assert.ok(m.includes('sonifier.context.suspend'));assert.match(m,/multi-partial synthetic tone/);assert.match(m,/forceContextLoss/);
+assert.match(audio,/createDynamicsCompressor/);assert.match(audio,/createPanner/);assert.match(audio,/HRTF/);
+assert.match(s,/Sonification paused because the page was hidden/);assert.ok(s.includes('sonifier.context.suspend'));assert.doesNotMatch(s,/function probeWebGL2/);
+assert.match(x,/new ResizeObserver/);assert.match(x,/reflection-select/);assert.match(x,/role="img" aria-label="Calculated X-ray diffraction intensity/);assert.match(sw,/Phase 9 refresh/);
+const inline=(x.match(/<script>\s*([\s\S]*?)\s*<\/script>/)||[])[1];assert.ok(inline);new vm.Script(inline);
+console.log(JSON.stringify({result:'PASS',checks:['visibility/audio lifecycle','shared sonifier suspension and stop','scene resize and DPR','renderer teardown','keyboard XRD reflection selection','service-worker Phase 9 refresh','JavaScript syntax']},null,2));

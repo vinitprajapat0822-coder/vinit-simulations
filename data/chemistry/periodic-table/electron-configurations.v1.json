@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "vsh-periodic-table-electron-configurations",
+  "snapshotDate": "2026-09-04",
+  "accessedDate": "2026-12-13",
+  "recordCount": 118,
+  "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04",
+  "valuePolicy": "Configurations are copied from the source-adapted PubChem periodic-table snapshot. Predicted and calculated superheavy configurations retain status labels. Noble-gas shorthand is expanded for electron-count validation. Slater outputs are estimates from a semi-empirical model, not experimental electron densities or exact quantum-mechanical charges.",
+  "method": "Slater's shielding rules, 1930; groups and coefficients documented in the linked LibreTexts source. The tool reports the selected occupied subshell and the shielding contributions used.",
+  "records": [
+    {
+      "atomicNumber": 1,
+      "symbol": "H",
+      "configuration": "1s1",
+      "expandedConfiguration": "1s1",
+      "status": "source-listed",
+      "parsedElectronCount": 1,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 2,
+      "symbol": "He",
+      "configuration": "1s2",
+      "expandedConfiguration": "1s2",
+      "status": "source-listed",
+      "parsedElectronCount": 2,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 3,
+      "symbol": "Li",
+      "configuration": "[He]2s1",
+      "expandedConfiguration": "1s2 2s1",
+      "status": "source-listed",
+      "parsedElectronCount": 3,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 4,
+      "symbol": "Be",
+      "configuration": "[He]2s2",
+      "expandedConfiguration": "1s2 2s2",
+      "status": "source-listed",
+      "parsedElectronCount": 4,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 5,
+      "symbol": "B",
+      "configuration": "[He]2s2 2p1",
+      "expandedConfiguration": "1s2 2s2 2p1",
+      "status": "source-listed",
+      "parsedElectronCount": 5,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 6,
+      "symbol": "C",
+      "configuration": "[He]2s2 2p2",
+      "expandedConfiguration": "1s2 2s2 2p2",
+      "status": "source-listed",
+      "parsedElectronCount": 6,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 7,
+      "symbol": "N",
+      "configuration": "[He] 2s2 2p3",
+      "expandedConfiguration": "1s2 2s2 2p3",
+      "status": "source-listed",
+      "parsedElectronCount": 7,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 8,
+      "symbol": "O",
+      "configuration": "[He]2s2 2p4",
+      "expandedConfiguration": "1s2 2s2 2p4",
+      "status": "source-listed",
+      "parsedElectronCount": 8,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 9,
+      "symbol": "F",
+      "configuration": "[He]2s2 2p5",
+      "expandedConfiguration": "1s2 2s2 2p5",
+      "status": "source-listed",
+      "parsedElectronCount": 9,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 10,
+      "symbol": "Ne",
+      "configuration": "[He]2s2 2p6",
+      "expandedConfiguration": "1s2 2s2 2p6",
+      "status": "source-listed",
+      "parsedElectronCount": 10,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 11,
+      "symbol": "Na",
+      "configuration": "[Ne]3s1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s1",
+      "status": "source-listed",
+      "parsedElectronCount": 11,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 12,
+      "symbol": "Mg",
+      "configuration": "[Ne]3s2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2",
+      "status": "source-listed",
+      "parsedElectronCount": 12,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 13,
+      "symbol": "Al",
+      "configuration": "[Ne]3s2 3p1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p1",
+      "status": "source-listed",
+      "parsedElectronCount": 13,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 14,
+      "symbol": "Si",
+      "configuration": "[Ne]3s2 3p2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p2",
+      "status": "source-listed",
+      "parsedElectronCount": 14,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 15,
+      "symbol": "P",
+      "configuration": "[Ne]3s2 3p3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p3",
+      "status": "source-listed",
+      "parsedElectronCount": 15,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 16,
+      "symbol": "S",
+      "configuration": "[Ne]3s2 3p4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p4",
+      "status": "source-listed",
+      "parsedElectronCount": 16,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 17,
+      "symbol": "Cl",
+      "configuration": "[Ne]3s2 3p5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p5",
+      "status": "source-listed",
+      "parsedElectronCount": 17,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 18,
+      "symbol": "Ar",
+      "configuration": "[Ne]3s2 3p6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6",
+      "status": "source-listed",
+      "parsedElectronCount": 18,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 19,
+      "symbol": "K",
+      "configuration": "[Ar]4s1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s1",
+      "status": "source-listed",
+      "parsedElectronCount": 19,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 20,
+      "symbol": "Ca",
+      "configuration": "[Ar]4s2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2",
+      "status": "source-listed",
+      "parsedElectronCount": 20,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 21,
+      "symbol": "Sc",
+      "configuration": "[Ar]4s2 3d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d1",
+      "status": "source-listed",
+      "parsedElectronCount": 21,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 22,
+      "symbol": "Ti",
+      "configuration": "[Ar]4s2 3d2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d2",
+      "status": "source-listed",
+      "parsedElectronCount": 22,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 23,
+      "symbol": "V",
+      "configuration": "[Ar]4s2 3d3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d3",
+      "status": "source-listed",
+      "parsedElectronCount": 23,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 24,
+      "symbol": "Cr",
+      "configuration": "[Ar]3d5 4s1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 3d5 4s1",
+      "status": "source-listed",
+      "parsedElectronCount": 24,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 25,
+      "symbol": "Mn",
+      "configuration": "[Ar]4s2 3d5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d5",
+      "status": "source-listed",
+      "parsedElectronCount": 25,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 26,
+      "symbol": "Fe",
+      "configuration": "[Ar]4s2 3d6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d6",
+      "status": "source-listed",
+      "parsedElectronCount": 26,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 27,
+      "symbol": "Co",
+      "configuration": "[Ar]4s2 3d7",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d7",
+      "status": "source-listed",
+      "parsedElectronCount": 27,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 28,
+      "symbol": "Ni",
+      "configuration": "[Ar]4s2 3d8",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d8",
+      "status": "source-listed",
+      "parsedElectronCount": 28,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 29,
+      "symbol": "Cu",
+      "configuration": "[Ar]4s1 3d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s1 3d10",
+      "status": "source-listed",
+      "parsedElectronCount": 29,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 30,
+      "symbol": "Zn",
+      "configuration": "[Ar]4s2 3d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10",
+      "status": "source-listed",
+      "parsedElectronCount": 30,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 31,
+      "symbol": "Ga",
+      "configuration": "[Ar]4s2 3d10 4p1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p1",
+      "status": "source-listed",
+      "parsedElectronCount": 31,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 32,
+      "symbol": "Ge",
+      "configuration": "[Ar]4s2 3d10 4p2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p2",
+      "status": "source-listed",
+      "parsedElectronCount": 32,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 33,
+      "symbol": "As",
+      "configuration": "[Ar]4s2 3d10 4p3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p3",
+      "status": "source-listed",
+      "parsedElectronCount": 33,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 34,
+      "symbol": "Se",
+      "configuration": "[Ar]4s2 3d10 4p4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p4",
+      "status": "source-listed",
+      "parsedElectronCount": 34,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 35,
+      "symbol": "Br",
+      "configuration": "[Ar]4s2 3d10 4p5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p5",
+      "status": "source-listed",
+      "parsedElectronCount": 35,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 36,
+      "symbol": "Kr",
+      "configuration": "[Ar]4s2 3d10 4p6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6",
+      "status": "source-listed",
+      "parsedElectronCount": 36,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 37,
+      "symbol": "Rb",
+      "configuration": "[Kr]5s1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1",
+      "status": "source-listed",
+      "parsedElectronCount": 37,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 38,
+      "symbol": "Sr",
+      "configuration": "[Kr]5s2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2",
+      "status": "source-listed",
+      "parsedElectronCount": 38,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 39,
+      "symbol": "Y",
+      "configuration": "[Kr]5s2 4d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d1",
+      "status": "source-listed",
+      "parsedElectronCount": 39,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 40,
+      "symbol": "Zr",
+      "configuration": "[Kr]5s2 4d2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d2",
+      "status": "source-listed",
+      "parsedElectronCount": 40,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 41,
+      "symbol": "Nb",
+      "configuration": "[Kr]5s1 4d4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1 4d4",
+      "status": "source-listed",
+      "parsedElectronCount": 41,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 42,
+      "symbol": "Mo",
+      "configuration": "[Kr]5s1 4d5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1 4d5",
+      "status": "source-listed",
+      "parsedElectronCount": 42,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 43,
+      "symbol": "Tc",
+      "configuration": "[Kr]5s2 4d5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d5",
+      "status": "source-listed",
+      "parsedElectronCount": 43,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 44,
+      "symbol": "Ru",
+      "configuration": "[Kr]5s1 4d7",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1 4d7",
+      "status": "source-listed",
+      "parsedElectronCount": 44,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 45,
+      "symbol": "Rh",
+      "configuration": "[Kr]5s1 4d8",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1 4d8",
+      "status": "source-listed",
+      "parsedElectronCount": 45,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 46,
+      "symbol": "Pd",
+      "configuration": "[Kr]4d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 4d10",
+      "status": "source-listed",
+      "parsedElectronCount": 46,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 47,
+      "symbol": "Ag",
+      "configuration": "[Kr]5s1 4d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1 4d10",
+      "status": "source-listed",
+      "parsedElectronCount": 47,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 48,
+      "symbol": "Cd",
+      "configuration": "[Kr]5s2 4d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10",
+      "status": "source-listed",
+      "parsedElectronCount": 48,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 49,
+      "symbol": "In",
+      "configuration": "[Kr]5s2 4d10 5p1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p1",
+      "status": "source-listed",
+      "parsedElectronCount": 49,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 50,
+      "symbol": "Sn",
+      "configuration": "[Kr]5s2 4d10 5p2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p2",
+      "status": "source-listed",
+      "parsedElectronCount": 50,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 51,
+      "symbol": "Sb",
+      "configuration": "[Kr]5s2 4d10 5p3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p3",
+      "status": "source-listed",
+      "parsedElectronCount": 51,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 52,
+      "symbol": "Te",
+      "configuration": "[Kr]5s2 4d10 5p4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p4",
+      "status": "source-listed",
+      "parsedElectronCount": 52,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 53,
+      "symbol": "I",
+      "configuration": "[Kr]5s2 4d10 5p5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p5",
+      "status": "source-listed",
+      "parsedElectronCount": 53,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 54,
+      "symbol": "Xe",
+      "configuration": "[Kr]5s2 4d10 5p6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6",
+      "status": "source-listed",
+      "parsedElectronCount": 54,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 55,
+      "symbol": "Cs",
+      "configuration": "[Xe]6s1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s1",
+      "status": "source-listed",
+      "parsedElectronCount": 55,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 56,
+      "symbol": "Ba",
+      "configuration": "[Xe]6s2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2",
+      "status": "source-listed",
+      "parsedElectronCount": 56,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 57,
+      "symbol": "La",
+      "configuration": "[Xe]6s2 5d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 5d1",
+      "status": "source-listed",
+      "parsedElectronCount": 57,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 58,
+      "symbol": "Ce",
+      "configuration": "[Xe]6s2 4f1 5d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f1 5d1",
+      "status": "source-listed",
+      "parsedElectronCount": 58,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 59,
+      "symbol": "Pr",
+      "configuration": "[Xe]6s2 4f3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f3",
+      "status": "source-listed",
+      "parsedElectronCount": 59,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 60,
+      "symbol": "Nd",
+      "configuration": "[Xe]6s2 4f4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f4",
+      "status": "source-listed",
+      "parsedElectronCount": 60,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 61,
+      "symbol": "Pm",
+      "configuration": "[Xe]6s2 4f5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f5",
+      "status": "source-listed",
+      "parsedElectronCount": 61,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 62,
+      "symbol": "Sm",
+      "configuration": "[Xe]6s2 4f6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f6",
+      "status": "source-listed",
+      "parsedElectronCount": 62,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 63,
+      "symbol": "Eu",
+      "configuration": "[Xe]6s2 4f7",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f7",
+      "status": "source-listed",
+      "parsedElectronCount": 63,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 64,
+      "symbol": "Gd",
+      "configuration": "[Xe]6s2 4f7 5d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f7 5d1",
+      "status": "source-listed",
+      "parsedElectronCount": 64,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 65,
+      "symbol": "Tb",
+      "configuration": "[Xe]6s2 4f9",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f9",
+      "status": "source-listed",
+      "parsedElectronCount": 65,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 66,
+      "symbol": "Dy",
+      "configuration": "[Xe]6s2 4f10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f10",
+      "status": "source-listed",
+      "parsedElectronCount": 66,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 67,
+      "symbol": "Ho",
+      "configuration": "[Xe]6s2 4f11",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f11",
+      "status": "source-listed",
+      "parsedElectronCount": 67,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 68,
+      "symbol": "Er",
+      "configuration": "[Xe]6s2 4f12",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f12",
+      "status": "source-listed",
+      "parsedElectronCount": 68,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 69,
+      "symbol": "Tm",
+      "configuration": "[Xe]6s2 4f13",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f13",
+      "status": "source-listed",
+      "parsedElectronCount": 69,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 70,
+      "symbol": "Yb",
+      "configuration": "[Xe]6s2 4f14",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14",
+      "status": "source-listed",
+      "parsedElectronCount": 70,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 71,
+      "symbol": "Lu",
+      "configuration": "[Xe]6s2 4f14 5d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d1",
+      "status": "source-listed",
+      "parsedElectronCount": 71,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 72,
+      "symbol": "Hf",
+      "configuration": "[Xe]6s2 4f14 5d2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d2",
+      "status": "source-listed",
+      "parsedElectronCount": 72,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 73,
+      "symbol": "Ta",
+      "configuration": "[Xe]6s2 4f14 5d3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d3",
+      "status": "source-listed",
+      "parsedElectronCount": 73,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 74,
+      "symbol": "W",
+      "configuration": "[Xe]6s2 4f14 5d4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d4",
+      "status": "source-listed",
+      "parsedElectronCount": 74,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 75,
+      "symbol": "Re",
+      "configuration": "[Xe]6s2 4f14 5d5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d5",
+      "status": "source-listed",
+      "parsedElectronCount": 75,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 76,
+      "symbol": "Os",
+      "configuration": "[Xe]6s2 4f14 5d6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d6",
+      "status": "source-listed",
+      "parsedElectronCount": 76,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 77,
+      "symbol": "Ir",
+      "configuration": "[Xe]6s2 4f14 5d7",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d7",
+      "status": "source-listed",
+      "parsedElectronCount": 77,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 78,
+      "symbol": "Pt",
+      "configuration": "[Xe]6s1 4f14 5d9",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s1 4f14 5d9",
+      "status": "source-listed",
+      "parsedElectronCount": 78,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 79,
+      "symbol": "Au",
+      "configuration": "[Xe]6s1 4f14 5d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s1 4f14 5d10",
+      "status": "source-listed",
+      "parsedElectronCount": 79,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 80,
+      "symbol": "Hg",
+      "configuration": "[Xe]6s2 4f14 5d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10",
+      "status": "source-listed",
+      "parsedElectronCount": 80,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 81,
+      "symbol": "Tl",
+      "configuration": "[Xe]6s2 4f14 5d10 6p1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p1",
+      "status": "source-listed",
+      "parsedElectronCount": 81,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 82,
+      "symbol": "Pb",
+      "configuration": "[Xe]6s2 4f14 5d10 6p2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p2",
+      "status": "source-listed",
+      "parsedElectronCount": 82,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 83,
+      "symbol": "Bi",
+      "configuration": "[Xe]6s2 4f14 5d10 6p3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p3",
+      "status": "source-listed",
+      "parsedElectronCount": 83,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 84,
+      "symbol": "Po",
+      "configuration": "[Xe]6s2 4f14 5d10 6p4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p4",
+      "status": "source-listed",
+      "parsedElectronCount": 84,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 85,
+      "symbol": "At",
+      "configuration": "[Xe]6s2 4f14 5d10 6p5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p5",
+      "status": "source-listed",
+      "parsedElectronCount": 85,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 86,
+      "symbol": "Rn",
+      "configuration": "[Xe]6s2 4f14 5d10 6p6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6",
+      "status": "source-listed",
+      "parsedElectronCount": 86,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 87,
+      "symbol": "Fr",
+      "configuration": "[Rn]7s1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s1",
+      "status": "source-listed",
+      "parsedElectronCount": 87,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 88,
+      "symbol": "Ra",
+      "configuration": "[Rn]7s2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2",
+      "status": "source-listed",
+      "parsedElectronCount": 88,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 89,
+      "symbol": "Ac",
+      "configuration": "[Rn]7s2 6d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 6d1",
+      "status": "source-listed",
+      "parsedElectronCount": 89,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 90,
+      "symbol": "Th",
+      "configuration": "[Rn]7s2 6d2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 6d2",
+      "status": "source-listed",
+      "parsedElectronCount": 90,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 91,
+      "symbol": "Pa",
+      "configuration": "[Rn]7s2 5f2 6d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f2 6d1",
+      "status": "source-listed",
+      "parsedElectronCount": 91,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 92,
+      "symbol": "U",
+      "configuration": "[Rn]7s2 5f3 6d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f3 6d1",
+      "status": "source-listed",
+      "parsedElectronCount": 92,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 93,
+      "symbol": "Np",
+      "configuration": "[Rn]7s2 5f4 6d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f4 6d1",
+      "status": "source-listed",
+      "parsedElectronCount": 93,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 94,
+      "symbol": "Pu",
+      "configuration": "[Rn]7s2 5f6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f6",
+      "status": "source-listed",
+      "parsedElectronCount": 94,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 95,
+      "symbol": "Am",
+      "configuration": "[Rn]7s2 5f7",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f7",
+      "status": "source-listed",
+      "parsedElectronCount": 95,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 96,
+      "symbol": "Cm",
+      "configuration": "[Rn]7s2 5f7 6d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f7 6d1",
+      "status": "source-listed",
+      "parsedElectronCount": 96,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 97,
+      "symbol": "Bk",
+      "configuration": "[Rn]7s2 5f9",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f9",
+      "status": "source-listed",
+      "parsedElectronCount": 97,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 98,
+      "symbol": "Cf",
+      "configuration": "[Rn]7s2 5f10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f10",
+      "status": "source-listed",
+      "parsedElectronCount": 98,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 99,
+      "symbol": "Es",
+      "configuration": "[Rn]7s2 5f11",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f11",
+      "status": "source-listed",
+      "parsedElectronCount": 99,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 100,
+      "symbol": "Fm",
+      "configuration": "[Rn] 5f12 7s2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 5f12 7s2",
+      "status": "source-listed",
+      "parsedElectronCount": 100,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 101,
+      "symbol": "Md",
+      "configuration": "[Rn]7s2 5f13",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f13",
+      "status": "source-listed",
+      "parsedElectronCount": 101,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 102,
+      "symbol": "No",
+      "configuration": "[Rn]7s2 5f14",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14",
+      "status": "source-listed",
+      "parsedElectronCount": 102,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 103,
+      "symbol": "Lr",
+      "configuration": "[Rn]7s2 5f14 6d1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d1",
+      "status": "source-listed",
+      "parsedElectronCount": 103,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 104,
+      "symbol": "Rf",
+      "configuration": "[Rn]7s2 5f14 6d2",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d2",
+      "status": "source-listed",
+      "parsedElectronCount": 104,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 105,
+      "symbol": "Db",
+      "configuration": "[Rn]7s2 5f14 6d3",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d3",
+      "status": "source-listed",
+      "parsedElectronCount": 105,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 106,
+      "symbol": "Sg",
+      "configuration": "[Rn]7s2 5f14 6d4",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d4",
+      "status": "source-listed",
+      "parsedElectronCount": 106,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 107,
+      "symbol": "Bh",
+      "configuration": "[Rn]7s2 5f14 6d5",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d5",
+      "status": "source-listed",
+      "parsedElectronCount": 107,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 108,
+      "symbol": "Hs",
+      "configuration": "[Rn]7s2 5f14 6d6",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d6",
+      "status": "source-listed",
+      "parsedElectronCount": 108,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 109,
+      "symbol": "Mt",
+      "configuration": "[Rn]7s2 5f14 6d7",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d7",
+      "status": "calculated",
+      "parsedElectronCount": 109,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 110,
+      "symbol": "Ds",
+      "configuration": "[Rn]7s2 5f14 6d8",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d8",
+      "status": "predicted",
+      "parsedElectronCount": 110,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 111,
+      "symbol": "Rg",
+      "configuration": "[Rn]7s2 5f14 6d9",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d9",
+      "status": "predicted",
+      "parsedElectronCount": 111,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 112,
+      "symbol": "Cn",
+      "configuration": "[Rn]7s2 5f14 6d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d10",
+      "status": "predicted",
+      "parsedElectronCount": 112,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 113,
+      "symbol": "Nh",
+      "configuration": "[Rn]5f14 6d10 7s2 7p1",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 5f14 6d10 7s2 7p1",
+      "status": "predicted",
+      "parsedElectronCount": 113,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 114,
+      "symbol": "Fl",
+      "configuration": "[Rn]7s2 7p2 5f14 6d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 7p2 5f14 6d10",
+      "status": "predicted",
+      "parsedElectronCount": 114,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 115,
+      "symbol": "Mc",
+      "configuration": "[Rn]7s2 7p3 5f14 6d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 7p3 5f14 6d10",
+      "status": "predicted",
+      "parsedElectronCount": 115,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 116,
+      "symbol": "Lv",
+      "configuration": "[Rn]7s2 7p4 5f14 6d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 7p4 5f14 6d10",
+      "status": "predicted",
+      "parsedElectronCount": 116,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 117,
+      "symbol": "Ts",
+      "configuration": "[Rn]7s2 7p5 5f14 6d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 7p5 5f14 6d10",
+      "status": "predicted",
+      "parsedElectronCount": 117,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    },
+    {
+      "atomicNumber": 118,
+      "symbol": "Og",
+      "configuration": "[Rn]7s2 7p6 5f14 6d10",
+      "expandedConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 7p6 5f14 6d10",
+      "status": "predicted",
+      "parsedElectronCount": 118,
+      "electronCountValidated": true,
+      "sourceId": "pubchem-folio-adapted-snapshot-2026-09-04"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101f">
+<meta name="description" content="Explore source-scoped Shannon ionic radii, NIST successive ionization energies and limiting ionic conductivities in the VSH Elemental Observatory.">
+<title>Ion & Solution Properties Lab · VSH Elemental Observatory</title>
+<link rel="icon" href="/assets/vsh-glass-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./ion-properties-lab.css?v=1">
+<script defer src="./ion-properties-lab.js?v=1"></script>
+</head>
+<body>
+<div class="lab-shell">
+<header class="lab-topbar">
+<a class="brand" href="/" aria-label="Vinit Simulation Hub home"><span class="brand-mark">V</span><span><b>VINIT SIMULATION HUB</b><small>CHEMISTRY · ELEMENTAL OBSERVATORY</small></span></a>
+<a class="back-link" href="./index.html">← Periodic Table</a>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">PHASE 8 · SPECIES-AWARE REFERENCE DATA</p>
+<h1>Ion & <span>Solution Properties</span></h1>
+<p>Compare ionic radii, successive gas-phase ionisation energies and limiting ionic conductivity. Each value stays attached to its ion, charge, coordination, spin, solvent and reference conditions.</p>
+<div class="hero-meta"><span>SHANNON · 1976</span><span>NIST ASD · v5.12</span><span>AQUEOUS · 298.15 K</span></div>
+</section>
+
+<section class="data-grid" aria-label="Ion and solution property explorers">
+<article class="data-card radii-card">
+<div class="card-kicker">01 · CRYSTAL-CHEMISTRY REFERENCE</div>
+<h2>Effective ionic radius</h2>
+<p class="card-intro">Shannon Table 1 digitisation: 492 ion records across 94 elements. Charge, coordination and source spin labels are retained; not every ion state is represented.</p>
+<label class="field-label" for="radius-select">Ion / coordination / spin</label>
+<input id="radius-search" type="search" autocomplete="off" placeholder="Filter ion, charge, element, coordination or spin">
+<select id="radius-select"><option value="">Loading ionic radii…</option></select>
+<div class="radius-visual" aria-hidden="true"><div class="radius-orbit"><div id="radius-sphere" class="radius-sphere"></div></div><div class="radius-readout"><strong id="radius-value">—</strong><span>pm</span></div></div>
+<div id="radius-context" class="context-grid" aria-live="polite"></div>
+<p id="radius-note" class="source-note">Values are convention-dependent; compare only matching coordination and spin conditions.</p>
+<a id="radius-source" class="source-link" href="https://journals.iucr.org/paper?S0567739476001551=" target="_blank" rel="noopener noreferrer">Shannon (1976) ↗</a>
+</article>
+
+<article class="data-card ionization-card">
+<div class="card-kicker">02 · GAS-PHASE ATOM / ION</div>
+<h2>Successive ionisation energies</h2>
+<p class="card-intro">Each stage removes one electron from the preceding positive ion. NIST source punctuation is preserved.</p>
+<label class="field-label" for="ie-element">Element sequence</label>
+<select id="ie-element"><option value="">Loading NIST sequences…</option></select>
+<div class="chart-summary"><div><span>Selected element</span><strong id="ie-selected">—</strong></div><div><span>Available stages</span><strong id="ie-count">—</strong></div><div><span>Unit</span><strong>eV</strong></div></div>
+<div id="ie-chart" class="ie-chart" role="img" aria-label="Bar chart of source-reported successive ionisation energies"></div>
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Stage</th><th>Ion before removal</th><th>Energy / eV</th><th>Uncertainty / eV</th><th>Source notation</th><th>Reference code</th></tr></thead>
+<tbody id="ie-table"><tr><td colspan="6">Select an element.</td></tr></tbody>
+</table>
+</div>
+<p class="source-note">Square brackets and parentheses are kept from the NIST output. They are not converted into confidence labels here; consult the NIST record and cited references.</p>
+<a class="source-link" href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html" target="_blank" rel="noopener noreferrer">NIST Atomic Spectra Database ↗</a>
+</article>
+
+<article class="data-card conductivity-card">
+<div class="card-kicker">03 · AQUEOUS ELECTROCHEMISTRY</div>
+<h2>Limiting ionic conductivity</h2>
+<p class="card-intro">Selected ionic values at infinite dilution in water at 298.15 K. This is not bulk solution conductivity.</p>
+<label class="field-label" for="conductivity-select">Aqueous ion</label>
+<select id="conductivity-select"><option value="">Loading conductivity data…</option></select>
+<div class="conductivity-visual">
+<div class="conductivity-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<strong id="conductivity-value">—</strong>
+<span class="conductivity-unit">S m² mol⁻¹</span>
+</div>
+<div id="conductivity-context" class="context-grid" aria-live="polite"></div>
+<p id="conductivity-note" class="source-note">Ion mobility and limiting conductivity depend on the solvent and temperature; finite-concentration values differ.</p>
+<a class="source-link" href="https://cpoli.github.io/chemistrykit/_modules/chemistrykit/electrochem/systems/conductivity.html" target="_blank" rel="noopener noreferrer">Reference table · Atkins & de Paula 11e, Table 16C.2 ↗</a>
+</article>
+<article class="data-card abundance-card">
+<div class="card-kicker">04 · GEOCHEMISTRY & COSMOCHEMISTRY</div>
+<h2>Elemental abundance by reservoir</h2>
+<p class="card-intro">Compare independent published source columns. Earth-crust and seawater values are mass-based; solar columns are atom counts relative to silicon = 1.</p>
+<label class="field-label" for="abundance-column">Reservoir and source compilation</label>
+<select id="abundance-column"><option value="C1">Loading abundance columns…</option></select>
+<label class="field-label" for="abundance-search">Filter elements</label>
+<input id="abundance-search" type="search" autocomplete="off" placeholder="Search symbol or atomic number">
+<div class="abundance-summary">
+<strong id="abundance-coverage">Loading coverage…</strong>
+<span id="abundance-unit">—</span>
+</div>
+<div class="table-scroll abundance-scroll">
+<table class="data-table">
+<thead><tr><th>Z</th><th>Element</th><th>Numeric value</th><th>Raw source token</th></tr></thead>
+<tbody id="abundance-table"><tr><td colspan="4">Loading source-separated abundance data…</td></tr></tbody>
+</table>
+</div>
+<p id="abundance-note" class="source-note">Source columns are independent estimates. Missing cells remain missing.</p>
+<a id="abundance-source" class="source-link" href="https://en.wikipedia.org/wiki/Abundances_of_the_elements_(data_page)" target="_blank" rel="noopener noreferrer">Underlying source tables and attribution ↗</a>
+</article>
+</section>
+
+<section class="scope-card">
+<div class="card-kicker">DATA BOUNDARIES</div>
+<h2>What is deliberately not shown as a number?</h2>
+<div class="scope-grid">
+<div><b>Hydrated ionic radius</b><p>No universal hydrated-radius value is inserted. The operational radius depends on solvent, temperature, concentration and the chosen measurement model.</p></div>
+<div><b>Elemental abundance</b><p>Source-separated columns now cover bulk/upper crust, seawater, the Sun and Solar System for 94 elements. Z=95–118 remain absent; source columns are not averaged.</p></div>
+<div><b>Elemental molar conductivity</b><p>Conductivity belongs to ions/electrolytes in a specified solvent, temperature and concentration—not to an isolated neutral element.</p></div>
+<div><b>Universal electropositivity score</b><p>No unsupported numeric scale is invented. Qualitative comparisons require an explicit definition and chemical context.</p></div>
+</div>
+</section>
+<section class="integrity-note">
+<b>Scientific-use note</b>
+<p>These are source-scoped records, not complete coverage of every ion or compound. Missing records remain missing; no values are interpolated by VSH. Shannon radii are effective crystal-chemical conventions; NIST ionisation energies are gas-phase atomic/ionic values; limiting ionic conductivities refer to aqueous ions at infinite dilution.</p>
+</section>
+</main>
+<footer><span>VSH ELEMENTAL OBSERVATORY</span><span>PHASE 8 · CONTEXT-AWARE DATA</span></footer>
+</div>
+</body>
+</html>
