@@ -3,7 +3,8 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
-const BASE_URL = (process.env.VSH_BASE_URL || 'https://vinit-simulation.is-a.dev').replace(/\\/+$/, '');
+const BASE_URL = String(process.env.VSH_BASE_URL || 'https://vinit-simulation.is-a.dev')
+  .replace(/\/+$/, '');
 
 (async () => {
   let browser;
@@ -41,9 +42,9 @@ const BASE_URL = (process.env.VSH_BASE_URL || 'https://vinit-simulation.is-a.dev
     }, null, { timeout: 5000 });
     await shape.waitFor({ state: 'visible', timeout: 5000 });
 
-    await page.waitForFunction(() =>
-      document.getElementById('roll-inertia')?.textContent.includes('0.1225'),
-    null, { timeout: 10000 });
+    await page.waitForFunction(() => {
+      return document.getElementById('roll-inertia')?.textContent.includes('0.1225');
+    }, null, { timeout: 10000 });
 
     await shape.selectOption('hoop');
     const setSlider = async (id, value) => page.locator('#' + id).evaluate((node, next) => {
@@ -53,11 +54,11 @@ const BASE_URL = (process.env.VSH_BASE_URL || 'https://vinit-simulation.is-a.dev
     }, value);
     await setSlider('roll-mass', 3);
     await setSlider('roll-radius', 0.5);
-    await page.waitForFunction(() =>
-      document.getElementById('roll-inertia')?.textContent.includes('0.7500'),
-    null, { timeout: 5000 });
+    await page.waitForFunction(() => {
+      return document.getElementById('roll-inertia')?.textContent.includes('0.7500');
+    }, null, { timeout: 5000 });
 
-    assert.equal((await shape.inputValue()), 'hoop');
+    assert.equal(await shape.inputValue(), 'hoop');
     assert.ok(await page.locator('#roll-play').isVisible(),
       'mobile control dock should expose rolling preview controls when open');
     assert.deepEqual(pageErrors, [], 'Rolling Motion raised uncaught browser errors');
