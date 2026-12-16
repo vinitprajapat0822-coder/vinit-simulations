@@ -2,7 +2,7 @@
 
 **Document status:** Proposed execution baseline  
 **Snapshot date:** 16 December 2026  
-**Repository baseline:** `main` at `a96c43fdfe656421f7652cfb04f2ef90842b8969`  
+**Repository baseline:** `main` at `4db8c2e0e3a5178546a26a9b2f087cb0b26f73da`  
 **Product:** Vinit Simulation Hub (VSH)  
 **Architecture constraint:** Existing vanilla HTML, CSS and JavaScript; no framework migration is implied.
 
@@ -12,13 +12,13 @@ This roadmap converts the current repository state into a gated delivery sequenc
 
 | Workstream | Verified position at this snapshot | Next state required |
 |---|---|---|
-| Release baseline | PR #19 merged; main Quality Gate #941 passed; Pages deployment #1592 passed | Finish Production Smoke #587 on Ubuntu; Windows job already passed |
+| Release baseline | PR #22 merged; main Quality Gate #949 passed; Pages deployment #1593 passed; Production Smoke #588 passed on Ubuntu + Windows | Obtain administrator confirmation that `main` branch protection is active |
 | Main protection | Owner handoff issue #20 open; connected integration cannot administer branch rules | Repository owner applies required branch rules |
 | Learn taxonomy | 54 units, 169 topics and 457 subtopics | Keep taxonomy as source of truth |
 | Learn lesson content | 1 Hinglish Kinematics subtopic draft; 0 published/verified lessons | Independent subject review before publication |
 | Kinematics scope | Official 2027 Physics Unit 2; 6 taxonomy subtopics | Review pilot, then complete the other 5 subtopics |
 | PYQ archive | 42 inventory rows across four exam tracks; archive document marks none complete; legacy bundle snapshot is 25 records | Source-by-source paper and answer-key reconciliation |
-| Simulation catalogue | 130 live entries; 18 chemistry entries marked coming soon; no dedicated Math catalogue | Build Math catalogue and complete planned Chemistry entries in separate workstreams |
+| Simulation catalogue | 131 live entries; 18 chemistry entries marked coming soon; no dedicated Math catalogue | Build Math catalogue and complete planned Chemistry entries in separate workstreams |
 | Physical-device QA | Desktop/mobile browser CI exists | Hands-on touch, thermal, audio, rendering and memory checks on physical devices |
 | Licence | No root-level LICENSE | Owner selects and publishes the licence |
 
@@ -31,7 +31,7 @@ This roadmap converts the current repository state into a gated delivery sequenc
 **Purpose:** Ensure every future change enters main through a reproducible review path.
 
 Tasks:
-1. Confirm Production Runtime Smoke #587 reaches a final result on both Ubuntu and Windows. Investigate any failed step before the next production release.
+1. Production Runtime Smoke #588 completed successfully on both Ubuntu and Windows. The run passed homepage/subject switching/simulation interactions, Elemental Observatory desktop/mobile interactions, and public verified-PYQ plus anonymous Supabase access checks.
 2. Have a repository owner configure protection for `main`.
 3. Require pull requests and these two Quality Gate checks:
    - `Regression and integrity checks`
@@ -42,7 +42,7 @@ Tasks:
 **Exit gate:** both production jobs pass; branch rules are visible and confirmed by a repository administrator; a test PR cannot merge with either required check failing.
 
 **Owner:** repository administrator — currently unassigned.  
-**Evidence:** PR #19; Quality Gate #941; Pages deployment #1592; Production Smoke #587; issue #20.
+**Evidence:** main commit `4db8c2e0e3a5178546a26a9b2f087cb0b26f73da`; Quality Gate #949; Pages deployment #1593; Production Smoke #588 (Ubuntu + Windows); issue #20. Branch-protection read remains blocked by the connected integration's 403 response; admin confirmation is still required.
 
 ### M1 — Independently review the Kinematics pilot
 
@@ -270,4 +270,4 @@ Codelit planning structure used: Product Plan and Connected Implementation Hando
 
 ---
 
-**Current next action:** complete Production Smoke #587, then obtain an independent Physics review of the existing Kinematics pilot. Do not bulk-author or publish the remaining 456 subtopic lessons before the review process is proven.
+**Current next action:** obtain repository-administrator confirmation that `main` branch protection is active, then obtain an independent Physics review of the existing Kinematics pilot. With the automated release baseline green, M4/M5/M6 may proceed as isolated, evidence-backed workstreams. Do not publish the Kinematics lesson or bulk-author the remaining 456 subtopic lessons before the review process is proven.
