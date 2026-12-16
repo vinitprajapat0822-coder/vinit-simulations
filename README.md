@@ -89,6 +89,12 @@ For architecture boundaries and frontend contribution rules, see [VSH Frontend E
 5. Keep desktop/mobile browser smoke green, then validate touch, rendering, audio and thermal behaviour on physical devices.
 6. Keep model assumptions, source provenance and scientific limitations visible for every relevant lab.
 
+## AI-assisted frontend development
+
+Repository-level coding-agent instructions live in [AGENTS.md](AGENTS.md). The VSH-specific visual design and frontend engineering skill is in [.agents/skills/vsh-frontend-architect/SKILL.md](.agents/skills/vsh-frontend-architect/SKILL.md). It preserves the vanilla HTML/CSS/JavaScript architecture and protects simulation models, the catalog, PYQ/Supabase systems and student state.
+
+See [VSH Frontend Engineering System](docs/VSH_FRONTEND_ENGINEERING_SYSTEM.md) for product requirements, architecture boundaries, supervised implementation roles, acceptance tests and delivery constraints. These files document a supervised development process; they do not imply that independent agents have been deployed.
+
 ## License and reuse
 
 No root-level `LICENSE` file is currently published in this repository. Until the project owner selects and adds an explicit licence, public repository visibility should not be interpreted as an open-source reuse grant. Do not assume permission to redistribute or incorporate the code under a licence that has not been chosen.
