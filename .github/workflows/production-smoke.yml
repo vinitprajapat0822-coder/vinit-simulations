@@ -58,5 +58,8 @@ jobs:
       - name: Test production homepage, subject switching and simulation interactions
         run: node tests/production-smoke.test.js
 
+      - name: Audit Elemental Observatory production interactions on desktop and mobile
+        run: node tests/periodic-table-production-smoke.test.js
+
       - name: Test public verified PYQ page and anonymous Supabase access
         run: node tests/pyq-verified-public-smoke.test.js

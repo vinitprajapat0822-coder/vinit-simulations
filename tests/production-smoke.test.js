@@ -2881,6 +2881,16 @@ async function checkMomentOfInertia(browser,label,viewport,mobile){
     const value=id=>page.locator("#mi-value-"+id).innerText();
     const slider=async(id,next)=>page.locator("#"+id).evaluate((node,v)=>{node.value=String(v);node.dispatchEvent(new Event("input",{bubbles:true}));node.dispatchEvent(new Event("change",{bubbles:true}));},next);
     const select=async(id,next)=>page.locator("#"+id).selectOption(next);
+    if (mobile) {
+      const dockToggle = page.locator("#vsh-control-dock-toggle");
+      await dockToggle.waitFor({state:"visible",timeout:10000});
+      await dockToggle.click();
+      await page.waitForFunction(() => {
+        const dock = document.getElementById("vsh-control-dock");
+        return !!dock && dock.classList.contains("is-open");
+      }, null, {timeout:5000});
+      await page.locator("#mi-shape").waitFor({state:"visible",timeout:5000});
+    }
     assert.equal((await value("inertia")).trim(),"0.6400 kg·m²");
     assert.equal((await value("alpha")).trim(),"6.250 rad/s²");
     await select("mi-shape","ring");await select("mi-axis-mode","parallel");await slider("mi-offset",.6);
@@ -2899,7 +2909,7 @@ async function checkMomentOfInertia(browser,label,viewport,mobile){
     const finalWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
     assert.ok(finalWidth<=viewport.width+2,label+" gained horizontal overflow after interactions");
     await assertRuntimeClean();
-    summaries.push({test:label,result:"PASS",checks:"body models, parallel axis, rod end, torque response, reset and preview",viewport:viewport.width,documentWidth:finalWidth});
+    summaries.push({test:label,result:"PASS",checks:"body models, parallel axis, rod end, torque response, reset and preview",mobileDockOpened:mobile,viewport:viewport.width,documentWidth:finalWidth});
     console.log("PASS:",label,JSON.stringify(summaries[summaries.length-1]));
   });
 }

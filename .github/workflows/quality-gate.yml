@@ -194,6 +194,23 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser smoke and capture screenshots
         run: node tests/periodic-table-phase6-browser-smoke.test.js
+
+      - name: Start candidate static-site preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/vsh-observatory-preview.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/vsh-observatory-preview.log
+          exit 1
+
+      - name: Audit candidate Elemental Observatory interactions on desktop and mobile
+        env:
+          VSH_BASE_URL: http://127.0.0.1:4173
+        run: node tests/periodic-table-production-smoke.test.js
       - name: Upload Phase 6 screenshots and summary
         if: always()
         uses: actions/upload-artifact@v4
