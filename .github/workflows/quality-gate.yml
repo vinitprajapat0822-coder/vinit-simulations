@@ -207,6 +207,11 @@ jobs:
           cat /tmp/vsh-observatory-preview.log
           exit 1
 
+      - name: Test Rolling Motion mobile control-dock regression
+        env:
+          VSH_BASE_URL: http://127.0.0.1:4173
+        run: node tests/rolling-mobile-dock.test.js
+
       - name: Audit candidate Elemental Observatory interactions on desktop and mobile
         env:
           VSH_BASE_URL: http://127.0.0.1:4173
