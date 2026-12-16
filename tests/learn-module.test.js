@@ -81,4 +81,45 @@ assert.ok(html.includes('href="vsh-learn.css?v=1"'), "Learn CSS must be loaded")
 assert.ok(html.includes('src="vsh-learn.js?v=1"'), "Learn runtime must load before app shell");
 assert.match(learnCss, /@media\(max-width:760px\)/, "Learn layout requires a mobile breakpoint");
 assert.match(learnCss, /prefers-reduced-motion:reduce/, "Learn layout must respect reduced motion");
+
+const pilotLessonPath = "data/jee-main/learn/lessons/physics/physics-kinematics/physics-kinematics-linear-motion/physics-kinematics-linear-motion-position-displacement-speed-velocity.json";
+const pilotLesson = readJson(pilotLessonPath);
+const pilotPhysics = taxonomy.subjects.find(subject => subject.id === "physics");
+const pilotChapter = pilotPhysics.chapters.find(chapter => chapter.id === pilotLesson.taxonomyRef.chapterId);
+const pilotTopic = pilotChapter.topics.find(topic => topic.id === pilotLesson.taxonomyRef.topicId);
+assert.ok(pilotTopic.subtopics.some(subtopic => subtopic.id === pilotLesson.taxonomyRef.subtopicId), "Draft lesson must map to a real taxonomy subtopic");
+assert.equal(pilotLesson.status, "draft", "Pilot lesson must not be auto-published");
+assert.equal(blueprint.limits.currentAuthoredLessons, 1);
+assert.equal(blueprint.limits.currentDraftLessons, 1);
+assert.equal(blueprint.limits.currentPublishedLessons, 0);
+assert.deepEqual(pilotLesson.sections.map(section => section.sectionId), blueprint.lessonSections.map(section => section.id));
+assert.ok(pilotLesson.sections.every(section => section.status === "draft" && section.blocks.length > 0), "Every pilot section must contain draft content");
+assert.equal(pilotLesson.review.syllabusChecked, false);
+assert.equal(pilotLesson.review.calculationChecked, false);
+assert.equal(pilotLesson.review.answerKeyChecked, false);
+assert.equal(pilotLesson.review.reviewer, null, "Do not invent an academic reviewer");
+assert.ok(pilotLesson.sections.every(section => lessonSchema.properties.sections.items.properties.sectionId.enum.includes(section.sectionId)));
+const requiredPilotSections = blueprint.lessonSections.filter(section => section.required).map(section => section.id);
+for (const sectionId of requiredPilotSections) assert.ok(pilotLesson.sections.some(section => section.sectionId === sectionId && section.blocks.length > 0), "Required pilot section missing: " + sectionId);
+const pilotFormulaBlocks = pilotLesson.sections.find(section => section.sectionId === "formula-bank").blocks;
+assert.ok(pilotFormulaBlocks.length >= 4, "Pilot needs the core kinematics formula set");
+for (const block of pilotFormulaBlocks) {
+  assert.ok(block.content.latex && block.content.plainText, "Formula needs symbolic and plain-text forms");
+  assert.ok(block.content.validityConditions.length > 0 && block.content.assumptions.length > 0 && block.content.units, "Formula needs conditions, assumptions and units");
+}
+const pilotExamples = pilotLesson.sections.find(section => section.sectionId === "worked-examples").blocks;
+assert.ok(pilotExamples.length >= 2, "Pilot needs more than one worked example");
+for (const block of pilotExamples) assert.ok(block.content.problem && block.content.stepwiseSolution.length > 0 && block.content.finalAnswer && block.content.unitCheck, "Worked example must include method steps, final answer and unit check");
+const pilotVisualRefs = pilotLesson.sections.find(section => section.sectionId === "visual-learning").blocks;
+for (const block of pilotVisualRefs) {
+  assert.ok(labMap.chapters[pilotLesson.taxonomyRef.chapterId].includes(block.content.catalogId), "Pilot simulation must be in the official chapter crosswalk");
+  assert.ok(findCatalogObject(catalog, block.content.catalogId), "Pilot simulation ID must exist in CATALOG");
+}
+const pilotPyqSection = pilotLesson.sections.find(section => section.sectionId === "pyq-practice");
+const pilotPyqState = pilotPyqSection.blocks[0].content;
+assert.equal(pilotPyqState.recordState, "no-verified-canonical-questions");
+assert.deepEqual(pilotPyqState.verifiedQuestionIds, [], "Do not fabricate or imply unverified PYQ IDs");
+assert.match(pilotPyqState.note, /not.*PYQ|PYQ.*not/i);
+assert.match(learnJs, /Verified content pending/, "Learn screen must not imply draft material is published");
+
 console.log(JSON.stringify({result:"PASS",subjectUnits:expectedUnits,totalChapters:chapterIds.size,learnerFlowSteps:blueprint.learnerFlow.length,lessonSections:blueprint.lessonSections.length,mappedChapters:Object.keys(labMap.chapters).length,mappedLiveLabs:Object.values(labMap.chapters).reduce((n,ids)=>n+ids.length,0)},null,2));
