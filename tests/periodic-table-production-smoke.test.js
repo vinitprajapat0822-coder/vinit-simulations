@@ -291,7 +291,12 @@ async function checkIonSolutionLab(browser, label, viewport) {
       null, {timeout:7000}
     );
     await page.locator('#radius-select').selectOption({index:0});
-    assert.ok((await page.locator('#radius-context').innerText()).includes('Ion'),
+    await page.waitForFunction(() =>
+      document.querySelectorAll('#radius-context .context-item').length === 6 &&
+      (document.getElementById('radius-value')?.textContent || '').trim() !== '—',
+      null, {timeout:5000}
+    );
+    assert.ok(/ion/i.test(await page.locator('#radius-context').innerText()),
       label + ' ionic-radius context did not render');
 
     const hasIron = await page.locator('#ie-element option').evaluateAll(options =>
