@@ -203,8 +203,10 @@
     "crossChapterPrerequisites": "explicit IDs only; no hidden inferred dependencies"
   },
   "limits": {
-    "currentAuthoredLessons": 0,
-    "reason": "This phase establishes structure and navigation. Full lesson content is authored and academically verified in a dedicated content-authoring phase."
+    "currentAuthoredLessons": 1,
+    "currentDraftLessons": 1,
+    "currentPublishedLessons": 0,
+    "reason": "One Hinglish Kinematics pilot is authored as a draft. It remains unpublished until independent academic review, calculation checks, answer validation and publication gates are completed."
   },
   "lessonRecordSchema": "data/jee-main/learn/lesson.schema.json",
   "recommendedLessonPath": "data/jee-main/learn/lessons/{subjectId}/{chapterId}/{topicId}/{subtopicId}.json"

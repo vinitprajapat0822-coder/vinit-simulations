@@ -1,0 +1,589 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "jee-main-2027.physics.kinematics.linear-motion.position-displacement-speed-velocity",
+  "syllabusVersion": "JEE Main 2027",
+  "taxonomyRef": {
+    "subjectId": "physics",
+    "chapterId": "physics-kinematics",
+    "topicId": "physics-kinematics-linear-motion",
+    "subtopicId": "physics-kinematics-linear-motion-position-displacement-speed-velocity"
+  },
+  "title": "Position, Displacement, Distance, Speed aur Velocity",
+  "language": "hinglish",
+  "difficulty": "foundation",
+  "estimatedMinutes": 35,
+  "status": "draft",
+  "learningObjectives": [
+    "Chosen origin aur positive direction ke respect mein one-dimensional position ko represent karna.",
+    "Actual path length aur initial-to-final displacement ko alag identify karna.",
+    "Average speed aur average velocity ko sahi quantity aur time interval ke saath calculate karna.",
+    "Instantaneous velocity ko limiting rate of change ke roop mein interpret karna.",
+    "Velocity ka sign aur speed ka non-negative magnitude distinguish karna."
+  ],
+  "prerequisites": [
+    {
+      "subjectId": "physics",
+      "chapterId": "physics-units-measurements",
+      "topicId": "physics-units-measurements-si-standards"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "learning-outcomes",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "text",
+          "content": {
+            "summary": "Is lesson ke baad tum motion ko sirf 'kitna chala' se nahi, balki position, direction aur time ke basis par describe kar paoge.",
+            "objectives": [
+              "Position ko chosen reference origin se measure karna.",
+              "Distance aur displacement ka difference explain karna.",
+              "Average speed aur average velocity calculate karna.",
+              "Instantaneous velocity aur instantaneous speed ka relation samajhna.",
+              "Negative velocity ka physical meaning interpret karna."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "prerequisites",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "text",
+          "content": {
+            "requiredKnowledge": [
+              "SI unit of length: metre (m).",
+              "SI unit of time: second (s).",
+              "Number line par origin, positive direction aur negative direction.",
+              "Basic algebra: final value minus initial value."
+            ],
+            "bridge": "Kinematics mein answer frame of reference aur chosen axis par depend karta hai. Calculation start karne se pehle origin aur positive direction fix karo."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "intuition",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "text",
+          "content": {
+            "heading": "Pehle number line imagine karo",
+            "explanation": "Ek straight road ko x-axis maan lo. Ek point ko origin O (x = 0) choose karo aur right side ko positive direction declare karo. Car ki position x = +8 m ka matlab car origin se 8 m right hai. x = -3 m ka matlab 3 m left hai. Origin badalne par coordinate badal sakta hai, lekin same two events ke beech ka displacement nahi badalta.",
+            "analogy": "Distance odometer ki tarah poore travelled path ko count karta hai. Displacement sirf starting point se ending point tak ka directed change batata hai.",
+            "keyIdea": "Distance path-dependent hai; displacement sirf initial aur final positions par depend karta hai."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "definitions-assumptions",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "text",
+          "content": {
+            "definitions": [
+              {
+                "term": "Position (x)",
+                "meaning": "Chosen origin aur axis ke respect mein particle ka coordinate. One-dimensional motion mein position signed scalar coordinate hoti hai.",
+                "unit": "m"
+              },
+              {
+                "term": "Distance travelled (s)",
+                "meaning": "Actual path ki total length. Yeh scalar aur non-negative hoti hai.",
+                "unit": "m"
+              },
+              {
+                "term": "Displacement (Δx)",
+                "meaning": "Final position minus initial position. One dimension mein sign direction encode karta hai.",
+                "unit": "m"
+              },
+              {
+                "term": "Average speed",
+                "meaning": "Total distance travelled divided by elapsed time. Yeh non-negative scalar hai.",
+                "unit": "m s⁻¹"
+              },
+              {
+                "term": "Average velocity",
+                "meaning": "Displacement divided by elapsed time. Iska sign chosen axis ke along direction batata hai.",
+                "unit": "m s⁻¹"
+              },
+              {
+                "term": "Instantaneous velocity",
+                "meaning": "Kisi instant par position ke time ke respect mein rate of change; differentiable motion ke liye dx/dt.",
+                "unit": "m s⁻¹"
+              },
+              {
+                "term": "Instantaneous speed",
+                "meaning": "Instantaneous velocity ka magnitude, |v|.",
+                "unit": "m s⁻¹"
+              }
+            ],
+            "assumptions": [
+              "Motion ko is lesson mein one-dimensional straight-line motion maana gaya hai.",
+              "Origin aur positive axis direction calculation ke dauran fixed rehte hain.",
+              "Elapsed time positive hota hai.",
+              "Particle model use kiya gaya hai; body ke size/rotation ko ignore kiya gaya hai."
+            ],
+            "sourceReferences": [
+              {
+                "publisher": "National Testing Agency",
+                "title": "Syllabus for JEE Main Paper 1 (B.E./B.Tech.) — 2027, Physics Unit 2: Kinematics",
+                "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+                "usedFor": "Kinematics syllabus scope: frame of reference, straight-line motion, speed and velocity, average speed and instantaneous velocity."
+              },
+              {
+                "publisher": "National Council of Educational Research and Training",
+                "title": "Physics Exemplar Problems — Class XI, Motion in a Straight Line",
+                "url": "https://ncert.nic.in/exemplar-problems.php?ln=en",
+                "usedFor": "Concept-level cross-reference for motion in a straight line."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "formula-bank",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "formula",
+          "content": {
+            "formulaId": "one-dimensional-displacement",
+            "latex": "\\Delta x = x_f - x_i",
+            "plainText": "Displacement = final position − initial position",
+            "symbols": [
+              {
+                "symbol": "x_i",
+                "meaning": "Initial position",
+                "unit": "m"
+              },
+              {
+                "symbol": "x_f",
+                "meaning": "Final position",
+                "unit": "m"
+              },
+              {
+                "symbol": "Δx",
+                "meaning": "Displacement",
+                "unit": "m"
+              }
+            ],
+            "validityConditions": [
+              "One-dimensional coordinate description; initial and final positions use the same origin and axis."
+            ],
+            "assumptions": [
+              "Positive direction is fixed before assigning signs."
+            ],
+            "units": "m",
+            "commonMisuse": "Distance ko x_f − x_i se calculate mat karo. Yeh signed displacement hai, path length nahi."
+          }
+        },
+        {
+          "type": "formula",
+          "content": {
+            "formulaId": "average-speed",
+            "latex": "\\text{Average speed} = \\frac{\\text{total distance}}{\\Delta t}",
+            "plainText": "Average speed = total path length / elapsed time",
+            "symbols": [
+              {
+                "symbol": "total distance",
+                "meaning": "Complete path length",
+                "unit": "m"
+              },
+              {
+                "symbol": "Δt",
+                "meaning": "Elapsed time",
+                "unit": "s"
+              }
+            ],
+            "validityConditions": [
+              "Elapsed time must be greater than zero."
+            ],
+            "assumptions": [
+              "All parts of the travelled path are included in total distance."
+            ],
+            "units": "m s^-1",
+            "commonMisuse": "Average speed ko displacement/time mat banao; woh average velocity hoti hai."
+          }
+        },
+        {
+          "type": "formula",
+          "content": {
+            "formulaId": "average-velocity",
+            "latex": "v_{\\text{avg}} = \\frac{\\Delta x}{\\Delta t} = \\frac{x_f-x_i}{t_f-t_i}",
+            "plainText": "Average velocity = displacement / elapsed time",
+            "symbols": [
+              {
+                "symbol": "Δx",
+                "meaning": "Final position minus initial position",
+                "unit": "m"
+              },
+              {
+                "symbol": "Δt",
+                "meaning": "Final time minus initial time",
+                "unit": "s"
+              },
+              {
+                "symbol": "v_avg",
+                "meaning": "Average velocity",
+                "unit": "m s^-1"
+              }
+            ],
+            "validityConditions": [
+              "Use the same time interval for displacement and elapsed time; Δt > 0."
+            ],
+            "assumptions": [
+              "The coordinate axis and origin remain fixed."
+            ],
+            "units": "m s^-1",
+            "commonMisuse": "Velocity ka sign ignore karne se direction information lose ho jaati hai."
+          }
+        },
+        {
+          "type": "formula",
+          "content": {
+            "formulaId": "instantaneous-velocity",
+            "latex": "v(t)=\\lim_{\\Delta t\\to 0}\\frac{x(t+\\Delta t)-x(t)}{\\Delta t}=\\frac{dx}{dt}",
+            "plainText": "Instantaneous velocity = limiting rate of change of position with time",
+            "symbols": [
+              {
+                "symbol": "x(t)",
+                "meaning": "Position as a function of time",
+                "unit": "m"
+              },
+              {
+                "symbol": "v(t)",
+                "meaning": "Instantaneous velocity",
+                "unit": "m s^-1"
+              }
+            ],
+            "validityConditions": [
+              "The derivative exists at the instant being considered."
+            ],
+            "assumptions": [
+              "Position is represented by a differentiable function near that instant."
+            ],
+            "units": "m s^-1",
+            "commonMisuse": "dx/dt ko acceleration mat samajhna. Acceleration dv/dt hota hai."
+          }
+        },
+        {
+          "type": "formula",
+          "content": {
+            "formulaId": "instantaneous-speed",
+            "latex": "\\text{Instantaneous speed}=|v(t)|",
+            "plainText": "Instantaneous speed = magnitude of instantaneous velocity",
+            "symbols": [
+              {
+                "symbol": "v(t)",
+                "meaning": "Instantaneous velocity",
+                "unit": "m s^-1"
+              }
+            ],
+            "validityConditions": [
+              "At an instant where velocity is defined."
+            ],
+            "assumptions": [
+              "One-dimensional motion; magnitude removes direction sign."
+            ],
+            "units": "m s^-1",
+            "commonMisuse": "Speed kabhi negative nahi hoti; negative sign velocity ki direction batata hai."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "derivations",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "derivation",
+          "content": {
+            "title": "Average velocity se instantaneous velocity tak",
+            "steps": [
+              {
+                "step": 1,
+                "statement": "Initial time t_i par position x_i aur final time t_f par position x_f lo.",
+                "reason": "Motion ko ek finite time interval par compare kar rahe hain."
+              },
+              {
+                "step": 2,
+                "statement": "Δx = x_f − x_i aur Δt = t_f − t_i define karo.",
+                "reason": "Displacement aur elapsed time define hote hain."
+              },
+              {
+                "step": 3,
+                "statement": "v_avg = Δx/Δt.",
+                "reason": "Average velocity ki definition."
+              },
+              {
+                "step": 4,
+                "statement": "Interval ko chhota karte hue Δt → 0 limit lo.",
+                "reason": "Finite-interval average ko ek instant ke behaviour tak refine karte hain."
+              },
+              {
+                "step": 5,
+                "statement": "Limit exist kare to v(t) = dx/dt.",
+                "reason": "Yahi instantaneous velocity hai."
+              }
+            ],
+            "boundaryNote": "Agar derivative kisi instant par exist nahi karta, to us point par dx/dt ko instantaneous velocity ke roop mein assign nahi kar sakte."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "worked-examples",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "worked-example",
+          "content": {
+            "exampleId": "linear-motion-no-reversal",
+            "difficulty": "foundation",
+            "problem": "Ek particle x = −4 m se start karta hai aur 3 s baad x = +8 m par pahunchta hai. Beech mein direction reverse nahi hoti. Distance, displacement, average speed aur average velocity nikaalo.",
+            "knowns": [
+              "x_i = −4 m",
+              "x_f = +8 m",
+              "Δt = 3 s",
+              "No direction reversal"
+            ],
+            "target": [
+              "Distance",
+              "Displacement",
+              "Average speed",
+              "Average velocity"
+            ],
+            "conceptChoice": "Direction reverse nahi hui, isliye straight-line path ki length |x_f − x_i| hogi.",
+            "stepwiseSolution": [
+              "Displacement: Δx = 8 − (−4) = +12 m.",
+              "No reversal ke kaaran distance = 12 m.",
+              "Average speed = 12/3 = 4 m s^-1.",
+              "Average velocity = +12/3 = +4 m s^-1."
+            ],
+            "finalAnswer": "Distance = 12 m; displacement = +12 m; average speed = 4 m s^-1; average velocity = +4 m s^-1.",
+            "unitCheck": "Distance/displacement ka unit m hai; time se divide karne par m s^-1 milta hai.",
+            "alternativeMethod": "Number line par −4 se +8 tak 12 m rightward movement mark karke verify karo."
+          }
+        },
+        {
+          "type": "worked-example",
+          "content": {
+            "exampleId": "linear-motion-reversal",
+            "difficulty": "standard",
+            "problem": "Ek particle x = +2 m se start karta hai, +14 m tak jaata hai, phir reverse karke +6 m par rukta hai. Total elapsed time 6 s hai. Total distance, displacement, average speed aur average velocity nikaalo.",
+            "knowns": [
+              "x_i = +2 m",
+              "Turning point = +14 m",
+              "x_f = +6 m",
+              "Δt = 6 s"
+            ],
+            "target": [
+              "Total distance",
+              "Displacement",
+              "Average speed",
+              "Average velocity"
+            ],
+            "conceptChoice": "Direction reverse hui hai, isliye total distance dono path segments ka sum hoga; displacement sirf final minus initial position hai.",
+            "stepwiseSolution": [
+              "First segment distance = 14 − 2 = 12 m.",
+              "Return segment distance = 14 − 6 = 8 m.",
+              "Total distance = 12 + 8 = 20 m.",
+              "Displacement = 6 − 2 = +4 m.",
+              "Average speed = 20/6 = 10/3 m s^-1.",
+              "Average velocity = +4/6 = +2/3 m s^-1."
+            ],
+            "finalAnswer": "Total distance = 20 m; displacement = +4 m; average speed = 10/3 m s^-1; average velocity = +2/3 m s^-1.",
+            "unitCheck": "Dono average rates ka unit m s^-1 hai. Average speed, |average velocity| se badi hai, jo direction reversal ke saath consistent hai.",
+            "alternativeMethod": "Position-time path ko 2 → 14 → 6 ke form mein sketch karke har segment ki length add karo."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "visual-learning",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "simulation-reference",
+          "content": {
+            "catalogId": "kinematics-1d",
+            "purpose": "Position, displacement aur one-dimensional motion ka live visual model.",
+            "learnerTask": "Starting position aur direction change karke compare karo ki endpoint displacement aur travelled distance kaise differ kar sakte hain.",
+            "fallback": "Simulation unavailable ho to signed number line aur piecewise path sketch use karo."
+          }
+        },
+        {
+          "type": "simulation-reference",
+          "content": {
+            "catalogId": "position-time",
+            "purpose": "Position-time representation se motion ko interpret karna.",
+            "learnerTask": "Graph par do instants choose karke secant slope ko average velocity se relate karo.",
+            "fallback": "Two data points ke liye Δx/Δt manually calculate karo."
+          }
+        },
+        {
+          "type": "simulation-reference",
+          "content": {
+            "catalogId": "velocity-time",
+            "purpose": "Velocity ke sign aur time ke saath direction changes ko observe karna.",
+            "learnerTask": "Positive aur negative velocity intervals identify karo; velocity ko speed samajhne ki galti mat karo.",
+            "fallback": "Velocity values ko signed number line par plot karo."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "pyq-practice",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "text",
+          "content": {
+            "recordState": "no-verified-canonical-questions",
+            "verifiedQuestionIds": [],
+            "note": "Is subtopic ke liye abhi verified canonical PYQ IDs link nahi kiye gaye hain. Isliye is lesson mein koi invented question, year, shift ya answer key ko PYQ label nahi kiya gaya. Original practice items ko future lesson additions mein PYQ se clearly separate rakhna hoga.",
+            "nextAction": "Question tabhi link karo jab official/rights-reviewed source, exam identity, year, paper/shift, question number aur final answer key verify ho."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "common-mistakes",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "mistake",
+          "content": {
+            "mistake": "Distance = x_f − x_i likh dena.",
+            "correction": "Yeh displacement hai. Direction reversal ho to har segment ki path length add karke distance nikalo.",
+            "reason": "Distance total path ko measure karta hai; displacement endpoints ke beech directed change ko."
+          }
+        },
+        {
+          "type": "mistake",
+          "content": {
+            "mistake": "Average speed = displacement / time use karna.",
+            "correction": "Average speed = total distance / elapsed time. Displacement / elapsed time average velocity hai.",
+            "reason": "Speed scalar rate hai; velocity signed/directed rate hai."
+          }
+        },
+        {
+          "type": "mistake",
+          "content": {
+            "mistake": "Negative velocity ka matlab negative speed samajhna.",
+            "correction": "Speed = |v|. Negative velocity sirf chosen positive axis ke opposite direction batati hai.",
+            "reason": "Magnitude non-negative hota hai."
+          }
+        },
+        {
+          "type": "mistake",
+          "content": {
+            "mistake": "Average speed ko hamesha |average velocity| ke equal maan lena.",
+            "correction": "Average speed ≥ |average velocity|. Equality tab hoti hai jab path mein direction reversal na ho (straight-line motion ke is context mein).",
+            "reason": "Distance displacement magnitude se kabhi chhota nahi hota."
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "quick-revision",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "revision-list",
+          "content": {
+            "facts": [
+              "Position origin aur axis ke respect mein hoti hai.",
+              "Displacement: Δx = x_f − x_i; sign direction batata hai.",
+              "Distance: actual path ki total length; scalar aur non-negative.",
+              "Average speed = total distance / elapsed time.",
+              "Average velocity = displacement / elapsed time.",
+              "Instantaneous velocity v = dx/dt, jab derivative exist kare.",
+              "Instantaneous speed = |v|.",
+              "One-dimensional motion mein distance ≥ |displacement|.",
+              "Average speed ≥ |average velocity|."
+            ],
+            "examChecklist": [
+              "Axis aur positive direction pehle fix karo.",
+              "Direction reversal ho to distance ke segments separately add karo.",
+              "Average rate ke liye correct numerator choose karo.",
+              "Velocity ka sign final answer mein preserve karo.",
+              "Units ko m, s aur m s^-1 ke saath check karo."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "mastery-check",
+      "status": "draft",
+      "blocks": [
+        {
+          "type": "mastery-check",
+          "content": {
+            "label": "Original concept check — not a previous-year question set",
+            "items": [
+              {
+                "id": "mc-1",
+                "prompt": "Particle x = −3 m se x = +5 m tak jaata hai. Displacement kya hai?",
+                "expectedAnswer": "+8 m",
+                "explanation": "Δx = x_f − x_i = 5 − (−3) = +8 m. Positive sign chosen axis ke along positive direction show karta hai."
+              },
+              {
+                "id": "mc-2",
+                "prompt": "Kisi particle ne 5 s mein 15 m total path travel kiya. Average speed kya hai?",
+                "expectedAnswer": "3 m s^-1",
+                "explanation": "Average speed = total distance / time = 15/5 = 3 m s^-1."
+              },
+              {
+                "id": "mc-3",
+                "prompt": "Particle +2 m se +10 m jaata hai, phir +6 m par aata hai. Total distance aur displacement compare karo.",
+                "expectedAnswer": "Distance = 12 m; displacement = +4 m",
+                "explanation": "Path lengths 8 m + 4 m = 12 m; endpoints ka difference 6 − 2 = +4 m."
+              },
+              {
+                "id": "mc-4",
+                "prompt": "Agar chosen positive direction rightward hai aur particle leftward move kar raha hai, to velocity aur speed ke signs kya honge?",
+                "expectedAnswer": "Velocity negative; speed positive",
+                "explanation": "Velocity direction preserve karti hai; speed velocity ka magnitude hai."
+              },
+              {
+                "id": "mc-5",
+                "prompt": "Particle start point par wapas aa gaya. Kya distance zero hona zaroori hai?",
+                "expectedAnswer": "Nahi. Displacement zero hoga, lekin travelled distance positive ho sakti hai.",
+                "explanation": "Final aur initial positions equal hone se displacement zero hota hai. Beech ka path zero hona zaroori nahi."
+              }
+            ],
+            "scoring": "5 items; each correct response earns one point. Use this as a retrieval check only after the draft is reviewed.",
+            "publicationNote": "Expected answers are draft answer content and have not passed independent academic answer-key review."
+          }
+        }
+      ]
+    }
+  ],
+  "review": {
+    "syllabusChecked": false,
+    "calculationChecked": false,
+    "answerKeyChecked": false,
+    "reviewer": null,
+    "reviewedAt": null,
+    "notes": "Draft pilot authored for the JEE Main 2027 Physics Kinematics taxonomy. Official syllabus and repository taxonomy were consulted for scope. This record has not been approved by an independent subject-matter reviewer; calculation and answer-key review flags intentionally remain false. No canonical PYQ is claimed."
+  },
+  "relatedLessonIds": [],
+  "tags": [
+    "jee-main-2027",
+    "physics",
+    "kinematics",
+    "linear-motion",
+    "draft-pilot",
+    "hinglish"
+  ]
+}

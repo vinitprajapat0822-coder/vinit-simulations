@@ -258,8 +258,8 @@
     append(hero, "p", "", "Topic: " + topic.name + " · Lesson structure for JEE Main 2027");
 
     var banner = append(root, "div", "vsh-learn-authoring-banner");
-    append(banner, "strong", "", "Lesson blueprint ready · Content authoring pending");
-    append(banner, "p", "", "This page defines exactly what a finished lesson must contain. It does not present unfinished notes as verified teaching content.");
+    append(banner, "strong", "", "Lesson blueprint ready · Verified content pending");
+    append(banner, "p", "", "This page shows the required structure. Draft records remain separate and are not presented as verified teaching notes until academic review and publication gates pass.");
 
     var objective = append(root, "section", "vsh-learn-detail-section");
     append(objective, "h3", "", "What this lesson will cover");
