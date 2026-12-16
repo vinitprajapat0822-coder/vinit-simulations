@@ -2920,7 +2920,15 @@ async function checkRollingMotion(browser,label,viewport,mobile){
   await withPage(browser,label,{viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1},async(page,assertRuntimeClean)=>{
     const response=await page.goto(BASE_URL+"/projects/rolling.html",{waitUntil:"domcontentloaded",timeout:45000});
     assert.ok(response&&response.status()===200,label+" returned an unsuccessful HTTP response");
-    await page.waitForSelector("#roll-shape",{timeout:10000});
+    await page.waitForSelector("#roll-shape",{state:"attached",timeout:10000});
+    if(mobile){
+      const dockToggle=page.locator("#vsh-control-dock-toggle");
+      await dockToggle.waitFor({state:"visible",timeout:10000});
+      const dock=page.locator("#vsh-control-dock");
+      if(!await dock.evaluate(node=>node.classList.contains("is-open"))) await dockToggle.click();
+      await page.waitForFunction(()=>document.getElementById("vsh-control-dock")?.classList.contains("is-open"),null,{timeout:5000});
+      await page.locator("#roll-shape").waitFor({state:"visible",timeout:5000});
+    }
     await page.waitForFunction(()=>document.getElementById("roll-inertia")?.textContent.includes("0.1225"),null,{timeout:10000});
     const initial=await page.evaluate(()=>{
       const rect=document.getElementById("roll-canvas").getBoundingClientRect();
@@ -2960,9 +2968,8 @@ async function checkRollingMotion(browser,label,viewport,mobile){
     await page.waitForFunction(()=>document.getElementById("roll-start-overlay")?.classList.contains("is-dismissed"),null,{timeout:5000});
     await page.waitForFunction(()=>document.getElementById("roll-play")?.textContent.includes("Pause"),null,{timeout:5000});
     if(mobile){
-      await page.locator("#vsh-control-dock-toggle").waitFor({state:"visible",timeout:5000});
-      await page.locator("#vsh-control-dock-toggle").click();
-      await page.waitForFunction(()=>document.getElementById("vsh-control-dock")?.classList.contains("is-open"),null,{timeout:5000});
+      assert.ok(await page.locator("#vsh-control-dock").evaluate(node=>node.classList.contains("is-open")),
+        label+" mobile control dock unexpectedly closed during the experiment");
       assert.ok(await page.locator("#roll-play").isVisible(),label+" mobile control dock did not expose the play/pause button");
     }
     await page.locator("#roll-play").click();
