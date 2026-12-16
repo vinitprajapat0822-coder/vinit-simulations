@@ -38,7 +38,7 @@ Some entries share a route, so catalog-entry counts must not be presented as uni
 
 ## Learning and exam-practice infrastructure
 
-- **Learn workspace:** subject/chapter/topic/subtopic navigation based on the JEE Main 2027 taxonomy (20 Physics, 20 Chemistry and 14 Mathematics units). Its architecture contains 169 topics and 457 subtopics. This is a structured content foundation—not a claim that all 457 subtopics have complete published lessons. The Learn architecture currently records zero fully authored/published lesson records.
+- **Learn workspace:** subject/chapter/topic/subtopic navigation based on the JEE Main 2027 taxonomy (20 Physics, 20 Chemistry and 14 Mathematics units). Its architecture contains 169 topics and 457 subtopics. One Hinglish draft pilot now covers Physics → Kinematics → Linear motion → Position/displacement/speed/velocity; it is not published or shown as verified teaching content. There are still zero academically verified/published lesson records.
 - **PYQ Practice:** Practice, Custom Test, Progress & Archive views, bookmarks and local progress features are implemented. The bundled question set is explicitly a small starter sample; the historical archive inventory is not a complete imported or verified IIT-JEE/AIEEE/JEE Main/JEE Advanced question corpus.
 - **V-AI learning support:** the hub includes an offline knowledge layer and an optional Gemini/BYOK bridge. Availability of an external model depends on its configuration and network access.
 
