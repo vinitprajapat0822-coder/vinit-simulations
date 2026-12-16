@@ -36,9 +36,10 @@ async function withPage(browser, label, viewport, run) {
   const mobile = viewport.width <= 480;
   const context = await browser.newContext({
     viewport,
-    isMobile: mobile,
+    // Keep the CSS viewport exact while enabling touch input for mobile-width checks.
+    // Chromium's isMobile emulation can expand innerWidth on headless Linux runners.
     hasTouch: mobile,
-    deviceScaleFactor: mobile ? 2 : 1
+    deviceScaleFactor: 1
   });
   const page = await context.newPage();
   const assertClean = monitorPage(page, label);
@@ -65,7 +66,9 @@ async function assertNoHorizontalOverflow(page, label, viewport) {
     documentWidth: document.documentElement.scrollWidth,
     bodyWidth: document.body.scrollWidth
   }));
-  assert.ok(dimensions.documentWidth <= viewport.width + 2,
+  assert.equal(dimensions.viewport, viewport.width,
+    label + ' browser viewport does not match configured width: ' + JSON.stringify(dimensions));
+  assert.ok(dimensions.documentWidth <= dimensions.viewport + 2,
     label + ' has horizontal page overflow: ' + JSON.stringify(dimensions));
 }
 
