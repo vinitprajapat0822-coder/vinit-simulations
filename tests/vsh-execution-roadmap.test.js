@@ -32,7 +32,7 @@ for (const evidence of [
   "18 chemistry entries marked coming soon",
   "42 inventory rows",
   "has six subtopics",
-  "zero published/verified lessons",
+  "zero published/verified lesson records",
   "Production Smoke #587",
   "Quality Gate #941",
   "Pages deployment #1592",
