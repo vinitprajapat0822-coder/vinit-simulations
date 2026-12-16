@@ -274,7 +274,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 560px) {
   :root { --obs-blur: 23px; --obs-radius: 16px; }
   .observatory-shell { width: calc(100% - 20px); }
-  .topbar { min-height: 66px; gap: 9px; }
+  .topbar { min-height: 66px; gap: 9px; flex-wrap: wrap; justify-content: flex-start; padding: 10px 0; }
+  .brand { flex: 1 1 100%; }
   .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
   .brand-copy strong { font-size: 9px; letter-spacing: .10em; }
   .brand-copy small { font-size: 7px; letter-spacing: .09em; }
