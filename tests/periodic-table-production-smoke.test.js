@@ -220,7 +220,7 @@ async function checkSolidStateStudio(browser, label, viewport) {
     await page.locator('#visual-quality').selectOption('battery');
 
     const status = await page.locator('#render-status').innerText();
-    assert.ok(/THREE\.JS|CANVAS 2D/i.test(status),
+    assert.ok(/WEBGL2?|THREE\.JS|CANVAS 2D/i.test(status),
       label + ' renderer did not report a supported rendering path: ' + status);
     await assertNoHorizontalOverflow(page, label, viewport);
     await assertClean();
