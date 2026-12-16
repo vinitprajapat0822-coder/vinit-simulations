@@ -163,6 +163,9 @@ jobs:
       - name: Validate Learn module architecture, taxonomy mapping and live lab links
         run: node tests/learn-module.test.js
 
+      - name: Validate VSH 2027 execution roadmap and README link
+        run: node tests/vsh-execution-roadmap.test.js
+
       - name: Validate PYQ friend rooms and leaderboard security
         run: node tests/pyq-social.test.js
 

@@ -82,6 +82,8 @@ For architecture boundaries and frontend contribution rules, see [VSH Frontend E
 
 ## Known limitations and roadmap
 
+- **Execution roadmap:** [VSH 2027 gated delivery plan](docs/VSH_EXECUTION_ROADMAP_2027.md) — release gates, Learn review, PYQ verification, Mathematics/Chemistry workstreams, device QA and licensing.
+
 1. Expand the Mathematics simulation catalog beyond the current graphing/vector/numerical tools.
 2. Author and academically review actual Learn lessons against the existing syllabus blueprint.
 3. Expand the verified PYQ corpus by source, exam, year, paper and shift; preserve explicit unverified/review states.
