@@ -119,7 +119,7 @@ const pilotPyqSection = pilotLesson.sections.find(section => section.sectionId =
 const pilotPyqState = pilotPyqSection.blocks[0].content;
 assert.equal(pilotPyqState.recordState, "no-verified-canonical-questions");
 assert.deepEqual(pilotPyqState.verifiedQuestionIds, [], "Do not fabricate or imply unverified PYQ IDs");
-assert.match(pilotPyqState.note, /not.*PYQ|PYQ.*not/i);
+assert.match(pilotPyqState.note, /verified canonical PYQ IDs.*not linked|PYQ label nahi kiya/i);
 assert.match(learnJs, /Verified content pending/, "Learn screen must not imply draft material is published");
 
 console.log(JSON.stringify({result:"PASS",subjectUnits:expectedUnits,totalChapters:chapterIds.size,learnerFlowSteps:blueprint.learnerFlow.length,lessonSections:blueprint.lessonSections.length,mappedChapters:Object.keys(labMap.chapters).length,mappedLiveLabs:Object.values(labMap.chapters).reduce((n,ids)=>n+ids.length,0)},null,2));
