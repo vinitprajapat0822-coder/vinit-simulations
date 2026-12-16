@@ -63,6 +63,7 @@ Tasks:
 **Exit gate:** every required publication gate in the Learn architecture is met; review metadata is real; all required automated tests pass; lesson status advances only through the documented lifecycle.
 
 **Owner:** independent Physics reviewer — unassigned.  
+**Tracking issue:** [#21 — Learn M1: independent academic review of Kinematics pilot](https://github.com/vinitprajapat0822-coder/vinit-simulations/issues/21).  
 **Do not:** self-approve, invent a reviewer, fabricate a PYQ, or mark the current draft as verified merely because CI passes.
 
 ### M2 — Complete the Kinematics pilot slice
