@@ -31,7 +31,7 @@ for (const evidence of [
   "130 live entries",
   "18 chemistry entries marked coming soon",
   "42 inventory rows",
-  "six taxonomy subtopics",
+  "has six subtopics",
   "zero published/verified lessons",
   "Production Smoke #587",
   "Quality Gate #941",
