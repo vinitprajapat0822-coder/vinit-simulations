@@ -194,6 +194,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser smoke and capture screenshots
         run: node tests/periodic-table-phase6-browser-smoke.test.js
+
+      - name: Audit live Elemental Observatory production interactions
+        run: node tests/periodic-table-production-smoke.test.js
       - name: Upload Phase 6 screenshots and summary
         if: always()
         uses: actions/upload-artifact@v4
