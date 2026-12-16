@@ -51,7 +51,7 @@ assert.ok(roadmap.includes("## 4. Standard implementation workflow"), "Standard 
 assert.ok(roadmap.includes("## 5. Standard short status report"), "Short status report template is missing");
 assert.ok(roadmap.includes("currently unassigned"), "Unassigned owners must remain explicit");
 assert.ok(roadmap.includes("No target completion date"), "Do not invent a delivery date");
-assert.ok(roadmap.includes("The current next action"), "Roadmap must name its next action");
+assert.ok(roadmap.includes("**Current next action:**"), "Roadmap must name its next action");
 
 assert.ok(readme.includes("[VSH 2027 gated delivery plan](docs/VSH_EXECUTION_ROADMAP_2027.md)"),
   "README must link to the execution roadmap");
