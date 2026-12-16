@@ -37,7 +37,7 @@ for (const evidence of [
   "Quality Gate #941",
   "Pages deployment #1592",
   "issue #20",
-  "issue #21",
+  "#21 — Learn M1",
   "LEARN_MODULE_ARCHITECTURE.md",
   "PYQ_ARCHIVE_2006_2026.md",
   "PYQ_DATA_CONTRACT.md",
