@@ -840,5 +840,28 @@ check('VSH frontend architect skill is discoverable and respects repository cons
   assert.match(readme, /AI-assisted frontend development/);
 });
 
+
+check('homepage exposes a single consistent Google site-name identity', () => {
+  const schemas = [...indexHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi)];
+  assert.equal(schemas.length, 1, 'homepage must have exactly one JSON-LD block for site identity');
+  const website = JSON.parse(schemas[0][1]);
+  assert.equal(website['@context'], 'https://schema.org');
+  assert.equal(website['@type'], 'WebSite');
+  assert.equal(website.name, 'Vinit Simulation Hub');
+  assert.deepEqual(Array.from(website.alternateName), ['VSH', 'vinit-simulation.is-a.dev']);
+  assert.equal(website.url, 'https://vinit-simulation.is-a.dev/');
+  assert.equal((indexHtml.match(/property=["']og:site_name["']/gi) || []).length, 1);
+  assert.ok(indexHtml.includes('<meta property="og:site_name" content="Vinit Simulation Hub">'));
+  assert.ok(indexHtml.includes('<meta name="application-name" content="Vinit Simulation Hub">'));
+  const canonical = indexHtml.match(/<link rel=["']canonical["'] href=["']([^"']+)["']/i);
+  assert.ok(canonical, 'homepage canonical URL is required');
+  assert.equal(canonical[1], website.url, 'WebSite.url must match the canonical homepage URL');
+  assert.match(indexHtml, /<title>Vinit Simulation Hub \|/);
+  assert.ok(indexHtml.includes('<h1>Vinit <span>Simulation Hub</span></h1>'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.name, 'Vinit Simulation Hub');
+  assert.equal(manifest.short_name, 'Vinit Hub');
+});
+
 console.log('\n' + checks + ' quality checks passed.');
 if (process.exitCode) process.exit(process.exitCode);
