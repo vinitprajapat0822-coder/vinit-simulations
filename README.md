@@ -100,3 +100,12 @@ See [VSH Frontend Engineering System](docs/VSH_FRONTEND_ENGINEERING_SYSTEM.md) f
 ## License and reuse
 
 No root-level `LICENSE` file is currently published in this repository. Until the project owner selects and adds an explicit licence, public repository visibility should not be interpreted as an open-source reuse grant. Do not assume permission to redistribute or incorporate the code under a licence that has not been chosen.
+
+
+### Reusable rendering and media automation references
+
+- [AI Development, 3D Rendering & Media Automation Stack](docs/AI_DEVELOPMENT_RENDERING_MEDIA_STACK.md) — TypeScript strict-mode defaults for new projects; Three.js/R3F, Rapier, PBR, shaders, incremental render passes, media tooling, package verification and device-safety gates.
+- [Reusable rendering/media skill](.agents/skills/ai-development-rendering-media-stack/SKILL.md) — triggerable project-agent instructions for new projects.
+- [Obscura agent-browser reference](.agents/skills/obscura-agent-browser/REFERENCE.md) — separate, verify-before-use browser/MCP research.
+
+These references do not change VSH's vanilla HTML/CSS/JavaScript runtime or authorize React migration, new dependencies, MCP installation or external tool execution.

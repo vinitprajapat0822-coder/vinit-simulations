@@ -42,3 +42,17 @@ The skill is a project-specific workflow, not permission to expand the user's re
 - If a requested result conflicts with a repository invariant, explain the conflict and propose a bounded alternative.
 - A plan, agent role, generated patch, or passing static assertion is not proof of a production runtime result.
 - Do not report a deployment or production smoke test as successful until its actual run has completed successfully.
+
+
+## Reusable cross-project technical references
+
+For a **new standalone TypeScript/3D project** or an explicitly approved new 3D subsystem, also read:
+
+- .agents/skills/ai-development-rendering-media-stack/SKILL.md
+- docs/AI_DEVELOPMENT_RENDERING_MEDIA_STACK.md
+
+For an explicitly requested browser-agent/MCP evaluation, read the separate reference:
+
+- .agents/skills/obscura-agent-browser/REFERENCE.md
+
+These are cross-project reference defaults only. They do not override this file's VSH invariants: do not migrate VSH to React/TypeScript, do not add packages or build tooling by default, and preserve its existing vanilla HTML/CSS/JavaScript, Canvas/SVG and protected data/model systems. Any dependency or architecture change still requires explicit task scope and approval.
