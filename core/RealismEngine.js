@@ -1,4 +1,5 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+import { REALISM_TOKENS, getRealismQualityProfile } from "../packages/vsh-3d-labs/src/core/RealismTokens.js";
 
 /**
  * VSH Realism Engine
@@ -19,7 +20,13 @@ export default class RealismEngine {
       pixelRatioLimit: Number.isFinite(options.pixelRatioLimit) ? options.pixelRatioLimit : 2,
       cameraPosition: options.cameraPosition ?? { x: 10, y: 8, z: 15 },
       cameraTarget: options.cameraTarget ?? { x: 0, y: 2, z: 0 },
-      onDiagnostics: typeof options.onDiagnostics === "function" ? options.onDiagnostics : null
+      onDiagnostics: typeof options.onDiagnostics === "function" ? options.onDiagnostics : null,
+      qualityTier: ["high", "balanced", "low"].includes(options.qualityTier) ? options.qualityTier : "balanced",
+      features: {
+        fog: options.features?.fog === true || options.fog === true,
+        planarReflections: options.features?.planarReflections === true,
+        volumetricFog: options.features?.volumetricFog === true
+      }
     };
 
     this.mode = "uninitialized";
@@ -144,13 +151,15 @@ export default class RealismEngine {
     this.renderer.setClearColor(this.options.background, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
-    this.renderer.shadowMap.enabled = true;
+    this.renderer.toneMappingExposure = REALISM_TOKENS.lighting.toneMappingExposure;
+    this.renderer.shadowMap.enabled = REALISM_TOKENS.shadows.mapSize[this.options.qualityTier] > 0;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(this.options.background);
-    this.scene.fog = new THREE.FogExp2(this.options.background, 0.018);
+    this.scene.fog = this.options.features.fog
+      ? new THREE.FogExp2(this.options.background, 0.018)
+      : null;
 
     const width = Math.max(1, this.host.clientWidth);
     const height = Math.max(1, this.host.clientHeight);
@@ -166,14 +175,20 @@ export default class RealismEngine {
       this.options.cameraTarget.z
     );
 
-    this.scene.add(new THREE.HemisphereLight(0xc4dcff, 0x152237, 1.35));
+    const hemisphere = REALISM_TOKENS.lighting.hemisphere;
+    this.scene.add(new THREE.HemisphereLight(hemisphere.skyColor, hemisphere.groundColor, hemisphere.intensity));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(-5, 12, 8);
+    const key = REALISM_TOKENS.lighting.key;
+    const keyLight = new THREE.DirectionalLight(key.color, key.intensity);
+    keyLight.position.set(...key.position);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 0.5;
-    keyLight.shadow.camera.far = 60;
+    const shadowProfile = getRealismQualityProfile(this.options.qualityTier);
+    keyLight.shadow.mapSize.set(shadowProfile.shadowMapSize, shadowProfile.shadowMapSize);
+    const shadowCamera = REALISM_TOKENS.shadows.camera;
+    Object.assign(keyLight.shadow.camera, shadowCamera);
+    keyLight.shadow.bias = REALISM_TOKENS.shadows.bias;
+    keyLight.shadow.normalBias = REALISM_TOKENS.shadows.normalBias;
+    keyLight.shadow.radius = REALISM_TOKENS.shadows.radius;
     this.scene.add(keyLight);
   }
 
