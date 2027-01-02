@@ -20,6 +20,7 @@ import {
   QUALITY_PROFILES,
   QualityGovernor,
 } from "../performance/qualityGovernor.js";
+import { LabQualityContext } from "../performance/qualityContext.js";
 import { LabErrorBoundary } from "../runtime/LabErrorBoundary.js";
 import { useElementSize } from "../runtime/resize.js";
 import {
@@ -44,6 +45,7 @@ export interface LabCanvasProps {
   initialQuality?: QualityTier;
   fallbackDraw?: Canvas2DFallbackDraw;
   onTelemetry?: (telemetry: LabFrameTelemetry) => void;
+  onQualityChange?: (profile: LabQualityProfile) => void;
   onContextLost?: () => void;
   onContextRestored?: () => void;
   onError?: (error: Error) => void;
@@ -87,6 +89,7 @@ export function LabCanvas({
   initialQuality,
   fallbackDraw,
   onTelemetry,
+  onQualityChange,
   onContextLost,
   onContextRestored,
   onError,
@@ -133,9 +136,10 @@ export function LabCanvas({
     });
   }, [ariaLabel, onContextLost, onContextRestored]);
 
-  const handleQualityChange = useCallback((tier: QualityTier): void => {
-    setQuality(QUALITY_PROFILES[tier]);
-  }, []);
+  const handleQualityChange = useCallback((profile: LabQualityProfile): void => {
+    setQuality(profile);
+    onQualityChange?.(profile);
+  }, [onQualityChange]);
 
   const fallback = contextFallback(ariaLabel, fallbackDraw);
   const canvasProps: CanvasProps = {
@@ -179,53 +183,57 @@ export function LabCanvas({
       },
     },
     createElement(
-      LabErrorBoundary,
-      {
-        resetKey: contextGeneration,
-        onError,
-        fallback: (error, retry) => createElement(
-          "div",
-          {
-            role: "alert",
-            className: "vsh-3d-renderer-error",
-            style: {
-              position: "absolute",
-              inset: 0,
-              display: "grid",
-              gridTemplateRows: "1fr auto",
-              background: "#071324",
-            },
-          },
-          createElement(Canvas2DFallback, {
-            label: ariaLabel + ". 2D fallback.",
-            ...(fallbackDraw ? { draw: fallbackDraw } : {}),
-            dprCap: 1,
-          }),
-          createElement(
-            "div",
-            { style: { padding: 12, color: "#e8f2ff" } },
-            createElement("p", null, "3D renderer failed: " + error.message),
-            createElement("button", { type: "button", onClick: retry }, "Retry 3D")
-          )
-        ),
-      },
+      LabQualityContext.Provider,
+      { value: quality },
       createElement(
-        Canvas,
-        { key: contextGeneration, ...canvasProps },
-        createElement(AdaptiveQualityProbe, {
-          governor: governorRef.current as QualityGovernor,
-          onTelemetry,
-          onQualityChange: handleQualityChange,
-        }),
-        controls
-          ? createElement(OrbitControls, {
-              makeDefault: true,
-              enableDamping: !reducedMotion,
-              enablePan: true,
-              enableZoom: true,
-            })
-          : null,
-        sceneChildren
+        LabErrorBoundary,
+        {
+          resetKey: contextGeneration,
+          onError,
+          fallback: (error, retry) => createElement(
+            "div",
+            {
+              role: "alert",
+              className: "vsh-3d-renderer-error",
+              style: {
+                position: "absolute",
+                inset: 0,
+                display: "grid",
+                gridTemplateRows: "1fr auto",
+                background: "#071324",
+              },
+            },
+            createElement(Canvas2DFallback, {
+              label: ariaLabel + ". 2D fallback.",
+              ...(fallbackDraw ? { draw: fallbackDraw } : {}),
+              dprCap: 1,
+            }),
+            createElement(
+              "div",
+              { style: { padding: 12, color: "#e8f2ff" } },
+              createElement("p", null, "3D renderer failed: " + error.message),
+              createElement("button", { type: "button", onClick: retry }, "Retry 3D")
+            )
+          ),
+        },
+        createElement(
+          Canvas,
+          { key: contextGeneration, ...canvasProps },
+          createElement(AdaptiveQualityProbe, {
+            governor: governorRef.current as QualityGovernor,
+            onTelemetry,
+            onQualityChange: handleQualityChange,
+          }),
+          controls
+            ? createElement(OrbitControls, {
+                makeDefault: true,
+                enableDamping: !reducedMotion,
+                enablePan: true,
+                enableZoom: true,
+              })
+            : null,
+          sceneChildren
+        )
       )
     ),
     contextLost ? fallback : null,

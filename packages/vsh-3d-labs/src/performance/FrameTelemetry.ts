@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { TARGET_FRAME_BUDGET_MS, QualityGovernor } from "./qualityGovernor.js";
-import type { LabFrameTelemetry } from "../runtime/types.js";
+import type { LabFrameTelemetry, LabQualityProfile } from "../runtime/types.js";
 
 export interface FrameTelemetryOptions {
   governor: QualityGovernor;
   onTelemetry?: (telemetry: LabFrameTelemetry) => void;
-  onQualityChange?: (tier: LabFrameTelemetry["qualityTier"]) => void;
+  onQualityChange?: (profile: LabQualityProfile) => void;
 }
 export function useFrameTelemetry({
   governor, onTelemetry, onQualityChange,
@@ -19,7 +19,7 @@ export function useFrameTelemetry({
   useFrame((_state, deltaSeconds) => {
     const frameTimeMs = Math.max(0, deltaSeconds * 1000);
     const changedProfile = governor.observeFrame(frameTimeMs);
-    if (changedProfile) onQualityChange?.(changedProfile.tier);
+    if (changedProfile) onQualityChange?.(changedProfile);
 
     elapsedMs.current += frameTimeMs;
     accumulatedFrameMs.current += frameTimeMs;
