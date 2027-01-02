@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { REALISM_TOKENS, REALISM_QUALITY_PROFILES } from "../src/core/RealismTokens.js";
+import { REALISM_TOKENS, REALISM_QUALITY_PROFILES } from "../../../core/RealismTokens.js";
 import { QUALITY_PROFILES } from "../src/performance/qualityGovernor.ts";
 
 test("realism shadow and particle budgets match qualityGovernor profiles", () => {
