@@ -30,6 +30,8 @@ test("PBR color-space, environment and ACES defaults are explicit", () => {
   assert.equal(REALISM_TOKENS.colorSpace.threeTextureColorSpace.emissive, "SRGBColorSpace");
   assert.equal(REALISM_TOKENS.lighting.hdri.enabled, false);
   assert.equal(REALISM_TOKENS.lighting.hdri.source, null);
+  assert.equal(REALISM_TOKENS.pbr.normalScale, 1);
+  assert.equal(REALISM_TOKENS.pbr.aoMapIntensity, 1);
   assert.equal(REALISM_TOKENS.lighting.toneMapping, "ACESFilmicToneMapping");
 });
 
