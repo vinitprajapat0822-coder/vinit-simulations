@@ -1,0 +1,34 @@
+name: Temporary VSH 3D Labs Phase 1 verification
+
+on:
+  push:
+    branches:
+      - feat/vsh-3d-labs-phase1
+    paths:
+      - "packages/vsh-3d-labs/**"
+      - ".github/workflows/_temp-vsh-3d-labs-phase1-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feat/vsh-3d-labs-phase1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install exact lockfile tree
+        working-directory: packages/vsh-3d-labs
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Strict TypeScript typecheck
+        working-directory: packages/vsh-3d-labs
+        run: npm run typecheck
+      - name: Production static build and declarations
+        working-directory: packages/vsh-3d-labs
+        run: npm run build
