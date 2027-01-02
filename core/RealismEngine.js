@@ -237,6 +237,8 @@ export default class RealismEngine {
       width: Math.max(0.1, Number(options.width) || 20),
       depth: Math.max(0.1, Number(options.depth) || 12),
       color: options.color ?? 0x67d9ff,
+      roughness: Number.isFinite(options.roughness) ? options.roughness : REALISM_TOKENS.pbr.roughness,
+      metalness: Number.isFinite(options.metalness) ? options.metalness : REALISM_TOKENS.pbr.metalness,
       position,
       velocity: { x: 0, y: 0, z: 0 },
       mesh: null
@@ -250,25 +252,28 @@ export default class RealismEngine {
         geometry = new THREE.PlaneGeometry(record.width, record.depth);
         material = new THREE.MeshStandardMaterial({
           color: record.color,
-          roughness: Number.isFinite(options.roughness) ? options.roughness : 0.88,
-          metalness: Number.isFinite(options.metalness) ? options.metalness : 0.02,
+          roughness: record.roughness,
+          metalness: record.metalness,
+          envMapIntensity: REALISM_TOKENS.pbr.envMapIntensity,
           side: THREE.DoubleSide
         });
       } else if (shape === "box") {
         geometry = new THREE.BoxGeometry(record.width, radius * 2, record.depth);
         material = new THREE.MeshStandardMaterial({
           color: record.color,
-          roughness: Number.isFinite(options.roughness) ? options.roughness : 0.68,
-          metalness: Number.isFinite(options.metalness) ? options.metalness : 0.04
+          roughness: record.roughness,
+          metalness: record.metalness,
+          envMapIntensity: REALISM_TOKENS.pbr.envMapIntensity
         });
       } else {
         geometry = new THREE.SphereGeometry(radius, 48, 32);
         material = new THREE.MeshStandardMaterial({
           color: record.color,
-          roughness: Number.isFinite(options.roughness) ? options.roughness : 0.42,
-          metalness: Number.isFinite(options.metalness) ? options.metalness : 0.12,
-          emissive: options.emissive ?? 0x071321,
-          emissiveIntensity: Number.isFinite(options.emissiveIntensity) ? options.emissiveIntensity : 0.18
+          roughness: record.roughness,
+          metalness: record.metalness,
+          envMapIntensity: REALISM_TOKENS.pbr.envMapIntensity,
+          emissive: options.emissive ?? REALISM_TOKENS.pbr.emissive,
+          emissiveIntensity: Number.isFinite(options.emissiveIntensity) ? options.emissiveIntensity : REALISM_TOKENS.pbr.emissiveIntensity
         });
       }
 
