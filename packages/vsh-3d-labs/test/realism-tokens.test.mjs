@@ -20,6 +20,6 @@ test("fog, planar reflections and volumetric fog are disabled by default", async
     volumetricFog: false,
   });
   const engineSource = await readFile(new URL("../../../core/RealismEngine.js", import.meta.url), "utf8");
-  assert.match(engineSource, /this\.options\.features\.fog === true/);
-  assert.match(engineSource, /this\.scene\.fog = this\.options\.features\.fog/);
+  assert.match(engineSource, /fog: options\.features\?\.fog === true \|\| options\.fog === true/);
+  assert.match(engineSource, /this\.scene\.fog = this\.options\.features\.fog\s*\?/);
 });
