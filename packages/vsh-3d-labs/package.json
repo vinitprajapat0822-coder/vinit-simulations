@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "declarations": "tsc --emitDeclarationOnly --outDir dist/types --noEmit false",
     "build": "npm run typecheck && vite build && npm run declarations",
-    "test:realism": "node --experimental-strip-types --test test/realism-tokens.test.mjs"
+    "test:realism": "node --experimental-strip-types --test --test-reporter=spec test/realism-tokens.test.mjs"
   },
   "peerDependencies": {
     "@react-three/drei": "10.7.9",
