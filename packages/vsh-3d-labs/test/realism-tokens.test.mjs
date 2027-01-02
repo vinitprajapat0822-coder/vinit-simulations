@@ -13,7 +13,7 @@ test("realism shadow and particle budgets match qualityGovernor profiles", () =>
   }
 });
 
-test("fog, planar reflections and volumetric fog are disabled by default", () => {
+test("fog, planar reflections and volumetric fog are disabled by default", async () => {
   assert.deepEqual(REALISM_TOKENS.featureGates, {
     fog: false,
     planarReflections: false,
