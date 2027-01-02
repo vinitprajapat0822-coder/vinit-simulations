@@ -29,5 +29,24 @@
     "three": "0.188.0",
     "typescript": "7.1.2",
     "vite": "8.4.6"
+  },
+  "types": "./dist/types/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/src/index.d.ts",
+      "import": "./src/index.ts"
+    },
+    "./runtime": {
+      "types": "./dist/types/src/runtime/index.d.ts",
+      "import": "./src/runtime/index.ts"
+    },
+    "./components": {
+      "types": "./dist/types/src/components/index.d.ts",
+      "import": "./src/components/index.ts"
+    },
+    "./performance": {
+      "types": "./dist/types/src/performance/index.d.ts",
+      "import": "./src/performance/index.ts"
+    }
   }
 }
