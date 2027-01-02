@@ -20,6 +20,7 @@ test("realism quality profiles exactly match the 3D labs qualityGovernor", () =>
 });
 
 test("PBR color-space, environment and ACES defaults are explicit", () => {
+  assert.equal(REALISM_TOKENS.colorSpace.output, "SRGBColorSpace");
   assert.equal(REALISM_TOKENS.colorSpace.baseColor, "srgb");
   assert.equal(REALISM_TOKENS.colorSpace.emissive, "srgb");
   for (const channel of ["roughness", "metalness", "normal", "ambientOcclusion"]) {
@@ -54,6 +55,7 @@ test("fog, planar reflections and volumetric fog are opt-in and default off", as
   });
 
   const engineSource = await readFile(new URL("../../../core/RealismEngine.js", import.meta.url), "utf8");
+  assert.match(engineSource, /outputColorSpace\s*=\s*THREE\[REALISM_TOKENS\.colorSpace\.output\]/);
   assert.match(engineSource, /features:\s*resolveRealismFeatureGates\(options\)/);
   assert.match(engineSource, /this\.scene\.fog\s*=\s*this\.options\.features\.fog\s*\?\s*new THREE\.FogExp2/);
   assert.match(engineSource, /:\s*null;/);
