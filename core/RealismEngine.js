@@ -186,6 +186,7 @@ export default class RealismEngine {
     keyLight.shadow.mapSize.set(shadowProfile.shadowMapSize, shadowProfile.shadowMapSize);
     const shadowCamera = REALISM_TOKENS.shadows.camera;
     Object.assign(keyLight.shadow.camera, shadowCamera);
+    keyLight.shadow.camera.updateProjectionMatrix();
     keyLight.shadow.bias = REALISM_TOKENS.shadows.bias;
     keyLight.shadow.normalBias = REALISM_TOKENS.shadows.normalBias;
     keyLight.shadow.radius = REALISM_TOKENS.shadows.radius;
