@@ -22,9 +22,9 @@ export class LabErrorBoundary extends Component<
   LabErrorBoundaryProps,
   LabErrorBoundaryState
 > {
-  public state: LabErrorBoundaryState = { error: null };
+  public override state: LabErrorBoundaryState = { error: null };
 
-  public static override getDerivedStateFromError(
+  public static getDerivedStateFromError(
     value: unknown
   ): LabErrorBoundaryState {
     return { error: normalizeError(value) };
