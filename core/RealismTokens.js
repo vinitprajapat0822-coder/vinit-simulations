@@ -72,6 +72,8 @@ export const REALISM_TOKENS = deepFreeze({
     metalness: 0.05,
     emissive: 0x071321,
     emissiveIntensity: 0.18,
+    normalScale: 1,
+    aoMapIntensity: 1,
     envMapIntensity: 0.8,
     presets: {
       plane: { roughness: 0.88, metalness: 0.02 },
