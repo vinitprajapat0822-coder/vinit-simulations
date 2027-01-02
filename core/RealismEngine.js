@@ -150,7 +150,7 @@ export default class RealismEngine {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.options.pixelRatioLimit));
     this.renderer.setClearColor(this.options.background, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMapping = THREE[REALISM_TOKENS.lighting.toneMapping];
     this.renderer.toneMappingExposure = REALISM_TOKENS.lighting.toneMappingExposure;
     this.renderer.shadowMap.enabled = REALISM_TOKENS.shadows.mapSize[this.options.qualityTier] > 0;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
