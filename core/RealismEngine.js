@@ -1,5 +1,5 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
-import { REALISM_TOKENS, getRealismQualityProfile } from "./RealismTokens.js";
+import { REALISM_TOKENS, getRealismQualityProfile, resolveRealismFeatureGates } from "./RealismTokens.js";
 
 /**
  * VSH Realism Engine
@@ -14,19 +14,23 @@ export const THREE_VERSION = "0.187.0";
 
 export default class RealismEngine {
   constructor(options = {}) {
+    const qualityTier = ["high", "balanced", "low"].includes(options.qualityTier)
+      ? options.qualityTier
+      : REALISM_TOKENS.defaultQualityTier;
+    const qualityProfile = getRealismQualityProfile(qualityTier);
+
     this.options = {
       background: options.background ?? 0x07101e,
       unitsToPixels: Number.isFinite(options.unitsToPixels) ? options.unitsToPixels : 58,
-      pixelRatioLimit: Number.isFinite(options.pixelRatioLimit) ? options.pixelRatioLimit : 2,
+      pixelRatioLimit: Number.isFinite(options.pixelRatioLimit) ? options.pixelRatioLimit : qualityProfile.dprCap,
       cameraPosition: options.cameraPosition ?? { x: 10, y: 8, z: 15 },
       cameraTarget: options.cameraTarget ?? { x: 0, y: 2, z: 0 },
       onDiagnostics: typeof options.onDiagnostics === "function" ? options.onDiagnostics : null,
-      qualityTier: ["high", "balanced", "low"].includes(options.qualityTier) ? options.qualityTier : "balanced",
-      features: {
-        fog: options.features?.fog === true || options.fog === true,
-        planarReflections: options.features?.planarReflections === true,
-        volumetricFog: options.features?.volumetricFog === true
-      }
+      qualityTier,
+      features: resolveRealismFeatureGates(options),
+      fogDensity: Number.isFinite(options.fogDensity) && options.fogDensity >= 0
+        ? options.fogDensity
+        : REALISM_TOKENS.fog.density
     };
 
     this.mode = "uninitialized";
@@ -152,13 +156,14 @@ export default class RealismEngine {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE[REALISM_TOKENS.lighting.toneMapping];
     this.renderer.toneMappingExposure = REALISM_TOKENS.lighting.toneMappingExposure;
-    this.renderer.shadowMap.enabled = REALISM_TOKENS.shadows.mapSize[this.options.qualityTier] > 0;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const shadowProfile = getRealismQualityProfile(this.options.qualityTier);
+    this.renderer.shadowMap.enabled = shadowProfile.shadowsEnabled;
+    this.renderer.shadowMap.type = THREE[REALISM_TOKENS.shadows.mapType];
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(this.options.background);
     this.scene.fog = this.options.features.fog
-      ? new THREE.FogExp2(this.options.background, 0.018)
+      ? new THREE.FogExp2(this.options.background, this.options.fogDensity)
       : null;
 
     const width = Math.max(1, this.host.clientWidth);
@@ -181,8 +186,7 @@ export default class RealismEngine {
     const key = REALISM_TOKENS.lighting.key;
     const keyLight = new THREE.DirectionalLight(key.color, key.intensity);
     keyLight.position.set(...key.position);
-    keyLight.castShadow = true;
-    const shadowProfile = getRealismQualityProfile(this.options.qualityTier);
+    keyLight.castShadow = shadowProfile.shadowsEnabled;
     keyLight.shadow.mapSize.set(shadowProfile.shadowMapSize, shadowProfile.shadowMapSize);
     const shadowCamera = REALISM_TOKENS.shadows.camera;
     Object.assign(keyLight.shadow.camera, shadowCamera);
@@ -237,8 +241,8 @@ export default class RealismEngine {
       width: Math.max(0.1, Number(options.width) || 20),
       depth: Math.max(0.1, Number(options.depth) || 12),
       color: options.color ?? 0x67d9ff,
-      roughness: Number.isFinite(options.roughness) ? options.roughness : REALISM_TOKENS.pbr.roughness,
-      metalness: Number.isFinite(options.metalness) ? options.metalness : REALISM_TOKENS.pbr.metalness,
+      roughness: Number.isFinite(options.roughness) ? options.roughness : REALISM_TOKENS.pbr.presets[shape].roughness,
+      metalness: Number.isFinite(options.metalness) ? options.metalness : REALISM_TOKENS.pbr.presets[shape].metalness,
       position,
       velocity: { x: 0, y: 0, z: 0 },
       mesh: null
