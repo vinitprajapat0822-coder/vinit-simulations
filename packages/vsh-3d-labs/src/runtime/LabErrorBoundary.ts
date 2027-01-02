@@ -7,7 +7,7 @@ import {
 import type { LabErrorFallback } from "./types.js";
 
 export interface LabErrorBoundaryProps {
-  children: ReactNode;
+  children?: ReactNode;
   fallback?: ReactNode | LabErrorFallback;
   onError?: (error: Error, info: ErrorInfo) => void;
   resetKey?: string | number;
@@ -24,23 +24,30 @@ export class LabErrorBoundary extends Component<
 > {
   public state: LabErrorBoundaryState = { error: null };
 
-  public static getDerivedStateFromError(value: unknown): LabErrorBoundaryState {
+  public static override getDerivedStateFromError(
+    value: unknown
+  ): LabErrorBoundaryState {
     return { error: normalizeError(value) };
   }
 
-  public componentDidCatch(error: Error, info: ErrorInfo): void {
+  public override componentDidCatch(error: Error, info: ErrorInfo): void {
     this.props.onError?.(error, info);
   }
 
-  public componentDidUpdate(previousProps: Readonly<LabErrorBoundaryProps>): void {
-    if (previousProps.resetKey !== this.props.resetKey && this.state.error !== null) {
+  public override componentDidUpdate(
+    previousProps: Readonly<LabErrorBoundaryProps>
+  ): void {
+    if (
+      previousProps.resetKey !== this.props.resetKey &&
+      this.state.error !== null
+    ) {
       this.setState({ error: null });
     }
   }
 
   private readonly retry = (): void => this.setState({ error: null });
 
-  public render(): ReactNode {
+  public override render(): ReactNode {
     const error = this.state.error;
     if (error === null) return this.props.children;
     const fallback = this.props.fallback;

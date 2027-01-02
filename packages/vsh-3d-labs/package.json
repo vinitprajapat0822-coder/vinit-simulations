@@ -19,6 +19,7 @@
     "three": "0.188.0"
   },
   "devDependencies": {
+    "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@react-three/drei": "10.7.9",
