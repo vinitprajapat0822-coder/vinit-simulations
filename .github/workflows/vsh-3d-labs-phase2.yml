@@ -38,6 +38,8 @@ jobs:
       - name: Test realism token parity and default-off fog
         working-directory: packages/vsh-3d-labs
         run: npm run test:realism
+      - name: Run repository quality gate
+        run: node tests/quality-gate.test.js
       - name: Typecheck 3D labs package
         working-directory: packages/vsh-3d-labs
         run: npm run typecheck
