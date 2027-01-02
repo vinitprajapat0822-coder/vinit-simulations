@@ -52,6 +52,7 @@ export const REALISM_TOKENS = deepFreeze({
   defaultQualityTier: "balanced",
   qualityProfiles: REALISM_QUALITY_PROFILES,
   colorSpace: {
+    output: "SRGBColorSpace",
     baseColor: "srgb",
     emissive: "srgb",
     roughness: "linear",
