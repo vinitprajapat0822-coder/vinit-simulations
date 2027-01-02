@@ -153,7 +153,7 @@ export default class RealismEngine {
   _initializeThreeScene() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.options.pixelRatioLimit));
     this.renderer.setClearColor(this.options.background, 1);
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.outputColorSpace = THREE[REALISM_TOKENS.colorSpace.output];
     this.renderer.toneMapping = THREE[REALISM_TOKENS.lighting.toneMapping];
     this.renderer.toneMappingExposure = REALISM_TOKENS.lighting.toneMappingExposure;
     const shadowProfile = getRealismQualityProfile(this.options.qualityTier);
