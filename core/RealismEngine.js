@@ -1,5 +1,5 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
-import { REALISM_TOKENS, getRealismQualityProfile } from "../packages/vsh-3d-labs/src/core/RealismTokens.js";
+import { REALISM_TOKENS, getRealismQualityProfile } from "./RealismTokens.js";
 
 /**
  * VSH Realism Engine
