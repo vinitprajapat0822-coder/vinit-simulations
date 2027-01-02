@@ -20,8 +20,8 @@ export const REALISM_TOKENS = Object.freeze({
   pbr: Object.freeze({
     roughness: 0.7,
     metalness: 0.05,
-    emissive: 0x000000,
-    emissiveIntensity: 0,
+    emissive: 0x071321,
+    emissiveIntensity: 0.18,
     clearcoat: 0,
     clearcoatRoughness: 0.2,
     envMapIntensity: 0.8,
